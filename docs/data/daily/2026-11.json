@@ -3,7 +3,7 @@
   "month": "2026-11",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-11-27T23:37:15.540Z",
+  "generated_at": "2026-11-28T22:11:59.800Z",
   "days": {
     "2026-11-01": {
       "total_minutes": 264,
@@ -582,6 +582,27 @@
           "appid": "646570",
           "name": "杀戮尖塔",
           "minutes": 43,
+          "is_new": false
+        }
+      ]
+    },
+    "2026-11-28": {
+      "total_minutes": 49,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": [
+        {
+          "appid": "646570",
+          "name": "杀戮尖塔",
+          "minutes": 44,
+          "is_new": false
+        },
+        {
+          "appid": "105600",
+          "name": "泰拉瑞亚",
+          "minutes": 5,
           "is_new": false
         }
       ]

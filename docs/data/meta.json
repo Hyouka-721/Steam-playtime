@@ -2,10 +2,10 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-11-27T23:37:15.548Z",
-  "generated_at_local": "2026-11-28",
+  "generated_at": "2026-11-28T22:11:59.807Z",
+  "generated_at_local": "2026-11-29",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2026-11-27",
+  "last_snapshot_date": "2026-11-28",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
@@ -28,17 +28,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 87593,
-    "lifetime_hours": 1459.9,
+    "lifetime_minutes": 87642,
+    "lifetime_hours": 1460.7,
     "owned_games": 55,
     "lifetime_played_games": 38,
-    "total_minutes": 5869,
-    "total_hours": 97.8,
-    "tracked_days": 45,
-    "active_days": 44,
-    "current_streak": 37,
-    "longest_streak": 37,
-    "week_minutes": 482,
+    "total_minutes": 5918,
+    "total_hours": 98.6,
+    "tracked_days": 46,
+    "active_days": 45,
+    "current_streak": 38,
+    "longest_streak": 38,
+    "week_minutes": 531,
     "played_games": 6,
     "best_day": {
       "date": "2026-11-14",
@@ -50,9 +50,9 @@
       "appid": "105600",
       "name": "泰拉瑞亚",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
-      "total_minutes": 2266,
+      "total_minutes": 2271,
       "first_day": "2026-10-17",
-      "last_day": "2026-11-25"
+      "last_day": "2026-11-28"
     },
     "227300": {
       "appid": "227300",
@@ -82,9 +82,9 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 530,
+      "total_minutes": 574,
       "first_day": "2026-10-16",
-      "last_day": "2026-11-27"
+      "last_day": "2026-11-28"
     },
     "3009140": {
       "appid": "3009140",
@@ -114,8 +114,8 @@
       "appid": "105600",
       "name": "泰拉瑞亚",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
-      "lifetime_minutes": 11988,
-      "last_played": "2026-11-25"
+      "lifetime_minutes": 11993,
+      "last_played": "2026-11-28"
     },
     "227300": {
       "appid": "227300",
@@ -296,8 +296,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 30322,
-      "last_played": "2026-11-27"
+      "lifetime_minutes": 30366,
+      "last_played": "2026-11-28"
     },
     "683320": {
       "appid": "683320",
