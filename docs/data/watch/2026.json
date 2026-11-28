@@ -2,6 +2,32 @@
   "year": "2026",
   "items": [
     {
+      "id": "2026-11-29-item",
+      "title": "东京爱情故事",
+      "kind": "movie",
+      "watched_at": "2026-11-29",
+      "added_at": "2026-11-29T00:55:49+08:00",
+      "poster": "blob:https://hyouka-721.github.io/f94d7673-8183-4c7f-a63f-97fca498ccfb",
+      "poster_w": 640,
+      "poster_h": 941,
+      "poster_320": "blob:https://hyouka-721.github.io/6b875d32-e2cb-419c-a437-25e32386deb9",
+      "poster_480": "blob:https://hyouka-721.github.io/0bc33715-404f-4d72-8b36-8c9cf5a5ef9c",
+      "title_en": "東京ラブストーリー",
+      "year": 1991,
+      "rating": 9.9,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "爱情"
+      ],
+      "note": "永远的赤名莉香！",
+      "__posterPath": "img/watch/item-6138be8e.webp",
+      "__poster320Path": "img/watch/item-6138be8e-320.webp",
+      "__poster480Path": "img/watch/item-6138be8e-480.webp"
+    },
+    {
       "id": "2026-11-22-whiplash",
       "title": "爆裂鼓手",
       "kind": "movie",
