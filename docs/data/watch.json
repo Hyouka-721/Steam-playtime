@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-11-25T19:08:30+08:00",
+  "updated_at": "2026-11-29T00:55:49+08:00",
   "items": [
+    {
+      "id": "2026-11-29-item",
+      "title": "东京爱情故事",
+      "kind": "movie",
+      "watched_at": "2026-11-29",
+      "added_at": "2026-11-29T00:55:49+08:00",
+      "poster": "img/watch/item-6138be8e.webp",
+      "poster_w": 640,
+      "poster_h": 941,
+      "poster_320": "img/watch/item-6138be8e-320.webp",
+      "poster_480": "img/watch/item-6138be8e-480.webp",
+      "title_en": "東京ラブストーリー",
+      "year": 1991,
+      "rating": 9.9,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "爱情"
+      ],
+      "note": "永远的赤名莉香！"
+    },
     {
       "id": "2026-11-22-whiplash",
       "title": "爆裂鼓手",
