@@ -26,9 +26,9 @@ const code = motionCss.replace(/\/\*[\s\S]*?\*\//g, '');
 const jsCode = motionJs.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // A 静态
-ok('A1 两页都挂 motion.css?v=1 与 motion.js?v=4｜第147轮只 bump 改过的 js',
-  /motion\.css\?v=1/.test(idxHtml) && /motion\.js\?v=4/.test(idxHtml) &&
-  /motion\.css\?v=1/.test(watHtml) && /motion\.js\?v=4/.test(watHtml),
+ok('A1 两页都挂 motion.css?v=1 与 motion.js?v=5｜第147轮只 bump 改过的 js',
+  /motion\.css\?v=1/.test(idxHtml) && /motion\.js\?v=5/.test(idxHtml) &&
+  /motion\.css\?v=1/.test(watHtml) && /motion\.js\?v=5/.test(watHtml),
   '理由：第147轮只改 motion.js（卡片退出淡入，恢复刷新只更新数字），motion.css 一字节未动，按红线2单侧 bump');
 const cvOnSt = /\.st-panel\s*\{[^}]*content-visibility:\s*auto/.test(code);
 const cvOnRank = /\.rank-item\s*\{[^}]*content-visibility:\s*auto/.test(code);

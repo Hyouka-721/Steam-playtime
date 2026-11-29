@@ -5,7 +5,7 @@
    修复：SEL 只留 .tl-item / .st-panel，卡片首帧即 opacity:1，不再挂 .rv。
 
    契约：
-     ① motion.js?v=4 两页同步，motion.css 不动；
+     ① motion.js?v=5 两页同步，motion.css 不动；
      ② JS 选择器只剩 .tl-item / .st-panel，不含 .card / .rank-item；
      ③ 刷新 300ms 时五张卡已全部可见、无 rv/flat、opacity=1；
      ④ 数据到位后卡片数字从占位更新为真实值；8 整行不受影响。
@@ -25,8 +25,8 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const wat = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/motion.js', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 motion.js?v=4 两页同步，motion.css 仍是 v1',
-  /motion\.js\?v=4/.test(idx) && /motion\.js\?v=4/.test(wat) &&
+ok('A1 motion.js?v=5 两页同步，motion.css 仍是 v1',
+  /motion\.js\?v=5/.test(idx) && /motion\.js\?v=5/.test(wat) &&
   /motion\.css\?v=1/.test(idx) && /motion\.css\?v=1/.test(wat),
   '理由：第147轮只改 motion.js，按红线2单侧 bump，css 不动');
 

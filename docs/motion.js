@@ -15,6 +15,11 @@
 
   // 第 147 轮：.card 与 .rank-item 都不进选择器，刷新后首屏始终可见，
   // 数据到位只更新数字；动画只留给下方滚动区元素。
+  /* 第 154 轮：年报容器 #w-stats 内的 .st-panel 豁免滚动淡入 ——
+     年报是点开即完整展示的数据面板，切类型/排序会整块重建面板；
+     若重新挂 .rv(opacity:0) 再等 IO 加 .in，就是用户看到的「黑屏闪一下」。
+     index 站首页的 .st-panel 不在此容器内，滚动淡入照旧。 */
+  var SKIP = '#w-stats .st-panel';
   var SEL = '.tl-item, .st-panel';
 
   function observe(nodes, margin) {
@@ -35,6 +40,12 @@
   function bind(root) {
     var nodes = [];
     (root || document).querySelectorAll(SEL).forEach(function (el) {
+      if (el.closest && el.closest(SKIP)) {
+        // 首次展开时可能已被绑过，主动清掉，保证 opacity 恒为 1
+        el.classList.remove('rv', 'flat', 'in');
+        el.style.removeProperty('--rv-d');
+        return;
+      }
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
       // 走几何断言的元素用 flat（纯 opacity）：年报卡、条目高。

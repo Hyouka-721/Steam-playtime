@@ -103,7 +103,7 @@ tests/
 
 **修复**：`motion.js` 的 `SEL` 改为 `.tl-item, .st-panel`，`.card` 与 `.rank-item` 都不再参与动画；两页 `motion.js?v=3`→`v=4`，`motion.css` 未动不 bump。`verify135` A1/A3/B1、`verify145` A1/A2 改判，理由写进 ok 文案；新增 `verify147.mjs` **6/0**，断言刷新 300ms 时五张卡已全部可见、无 rv/flat，数据到位后数字更新、榜单仍 8 整行。
 
-**验收**：index 全部 **36 套件 0 FAIL**；watch 43/46（3 条历史旧红不变）；`npm test` **52/0**。已提交 `8d33f5d` 并 push `d845a6d..8d33f5d`；线上 HTML 第 5 轮轮询到 `motion.js?v=4`，线上实测刷新 300ms 五张卡全部可见、`rv=0/flat=0`，随后数字从 888 h 更新到 1458 h、榜单仍 8 整行、零报错。
+**验收**：index 全部 **36 套件 0 FAIL**；watch 43/46（3 条历史旧红不变）；`npm test` **52/0**。已提交 `8d33f5d` 并 push `d845a6d..8d33f5d`；线上 HTML 第 5 轮轮询到 `motion.js?v=5`，线上实测刷新 300ms 五张卡全部可见、`rv=0/flat=0`，随后数字从 888 h 更新到 1458 h、榜单仍 8 整行、零报错。
 
 ## 补记 · 第 148 轮：首屏快照恢复，刷新只更新数字（2026-11-27，✅ 已上线 `2bb3501`）
 

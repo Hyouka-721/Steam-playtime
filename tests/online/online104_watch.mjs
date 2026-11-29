@@ -81,15 +81,15 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 
 const fetchText = async (u) => p0.evaluate(async (x) => (await fetch(x, { cache: 'reload' })).text(), u);
 const html = await fetchText(SITE + 'watch.html?t=' + TS);
-const liveCss = await fetchText(SITE + 'watch.css?v=49&t=' + TS);
+const liveCss = await fetchText(SITE + 'watch.css?v=50&t=' + TS);
 const liveJs = await fetchText(SITE + 'watch.js?v=37&t=' + TS);
 const liveSongs = await fetchText(SITE + 'data/songs.json?t=' + TS);
 const liveJsNC = stripLineCmt(stripJsCmt(liveJs));
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
 const liveCssNC = stripJsCmt(liveCss);
 
-ok('A1 线上 watch.html 引用 watch.css?v=49 / watch.js?v=37',
-  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=50 / watch.js?v=37',
+  /watch\.css\?v=50/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 ok('A2 线上 watch.css 字节 md5 与本地全等（EOL 归一）', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);

@@ -1208,12 +1208,15 @@ select.w-input { cursor: pointer; }
 }
 .st-songs:hover { box-shadow: var(--card-shine), 0 4px 18px rgba(0, 0, 0, .18); }
 
-/* ⑥ 动效：海报与年报卡入场纯 opacity 淡入（不动 transform / 不动最终几何，
-   所以 getBoundingClientRect 的断言不受影响）；图片本身已有的 is-loaded 淡入不变。 */
+/* ⑥ 动效：海报入场纯 opacity 淡入（不动 transform / 不动最终几何，
+   所以 getBoundingClientRect 的断言不受影响）；图片本身已有的 is-loaded 淡入不变。
+   第 154 轮修闪：年报面板/歌单原来也挂 w-fade-in，但年报每次切类型都会整块
+   innerHTML 重建 → 新面板从 opacity:0 重新淡入 → 深色底透出来 = 「黑屏闪一下」。
+   年报面板改为即时显示（它是数据面板，筛选要即时反馈），淡入只留给网格海报首屏入场。 */
 @keyframes w-fade-in { from { opacity: 0; } to { opacity: 1; } }
-#w-grid > .poster, .st-panel, .st-songs { animation: w-fade-in var(--t-2) var(--ease) both; }
+#w-grid > .poster { animation: w-fade-in var(--t-2) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
-  #w-grid > .poster, .st-panel, .st-songs { animation: none; }
+  #w-grid > .poster { animation: none; }
 }
 
 /* 第 133 轮：给「My Watch List」加固定宽度，消除切换页面 / 字体替换瞬间的水平跳动。

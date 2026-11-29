@@ -26,8 +26,8 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const wat = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/motion.js', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 motion.js?v=4 两页同步，motion.css 仍是 v1',
-  /motion\.js\?v=4/.test(idx) && /motion\.js\?v=4/.test(wat) &&
+ok('A1 motion.js?v=5 两页同步，motion.css 仍是 v1',
+  /motion\.js\?v=5/.test(idx) && /motion\.js\?v=5/.test(wat) &&
   /motion\.css\?v=1/.test(idx) && /motion\.css\?v=1/.test(wat),
   '理由：第147轮只改 motion.js，按红线2单侧 bump，css 不动');
 
