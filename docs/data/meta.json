@@ -2,20 +2,20 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-11-28T22:11:59.807Z",
-  "generated_at_local": "2026-11-29",
+  "generated_at": "2026-11-29T22:13:20.470Z",
+  "generated_at_local": "2026-11-30",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2026-11-28",
+  "last_snapshot_date": "2026-11-29",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
     "2026-11"
   ],
   "ach_stats": {
-    "unlocked": 879,
-    "total": 2554,
-    "pct": 34.4,
-    "games": 32
+    "unlocked": 885,
+    "total": 2641,
+    "pct": 33.5,
+    "games": 33
   },
   "ach_perfect": [
     "105600",
@@ -28,18 +28,18 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 87642,
-    "lifetime_hours": 1460.7,
+    "lifetime_minutes": 87703,
+    "lifetime_hours": 1461.7,
     "owned_games": 55,
-    "lifetime_played_games": 38,
-    "total_minutes": 5918,
-    "total_hours": 98.6,
-    "tracked_days": 46,
-    "active_days": 45,
-    "current_streak": 38,
-    "longest_streak": 38,
-    "week_minutes": 531,
-    "played_games": 6,
+    "lifetime_played_games": 39,
+    "total_minutes": 5979,
+    "total_hours": 99.7,
+    "tracked_days": 47,
+    "active_days": 46,
+    "current_streak": 39,
+    "longest_streak": 39,
+    "week_minutes": 0,
+    "played_games": 7,
     "best_day": {
       "date": "2026-11-14",
       "minutes": 436
@@ -58,9 +58,9 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 918,
+      "total_minutes": 929,
       "first_day": "2026-10-13",
-      "last_day": "2026-11-25"
+      "last_day": "2026-11-29"
     },
     "246420": {
       "appid": "246420",
@@ -78,13 +78,21 @@
       "first_day": "2026-10-18",
       "last_day": "2026-11-23"
     },
+    "458710": {
+      "appid": "458710",
+      "name": "Kingdom Rush Frontiers - Tower Defense",
+      "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
+      "total_minutes": 6,
+      "first_day": "2026-11-29",
+      "last_day": "2026-11-29"
+    },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 574,
+      "total_minutes": 618,
       "first_day": "2026-10-16",
-      "last_day": "2026-11-28"
+      "last_day": "2026-11-29"
     },
     "3009140": {
       "appid": "3009140",
@@ -121,8 +129,8 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8715,
-      "last_played": "2026-11-25"
+      "lifetime_minutes": 8726,
+      "last_played": "2026-11-29"
     },
     "246420": {
       "appid": "246420",
@@ -238,10 +246,10 @@
     },
     "458710": {
       "appid": "458710",
-      "name": "Kingdom Rush Frontiers",
+      "name": "Kingdom Rush Frontiers - Tower Defense",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 0,
-      "last_played": null
+      "lifetime_minutes": 6,
+      "last_played": "2026-11-29"
     },
     "489830": {
       "appid": "489830",
@@ -296,8 +304,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 30366,
-      "last_played": "2026-11-28"
+      "lifetime_minutes": 30410,
+      "last_played": "2026-11-29"
     },
     "683320": {
       "appid": "683320",
@@ -2085,7 +2093,7 @@
     "low_confidence_days": 1,
     "manual_days": 0,
     "shared_game_count": 0,
-    "name_overrides": 53,
+    "name_overrides": 54,
     "last_error": null
   }
 }
