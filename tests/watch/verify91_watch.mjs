@@ -44,8 +44,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=48 / watch.js?v=36',
-  /watch\.css\?v=48/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=49 / watch.js?v=37',
+  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -68,15 +68,17 @@ ok('A4 A3 命令行：--release 参数、格式校验、写字段、写盘后重
   /--release <日期>/.test(addScript) && /--release 需要完整日期/.test(addScript) &&
   /release_date: releaseDate/.test(addScript) && /rebuildShards\(data\)/.test(addScript));
 
-ok('A5 A4 年报是独立第三态：不改 layout 两态，paint() 里 statsOn 单独管三个容器',
-  /var statsOn = false/.test(js) && /var statsYear = ''/.test(js) &&
+/* 第 153 轮改判：用户要求删除年份筛选，年报固定展示全部年份 ——
+   statsYear 状态与 st-year 下拉一并删除，不再断言其存在；其余第三态契约不变。 */
+ok('A5 A4 年报是独立第三态：不改 layout 两态，paint() 里 statsOn 单独管三个容器（第 153 轮已删年份筛选）',
+  /var statsOn = false/.test(js) && !/var statsYear/.test(js) &&
   /if \(statsOn\) \{ renderStats\(\); return; \}/.test(js) &&
   /gridEl\.hidden = !\(!statsOn && layout === 'grid'/.test(js) &&
   /tlEl\.hidden = !\(!statsOn && layout === 'timeline'/.test(js) &&
   /function renderStats\(\)/.test(js) && /function statYears\(\)/.test(js));
 
-ok('A6 A4 年报全部由 ALL 派生，不新增数据字段、不发额外请求',
-  /function statsScope\(\)/.test(js) && /var base = visible\(\)/.test(js) &&
+ok('A6 A4 年报全部由 ALL 派生，不新增数据字段、不发额外请求（第 153 轮 statsScope 恒等于 visible()）',
+  /function statsScope\(\)/.test(js) && /return visible\(\)/.test(js) &&
   !/fetch\(/.test(js.slice(js.indexOf('function renderStats('), js.indexOf('function normTitle('))));
 
 ok('A7 A8 共享库与前端 buildShards 契约一致（version / source / 降序 / 文件名 / 总数）',
@@ -270,22 +272,14 @@ const MOCK3 = {
      第 103 轮改判：删三部「最佳」、加「观影密度 / 峰值月份」，7 卡 → 6 卡。 */
   /* 第 101 轮改判（用户「删除类型构成和高频标签两个选项卡」）：两个面板连同 stRows 横条
      与 .st-chip 一起删光，所以「类型 3 行 / chips>0」改成「两者均为 0」。其余口径原样守住。 */
-  ok('C7 A4 内容齐备：6 卡 / 12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 10 个年份选项；类型与标签已删净',
+  /* 第 153 轮改判：年份下拉已删，不再有「10 个年份选项」；标题固定「全部年份」。 */
+  ok('C7 A4 内容齐备：6 卡 / 12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 无年份下拉；类型与标签已删净（第 153 轮年份筛选删除）',
     r.cards === 6 && r.barsMonth === 12 && r.barsYear === Object.keys(yearCounts).length &&
     r.rowsKind === 0 && r.rowsBucket === 5 && r.chips === 0 &&
-    r.top === 9 && r.years === 10 && r.v0 === String(N) && /全部年份/.test(r.title),
-    `cards=${r.cards} 月=${r.barsMonth} 年=${r.barsYear} 类型=${r.rowsKind} 区间=${r.rowsBucket} chips=${r.chips} 总数=${r.v0}`);
+    r.top === 9 && r.years === 0 && r.v0 === String(N) && /全部年份/.test(r.title),
+    `cards=${r.cards} 月=${r.barsMonth} 年=${r.barsYear} 类型=${r.rowsKind} 区间=${r.rowsBucket} chips=${r.chips} 年份选项=${r.years} 总数=${r.v0}`);
 
-  await page.selectOption('#st-year', '2020');
-  const r2 = await page.evaluate(() => ({
-    v0: (document.querySelector('.st-card .st-v') || {}).textContent || '',
-    title: (document.querySelector('.st-title') || {}).textContent || ''
-  }));
-  ok('C8 A4 年份下拉按派生数据切换：2020 年 = 主文件里该年的真实条数',
-    r2.v0 === String(yearCounts['2020']) && /2020/.test(r2.title),
-    `2020=${r2.v0} / 应=${yearCounts['2020']}`);
-
-  await page.selectOption('#st-year', '');
+  /* 第 153 轮：C8「年份下拉切换」断言整条删除（功能已不存在）。 */
   await page.click('#w-stats-btn');
   const back = await page.evaluate(() => ({
     statsHidden: document.getElementById('w-stats').hidden,

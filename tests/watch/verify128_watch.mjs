@@ -28,8 +28,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 只 bump watch.css→v45；watch.js?v=36 未动',
-  /watch\.css\?v=48/.test(html) && /watch\.js\?v=36/.test(html) &&
+ok('A1 只 bump watch.css→v45；watch.js?v=37 未动',
+  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html) &&
   !/watch\.css\?v=44/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/入场淡入',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&

@@ -51,7 +51,7 @@
   var kind = 'all';
   var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
   var statsOn = false;      // 第 91 轮 A4：年报是否展开
-  var statsYear = '';       // 第 91 轮 A4：年报年份（空串 = 全部年份）
+  /* 第 153 轮：年份筛选已删（用户要求固定展示全部年份），不再有 statsYear 状态。 */
   var dupArmed = false;     // 第 91 轮 A9：重名两段式确认
   /* 第 104 轮：年度歌单。数据与观影记录相互独立，放在 data/songs.json；
      用户稍后按年份录入（每年 10 首），页面不编造任何歌曲。 */
@@ -262,7 +262,8 @@
 
   /* ---------- 第 91 轮 A4：观影统计 / 年报 ----------
      全部数字都由 ALL 现场派生，不往 watch.json 里加任何字段，也不发额外请求。
-     跟随顶部「类型」筛选，年份下拉决定统计范围（空串 = 全部年份）。 */
+     跟随顶部「类型」筛选。
+     第 153 轮：用户要求删掉年份筛选，年报固定只展示全部年份的数据。 */
   function statYears() {
     var set = {};
     ALL.forEach(function (it) {
@@ -271,12 +272,9 @@
     });
     return Object.keys(set).sort().reverse();
   }
+  /* 第 153 轮：年份筛选删除后，统计范围恒等于当前列表（跟随类型筛选）的全部记录。 */
   function statsScope() {
-    var base = visible();
-    if (!statsYear) return base;
-    return base.filter(function (it) {
-      return String(it.watched_at || '').slice(0, 4) === statsYear;
-    });
+    return visible();
   }
   /* 第 94 轮：柱状图拆成「图区 + 轴区」两行 —— 原来刻度标签和柱子挤在同一列里，
      基线只能画在标签下面（视觉上柱子是飘的）。拆开后 .st-plot 的 border-bottom
@@ -384,8 +382,6 @@
   function renderStats() {
     if (!statsEl) return;
     var years = statYears();
-    // 数据变了以后下拉里可能已经没有旧年份 —— 静默回落到「全部年份」
-    if (statsYear && years.indexOf(statsYear) < 0) statsYear = '';
     var items = statsScope();
     var rated = items.filter(function (it) { return Number(it.rating) > 0; });
     var avg = rated.length
@@ -462,8 +458,9 @@
       var ym = /^(\d{4})/.exec(String(it.watched_at || ''));
       if (ym) yMap[ym[1]] = (yMap[ym[1]] || 0) + 1;
     });
+    /* 第 153 轮：不再有选中年份，逐年趋势所有柱子一律不高亮（on 恒 false）。 */
     var yearPairs = Object.keys(yMap).sort().map(function (y) {
-      return { k: y, v: yMap[y], on: statsYear === y };
+      return { k: y, v: yMap[y], on: false };
     });
     var yearMax = 1;
     yearPairs.forEach(function (p) { if (p.v > yearMax) yearMax = p.v; });
@@ -472,9 +469,6 @@
     var highCount = rated.filter(function (it) { return Number(it.rating) >= 8; }).length;
     var highPct = rated.length ? highCount / rated.length * 100 : 0;
 
-    var opts = '<option value="">全部年份</option>' + years.map(function (y) {
-      return '<option value="' + esc(y) + '"' + (statsYear === y ? ' selected' : '') + '>' + esc(y) + ' 年</option>';
-    }).join('');
     /* 第 103 轮：删三部「最佳」（用户要求），加「观影密度」「峰值月份」，7 卡 → 6 卡。
        密度 = 有记录天数 ÷ 首末条跨度天数（含首尾）；峰值月份与月度分布面板同口径
        （跨年合并的「几月」），并列时取排在前面的月份。auto-fit 栅格自己会排。 */
@@ -493,14 +487,10 @@
       { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
       { k: '峰值月份', v: topMonthN ? topMonthK : '—', u: topMonthN ? topMonthN + ' 部' : '' }
     ];
-    /* 第 94 轮：按用户要求删掉「XX 类型 · 共 N 条记录 · 全部由当前数据现场派生」副标题
-       和「统计年份」四个字。⚠️ label 只是视觉删掉 —— select 补 aria-label，
-       否则屏幕阅读器只剩「全部年份 组合框」，等于把可访问名称一起删了。 */
+    /* 第 94 轮删副标题/「统计年份」字样；第 153 轮按用户要求整块年份下拉删除，
+       标题固定为「观影统计 · 全部年份」，年报只展示全部年份的数据。 */
     var head = '<div class="st-head">' +
-      '<h2 class="st-title">观影统计' + (statsYear ? ' · ' + esc(statsYear) + ' 年' : ' · 全部年份') + '</h2>' +
-      '<div class="st-pick">' +
-        '<select class="st-select" id="st-year" aria-label="统计年份">' + opts + '</select>' +
-      '</div>' +
+      '<h2 class="st-title">观影统计 · 全部年份</h2>' +
     '</div>';
     var cardHtml = '<div class="st-cards">' + cards.map(function (c) {
       return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
@@ -537,10 +527,8 @@
     '</section>';
     /* 第 104 轮：年度歌单 —— 放在「年度影视」下方，与 .st-panels 的四块统计无关
        （旧套件数的是 .st-panels .st-panel，这里单独成 section，不挂 data-panel）。
-       跟随年份下拉：选某年只看该年，全部年份按年份倒序展示所有分组。 */
-    var songGroups = statsYear
-      ? SONGS.filter(function (g) { return g.year === statsYear; })
-      : SONGS;
+       第 153 轮：年份下拉删除后，固定按年份倒序展示所有分组。 */
+    var songGroups = SONGS;
     var songTotal = songGroups.reduce(function (n, g) { return n + g.songs.length; }, 0);
     var songsHtml = '<section class="st-songs" data-songs="annual" data-count="' + songTotal + '">' +
       '<h3>年度歌单</h3>' +
@@ -559,7 +547,7 @@
               }).join('') + '</ol>' +
             '</div>';
           }).join('')
-        : '<p class="st-empty st-songs-empty">' + (statsYear ? esc(statsYear) + ' 年的歌单还没录入' : '歌单还没录入 —— 封面 / 歌曲名称 / 歌手，稍后补上') + '</p>') +
+        : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称 / 歌手，稍后补上</p>') +
       '</section>';
     statsEl.innerHTML = items.length
       ? head + cardHtml + panels + topHtml + songsHtml
@@ -671,19 +659,11 @@
     else renderTimeline(list.slice().sort(cmpTime));
   }
 
-  // 年报开关与年份下拉（内容每次重绘，所以一律用事件委托）
+  // 年报开关（内容每次重绘，所以一律用事件委托）。第 153 轮：年份下拉已删，change 监听一并移除。
   if (statsBtnEl) {
     statsBtnEl.addEventListener('click', function () {
       statsOn = !statsOn;
       paint();
-    });
-  }
-  if (statsEl) {
-    statsEl.addEventListener('change', function (e) {
-      if (e.target && e.target.id === 'st-year') {
-        statsYear = String(e.target.value || '');
-        renderStats();
-      }
     });
   }
 

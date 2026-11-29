@@ -12,7 +12,7 @@
  *    判据本身不变（组数、每组 10 首、data-count、两列、零溢出），只是不再写死组数。
  *
  * 复验口径：
- *   ① 内容指纹 10 —— HTML 引用 v=44/v=36；css/js/html/songs.json 线上字节 md5 与本地全等
+ *   ① 内容指纹 10 —— HTML 引用 v=44/v=37；css/js/html/songs.json 线上字节 md5 与本地全等
  *      （EOL 归一）；线上 JS 的独立加载 / 归一化 / 年份筛选 / 封面兜底链路；线上 CSS 三档
  *      栅格；线上封面抽查 5 张 + 第 6 批新增 A10 全量唯一封面 URL 复查（200 + 字节一致）
  *   ② 1920 运行时 9 —— 歌单位置、组数 × 10 首 / 年份倒序、三要素逐项、封面按本地现算全加载、
@@ -82,14 +82,14 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 const fetchText = async (u) => p0.evaluate(async (x) => (await fetch(x, { cache: 'reload' })).text(), u);
 const html = await fetchText(SITE + 'watch.html?t=' + TS);
 const liveCss = await fetchText(SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await fetchText(SITE + 'watch.js?v=36&t=' + TS);
+const liveJs = await fetchText(SITE + 'watch.js?v=37&t=' + TS);
 const liveSongs = await fetchText(SITE + 'data/songs.json?t=' + TS);
 const liveJsNC = stripLineCmt(stripJsCmt(liveJs));
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
 const liveCssNC = stripJsCmt(liveCss);
 
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=36',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=37',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 ok('A2 线上 watch.css 字节 md5 与本地全等（EOL 归一）', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
@@ -273,31 +273,13 @@ ok('B5 线上 DOM 与本地 songs.json 逐项全等（歌名 / 歌手 / 有无�
   JSON.stringify(actual) === JSON.stringify(expected),
   `${actual.length} 组 / ${actual.reduce((n, g) => n + g.items.length, 0)} 条`);
 
-const yearPick = groups.map((g) => g.year).find((y) => r.yearOptions.includes(y)) || '2025';
-const filterOk = await (async () => {
-  try {
-  await page.selectOption('#st-year', yearPick);
-  await page.waitForFunction(() => {
-    const e = document.querySelector('[data-songs="annual"]');
-    return e && e.getAttribute('data-count') === '10';
-  }, null, { timeout: 20000 }).catch(() => {});
-  const only = await page.evaluate(() => ({
-    g: [...document.querySelectorAll('.st-song-year')].map((x) => x.getAttribute('data-year')),
-    panels: [...document.querySelectorAll('.st-panels .st-panel')].map((x) => x.getAttribute('data-panel'))
-  }));
-  await page.selectOption('#st-year', '');
-  await page.waitForFunction((n) => {
-    const e = document.querySelector('[data-songs="annual"]');
-    return e && Number(e.getAttribute('data-count')) === n;
-  }, realTotal, { timeout: 20000 }).catch(() => {});
-  const all = await page.evaluate(() => document.querySelectorAll('.st-song-year').length);
-  return only.g.length === 1 && only.g[0] === yearPick && all === groups.length &&
-    only.panels.join('/') === 'months/buckets/country/years' &&
-    r.panels.join('/') === 'months/buckets/country/years';
-  } catch (err) { return false; }
-})();
-ok('B6 年份下拉筛选：选 ' + yearPick + ' 只剩 1 组 10 首、回「全部年份」恢复 ' + groups.length + ' 组；旧四面板始终不受影响',
-  filterOk, `pick=${yearPick} panels=${r.panels.join('/')}`);
+/* 第 153 轮改判：年份下拉已删（用户要求年报固定展示全部年份），B6「选某年 / 回全部年份」整条删除。
+   年度歌单线上恒显示全部分组，旧四面板不受影响；这一事实改由 B6' 守。 */
+ok("B6' 线上年度歌单固定展示全部年份（第 153 轮年份筛选删除）：" + groups.length + ' 组 ' + realTotal + ' 首、无年份下拉',
+  r.yearOptions.length === 0 && r.domGroups.length === groups.length &&
+  Number(r.count) === realTotal &&
+  r.panels.join('/') === 'months/buckets/country/years',
+  `年份选项=${r.yearOptions.length} 组=${r.domGroups.length} 首=${r.count} panels=${r.panels.join('/')}`);
 
 ok('B7 第 103 轮契约延续：年报仍 6 卡且键名顺序不变、三部「最佳」不在 DOM',
   r.cards.length === 6 && !r.hasBest &&

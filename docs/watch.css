@@ -1012,16 +1012,7 @@ select.w-input { cursor: pointer; }
   gap: 16px; flex-wrap: wrap; margin: 0 0 20px;
 }
 .st-title { margin: 0; font-size: 22px; font-weight: 600; color: var(--text-strong); }
-.st-pick { display: flex; align-items: center; gap: 10px; }
-.st-select {
-  appearance: none; padding: 7px 12px;
-  font: inherit; font-size: 13px; color: var(--text-strong);
-  background: var(--well);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-sm);
-  cursor: pointer;
-}
-.st-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+/* 第 153 轮：年份筛选删除，.st-pick / .st-select 样式随之移除（用户要求年报固定展示全部年份）。 */
 
 .st-cards {
   /* 第 94 轮 4 卡 → 6 卡：用 auto-fit 而不是写死 repeat(6)，

@@ -4,7 +4,7 @@
  *    等用户说「上线」→ fetch/merge → push → Pages 指纹轮询命中后再执行本脚本。
  *
  * 复验口径：
- *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=36；线上 css/js/watch.json 字节
+ *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=37；线上 css/js/watch.json 字节
  *      md5 与本地全等（CRLF 归一）；**分片真的上线了** —— manifest + 年片与本地逐字节一致，
  *      且 manifest 的 updated_at / total 能与线上主文件对账（对得上才说明线上走的是分片路径）
  *   ② 1440 运行时：A4 年报四卡数字全部由本地数据推导比对、年份下拉切换、返回列表还原；
@@ -48,8 +48,7 @@ const AVG = RATED.length ? (RATED.reduce((a, x) => a + Number(x.rating), 0) / RA
 const DAYS = new Set(ITEMS.map((x) => String(x.watched_at || '').slice(0, 10))).size;
 const yearCount = {};
 ITEMS.forEach((x) => { const y = String(x.watched_at || '').slice(0, 4); yearCount[y] = (yearCount[y] || 0) + 1; });
-const YEAR_OPT = Object.keys(yearCount).length + 1;                  // + 「全部年份」
-const P2020 = String(yearCount['2020'] || 0);
+/* 第 153 轮：年份下拉删除，YEAR_OPT / P2020 两个常量随 B4/B5 改判一并移除。 */
 /* 第 94 轮新增「≥8 分占比」卡，按同一口径本地推导；
    第 102 轮改判：中位数卡删除，本地 MEDIAN 推导随之移除。 */
 const HIGHPCT = RATED.length
@@ -96,12 +95,12 @@ await page.waitForTimeout(900);
 /* ---------- ① 内容指纹 ---------- */
 console.log('== ① 内容指纹（含分片是否真的上线） ==');
 const html = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=36',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=37',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=36&t=' + TS);
+const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=37&t=' + TS);
 ok('A2 线上 watch.css 字节 md5 与本地全等（年报几乎全在 CSS，必须一起上线）',
   md5txt(liveCss) === md5txt(localCss), `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
 ok('A3 线上 watch.js 字节 md5 与本地全等',
@@ -183,19 +182,14 @@ ok('B3 A4 六卡与本地数据推导全等（数字四卡 + 密度 + 峰值月�
   `${card('平均评分')}/${card('≥8 分占比')} vs ${AVG}/${HIGHPCT} · 密度 ${card('观影密度')}% 峰值 ${card('峰值月份')}`);
 /* 第 101 轮改判：类型 / 标签面板删净 → 行数与 chips 归零；
    另把第 99 轮「高分 Top5 → 年度影视 9 条」的历史事实一并对齐（原先 5 条早已不成立）。 */
-ok('B4 A4 面板齐备：12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 年份选项数对；类型与标签已删净',
+/* 第 153 轮改判：年份下拉删除，面板不再有年份选项、标题固定「全部年份」；B5 年份切换整条删除。 */
+ok('B4 A4 面板齐备：12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 无年份下拉；类型与标签已删净（第 153 轮年份筛选删除）',
   st.barsMonth === 12 && st.barsYear === YEAR_BARS && st.rowsKind === 0 && st.rowsBucket === 5 &&
   st.chips === 0 && st.top === 9 &&
-  st.years === YEAR_OPT && /全部年份/.test(st.title),
-  `月=${st.barsMonth} 年=${st.barsYear} 类型=${st.rowsKind} 区间=${st.rowsBucket} chips=${st.chips} top=${st.top}`);
-await page.selectOption('#st-year', '2020');
-const st20 = await page.evaluate(() => ({
-  v: (document.querySelector('.st-card .st-v') || {}).textContent || '',
-  title: (document.querySelector('.st-title') || {}).textContent || ''
-}));
-ok('B5 A4 年份下拉切换：2020 年条数 = 本地该年真实条数',
-  st20.v === P2020 && /2020/.test(st20.title), `线上 ${st20.v} / 本地 ${P2020}`);
-await page.selectOption('#st-year', '');
+  st.years === 0 && /全部年份/.test(st.title),
+  `月=${st.barsMonth} 年=${st.barsYear} 类型=${st.rowsKind} 区间=${st.rowsBucket} chips=${st.chips} top=${st.top} 年份选项=${st.years}`);
+
+/* 第 153 轮：B5「年份下拉切换」断言整条删除（功能已不存在）。 */
 await page.click('#w-stats-btn');
 const back = await page.evaluate(() => ({
   hidden: document.getElementById('w-stats').hidden,

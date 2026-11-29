@@ -54,13 +54,14 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=48 / watch.js?v=36',
-  /watch\.css\?v=48/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=49 / watch.js?v=37',
+  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
-ok('A2 头部：副标题与「统计年份」label 的 DOM 已删，select 补 aria-label 保住可访问名称',
+/* 第 153 轮改判：用户要求删除年份筛选，连 select 与 aria-label 一并删掉，头部只剩标题。 */
+ok('A2 头部：副标题、label 与年份下拉都已删净（第 153 轮年份筛选删除）',
   !/st-sub/.test(js) && !/st-label/.test(js) && !/st-sub/.test(html) && !/st-label/.test(html) &&
-  /id="st-year" aria-label="统计年份"/.test(js));
+  !/st-year/.test(js) && !/st-year/.test(html) && !/st-select/.test(js));
 
 /* 第 101 轮改判（用户「删除类型构成和高频标签两个选项卡」）：面板从 6 个减到 4 个，
    顺序 月度 / 评分区间 / 国别 / 逐年，另加下方年度影视；kinds / tags 连标记一起消失。 */
@@ -138,6 +139,7 @@ const probe = () => page.evaluate(() => {
     subCount: q('.st-sub'), labelCount: q('.st-label'),
     ariaLabel: (document.getElementById('st-year') || {}).getAttribute
       ? document.getElementById('st-year').getAttribute('aria-label') : '',
+    yearSelect: document.querySelectorAll('#st-year').length,
     baseline: (() => { const e = document.querySelector('[data-panel="months"] .st-plot');
       return e ? getComputedStyle(e).borderBottomWidth : ''; })(),
     barBg: (() => { const e = document.querySelector('[data-panel="months"] .st-bar i');
@@ -171,8 +173,9 @@ ok('B2 六卡数字与本地同口径推导全等（数字四卡 + 密度 + 峰�
   card('观影密度') === EXP.density && card('峰值月份') === EXP.peakK,
   `${card('平均评分')}/${card('≥8 分占比')}/${card('观影天数')} vs ${AVG}/${HIGHPCT}/${DAYS} · 密度 ${card('观影密度')}% vs ${EXP.density}% 峰值 ${card('峰值月份')} vs ${EXP.peakK}`);
 
-ok('B3 头部只剩标题 + 下拉：副标题与「统计年份」字样都不在，aria-label 仍在',
-  r.subCount === 0 && r.labelCount === 0 && r.ariaLabel === '统计年份');
+/* 第 153 轮改判：年份下拉整块删除，头部只剩标题，aria-label 也不该再有。 */
+ok('B3 头部只剩标题：副标题、label 与年份下拉都不在（第 153 轮年份筛选删除）',
+  r.subCount === 0 && r.labelCount === 0 && r.ariaLabel === '' && r.yearSelect === 0);
 
 /* 第 101 轮改判：用户删掉类型 / 标签两块，并把剩下四块按顺序并进同一行，
    所以面板顺序从「月度/区间/类型/逐年/国别/标签/Top」变成「月度/区间/国别/逐年/年度影视」。 */
@@ -221,15 +224,8 @@ ok('B10 类型三档明度规则已随面板删除（CSS 里不再有 [data-pane
 ok('B11 美观 #3 当前数据没有 0 条月份，空值灰桩不误报（is-empty 只给真正的 0）',
   r.emptyBars === 0, `is-empty ${r.emptyBars} 根`);
 
-/* 逐年趋势不吃年份下拉：选 2020 后柱数不变、2020 那根高亮 */
-await page.selectOption('#st-year', '2020');
-await page.waitForTimeout(450);
-const r2 = await probe();
-ok('B12 逐年趋势不吃年份下拉：选 2020 后柱子数不变，2020 那根标 is-on',
-  r2.barsYear === YEARS && r2.onLab.join(',') === '2020',
-  `柱 ${r2.barsYear} 高亮=${r2.onLab.join(',') || '无'}`);
-
-await page.selectOption('#st-year', '');
+/* 第 153 轮改判：年份下拉已删，B12「选 2020 看高亮」整条删除；
+   逐年趋势现在恒显示全部年份的柱、且没有任何一根被 is-on 高亮。 */
 await page.waitForTimeout(400);
 ok('B13 1440 无横向溢出 + 零 JS 异常', r.ov <= 0 && errs.length === 0, `ov=${r.ov} err=${errs.length}`);
 await ctx.close();

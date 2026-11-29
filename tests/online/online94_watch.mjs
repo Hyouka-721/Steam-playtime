@@ -6,7 +6,7 @@
  *    单独回滚到第 93 轮（v=30 / v=20）时本脚本会红在 A1，属预期。
  *
  * 复验口径：
- *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=36；css/js 字节 md5 与本地全等；
+ *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=37；css/js 字节 md5 与本地全等；
  *      线上 JS 里确实没有 st-sub / st-label、且 select 带 aria-label（版本号只说明引用变了）
  *   ② 1440：6 卡（键名与顺序）、指标与本地推导全等、面板 5+Top5 顺序、
  *      12 月柱 / 逐年柱=9 / 类型 3 行 / 区间 5 行、版式真的是 8/4/12 不对称、无溢出零异常
@@ -64,12 +64,12 @@ await page.waitForTimeout(900);
 /* ---------- ① 内容指纹 ---------- */
 console.log('== ① 内容指纹 ==');
 const html = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=36',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=37',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=36&t=' + TS);
+const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=37&t=' + TS);
 ok('A2 线上 watch.css 字节 md5 与本地全等', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
 ok('A3 线上 watch.js 字节 md5 与本地全等', md5txt(liveJs) === md5txt(localJs),
@@ -78,9 +78,10 @@ ok('A3 线上 watch.js 字节 md5 与本地全等', md5txt(liveJs) === md5txt(lo
 const liveJsNoCmt = stripCmt(liveJs);
 /* 第 101 轮改判（用户「删除类型构成和高频标签两个选项卡」）：五个面板减到四块
    （months / buckets / country / years）+ 年度影视，kinds / tags 连标记一起消失。 */
-ok('A4 线上 JS：副标题/label 已删、select 带 aria-label、五个 data-panel（含 top）都在、kinds/tags 已删净',
+/* 第 153 轮改判：年份下拉整块删除（用户要求年报固定展示全部年份），select/aria-label 都不该再有。 */
+ok('A4 线上 JS：副标题/label/年份下拉都已删、五个 data-panel（含 top）都在、kinds/tags 已删净（第 153 轮年份筛选删除）',
   !/st-sub/.test(liveJsNoCmt) && !/st-label/.test(liveJsNoCmt) &&
-  /id="st-year" aria-label="统计年份"/.test(liveJsNoCmt) &&
+  !/st-year/.test(liveJsNoCmt) && !/st-select/.test(liveJsNoCmt) &&
   ['months', 'buckets', 'country', 'years', 'top'].every((k) =>
     new RegExp('data-panel="' + k + '"').test(liveJsNoCmt)) &&
   !/data-panel="(kinds|tags)"/.test(liveJsNoCmt));
@@ -109,6 +110,7 @@ const probe = () => page.evaluate(() => {
     subCount: q('.st-sub'), labelCount: q('.st-label'),
     ariaLabel: (document.getElementById('st-year') || {}).getAttribute
       ? document.getElementById('st-year').getAttribute('aria-label') : '',
+    yearSelect: document.querySelectorAll('#st-year').length,
     boxMonths: box('[data-panel="months"]'),
     boxBuckets: box('[data-panel="buckets"]'), boxPanels: box('.st-panels'),
     boxYears: box('[data-panel="years"]'), boxCountry: box('[data-panel="country"]'),
@@ -131,8 +133,9 @@ ok('B2 六卡数字与本地同口径推导全等（数字四卡 + 密度 + 峰�
   card('观影密度') === EXP.density && card('峰值月份') === EXP.peakK,
   `${card('平均评分')}/${card('≥8 分占比')} vs ${AVG}/${HIGHPCT} · 密度 ${card('观影密度')}% 峰值 ${card('峰值月份')}`);
 
-ok('B3 头部只剩标题 + 下拉：副标题与「统计年份」字样都不在线上页面，aria-label 仍在',
-  r.subCount === 0 && r.labelCount === 0 && r.ariaLabel === '统计年份');
+/* 第 153 轮改判：年份下拉删除，线上页面头部只剩标题。 */
+ok('B3 头部只剩标题：副标题、label 与年份下拉都不在线上页面（第 153 轮年份筛选删除）',
+  r.subCount === 0 && r.labelCount === 0 && r.ariaLabel === '' && r.yearSelect === 0);
 
 ok('B4 面板顺序 月度 / 评分区间 / 国别 / 逐年 / 年度影视（第 101 轮四卡一行）',
   r.panels.join('/') === 'months/buckets/country/years/top', r.panels.join('/'));

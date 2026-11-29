@@ -39,8 +39,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.css?v=48 / watch.js?v=36（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=48"/.test(html) && /watch\.js\?v=36"/.test(html),
+ok('A1 watch.html 引用 watch.css?v=49 / watch.js?v=37（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=49"/.test(html) && /watch\.js\?v=37"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const yearShapeOk = songsJson.years.every((g) =>
@@ -53,7 +53,8 @@ ok('A2 独立数据文件 data/songs.json：结构合法、年份/歌曲字段�
   typeof songsJson.updated_at === 'string',
   `years=${songsJson.years.length} 首数=${songsJson.years.reduce((n, g) => n + g.songs.length, 0)} updated_at=${songsJson.updated_at}`);
 
-ok('A3 JS：独立加载（no-store）、归一化、年份筛选、封面兜底委托、数据晚到补重绘都在',
+/* 第 153 轮改判：年份筛选删除，songGroups 不再按 statsYear 过滤，恒等于 SONGS。 */
+ok('A3 JS：独立加载（no-store）、归一化、固定全部年份、封面兜底委托、数据晚到补重绘都在（第 153 轮年份筛选删除）',
   /var SONGS_URL = 'data\/songs\.json';/.test(jsNC) &&
   /function normalizeSongs\(data\)/.test(jsNC) &&
   /function loadSongs\(\)/.test(jsNC) &&
@@ -61,7 +62,8 @@ ok('A3 JS：独立加载（no-store）、归一化、年份筛选、封面兜底
   /if \(statsOn\) renderStats\(\);/.test(jsNC) &&
   /statsEl\.addEventListener\('error'/.test(jsNC) &&
   /classList\.contains\('st-song-img'\)/.test(jsNC) &&
-  /var songGroups = statsYear/.test(jsNC) &&
+  /var songGroups = SONGS/.test(jsNC) &&
+  !/statsYear/.test(jsNC) &&
   /function songCoverUrl\(u\)/.test(jsNC));
 
 ok('A4 歌单是「年度影视」下方的独立 section：不挂 data-panel、不借 .st-panel 类（旧套件按它遍历统计面板）、不进 .st-panels 的四块栅格',
@@ -205,27 +207,16 @@ ok('B5 封面加载失败兜底：破图被隐藏（is-broken + display:none）�
   }, null, { timeout: 15000 }).then(() => true).catch(() => false) &&
   await page.evaluate(() => getComputedStyle(document.querySelector('.st-song-cover'), '::before').content.includes('♪')));
 
-ok('B6 年份下拉筛选：选 2025 只剩 1 组 10 首，回「全部年份」恢复 2 组 20 首；旧四面板始终不受影响',
-  await (async () => {
-    await page.selectOption('#st-year', '2025');
-    await page.waitForFunction(() => {
-      const e = document.querySelector('[data-songs="annual"]');
-      return e && e.getAttribute('data-count') === '10';
-    }, null, { timeout: 15000 });
-    const only = await page.evaluate(() => ({
-      groups: [...document.querySelectorAll('.st-song-year')].map((g) => g.getAttribute('data-year')),
-      panels: [...document.querySelectorAll('.st-panels .st-panel')].map((e) => e.getAttribute('data-panel'))
-    }));
-    await page.selectOption('#st-year', '');
-    await page.waitForFunction(() => {
-      const e = document.querySelector('[data-songs="annual"]');
-      return e && e.getAttribute('data-count') === '20';
-    }, null, { timeout: 15000 });
-    const all = await page.evaluate(() => [...document.querySelectorAll('.st-song-year')].map((g) => g.getAttribute('data-year')));
-    return only.groups.length === 1 && only.groups[0] === '2025' && all.length === 2 &&
-      only.panels.join('/') === 'months/buckets/country/years' &&
-      r.panels.join('/') === 'months/buckets/country/years';
-  })());
+/* 第 153 轮改判：年份下拉已删（用户要求年报固定展示全部年份），B6「选 2025 / 回全部年份」整条删除。
+   年度歌单现在恒显示所有分组，旧四面板不受影响；这一事实改由 B6' 守。 */
+ok("B6' 年度歌单固定展示全部年份（第 153 轮年份筛选删除）：2 组 20 首、无年份下拉、旧四面板不受影响",
+  await page.evaluate(() => ({
+    count: document.querySelector('[data-songs="annual"]')?.getAttribute('data-count'),
+    groups: [...document.querySelectorAll('.st-song-year')].map((g) => g.getAttribute('data-year')),
+    yearSelect: document.querySelectorAll('#st-year').length,
+    panels: [...document.querySelectorAll('.st-panels .st-panel')].map((e) => e.getAttribute('data-panel'))
+  })).then(x => x.count === '20' && x.groups.length === 2 && x.yearSelect === 0 &&
+    x.panels.join('/') === 'months/buckets/country/years'));
 
 ok('B7 1920 桌面 10 列铺满、无横向溢出、零 JS 异常',
   r.groups.every((g) => g.cols === 10) && r.ov === 0 && errs.length === 0,

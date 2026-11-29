@@ -1,5 +1,5 @@
 /* online134.mjs — 第 134 轮上线复验：骨架延迟出现（A）+ 花体字内联（D）+ 首屏 CLS
- * ① 指纹：线上 style?v=149 / watch?v=48；四资产 md5 与本地全等。
+ * ① 指纹：线上 style?v=149 / watch?v=49；四资产 md5 与本地全等。
  * ② 静态：两页 CSS 含 data:font/woff2、无 url(blackrose)；sw.js 不再预缓存 woff2；index 含行高内联脚本。
  * ③ 运行时：零 woff2 请求；骨架起始 opacity=0（不出现白块）；标题盒固定 464.8；首屏 CLS=0。
  * 用法：node tests/online/online134.mjs */
@@ -33,11 +33,11 @@ await fp.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 60000 });
 const fpD = await fp.evaluate(async ({ site }) => {
   const g = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { s: r.status, t: await r.text() }; };
   const cb = Date.now();
-  const [i, w, s, c, sw] = await Promise.all([g('index.html?cb=' + cb), g('watch.html?cb=' + cb), g('style.css?v=149&cb=' + cb), g('watch.css?v=48&cb=' + cb), g('sw.js?cb=' + cb)]);
+  const [i, w, s, c, sw] = await Promise.all([g('index.html?cb=' + cb), g('watch.html?cb=' + cb), g('style.css?v=149&cb=' + cb), g('watch.css?v=49&cb=' + cb), g('sw.js?cb=' + cb)]);
   return { i: i.t, w: w.t, s: s.t, c: c.t, sw: sw.t, st: [i.s, w.s, s.s, c.s, sw.s] };
 }, { site: SITE });
 ok('A1 线上 style149/watch48 五资源全 200',
-  fpD.st.every((s) => s === 200) && /style\.css\?v=149/.test(fpD.i) && /watch\.css\?v=48/.test(fpD.w), { st: fpD.st });
+  fpD.st.every((s) => s === 200) && /style\.css\?v=149/.test(fpD.i) && /watch\.css\?v=49/.test(fpD.w), { st: fpD.st });
 ok('A2 index/watch.html/style/watch.css/sw.js md5 与本地全等',
   md5(fpD.i) === md5(L.idx) && md5(fpD.w) === md5(L.wat) && md5(fpD.s) === md5(L.style) && md5(fpD.c) === md5(L.watch) && md5(fpD.sw) === md5(L.sw));
 const sc = fpD.s.replace(/\/\*[\s\S]*?\*\//g, ''), wc = fpD.c.replace(/\/\*[\s\S]*?\*\//g, '');

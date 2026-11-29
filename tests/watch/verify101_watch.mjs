@@ -43,8 +43,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=48 / watch.js?v=36（两个 docs 文件都改了，两条缓存键各 bump）',
-  /watch\.css\?v=48/.test(html) && /watch\.js\?v=36/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=49 / watch.js?v=37（两个 docs 文件都改了，两条缓存键各 bump）',
+  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const pos = ORDER.map((k) => js.indexOf('data-panel="' + k + '"'));
