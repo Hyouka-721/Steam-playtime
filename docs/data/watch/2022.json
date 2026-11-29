@@ -148,6 +148,7 @@
       "kind": "series",
       "watched_at": "2022-05-04",
       "poster": "img/watch/transformers-prime-25f593ea.webp",
+      "added_at": "2026-10-25T10:03:05+08:00",
       "poster_w": 600,
       "poster_h": 846,
       "poster_320": "img/watch/transformers-prime-25f593ea-320.webp",
@@ -155,16 +156,15 @@
       "title_en": "Transformers Prime",
       "year": 2010,
       "rating": 9,
-      "tags": [
-        "科幻",
-        "动画"
-      ],
-      "note": "永远的变形金刚",
-      "added_at": "2026-10-25T10:03:05+08:00",
+      "order": 3,
       "countries": [
         "美国",
         "日本"
-      ]
+      ],
+      "tags": [
+        "科幻"
+      ],
+      "note": "最好的变形金刚"
     },
     {
       "id": "2022-04-09-little-women",
