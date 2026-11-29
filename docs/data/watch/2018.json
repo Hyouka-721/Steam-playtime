@@ -6,8 +6,8 @@
       "title": "阿甘正传",
       "kind": "movie",
       "watched_at": "2018-07-27",
-      "added_at": "2026-10-31T17:16:00+08:00",
       "poster": "img/watch/forrest-gump-dcc55556.webp",
+      "added_at": "2026-10-31T17:16:00+08:00",
       "poster_w": 640,
       "poster_h": 871,
       "poster_320": "img/watch/forrest-gump-dcc55556-320.webp",
@@ -16,15 +16,14 @@
       "year": 1994,
       "rating": 8,
       "order": 3,
-      "note": "Run Forrest Run",
-      "tags": [
-        "剧情",
-        "爱情",
-        "温情"
-      ],
       "countries": [
         "美国"
-      ]
+      ],
+      "tags": [
+        "剧情",
+        "爱情"
+      ],
+      "note": "Run, Forrest Run"
     },
     {
       "id": "2018-02-27-gravity",
