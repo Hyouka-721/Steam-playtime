@@ -81,15 +81,15 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 
 const fetchText = async (u) => p0.evaluate(async (x) => (await fetch(x, { cache: 'reload' })).text(), u);
 const html = await fetchText(SITE + 'watch.html?t=' + TS);
-const liveCss = await fetchText(SITE + 'watch.css?v=44&t=' + TS);
+const liveCss = await fetchText(SITE + 'watch.css?v=49&t=' + TS);
 const liveJs = await fetchText(SITE + 'watch.js?v=37&t=' + TS);
 const liveSongs = await fetchText(SITE + 'data/songs.json?t=' + TS);
 const liveJsNC = stripLineCmt(stripJsCmt(liveJs));
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
 const liveCssNC = stripJsCmt(liveCss);
 
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=37',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=37/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=49 / watch.js?v=37',
+  /watch\.css\?v=49/.test(html) && /watch\.js\?v=37/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 ok('A2 线上 watch.css 字节 md5 与本地全等（EOL 归一）', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
@@ -98,7 +98,8 @@ ok('A3 线上 watch.js 字节 md5 与本地全等（EOL 归一）', md5txt(liveJ
 ok('A4 线上 watch.html 字节 md5 与本地全等（EOL 归一）', md5txt(html) === md5txt(localHtml),
   `${md5txt(html).slice(0, 12)} / ${md5txt(localHtml).slice(0, 12)}`);
 
-ok('A5 线上 JS：独立 songs.json 加载链路齐备（no-store + 归一化 + 晚到补重绘 + 伪协议兜底 + 捕获阶段破图委托）',
+/* 第 153 轮改判：年份筛选删除，songGroups 恒等于 SONGS（不再按 statsYear 过滤）。 */
+ok('A5 线上 JS：独立 songs.json 加载链路齐备（no-store + 归一化 + 晚到补重绘 + 伪协议兜底 + 捕获阶段破图委托；第 153 轮固定全部年份）',
   /var SONGS_URL = 'data\/songs\.json';/.test(liveJsNC) &&
   /function normalizeSongs\(data\)/.test(liveJsNC) &&
   /function loadSongs\(\)/.test(liveJsNC) &&
@@ -107,7 +108,7 @@ ok('A5 线上 JS：独立 songs.json 加载链路齐备（no-store + 归一化 +
   /function songCoverUrl\(u\)/.test(liveJsNC) &&
   /statsEl\.addEventListener\('error'/.test(liveJsNC) &&
   /classList\.contains\('st-song-img'\)/.test(liveJsNC) &&
-  /var songGroups = statsYear/.test(liveJsNC));
+  /var songGroups = SONGS/.test(liveJsNC) && !/statsYear/.test(liveJsNC));
 
 ok('A6 线上 JS：歌单是「年度影视」之后的独立 section，不挂 .st-panel / data-panel（旧套件靠它遍历统计面板）',
   /class="st-songs" data-songs="annual"/.test(liveJsNC) &&
