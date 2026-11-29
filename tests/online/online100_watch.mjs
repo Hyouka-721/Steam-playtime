@@ -59,13 +59,13 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 
 const html = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
 const liveCss = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=35&t=' + TS);
+const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=36&t=' + TS);
 const liveJsNC = stripJsCmt(liveJs);
 const liveCssNC = stripJsCmt(liveCss);
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
 
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=35',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=35/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=36',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=36/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 ok('A2 线上 watch.css 字节 md5 与本地全等', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
@@ -100,9 +100,9 @@ ok('A7 线上 JS + CSS：年度影视只渲染海报+年份，CSS 用 .poster-pi
   /\.st-top-img \{[^}]*aspect-ratio: 2 \/ 3;[^}]*var\(--r-md\)/.test(liveCssNC) &&
   /\.st-pie-slice \{ stroke: none; \}/.test(liveCssNC));
 
-const PICK_NAMES = ['给阿嬷的情书', '士兵突击', '海边的曼彻斯特', '史前星球', '是大臣',
+const PICK_NAMES = ['东京爱情故事', '士兵突击', '海边的曼彻斯特', '史前星球', '是大臣',
   '情书', '冰菓', '我想吃掉你的胰脏', '阿甘正传'];
-ok('A8 线上 JS 有 YEAR_PICKS 九条（2018~2026 倒序、片名逐条正确）、面板标题「年度影视」',
+ok('A8 线上 JS 有 YEAR_PICKS 九条（2018~2026 倒序、片名逐条正确；第 152 轮 2026 由给阿嬷的情书改为东京爱情故事）、面板标题「年度影视」',
   /var YEAR_PICKS = \[/.test(liveJsNC) && /<h3>年度影视<\/h3>/.test(liveJsNC) &&
   PICK_NAMES.every((t) => liveJsNC.includes("'" + t + "'")) &&
   PICK_NAMES.every((t, i) => i === 0 || liveJsNC.indexOf("'" + t + "'") > liveJsNC.indexOf("'" + PICK_NAMES[i - 1] + "'")),

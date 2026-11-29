@@ -4,7 +4,7 @@
  *    等「上线」→ push → Pages 指纹轮询（等 watch.css?v=44）命中后再执行本脚本。
  *
  * 复验口径：
- *   ① 指纹 —— watch.css?v=44 / watch.js?v=35、css/js 字节 md5 与本地全等、
+ *   ① 指纹 —— watch.css?v=44 / watch.js?v=36、css/js 字节 md5 与本地全等、
  *      线上 JS 有 YEAR_PICKS 九条（2018~2026 倒序）、面板标题「年度影视」无「高分 Top 5」、
  *      线上 HTML 的排序 label 干净 + 国别/标签包同一个 .w-row.w-row-2
  *   ② 1920 —— 年度影视 9 条逐条年份+片名+海报+评分、四卡一行（第 101 轮：月度/评分区间/国别/逐年）、
@@ -33,7 +33,7 @@ const localJs = norm(fs.readFileSync(ROOT + 'watch.js', 'utf8'));
 
 /* 用户钦点的年度影视（2018~2026，按年份倒序） */
 const PICKS = [
-  ['2026', '给阿嬷的情书'], ['2025', '士兵突击'], ['2024', '海边的曼彻斯特'],
+  ['2026', '东京爱情故事'], ['2025', '士兵突击'], ['2024', '海边的曼彻斯特'],
   ['2023', '史前星球'], ['2022', '是大臣'], ['2021', '情书'], ['2020', '冰菓'],
   ['2019', '我想吃掉你的胰脏'], ['2018', '阿甘正传'],
 ];
@@ -55,12 +55,12 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 await p0.waitForTimeout(800);
 
 const html = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=35',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=35/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=36',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=36/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const liveCss = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=35&t=' + TS);
+const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=36&t=' + TS);
 ok('A2 线上 watch.css 字节 md5 与本地全等', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
 ok('A3 线上 watch.js 字节 md5 与本地全等', md5txt(liveJs) === md5txt(localJs),
@@ -68,7 +68,7 @@ ok('A3 线上 watch.js 字节 md5 与本地全等', md5txt(liveJs) === md5txt(lo
 
 const liveJsNC = stripCmt(liveJs);
 
-ok('A4 线上 JS 有 YEAR_PICKS 九条、2018~2026 倒序、片名逐条正确',
+ok('A4 线上 JS 有 YEAR_PICKS 九条、2018~2026 倒序、片名逐条正确（第 152 轮 2026 改东京爱情故事）',
   /var YEAR_PICKS = \[/.test(liveJsNC) &&
   PICKS.every(([, t]) => liveJsNC.includes("'" + t + "'")) &&
   PICKS.every(([, t], i) => i === 0 || liveJsNC.indexOf("'" + t + "'") > liveJsNC.indexOf("'" + PICKS[i - 1][1] + "'")),
