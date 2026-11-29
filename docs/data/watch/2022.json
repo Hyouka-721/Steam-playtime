@@ -65,14 +65,14 @@
       "year": 1980,
       "rating": 9.9,
       "order": 0,
+      "countries": [
+        "英国"
+      ],
       "tags": [
         "喜剧",
         "剧情"
       ],
-      "note": "Yes Minister",
-      "countries": [
-        "英国"
-      ]
+      "note": "Yes, Minister"
     },
     {
       "id": "2022-08-09-item",
