@@ -6,12 +6,13 @@
       "title": "东京爱情故事",
       "kind": "series",
       "watched_at": "2026-11-29",
+      "poster": "img/watch/item-6138be8e.webp",
       "added_at": "2026-11-29T00:55:49+08:00",
-      "poster": "blob:https://hyouka-721.github.io/acd619aa-1759-4cf5-8f6d-4679b5547480",
       "poster_w": 640,
       "poster_h": 941,
-      "poster_320": "blob:https://hyouka-721.github.io/72b0b01f-dbc8-4c44-a5ad-9a40a81bcc9e",
-      "poster_480": "blob:https://hyouka-721.github.io/05cf91a2-b3b7-4f9c-9226-489c40680834",
+      "poster_320": "img/watch/item-6138be8e-320.webp",
+      "poster_480": "img/watch/item-6138be8e-480.webp",
+      "title_en": "東京ラブストーリー",
       "year": 1991,
       "rating": 9.9,
       "order": 3,
@@ -21,10 +22,7 @@
       "tags": [
         "爱情"
       ],
-      "note": "永远的赤名莉香！",
-      "__posterPath": "img/watch/item-6138be8e.webp",
-      "__poster320Path": "img/watch/item-6138be8e-320.webp",
-      "__poster480Path": "img/watch/item-6138be8e-480.webp"
+      "note": "永远的赤名莉香！"
     },
     {
       "id": "2026-11-22-whiplash",
