@@ -1,17 +1,18 @@
 {
-  "updated_at": "2026-11-29T09:33:19+08:00",
+  "updated_at": "2026-11-29T09:33:55+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
       "title": "东京爱情故事",
       "kind": "series",
       "watched_at": "2026-11-29",
-      "added_at": "2026-11-29T00:55:49+08:00",
       "poster": "img/watch/item-6138be8e.webp",
+      "added_at": "2026-11-29T00:55:49+08:00",
       "poster_w": 640,
       "poster_h": 941,
       "poster_320": "img/watch/item-6138be8e-320.webp",
       "poster_480": "img/watch/item-6138be8e-480.webp",
+      "title_en": "東京ラブストーリー",
       "year": 1991,
       "rating": 9.9,
       "order": 3,
