@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:49:42+08:00",
+  "updated_at": "2026-11-30T21:11:08+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
@@ -2966,6 +2966,29 @@
       "countries": [
         "中国"
       ]
+    },
+    {
+      "id": "2019-02-08-white-snake",
+      "title": "白蛇：缘起",
+      "kind": "movie",
+      "watched_at": "2019-02-08",
+      "added_at": "2026-11-30T21:11:08+08:00",
+      "poster": "img/watch/white-snake-6e4cabe2.webp",
+      "poster_w": 640,
+      "poster_h": 896,
+      "poster_320": "img/watch/white-snake-6e4cabe2-320.webp",
+      "poster_480": "img/watch/white-snake-6e4cabe2-480.webp",
+      "title_en": "White Snake",
+      "year": 2019,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "原知浮生是梦中"
     },
     {
       "id": "2018-07-27-forrest-gump",
