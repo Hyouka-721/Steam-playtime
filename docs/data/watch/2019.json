@@ -216,11 +216,11 @@
       "kind": "movie",
       "watched_at": "2019-09-21",
       "added_at": "2026-11-30T20:23:17+08:00",
-      "poster": "blob:https://hyouka-721.github.io/34e1fdff-819d-41dd-b9f4-38508a2f223e",
+      "poster": "img/watch/5-1c26d38c.webp",
       "poster_w": 640,
       "poster_h": 960,
-      "poster_320": "blob:https://hyouka-721.github.io/44c53bff-44a0-4a50-93da-d56a0f40591e",
-      "poster_480": "blob:https://hyouka-721.github.io/b605974e-788a-4102-9e0e-de4c96373511",
+      "poster_320": "img/watch/5-1c26d38c-320.webp",
+      "poster_480": "img/watch/5-1c26d38c-480.webp",
       "title_en": "秒速5センチメートル",
       "year": 2007,
       "rating": 8,
@@ -231,10 +231,7 @@
       "tags": [
         "动画"
       ],
-      "note": "我们都是这样寂寞地长大",
-      "__posterPath": "img/watch/5-1c26d38c.webp",
-      "__poster320Path": "img/watch/5-1c26d38c-320.webp",
-      "__poster480Path": "img/watch/5-1c26d38c-480.webp"
+      "note": "我们都是这样寂寞地长大"
     },
     {
       "id": "2019-07-11-item",
@@ -333,6 +330,32 @@
       "countries": [
         "中国"
       ]
+    },
+    {
+      "id": "2019-02-08-white-snake",
+      "title": "白蛇：缘起",
+      "kind": "movie",
+      "watched_at": "2019-02-08",
+      "added_at": "2026-11-30T21:11:08+08:00",
+      "poster": "blob:https://hyouka-721.github.io/3de98eca-e034-4a32-8133-04be730a4996",
+      "poster_w": 640,
+      "poster_h": 896,
+      "poster_320": "blob:https://hyouka-721.github.io/cab7eebd-6c2f-413a-9a35-ffd8bd6ec197",
+      "poster_480": "blob:https://hyouka-721.github.io/7cb6c799-426e-4da3-8ee5-75487e79ccbd",
+      "title_en": "White Snake",
+      "year": 2019,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "原知浮生是梦中",
+      "__posterPath": "img/watch/white-snake-6e4cabe2.webp",
+      "__poster320Path": "img/watch/white-snake-6e4cabe2-320.webp",
+      "__poster480Path": "img/watch/white-snake-6e4cabe2-480.webp"
     }
   ]
 }
