@@ -721,8 +721,14 @@
 
   // 史蒂夫：点一下在网格 / 时间轴之间切换；键盘 Enter / 空格同样可用
   // （事件与 preventDefault 写法照搬首页 bindFlip，保证两页交互手感一致）
+  // 第 157 轮：年报展开时点头像直接退出年报、落到网格视图 ——
+  // 原来只切 layout 而 statsOn 仍为 true，paint() 在年报分支直接 return，
+  // 界面纹丝不动，用户得再点一次「年度报告」按钮才退得出来。
   if (avatarEl) {
-    var toggleLayout = function () { setLayout(layout === 'grid' ? 'timeline' : 'grid'); };
+    var toggleLayout = function () {
+      if (statsOn) { statsOn = false; setLayout('grid'); return; }
+      setLayout(layout === 'grid' ? 'timeline' : 'grid');
+    };
     avatarEl.addEventListener('click', toggleLayout);
     avatarEl.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {

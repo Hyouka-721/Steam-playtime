@@ -4,7 +4,7 @@
  *    等用户说「上线」→ push → Pages 指纹轮询命中后再执行本脚本。
  *
  * 复验口径：
- *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=37；线上 css/js 字节 md5 与本地全等；
+ *   ① 指纹：watch.html 引用 watch.css?v=51 / watch.js?v=38；线上 css/js 字节 md5 与本地全等；
  *      线上 JS 里确实有这轮的判据（`statsBtnEl.hidden = !(statsOn || layout === 'timeline')`）
  *      —— 版本号只说明引用变了，判据在字节里才说明逻辑真的上线
  *   ② 1440：网格 = 年报 **hidden 且 computed display:none**（只看 hidden 属性不够，第 92 轮的
@@ -51,12 +51,12 @@ await page.waitForTimeout(900);
 /* ---------- ① 内容指纹 ---------- */
 console.log('== ① 内容指纹 ==');
 const html = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=37',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=37/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=51 / watch.js?v=38（第 157 轮随 js bump 同步 css 到实际 v51）',
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=38/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
-const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=37&t=' + TS);
+const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=51&t=' + TS);
+const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=38&t=' + TS);
 ok('A2 线上 watch.css 字节 md5 与本地全等（本轮 CSS 未动，等于校验没被别的轮次串版）',
   md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
@@ -112,21 +112,26 @@ ok('B4 年报展开：右排只剩「年度报告」按钮，容器与按钮都�
   s.wrapShown && s.statsShown && s.statsText === '年度报告' && s.sortVisible.length === 0,
   `${s.statsText} 容器 ${s.wrapW}px`);
 
-/* ★ 本轮最关键的一条：年报展开时点头像切网格，「返回列表」必须仍然可见 */
+/* ★ 第 157 轮改判：用户要求年报下点头像**直接回网格**（原来只切 layout、留在年报）。
+   线上复验这条路径：一次点击后年报关闭、网格可见、右排恢复两个排序按钮。 */
 await page.click('#w-avatar');
 await page.waitForTimeout(500);
 const s2 = await probe();
-ok('B5 年报展开中点头像切网格：按钮仍可见（statsOn 进了判据，不会把人关在年报里；第 102 轮起恒「年度报告」）',
-  s2.statsShown && s2.statsText === '年度报告' && s2.ov <= 0,
-  `按钮=${s2.statsText} 可见=${s2.statsShown}`);
+ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮新行为，原来只切 layout）',
+  s2.gridShown && !s2.tlShown && !s2.statsShown && s2.ov <= 0,
+  `grid=${s2.gridShown} tl=${s2.tlShown} 年报可见=${s2.statsShown}`);
 
-await page.click('#w-stats-btn');
+/* 第 157 轮：B6 改为「时间轴→年报→点年报按钮退出」仍落在时间轴（原路径未变）。 */
+await page.click('#w-avatar');            // 网格 → 时间轴
+await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
+await page.click('#w-stats-btn');         // 时间轴 → 年报
+await page.waitForTimeout(400);
+await page.click('#w-stats-btn');         // 年报 → 退出
 await page.waitForTimeout(500);
 const back = await probe();
-ok('B6 从年报返回：落在网格（头像已把它切到网格）、年报按钮重新隐藏、两个排序按钮回来',
-  back.gridShown && !back.statsShown && back.statsAttrHidden &&
-  back.sortVisible.join('/') === 'time/rating' && back.grid === N,
-  `grid=${back.gridShown} 年报可见=${back.statsShown} 右排 ${back.sortVisible.join('/')}`);
+ok('B6 从年报按钮退出：回到进入前的视图（这次从时间轴进，仍落时间轴）',
+  back.tlShown && !back.gridShown && !back.statsShown && back.sortVisible.length === 0,
+  `tl=${back.tlShown} grid=${back.gridShown} 年报可见=${back.statsShown} 右排 ${back.sortVisible.join('/')}`);
 ok('B7 1440 全程无横向溢出 + 零 JS 异常', g.ov <= 0 && s.ov <= 0 && back.ov <= 0 && errs.length === 0,
   `ov=${g.ov}/${s.ov}/${back.ov} err=${errs.length}`);
 await ctx.close();

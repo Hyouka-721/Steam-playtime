@@ -40,8 +40,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=51 / watch.js?v=37',
-  /watch\.css\?v=51/.test(html) && /watch\.js\?v=37/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=51 / watch.js?v=38',
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=38/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 判据是 !(statsOn || layout === \'timeline\') —— 带 statsOn 才不会被关在年报里',
@@ -111,27 +111,30 @@ ok('B4 年报展开：右排只剩「年度报告」按钮，两个排序按钮�
   s.statsShown && s.statsText === '年度报告' && s.sortBtns.length === 0 && s.stats,
   `${s.statsText} 排序可见 ${s.sortBtns.length} 个`);
 
-/* ★ 本轮最关键的一条：年报表展开时点头像切回网格，按钮必须仍可见
-   （第 102 轮起文案恒为「年度报告」，不再随态切换） */
+/* ★ 第 157 轮改判：用户要求年报下点头像**直接回网格**。
+   原契约是「点头像只切 layout、仍留年报，再点年报按钮才退出」——现在改为一次点击到位。 */
 await page.click('#w-avatar');
 await page.waitForTimeout(400);
 const s2 = await probe();
-ok('B5 年报展开中点头像切网格：按钮仍可见（statsOn 进了判据，不会把人关在年报里）',
-  s2.statsShown && s2.statsText === '年度报告' && s2.stats,
-  `按钮=${s2.statsText} 可见=${s2.statsShown} 年报态=${s2.stats}`);
-/* 年报展开期间网格 / 时间轴本来就双双被年报占位，所以这里**不能**断言 gridShown。
-   「头像点击确实把 layout 切成了 grid」由 B7 正面证明：从年报退出后落在网格而不是时间轴。 */
-ok('B6 年报展开期间两组容器都被年报占位（判 layout 不等于看容器，别在这里断言网格可见）',
-  !s2.gridShown && !s2.tlShown && s2.stats && s2.ov <= 0,
-  `grid=${s2.gridShown} tl=${s2.tlShown} 年报=${s2.stats} ov=${s2.ov}`);
+ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮新行为，原来只切 layout）',
+  s2.gridShown && !s2.tlShown && !s2.stats && !s2.statsShown && s2.statsText === '年度报告',
+  `grid=${s2.gridShown} tl=${s2.tlShown} 年报=${s2.stats} 按钮可见=${s2.statsShown}`);
+ok('B6 退出年报后右排恢复网格态：两个排序按钮回来、年报按钮收起（第 157 轮）',
+  s2.sortBtns.length === 2 && s2.statsAttrHidden && s2.ov <= 0,
+  `右排=${s2.sortBtns.join('/')} 年报hidden=${s2.statsAttrHidden} ov=${s2.ov}`);
 
-await page.click('#w-stats-btn');
+/* 第 157 轮：B7 改为验证「时间轴→年报→点年报按钮退出」这条路径仍落在时间轴（原路径未变）。 */
+await page.click('#w-avatar');            // 网格 → 时间轴
+await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
+await page.click('#w-stats-btn');         // 时间轴 → 年报
+await page.waitForTimeout(400);
+await page.click('#w-stats-btn');         // 年报 → 退出
 await page.waitForTimeout(400);
 const b = await probe();
-ok('B7 从年报返回：回到网格（进入年报前就在网格），年报按钮重新收起',
-  b.gridShown && !b.stats && b.sortBtns.length === 2 && b.statsAttrHidden && !b.statsShown &&
-  b.statsText === '年度报告',
-  `grid=${b.gridShown} 年报 visible=${b.statsShown} 右排 ${b.sortBtns.join('/')}`);
+ok('B7 从年报按钮退出：回到进入前的视图（这次从时间轴进，仍落时间轴）',
+  b.tlShown && !b.gridShown && !b.stats && b.statsShown &&
+  b.sortBtns.length === 0,
+  `tl=${b.tlShown} grid=${b.gridShown} 年报=${b.stats} 右排=${b.sortBtns.join('/')}`);
 
 ok('B8 1440 全程无横向溢出 + 零 JS 异常', g.ov <= 0 && s.ov <= 0 && errs.length === 0,
   `ov=${g.ov}/${s.ov} err=${errs.length}`);
