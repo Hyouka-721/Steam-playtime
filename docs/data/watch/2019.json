@@ -62,14 +62,15 @@
       "title_en": "The Pursuit of Happyness",
       "year": 2006,
       "rating": 7.5,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
       "tags": [
         "剧情",
         "温情"
       ],
-      "note": "总会找到一个上帝，端坐天堂",
-      "countries": [
-        "美国"
-      ]
+      "note": "总会有一个上帝，端坐天堂"
     },
     {
       "id": "2019-12-07-the-shawshank-redemption",
