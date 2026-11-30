@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:39:04+08:00",
+  "updated_at": "2026-11-30T20:49:42+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
@@ -3041,6 +3041,29 @@
       "countries": [
         "美国"
       ]
+    },
+    {
+      "id": "2017-08-18-nirvana-in-fire",
+      "title": "琅琊榜",
+      "kind": "series",
+      "watched_at": "2017-08-18",
+      "added_at": "2026-11-30T20:49:42+08:00",
+      "poster": "img/watch/nirvana-in-fire-71bd39c8.webp",
+      "poster_w": 640,
+      "poster_h": 960,
+      "poster_320": "img/watch/nirvana-in-fire-71bd39c8-320.webp",
+      "poster_480": "img/watch/nirvana-in-fire-71bd39c8-480.webp",
+      "title_en": "Nirvana in Fire",
+      "year": 2015,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "历史"
+      ],
+      "note": "琅琊有心"
     }
   ]
 }
