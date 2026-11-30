@@ -7,11 +7,11 @@
       "kind": "series",
       "watched_at": "2017-08-18",
       "added_at": "2026-11-30T20:49:42+08:00",
-      "poster": "blob:https://hyouka-721.github.io/63e3355e-a8fa-4b6c-9076-67fa3b2b7f26",
+      "poster": "img/watch/nirvana-in-fire-71bd39c8.webp",
       "poster_w": 640,
       "poster_h": 960,
-      "poster_320": "blob:https://hyouka-721.github.io/f5d0ad66-6a3c-4203-b75a-844af85e0227",
-      "poster_480": "blob:https://hyouka-721.github.io/4332fec5-967e-4065-9a43-17e6fc37c3bc",
+      "poster_320": "img/watch/nirvana-in-fire-71bd39c8-320.webp",
+      "poster_480": "img/watch/nirvana-in-fire-71bd39c8-480.webp",
       "title_en": "Nirvana in Fire",
       "year": 2015,
       "rating": 8,
@@ -22,10 +22,7 @@
       "tags": [
         "历史"
       ],
-      "note": "琅琊有心",
-      "__posterPath": "img/watch/nirvana-in-fire-71bd39c8.webp",
-      "__poster320Path": "img/watch/nirvana-in-fire-71bd39c8-320.webp",
-      "__poster480Path": "img/watch/nirvana-in-fire-71bd39c8-480.webp"
+      "note": "琅琊有心"
     }
   ]
 }

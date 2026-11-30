@@ -239,11 +239,11 @@
       "kind": "series",
       "watched_at": "2019-08-15",
       "added_at": "2026-11-30T21:19:13+08:00",
-      "poster": "blob:https://hyouka-721.github.io/3ba4e405-f841-4e8b-950a-9bd54635f796",
+      "poster": "img/watch/the-longest-day-in-chang-an-3324eea0.webp",
       "poster_w": 640,
       "poster_h": 896,
-      "poster_320": "blob:https://hyouka-721.github.io/6a5fd72a-a4e5-4f7f-b736-ec8dc4534261",
-      "poster_480": "blob:https://hyouka-721.github.io/8b9a1306-950e-46e0-8b10-dc6a8dfa0af5",
+      "poster_320": "img/watch/the-longest-day-in-chang-an-3324eea0-320.webp",
+      "poster_480": "img/watch/the-longest-day-in-chang-an-3324eea0-480.webp",
       "title_en": "The Longest Day In Chang'an",
       "year": 2019,
       "rating": 7,
@@ -254,10 +254,7 @@
       "tags": [
         "历史"
       ],
-      "note": "禁庭春昼，莺羽披新绣",
-      "__posterPath": "img/watch/the-longest-day-in-chang-an-3324eea0.webp",
-      "__poster320Path": "img/watch/the-longest-day-in-chang-an-3324eea0-320.webp",
-      "__poster480Path": "img/watch/the-longest-day-in-chang-an-3324eea0-480.webp"
+      "note": "禁庭春昼，莺羽披新绣"
     },
     {
       "id": "2019-07-11-item",
