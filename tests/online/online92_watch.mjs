@@ -4,7 +4,7 @@
  *    等用户说「上线」→ push → Pages 指纹轮询命中后再执行本脚本。
  *
  * 复验口径：
- *   ① 指纹：watch.html 引用 watch.css?v=44 / watch.js?v=38；线上 css/js 字节 md5 与本地全等；
+ *   ① 指纹：watch.html 引用 watch.css?v=51 / watch.js?v=38；线上 css/js 字节 md5 与本地全等；
  *      线上 CSS 里确实有这轮的两条硬证据（`.w-sort .w-stats-btn` 并入胶囊 + `.w-sort [hidden]` 兜底）
  *   ② 1440：网格 = 左排 4 档 + 右排 3 个（年报在最左）；时间轴 = 右排只剩年报，两个排序按钮
  *      **computed display:none**（这才是「死控件已修」的硬证据，只看 hidden 属性不够）；
@@ -49,11 +49,11 @@ await page.waitForTimeout(900);
 /* ---------- ① 内容指纹 ---------- */
 console.log('== ① 内容指纹 ==');
 const html = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
-ok('A1 线上 watch.html 引用 watch.css?v=44 / watch.js?v=38',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=38/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=51 / watch.js?v=38',
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=38/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
-const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
+const liveCss = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=51&t=' + TS);
 const liveJs = await page.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=38&t=' + TS);
 ok('A2 线上 watch.css 字节 md5 与本地全等', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);
@@ -99,10 +99,12 @@ const probe = () => page.evaluate(() => {
 });
 
 const g = await probe();
-ok('B1 网格：左排 4 档、右排三个都在、年报在最左、年报不在左排',
-  g.segBtns.length === 4 && !g.segHasStats && g.sortVisible.length === 2 && g.statsShown &&
-  g.statsText === '年度报告' && g.statsLeft < g.sortFirstLeft && g.grid === N,
-  `左 ${g.segBtns.join('/')}；年报@${g.statsLeft} 排序@${g.sortFirstLeft}；卡片 ${g.grid}`);
+/* 第 157 轮改判：第 93 轮起网格态年报按钮就隐藏（只在时间轴出现），
+   原断言 g.statsShown 为真是历史遗留，早该按新契约改判。 */
+ok('B1 网格：左排 4 档、右排两个排序按钮、年报按钮隐藏（第 93 轮契约）',
+  g.segBtns.length === 4 && !g.segHasStats && g.sortVisible.length === 2 && !g.statsShown &&
+  g.statsText === '年度报告' && g.grid === N,
+  `左 ${g.segBtns.join('/')}；年报可见=${g.statsShown} 排序@${g.sortFirstLeft}；卡片 ${g.grid}`);
 
 await page.click('#w-avatar');
 await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
@@ -132,9 +134,10 @@ await page.click('#w-avatar');
 await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 8000 });
 await page.waitForTimeout(400);
 const g2 = await probe();
-ok('B6 切回网格：三个按钮全回来、卡片 ' + N + ' 张、无横向溢出',
-  g2.sortVisible.length === 2 && g2.statsShown && g2.grid === N && g2.ov <= 0,
-  `排序可见=${g2.sortVisible.length} 卡片=${g2.grid} ov=${g2.ov}`);
+/* 第 157 轮改判：切回网格后只有两个排序按钮，年报按钮仍隐藏（第 93 轮契约）。 */
+ok('B6 切回网格：两个排序按钮回来、年报按钮隐藏、卡片 ' + N + ' 张、无横向溢出',
+  g2.sortVisible.length === 2 && !g2.statsShown && g2.grid === N && g2.ov <= 0,
+  `排序可见=${g2.sortVisible.length} 年报可见=${g2.statsShown} 卡片=${g2.grid} ov=${g2.ov}`);
 ok('B7 1440 零 JS 异常', errs.length === 0, errs.slice(0, 3).join(' | '));
 await ctx.close();
 
