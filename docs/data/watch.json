@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:23:17+08:00",
+  "updated_at": "2026-11-30T20:39:04+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
@@ -2167,6 +2167,29 @@
         "英国",
         "中国"
       ]
+    },
+    {
+      "id": "2020-08-22-joy-of-life",
+      "title": "庆余年",
+      "kind": "series",
+      "watched_at": "2020-08-22",
+      "added_at": "2026-11-30T20:39:04+08:00",
+      "poster": "img/watch/joy-of-life-1b96362c.webp",
+      "poster_w": 640,
+      "poster_h": 902,
+      "poster_320": "img/watch/joy-of-life-1b96362c-320.webp",
+      "poster_480": "img/watch/joy-of-life-1b96362c-480.webp",
+      "title_en": "Joy of Life",
+      "year": 2019,
+      "rating": 7.5,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "历史"
+      ],
+      "note": "留余庆"
     },
     {
       "id": "2020-08-18-fog-hill-of-five-elements",
