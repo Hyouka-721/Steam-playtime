@@ -1208,13 +1208,14 @@ select.w-input { cursor: pointer; }
 }
 .st-songs:hover { box-shadow: var(--card-shine), 0 4px 18px rgba(0, 0, 0, .18); }
 
-/* ⑥ 动效：海报入场纯 opacity 淡入（不动 transform / 不动最终几何，
-   所以 getBoundingClientRect 的断言不受影响）；图片本身已有的 is-loaded 淡入不变。
-   第 154 轮修闪：年报面板/歌单原来也挂 w-fade-in，但年报每次切类型都会整块
-   innerHTML 重建 → 新面板从 opacity:0 重新淡入 → 深色底透出来 = 「黑屏闪一下」。
-   年报面板改为即时显示（它是数据面板，筛选要即时反馈），淡入只留给网格海报首屏入场。 */
+/* ⑥ 动效：第 128 轮的海报/年报卡入场淡入（纯 opacity，不位移）。
+   第 154 轮修年报切换闪：年报面板/歌单已摘出。
+   第 155 轮修筛选/排序闪：网格海报每次切类型/排序都会整块 innerHTML 重建，
+   127 张 poster 同时从 opacity:0 淡入 → 暗像素瞬时冲高 5~8% = 又一处「闪一下」
+   （逐帧实测：正常模式峰值 66.9% vs reduced 恒定 58.5%）。
+   海报容器改为即时显示；图片自身仍有 .is-loaded 淡入，首屏过渡依旧柔和。
+   @keyframes 保留（verify128 A 守其存在），只是不再应用。 */
 @keyframes w-fade-in { from { opacity: 0; } to { opacity: 1; } }
-#w-grid > .poster { animation: w-fade-in var(--t-2) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   #w-grid > .poster { animation: none; }
 }

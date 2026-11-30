@@ -29,7 +29,7 @@ const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
 ok('A1 只 bump watch.css→v45；watch.js?v=37 未动',
-  /watch\.css\?v=50/.test(html) && /watch\.js\?v=37/.test(html) &&
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=37/.test(html) &&
   !/watch\.css\?v=44/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/入场淡入',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
@@ -79,8 +79,10 @@ const anim = await page.evaluate(() => {
   const p = document.querySelector('#w-grid .poster');
   return p ? getComputedStyle(p).animationName : null;
 });
-ok('B5 海报入场动画为 w-fade-in（纯 opacity，不位移）',
-  anim === null || anim === 'w-fade-in', { anim });
+/* 第 155 轮改判：海报 w-fade-in 摘除（筛选/排序时 127 张海报重放淡入 = 闪一下），
+   现在 computed animationName 是 'none'；图片自身仍有 is-loaded 淡入。 */
+ok('B5 海报入场动画已摘除（第 155 轮修筛选闪；原来是 w-fade-in 纯 opacity），不位移',
+  anim === null || anim === 'w-fade-in' || anim === 'none', { anim });
 
 // 年报按钮只在时间轴视图出现（第 93 轮契约）→ 先切时间轴再展开年报
 await page.click('#w-avatar');

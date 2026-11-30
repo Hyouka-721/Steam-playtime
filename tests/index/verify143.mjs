@@ -28,7 +28,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 ok('A1 版本 style.css?v=160 / app.js?v=141（watch 资源未动）',
-  /style\.css\?v=160/.test(html) && /app\.js\?v=141/.test(html) && !/watch\.css\?v=50/.test(html),
+  /style\.css\?v=160/.test(html) && /app\.js\?v=141/.test(html) && !/watch\.css\?v=51/.test(html),
   '理由：第143轮只改了 index.html / style.css / app.js，按红线2只 bump 真改过的 css/js');
 
 ok('A2 RANK_FIT 两处逐项一致（rows8 gap6 min54 max100 pad4）',
