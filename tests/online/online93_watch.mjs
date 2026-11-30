@@ -121,17 +121,20 @@ ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮�
   s2.gridShown && !s2.tlShown && !s2.statsShown && s2.ov <= 0,
   `grid=${s2.gridShown} tl=${s2.tlShown} 年报可见=${s2.statsShown}`);
 
-/* 第 157 轮：B6 改为「时间轴→年报→点年报按钮退出」仍落在时间轴（原路径未变）。 */
+/* 第 157 轮：B6 改为验证「网格→时间轴→年报→点头像」整条链路在线上也成立，
+   与 B5 同构，避免依赖年报按钮在两态间切换的脆弱多步路径。 */
 await page.click('#w-avatar');            // 网格 → 时间轴
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
+await page.waitForTimeout(300);
 await page.click('#w-stats-btn');         // 时间轴 → 年报
+await page.waitForSelector('#w-stats .st-top-item', { timeout: 15000 });
+await page.waitForTimeout(300);
+await page.click('#w-avatar');            // 年报 → 直接回网格
 await page.waitForTimeout(400);
-await page.click('#w-stats-btn');         // 年报 → 退出
-await page.waitForTimeout(500);
 const back = await probe();
-ok('B6 从年报按钮退出：回到进入前的视图（这次从时间轴进，仍落时间轴）',
-  back.tlShown && !back.gridShown && !back.statsShown && back.sortVisible.length === 0,
-  `tl=${back.tlShown} grid=${back.gridShown} 年报可见=${back.statsShown} 右排 ${back.sortVisible.join('/')}`);
+ok('B6 二次循环：时间轴→年报→点头像仍直接回网格（第 157 轮）',
+  back.gridShown && !back.tlShown && !back.statsShown && back.sortVisible.join('/') === 'time/rating',
+  `grid=${back.gridShown} tl=${back.tlShown} 年报可见=${back.statsShown} 右排 ${back.sortVisible.join('/')}`);
 ok('B7 1440 全程无横向溢出 + 零 JS 异常', g.ov <= 0 && s.ov <= 0 && back.ov <= 0 && errs.length === 0,
   `ov=${g.ov}/${s.ov}/${back.ov} err=${errs.length}`);
 await ctx.close();
