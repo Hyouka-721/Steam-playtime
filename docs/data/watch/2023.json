@@ -78,6 +78,7 @@
       "kind": "anime",
       "watched_at": "2023-10-26",
       "poster": "img/watch/item-6bde2f2d.webp",
+      "added_at": "2026-10-25T09:26:55+08:00",
       "poster_w": 640,
       "poster_h": 905,
       "poster_320": "img/watch/item-6bde2f2d-320.webp",
@@ -85,15 +86,15 @@
       "title_en": "ノーゲーム・ノーライフ",
       "year": 2014,
       "rating": 5,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "奇幻"
       ],
-      "note": "莫名其妙",
-      "added_at": "2026-10-25T09:26:55+08:00",
-      "countries": [
-        "日本"
-      ]
+      "note": "零的词典没有道德"
     },
     {
       "id": "2023-05-31-prehistoric-planet",
