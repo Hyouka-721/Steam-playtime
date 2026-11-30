@@ -90,8 +90,10 @@ ok('A5 数据：' + data.items.length + ' 条里已无「中国大陆 / 中国�
   data.items.every((it) => Array.isArray(it.countries) && it.countries.length > 0),
   `残留 ${badItems.length} 处${badItems.length ? '：' + badItems.slice(0, 4).join(', ') : ''} / 国别 ${RANK.length} 种`);
 
-ok('A6 合并后的分布：中国 ' + (CNT['中国'] || 0) + ' 部（= 原 30 大陆 + 1 台湾），且仍是第三名',
-  CNT['中国'] === 31 && RANK.indexOf('中国') === 2,
+/* 第 159 轮改判：原写死「中国 31 部」是历史快照，用户陆续录片后已涨到 33。
+   改为守「合并口径生效（中国存在且排前三）」——具体数量属数据快照，不写死。 */
+ok('A6 合并后的分布：中国 ' + (CNT['中国'] || 0) + ' 部（数量随录入增长），仍排前三',
+  (CNT['中国'] || 0) > 0 && RANK.indexOf('中国') >= 0 && RANK.indexOf('中国') < 3,
   RANK.map((k) => k + '=' + CNT[k]).join('/'));
 
 ok('A7 归一化口径（权威表）：中国大陆 / 大陆 / 台湾 / 中国台湾 全部收敛到「中国」，港澳不受影响',

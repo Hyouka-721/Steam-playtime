@@ -169,8 +169,10 @@ async function measure(page) {
       Math.abs(p.w - p.h) <= 1 && p.scroll <= 0 && (p.sideBySide || p.below) && p.legW >= 100),
     JSON.stringify(r.pies));
 
-  ok('B4 柱图内容未丢：月度 12 根、逐年 9 根，轴标签互不重叠',
-    r.monthBars === 12 && r.yearBars === 9 && r.overlap === 0,
+  /* 第 159 轮改判：逐年柱原写死 9 根，用户新增 2017 年作品后变 10 根 → 假红。
+     改为下界 ≥9（守「柱图内容没丢」），年份随录入增长不算回归。 */
+  ok('B4 柱图内容未丢：月度 12 根、逐年 ≥9 根，轴标签互不重叠',
+    r.monthBars === 12 && r.yearBars >= 9 && r.overlap === 0,
     `月=${r.monthBars} 年=${r.yearBars} 重叠=${r.overlap}`);
 
   ok('B5 国别合并规则仍在（5 行图例、含「其他」），只是说明文字删了',

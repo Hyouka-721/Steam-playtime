@@ -102,7 +102,10 @@ test('A6 真实仓库：分片与主文件逐字一致', () => {
   const r = verifyShards(data, { dir: SHARD_DIR });
   assert.equal(r.ok, true, r.errors.join(' / '));
   assert.equal(r.total, data.items.length);
-  assert.equal(r.years.length, 9);
+  /* 第 159 轮：原写死 9 个年份，用户新增 2017 年的《琅琊榜》后变 10 个 → 假红。
+     改为从主文件现算年份集合（禁写数据快照），年份增减都不再误报。 */
+  const years = new Set(data.items.map((x) => yearOf(x)).filter(Boolean));
+  assert.deepEqual(r.years.slice().sort(), [...years].sort());
 });
 
 test('A7 前端 buildShards 与共享库保持同一套契约', () => {
