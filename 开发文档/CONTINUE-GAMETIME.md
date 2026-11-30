@@ -205,7 +205,7 @@ cinema 专属规则必须带 `[data-theme="cinema"]` 前缀（切回 cream 时 `
 
 ### 已知遗留
 
-1. `verify56` B11（watch 侧）「两页页眉高度相同」差 1px：index 的 `.site-header` 第 97 轮加了 `border-bottom:0`，watch 的 `.w-header` 一直是 1px。**不许减 1px 抹平**，要修就统一其中一侧。
+1. ~~`verify56` B11 两页页眉差 1px~~ —— **已解决**（第 132 轮）：watch 的 `.w-header` 也改成 `border-bottom:0` + `::after` 伪元素画渐隐细线，与 index 逐像素同构。现两页页眉均 172px（≥861）/ 160px（860），verify56 B11/B12 全绿。若再看到 1px 说法，是过期记录。
 2. 线上套件（`tests/online/`）各自钉着当时上线的指纹，**不会跟着 bump**，复跑旧套件会因版本号不符而红，属预期。
 3. 线上用 `PerformanceObserver({buffered:true})` 量 CLS 会抓到首屏榜单行 74→82.9px 的历史偏移 **0.024**（发生在点击前，非第 118 轮引入）；只看详情切换区间（`buffered:false`）的非输入 CLS = 0，本地同口径也是 0。别把首屏旧账算到新动画头上，也别为它改判据。
 

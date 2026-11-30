@@ -215,7 +215,7 @@ node tests/watch/verify107_watch.mjs
 
 ## 九、待办 / 已知欠账
 
-- `watch.js` 里 `normalizeSongs` / `loadSongs` 的 `?t=` 防缓存与 `sw.js` 的关系没有专门套件守着（目前只是不缓存 `songs.json`）。
-- 歌单里「同曲共用封面」目前靠人工，无去重校验。
-- 年度影视海报没走缩略图流程，将来若体量涨大会复现第 105 轮的问题。
-- `tests/watch/verify55~93` 这批老套件仍在断言各轮历史细节（版本号、条数下界、词表），逐轮累加，后续可考虑合并成「契约套件 + 快照套件」两层。
+- ~~`normalizeSongs`/`loadSongs` 防缓存无测试守~~ —— **第 158 轮已补**：`tests/unit/watch-songs.test.mjs` 守 `?t=` + `cache:no-store` 且 `sw.js` 不拦 `songs.json`。
+- ~~「同曲共用封面」无校验~~ —— **第 158 轮已补**：同一单测守「不同歌不得共用同一封面 / 封面文件必须存在 / 同曲跨年封面 URL 一致」。当前 90 首全通过。
+- ~~年度影视海报没走缩略图流程~~ —— **第 158 轮已补**：`st-top-img` 加 `srcset + sizes`（复用网格的 `posterSrcset` 与 `SIZES_ATTR`），DPR1 选 320w、DPR2 选 640w，9 张全生效。
+- `tests/watch/verify55~93` 这批老套件仍在断言各轮历史细节：**第 158 轮评估=暂不重构**（31 个 / 7505 行 / 425 断言，重写风险远超收益；历史版本号假红已由 bump 双形态同步解决）。

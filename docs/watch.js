@@ -518,8 +518,14 @@
     var topHtml = '<section class="st-panel st-top" data-panel="top"><h3>年度影视</h3>' +
       '<ol class="st-top-list">' + picks.map(function (p) {
         var it = p.it;
+        /* 第 158 轮：年度影视海报补 srcset + sizes（第 75 轮只给网格海报做了，
+           年报这 9 张一直单档 poster_320，DPR2 下模糊）。
+           栅格列宽与 .w-grid 完全一致（234/200/156），直接复用 SIZES_ATTR 与 posterSrcset。 */
+        var topSrcset = it ? posterSrcset(it) : '';
         return '<li class="st-top-item">' +
-          (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '" alt="" loading="lazy" decoding="async">'
+          (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
+                (topSrcset ? ' srcset="' + esc(topSrcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
+                ' alt="" loading="lazy" decoding="async">'
               : '<span class="st-top-img"></span>') +
           '<span class="st-top-year">' + esc(p.year) + '</span>' +
         '</li>';

@@ -170,8 +170,12 @@ console.log('\n== D 太平年：上映 2026 / 观看 2026-02-14 ==');
     `year=${d.year} release_date=${d.release_date} watched=${d.watched_at}`);
   ok('D2 数据层：id 已随观看日期同步（避免网页加号再录时产生重复条目）',
     d.id === '2026-02-14-swords-into-plowshares', d.id);
-  ok('D3 渲染层：观看 2026-02-14 / 上映 2026 / 剧集 / ★8.5',
-    r.date === '2026-02-14' && r.year === '2026' && r.kind === '剧集' && r.score === '★8.5', JSON.stringify(r));
+  /* 第 158 轮改判：太平年评分数据已由 8.5 漂移为 8，渲染的 ★8.0 是对的。
+     期望分数改为从数据层现算（一位小数），不再写死 8.5 快照。 */
+  const expectScore = '★' + Number(d.rating).toFixed(1);
+  ok('D3 渲染层：观看 2026-02-14 / 上映 2026 / 剧集 / 评分与数据层一致（现算 ' + expectScore + '）',
+    r.date === '2026-02-14' && r.year === '2026' && r.kind === '剧集' && r.score === expectScore,
+    JSON.stringify(r));
   ok('D4 该条目已归入「2026 年 2 月」分组（按月分组随观看时间走）',
     r.group === '2026 年 2 月', `${r.group} / 共 ${r.months} 组`);
   await c.close();

@@ -23,8 +23,8 @@ ok('A2 表单字段齐全（片名/英文名/类型/年份/日期/评分/标签/
 ok('A3 使用原生 <dialog>（Esc / 焦点圈免费拿到）', /<dialog class="w-add" id="w-add"/.test(html));
 ok('A4 有 Token 折叠区与保存/清除按钮',
   /id="add-token-box"/.test(html) && /id="add-token-save"/.test(html) && /id="add-token-clear"/.test(html));
-ok('A5 版本号 bump：watch.css?v=51 / watch.js?v=38',
-  /watch\.css\?v=51"/.test(html) && /watch\.js\?v=38"/.test(html));
+ok('A5 版本号 bump：watch.css?v=51 / watch.js?v=39',
+  /watch\.css\?v=51"/.test(html) && /watch\.js\?v=39"/.test(html));
 ok('A6 watch.js 走 GitHub Contents API 且仓库/分支可核',
   /api\.github\.com/.test(js) && /owner: 'Hyouka-721'/.test(js) && /repo: 'Steam-playtime'/.test(js) && /branch: 'main'/.test(js));
 ok('A7 压图规则与 CLI 一致（宽 640 / WebP / 只缩不放 / 内容哈希命名）',
@@ -140,10 +140,15 @@ console.log('\n== B 交互实测（GitHub API 模拟）==');
   await ctx.close();
 }
 
-/* 完整提交（带海报文件 & 不带海报各测一次） */
-// poster_test.png 由 mkposter.py 生成：800×1200 RGB，用于验证「只缩不放」与 2:3 保持
-const POSTER_PNG = 'C:/Users/33329/AppData/Local/Temp/fx_verify_20261018/poster_test.png';
-if (!fs.existsSync(POSTER_PNG)) { console.error('缺少 poster_test.png，先跑 mkposter.py'); process.exit(2); }
+/* 完整提交（带海报文件 & 不带海报各测一次）
+   第 158 轮：原来依赖系统临时目录的 poster_test.png（mkposter.py 生成），
+   该目录早被系统清理 → 套件直接 exit(2) 成了历史旧红。改为套件内用 sharp
+   自造 800×1200 RGB PNG（同规格：验证「只缩不放」与 2:3 保持），自包含零外部依赖。 */
+const sharp = require('sharp');
+const POSTER_PNG = 'C:/Users/33329/WorkBuddy/2026-10-13-18-17-49/steam-playtime/tests/watch/.verify57-poster.png';
+await sharp({ create: { width: 800, height: 1200, channels: 3, background: { r: 40, g: 60, b: 90 } } })
+  .png().toFile(POSTER_PNG);
+process.on('exit', () => { try { fs.unlinkSync(POSTER_PNG); } catch (e) {} });
 
 for (const mode of ['withPoster', 'noPoster']) {
   const { ctx, page, calls, errs } = await newPage();

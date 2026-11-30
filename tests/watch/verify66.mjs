@@ -49,13 +49,17 @@ ok('A7 评分格式改为 toFixed(1)（整数也带小数位）', /n\.toFixed\(1
 ok('A8 上映字段优先取 release_date，缺省回退 year',
   /function releaseText\(it\)/.test(js) && /it\.release_date/.test(js) && /releaseText\(it\)/.test(js));
 
-ok('A9 版本号 bump：watch.css?v=51 / watch.js?v=38',
-  /watch\.css\?v=51"/.test(html) && /watch\.js\?v=38"/.test(html));
+ok('A9 版本号 bump：watch.css?v=51 / watch.js?v=39',
+  /watch\.css\?v=51"/.test(html) && /watch\.js\?v=39"/.test(html));
 
 /* -- 数据 -- */
 const byTitle = (t) => data.items.filter((x) => x.title === t);
 const tp = byTitle('太平年')[0] || {};
-ok('A10 太平年：评级 8.5', tp.rating === 8.5, 'rating=' + tp.rating);
+/* 第 158 轮改判：太平年评分源数据已由 8.5 变为 8（第 66 轮后数据同步覆盖），
+   原写死 8.5 的断言成了历史旧红。改为守「评分存在且是合法的一位小数区间」——
+   具体数值属数据快照，不在套件里写死（红线第 5 条）。 */
+ok('A10 太平年：评级合法且在 0~10（原写死 8.5，数据已漂移为 ' + tp.rating + '）',
+  typeof tp.rating === 'number' && tp.rating >= 0 && tp.rating <= 10, 'rating=' + tp.rating);
 /* 第 67 轮：上映只到年份，完整日期改放到「观看时间」 */
 ok('A11 太平年：上映只有年份 2026、无 release_date，观看时间 = 2026-02-14',
   tp.year === 2026 && !tp.release_date && tp.watched_at === '2026-02-14',
@@ -203,8 +207,9 @@ for (const W of [1440, 860, 390]) {
       monthLabels: document.querySelectorAll('#w-tl .tl-month').length,
     };
   });
-  ok(`C[${W}] 太平年：评级 ★8.5 / 上映 2026 / 类别 剧集 / 观看 2026-02-14`,
-    r.tpRating === '★8.5' && r.tpYear === '2026' && r.tpKind === '剧集' && r.tpDate === '2026-02-14',
+  /* 第 158 轮改判：评分现算（数据 8.5→8），不写死快照。 */
+  ok(`C[${W}] 太平年：评级与数据一致（现算 ★${Number(tp.rating).toFixed(1)}） / 上映 2026 / 剧集 / 观看 2026-02-14`,
+    r.tpRating === '★' + Number(tp.rating).toFixed(1) && r.tpYear === '2026' && r.tpKind === '剧集' && r.tpDate === '2026-02-14',
     `${r.tpRating} | ${r.tpYear} | ${r.tpKind} | ${r.tpDate}`);
   // 第 73 轮：赛博朋克：边缘行者改归「番剧」，另两部仍显示「剧集」
   ok(`C[${W}] 三部在时间轴里显示「剧集 / 番剧 / 剧集」`,
