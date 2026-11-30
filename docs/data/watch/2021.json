@@ -102,6 +102,7 @@
       "kind": "movie",
       "watched_at": "2021-07-25",
       "poster": "img/watch/item-6e58fd89.webp",
+      "added_at": "2026-10-25T11:54:54+08:00",
       "poster_w": 640,
       "poster_h": 905,
       "poster_320": "img/watch/item-6e58fd89-320.webp",
@@ -109,15 +110,15 @@
       "title_en": "鬼滅の刃 無限列車編",
       "year": 2020,
       "rating": 8.5,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "奇幻"
       ],
-      "note": "炼狱杏寿郎",
-      "added_at": "2026-10-25T11:54:54+08:00",
-      "countries": [
-        "日本"
-      ]
+      "note": "火焰一般的男人！"
     },
     {
       "id": "2021-07-19-loki",
