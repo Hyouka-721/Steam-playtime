@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-11-29T22:13:20.466Z",
+  "generated_at": "2026-11-30T10:26:15.509Z",
   "snapshot_date": "2026-11-29",
   "stats": {
     "unlocked": 885,
@@ -2434,7 +2434,7 @@
     },
     "458710": {
       "appid": "458710",
-      "name": "Kingdom Rush Frontiers - Tower Defense",
+      "name": "王国保卫战：前线",
       "total": 87,
       "unlocked": 6,
       "achievements": [
