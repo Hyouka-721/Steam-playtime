@@ -874,11 +874,11 @@
       "kind": "movie",
       "watched_at": "2020-02-21",
       "added_at": "2026-12-01T21:27:37+08:00",
-      "poster": "blob:https://hyouka-721.github.io/3e3eca1f-89a3-4d16-8434-195153dd0f67",
+      "poster": "img/watch/item-b3acaf00.webp",
       "poster_w": 640,
       "poster_h": 936,
-      "poster_320": "blob:https://hyouka-721.github.io/0973880e-750b-4c3e-a43d-1cb3b615132f",
-      "poster_480": "blob:https://hyouka-721.github.io/a7d5ea8a-50c7-4654-9ca6-d833bb856892",
+      "poster_320": "img/watch/item-b3acaf00-320.webp",
+      "poster_480": "img/watch/item-b3acaf00-480.webp",
       "title_en": "聲の形",
       "year": 2016,
       "rating": 7,
@@ -889,10 +889,7 @@
       "tags": [
         "动画"
       ],
-      "note": "接纳自己，不要放弃",
-      "__posterPath": "img/watch/item-b3acaf00.webp",
-      "__poster320Path": "img/watch/item-b3acaf00-320.webp",
-      "__poster480Path": "img/watch/item-b3acaf00-480.webp"
+      "note": "接纳自己，不要放弃"
     },
     {
       "id": "2020-02-16-1566",
