@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T21:19:30+08:00",
+  "updated_at": "2026-12-01T21:21:21+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
@@ -591,6 +591,29 @@
       "countries": [
         "日本"
       ]
+    },
+    {
+      "id": "2024-11-23-arcane-season-2",
+      "title": "双城之战 第二季",
+      "kind": "series",
+      "watched_at": "2024-11-23",
+      "added_at": "2026-12-01T21:21:21+08:00",
+      "poster": "img/watch/arcane-season-2-d2b600cd.webp",
+      "poster_w": 640,
+      "poster_h": 800,
+      "poster_320": "img/watch/arcane-season-2-d2b600cd-320.webp",
+      "poster_480": "img/watch/arcane-season-2-d2b600cd-480.webp",
+      "title_en": "Arcane Season 2",
+      "year": 2024,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "你所讨厌的人或许正是自己"
     },
     {
       "id": "2024-11-17-item",
