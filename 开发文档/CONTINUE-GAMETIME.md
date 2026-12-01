@@ -15,6 +15,10 @@
 - 发布根 = `docs/`（**改 docs 里的文件就等于改线上**）
 - 数据链路：GitHub Actions 每天 UTC 15:30（北京 23:30）抓 Steam 快照 → 差分成每日时长 → `scripts/pipeline/build.mjs` 生成 `docs/data/*` → 提交 → Pages 发布
 - Steam Web API **没有「某天玩了多久」**：当日时长 = `playtime_forever(今) − playtime_forever(上次快照)`。所以历史不可回溯，首份快照只作基准。
+- 🔴 **cron 延迟 / 漏采（第 160 轮踩过）**：GitHub Actions 的 `schedule` 不保证准时，实测计划 23:30 会拖到次日凌晨 6~10 点，偶尔整天不跑。`fetch.mjs` 的 `resolveDataDate` 用「北京 hour<12 → 归属前一天」来兜底，但**若延迟到 12:00 后才抓，就会被误判为当天**，把漏采那天的增量吞进去（表现：前一天数据消失、当天数据"出来很晚"且带 `gap_filled`）。
+  - **判据**：快照里的 `rtime_last_played`（游戏最后游玩的 UTC 时间戳）是铁证——若某份快照里所有有增量的游戏 rtime 都在前一天，说明累计值实为前一天终态。
+  - **修正流程**：把该快照复制成缺失日的快照（`date`/`data_date` 改为缺失日，`note` 说明依据），再 `npm run diff && npm run build`。缺的那天会拿回增量、当天归零。历史数据由 diff 幂等重放，改完自动全对。
+  - **降低发生率**：可在 Actions 页面手动 Run workflow，或给 `daily.yml` 加一个错峰的第二时段（如 UTC 00:30）兜底——但改 cron 会影响数据节奏，需用户确认。
 
 页面内容：概览卡 + 终身时长榜 + 一年点阵热力图 + 成就（勋章墙 + 列表）+ 游戏库时间轴 + 数据页（阶段报告 / 周目标 / 换算 / 采集健康）。
 
