@@ -194,8 +194,9 @@ node tests/watch/verify107_watch.mjs
 - 🔴 watch 现在也有 `#fx-canvas` 与 `fx.js?v=19`；流星/雨丝状态由 `ambience.mode` 跨页保持，别再单独写 `fx-mode` / `rain.enabled`。
 - 🔴 雨丝禁止再回到 `backdrop-filter` / `.rain-drop` / `radial-gradient` 圆底 / `box-shadow` 灰边；`verify123` 守着。🔴 JS 不许写 inline `top`，`verify124 B4` 守着。
 - 🔴 雨滴是装饰层：`rain.js` 必须 **async** 引入，并在 index 骨架屏退场后再铺水滴；`#rain-layer` fixed / `pointer-events:none` / z=6，关时整层 `hidden`。cream 用 `.rain-drop` 独立规则，**禁止再用 `filter:invert(1)`**（会把高光翻成脏灰）。判据 `verify120`/`verify120_watch`/`verify121`。
-- 数据体量：125 部影视 / 9 组 90 首歌 / 66 张缩略图 / 369 张海报
-- 已知未做：线上首屏感知仍 ~10.5 s（瓶颈是 Pages 侧 HTTP/2 并发 + CDN 首包，不是体量）；`srcset` 分档（桌面 240 px）未做；年度影视海报未走同一套缩略图流程。
+- 数据体量：134 部影视 / 9 组 90 首歌 / 66 张缩略图（体量随用户直推增长，以 watch.json 为准）
+- 🔴 **首屏数据内联（第 162 轮）**：`scripts/build/inline-watch.mjs` 把 watch.json 的 items 写进 `watch.html` 的 `window.__WATCH_BOOT`（标记块幂等，build.mjs 自动串跑）。`watch.js` 启动先读内联秒渲染（HTML 就绪→海报出现实测 27~32ms），再后台静默 `loadData()` 对比 `updated_at`：一样不重绘（零闪烁），不同则替换+重绘（用户网页加号直推的新片刷新即见）。**与 index 的 __BOOT 不同**：watch 用户会直推新片（只改 json 不跑 build），不能靠「36 小时时效」丢弃内联数据，必须靠 updated_at 校验。改数据时若 HTML 内联块没同步，后台校验会自动兜底——但 CI build 会自动重内联。
+- 已知未做：线上首屏总耗时仍受 Pages CDN 首包限制（TTFB 320~580ms，10s+ 是网络排队）；此部分非体量问题，内联已消除数据请求的额外往返。
 
 ---
 
