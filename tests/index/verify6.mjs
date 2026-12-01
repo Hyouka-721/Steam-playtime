@@ -173,14 +173,18 @@ const nonMonthReqs = dataReqs.filter((r) => !/\/data\/daily\/\d{4}-\d{2}\.json$/
 /* 第 114 轮改判：判据按「内联新鲜度」分流 —— 夜里 CI 会重写 docs/index.html 的内联数据，
    本地不 pull 时内联必然超过 36h，走的是兜底路径（meta.json + 补缺的月），
    这不是退化。原判据只写了快路径，导致「本地两天没 pull」就假红。 */
+/* 第 160 轮改判：原写死「≤1 个历史月」，假设只有 2 个月数据。
+   随追踪进入第 3 个月（2026-10/11/12），内联月之外的历史月变成 2 个 → 假红。
+   改为从 bootState.months 现算：内联月之外所有历史月都要拉，数量随月份增长。 */
+const expectedHistoryMonths = Math.max(0, bootState.months.length - 1);
 const reqOk = fresh
-  ? (monthlyReqs.length <= 1
+  ? (monthlyReqs.length <= expectedHistoryMonths
      && nonMonthReqs.length === 0
      && monthlyReqs.every((r) => !inlineMonth || !r.url.includes(inlineMonth)))
   : (nonMonthReqs.length === 1
      && /data\/meta\.json$/.test(nonMonthReqs[0].url)
      && monthlyReqs.length === bootState.months.length);
-check('请求：首屏只拉必要数据（内联新鲜 → 零 meta.json + ≤1 个历史月；过期 → 兜底只补 meta.json + 缺的月）',
+check('请求：首屏只拉必要数据（内联新鲜 → 零 meta.json + 仅历史月（数量随月份增长）；过期 → 兜底只补 meta.json + 缺的月）',
   reqOk,
   `内联=${inlineMonth}（${fresh ? '新鲜' : '已过期 ' + Math.round(bootState.ageH) + 'h'}）；月请求=${monthlyReqs.map((r) => r.url.split('/').pop()).join(',') || '无'}；其余=${nonMonthReqs.map((r) => r.url.split('/').pop()).join(',') || '无'}`);
 

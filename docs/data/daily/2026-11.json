@@ -3,7 +3,7 @@
   "month": "2026-11",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-01T05:57:33.242Z",
+  "generated_at": "2026-12-01T10:29:26.422Z",
   "days": {
     "2026-11-01": {
       "total_minutes": 264,
@@ -630,6 +630,33 @@
           "appid": "458710",
           "name": "王国保卫战：前线",
           "minutes": 6,
+          "is_new": false
+        }
+      ]
+    },
+    "2026-11-30": {
+      "total_minutes": 69,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": [
+        {
+          "appid": "646570",
+          "name": "杀戮尖塔",
+          "minutes": 59,
+          "is_new": false
+        },
+        {
+          "appid": "105600",
+          "name": "泰拉瑞亚",
+          "minutes": 6,
+          "is_new": false
+        },
+        {
+          "appid": "458710",
+          "name": "王国保卫战：前线",
+          "minutes": 4,
           "is_new": false
         }
       ]
