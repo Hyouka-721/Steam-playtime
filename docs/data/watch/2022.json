@@ -148,11 +148,11 @@
       "kind": "movie",
       "watched_at": "2022-06-26",
       "added_at": "2026-12-01T19:04:27+08:00",
-      "poster": "blob:https://hyouka-721.github.io/bba26304-c5f7-40e2-a7b4-7887d98b4884",
+      "poster": "img/watch/spider-man-no-way-home-a586b83c.webp",
       "poster_w": 640,
       "poster_h": 901,
-      "poster_320": "blob:https://hyouka-721.github.io/049add7c-631b-47cc-affc-c2b3315febab",
-      "poster_480": "blob:https://hyouka-721.github.io/5c52aab1-897b-4056-af35-b99d5d2b636d",
+      "poster_320": "img/watch/spider-man-no-way-home-a586b83c-320.webp",
+      "poster_480": "img/watch/spider-man-no-way-home-a586b83c-480.webp",
       "title_en": "Spider-Man: No Way Home",
       "year": 2021,
       "rating": 7.5,
@@ -163,10 +163,7 @@
       "tags": [
         "科幻"
       ],
-      "note": "这一次，他终于接住了她！",
-      "__posterPath": "img/watch/spider-man-no-way-home-a586b83c.webp",
-      "__poster320Path": "img/watch/spider-man-no-way-home-a586b83c-320.webp",
-      "__poster480Path": "img/watch/spider-man-no-way-home-a586b83c-480.webp"
+      "note": "这一次，他终于接住了她！"
     },
     {
       "id": "2022-05-04-transformers-prime",
