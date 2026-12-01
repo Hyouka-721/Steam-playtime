@@ -631,8 +631,35 @@
     if (countEl) countEl.textContent = '共 ' + ALL.length + ' 部影视剧';
   }
 
+  /* 第 164 轮：首屏快照。用户点刷新按钮时，watch.js 尚未执行完的那 500ms 里
+     海报墙是空的（逐帧实测：1536ms 时 w-grid 存在但 0 张、2058ms 才 136 张）。
+     每次 paint 完成后把三个视图的 HTML 存进 sessionStorage，watch.html 在
+     watch.js 之前的内联脚本立即恢复 —— 刷新零空白。只用 sessionStorage。 */
+  var PAINT_KEY = 'watch.paint.v1';
+  function savePaintSnapshot() {
+    try {
+      var layoutNow = statsOn ? 'stats' : layout;
+      sessionStorage.setItem(PAINT_KEY, JSON.stringify({
+        schema: 1,
+        layout: layoutNow,
+        gridHtml: gridEl.innerHTML,
+        tlHtml: tlEl ? tlEl.innerHTML : '',
+        statsHtml: statsEl ? statsEl.innerHTML : '',
+        updated: updatedEl ? updatedEl.textContent : ''
+      }));
+    } catch (e) { /* 隐私模式 / 配额满：静默降级 */ }
+  }
+
   function paint() {
     syncCount();
+    try {
+    paintInner();
+    } finally {
+      savePaintSnapshot();   // 所有 early return 分支都会存（含年报态 / 空态）
+    }
+  }
+
+  function paintInner() {
     syncTitleList();
     var list = visible();
     var total = ALL.length;

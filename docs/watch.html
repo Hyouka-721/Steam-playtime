@@ -88,6 +88,33 @@
 <main class="w-main">
   <!-- 网格视图 -->
   <section class="w-grid" id="w-grid" aria-label="海报墙"></section>
+  <!-- 第 164 轮：首屏快照恢复。watch.js 渲染完会把海报墙 / 时间轴的 HTML 存进
+       sessionStorage；这里在 watch.js 之前先恢复 —— 刷新时页面不会先空 500ms
+       再整片出现（用户点刷新按钮看到的「海报墙整片消失再出现」）。
+       数据到位后由 watch.js 原地覆盖。只用 sessionStorage，关标签页即清。 -->
+  <script>
+  (function () {
+    try {
+      var raw = sessionStorage.getItem('watch.paint.v1');
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (!s || s.schema !== 1) return;
+      var grid = document.getElementById('w-grid');
+      var tl = document.getElementById('w-tl');
+      var stats = document.getElementById('w-stats');
+      // 还原上次的视图归属：快照里记了哪个容器是可见的
+      if (grid && s.gridHtml) {
+        grid.innerHTML = s.gridHtml;
+        grid.hidden = s.layout !== 'timeline' && s.layout !== 'stats' ? false : true;
+      }
+      if (tl && s.tlHtml) { tl.innerHTML = s.tlHtml; tl.hidden = s.layout !== 'timeline'; }
+      if (stats && s.statsHtml) { stats.innerHTML = s.statsHtml; stats.hidden = s.layout !== 'stats'; }
+      // 快照的图都是 src 直写，恢复后可立即显示；不依赖任何外部资源
+      var updated = document.getElementById('w-updated');
+      if (updated && s.updated) updated.textContent = s.updated;
+    } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
+  })();
+  </script>
   <!-- 时间轴视图 -->
   <section class="w-tl" id="w-tl" aria-label="观影时间轴" hidden></section>
   <!-- 第 91 轮 A4：纯前端派生统计，不新增任何数据字段；内容由 watch.js 的 renderStats() 填充 -->
@@ -251,7 +278,7 @@
 </dialog>
 
 <div class="w-toast" id="w-toast" role="status" hidden></div>
-<script src="watch.js?v=41"></script>
+<script src="watch.js?v=42"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
 <script src="fx.js?v=19" defer fetchpriority="low"></script>
