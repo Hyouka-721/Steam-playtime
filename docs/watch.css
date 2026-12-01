@@ -335,6 +335,11 @@ code {
   opacity: 0;
 }
 .poster-pic img.is-loaded { opacity: 1; }
+/* 第 163 轮：缓存命中的图片（插入 DOM 时已 complete）直接显示、不过 opacity 过渡。
+   刷新时图片本就在 SW/HTTP 缓存里，再淡入 320ms 就是「图片区闪一下」的元凶
+   （逐帧实测：图片 68ms 就绪、却要 300ms 后才 visible）。
+   只去掉 opacity 过渡，transform 保留给 hover 缩放。首次访问的图片仍走 is-loaded 淡入。 */
+.poster-pic img.is-instant { opacity: 1; transition: transform var(--t-3) var(--ease); }
 .poster:hover .poster-pic {
   transform: translateY(-4px);
   border-color: var(--accent-line);

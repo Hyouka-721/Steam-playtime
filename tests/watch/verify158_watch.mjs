@@ -26,8 +26,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=40（本轮只改 js）',
-  /watch\.js\?v=40"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=41（本轮只改 js）',
+  /watch\.js\?v=41"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 年度影视海报用了 posterSrcset + SIZES_ATTR',
   /var topSrcset = it \? posterSrcset\(it\) : ''/.test(js) &&

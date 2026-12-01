@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=51（本轮只改 css）',
-  /watch\.css\?v=51"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.css?v=52（本轮只改 css）',
+  /watch\.css\?v=52"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
 
 ok('A2 @keyframes w-fade-in 保留（verify128 A 守其存在），但不再应用到海报/年报面板',
   /@keyframes w-fade-in/.test(css) &&

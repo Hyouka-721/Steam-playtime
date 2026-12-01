@@ -166,9 +166,23 @@
     var imgs = root.querySelectorAll('img');
     Array.prototype.forEach.call(imgs, function (img) {
       if (img.complete && img.naturalWidth > 0) {
-        img.classList.add('is-loaded');
+        img.classList.add('is-loaded', 'is-instant');
       } else {
-        img.addEventListener('load', function () { img.classList.add('is-loaded'); }, { once: true });
+        /* 第 163 轮：缓存命中的图片常在插入时 complete 仍为 false，要等 load 事件。
+           判据用 Resource Timing 的 transferSize：缓存命中 = 0 字节传输 → 直接显示
+           跳过淡入；真实网络加载（transferSize>0）→ is-loaded 柔和淡入。
+           注意必须在 class 变化前决定：load 回调里同时加 is-loaded + is-instant，
+           CSS 里 is-instant 覆盖 opacity 过渡，opacity 立刻 0→1 无动画。
+           （耗时阈值试过不可靠：本地缓存命中也要 159~223ms，区分不了网络加载。） */
+        img.addEventListener('load', function () {
+          img.classList.add('is-loaded');
+          var fromCache = false;
+          try {
+            var hits = performance.getEntriesByName(img.currentSrc || img.src, 'resource');
+            fromCache = hits.length > 0 && hits[hits.length - 1].transferSize === 0;
+          } catch (e) {}
+          if (fromCache) img.classList.add('is-instant');
+        }, { once: true });
         img.addEventListener('error', function () {
           img.classList.add('is-loaded');
           img.style.opacity = '.22';   // 图挂了也保持版式，不做破图图标
