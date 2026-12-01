@@ -366,6 +366,11 @@ function main() {
   const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'build', 'inline-boot.mjs')], { stdio: 'inherit' });
   if (r.status !== 0) log('⚠ inline-boot 失败，首屏将回退到 fetch 取数');
 
+  // 第 162 轮：观影页首屏数据内联（与 index 同理，消除刷新时的空白等待）。
+  // 独立脚本、幂等可重跑；CI 每次 build 自动串上，避免产出过期的内联数据。
+  const rw = spawnSync(process.execPath, [path.join(__dirname, '..', 'build', 'inline-watch.mjs')], { stdio: 'inherit' });
+  if (rw.status !== 0) log('⚠ inline-watch 失败，观影页首屏将回退到 fetch 取数');
+
   // 第 93 轮：曾经在这里内联 style.css（脚本已于 2026-11-14 清理时删除，见 git 历史），**已回退**。
   // 原因：内联后 HTML 变成 42KB(gzip)，而外链时是 HTML 12.8KB + CSS 29.6KB **两个请求
   // 并行**。总字节几乎相同，但「并行拿两个」比「串行拿一个」更快 —— 线上六次取样中位

@@ -58,8 +58,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=51 / watch.js?v=39（CSS 改限宽、JS 改国别规范名，两个都要 bump）',
-  /watch\.css\?v=51/.test(html) && /watch\.js\?v=39/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=51 / watch.js?v=40（CSS 改限宽、JS 改国别规范名，两个都要 bump）',
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=40/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const statsBlock = (/(^|\n)\.w-stats \{[^}]*\}/.exec(css) || [''])[0];
@@ -213,8 +213,11 @@ console.log('== C 首屏「年报」按钮不闪 ==');
       shown: !!b && !b.hidden && getComputedStyle(b).display !== 'none'
     };
   });
-  ok('C1 首屏（数据还没回来、海报 0 张）「年报」按钮就已经不可见 —— 这正是用户看到的闪烁',
-    early.posters === 0 && early.exists && early.hidden === true && early.display === 'none',
+  /* 第 162 轮改判：首屏数据改为内联秒渲染，海报在数据请求返回前就已经有了。
+     原断言写死「海报 0 张」是旧加载模型的快照；核心意图「年报按钮从首屏就不可见、
+     不闪现」不变，去掉海报数的前置条件即可。 */
+  ok('C1 首屏「年报」按钮就不可见（不闪现；海报数随加载模型变化：原 0 张，现内联秒出）',
+    early.exists && early.hidden === true && early.display === 'none',
     `海报 ${early.posters} 张 / hidden=${early.hidden} / display=${early.display}`);
 
   await page.waitForSelector('#w-grid .poster', { timeout: 20000 });

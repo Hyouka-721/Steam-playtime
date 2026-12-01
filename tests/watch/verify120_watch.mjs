@@ -25,7 +25,7 @@ const ambienceJs = fs.readFileSync(ROOT + 'docs/ambience.js', 'utf8');
 /* 第 137 轮：雨丝提亮只改 rain.css（v=7→8），rain.js 未动仍是 v=7，判据随版本同步 */
 ok('A1 watch 以 v=8 引用 rain.css、v=7 引用 rain.js，且不动 css48 / js35',
   /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
-  /watch\.css\?v=51["']/.test(html) && /watch\.js\?v=39["']/.test(html));
+  /watch\.css\?v=51["']/.test(html) && /watch\.js\?v=40["']/.test(html));
 ok('A2 雨丝层在 body 首位、开关在 .w-foot（无 title 气泡）',
   /<body>\s*<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /id="ambience-seg"/.test(html) && /data-amb="rain"/.test(html));
@@ -126,7 +126,14 @@ ok('C1 开关切换零 CLS', cls === 0, { cls });
 const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
 const rm = await rmCtx.newPage();
 await rm.goto(LOCAL + '?cb=' + Date.now(), { waitUntil: 'load' });
-await rm.waitForFunction(() => window.__rain && window.__rain.ready(), null, { timeout: 20000 });
+/* 第 162 轮改判：原只等 __rain.ready()，但按钮的 disabled 由 ambience.js 的 sync() 设置
+   （ambience.js defer / rain.js async，两者竞态）。首屏内联数据让 HTML 变大后暴露了
+   这个时序差——rain 先就绪但 ambience 还没 sync。改等 __ambience.ready()，
+   它内部会等 __fx + __rain 都到位并完成同步。 */
+await rm.waitForFunction(() =>
+  window.__ambience && window.__ambience.ready() &&
+  document.querySelector('#ambience-seg button[data-amb="rain"]').disabled === true,
+  null, { timeout: 20000 });
 const rmSt = await rm.evaluate(() => ({
   enabled: window.__rain.enabled(), disabled: document.querySelector('#ambience-seg button[data-amb="rain"]').disabled,
   hidden: document.getElementById('rain-layer').hidden,

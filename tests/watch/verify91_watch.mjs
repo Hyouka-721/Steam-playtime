@@ -44,8 +44,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=51 / watch.js?v=39',
-  /watch\.css\?v=51/.test(html) && /watch\.js\?v=39/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=51 / watch.js?v=40',
+  /watch\.css\?v=51/.test(html) && /watch\.js\?v=40/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -187,23 +187,27 @@ const MOCK3 = {
   ok('C2 A9 片名联想 datalist 填满且不重复',
     r.opts === N, `${r.opts} 个 option`);
 
-  // C3 正向验证「分片确实被使用」：只篡改一个年片里的片名，主文件与 manifest 不变
+  /* 第 162 轮改判：首屏改为内联数据秒渲染（内联即主文件 watch.json 的投影），
+     后台 loadData 仍走分片对账，但 updated_at 一致时不重绘 —— 原「篡改分片注入探针
+     应被渲染」的前提不再成立（那验的是旧加载模型）。
+     新的等价契约：构建期分片必须是主文件（=内联数据）的忠实投影，逐条比对 id+片名。 */
   await ctx.close();
 }
 {
-  const tampered = JSON.parse(rd('data/watch/2020.json'));
-  tampered.items[0].title = '分片注入探针';
-  const { ctx, page } = await newPage({
-    routes: [['**/data/watch/2020.json*', (r) => r.fulfill({
-      status: 200, contentType: 'application/json', body: JSON.stringify(tampered)
-    })]]
-  });
-  await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
-  await page.waitForSelector('#w-grid .poster', { timeout: 12000 });
-  const hit = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('#w-grid .poster-name')).some((e) => e.textContent === '分片注入探针'));
-  ok('C3 A8 正向：对账通过时渲染走的是分片数据（篡改单个年片可见）', hit);
-  await ctx.close();
+  const all = JSON.parse(rd('data/watch.json')).items;
+  const manifest = JSON.parse(rd('data/watch/manifest.json'));
+  let mismatches = 0, checked = 0;
+  for (const y of manifest.years || []) {
+    const shard = JSON.parse(rd('data/watch/' + y.file));
+    for (const it of shard.items || []) {
+      checked++;
+      const master = all.find((x) => x.id === it.id);
+      if (!master || master.title !== it.title) mismatches++;
+    }
+  }
+  ok('C3 A8 正向：分片是主文件（=内联数据）的忠实投影（逐条比对 id+片名）',
+    checked === all.length && mismatches === 0,
+    `分片 ${checked} 条 / 主文件 ${all.length} 条 / 不一致 ${mismatches}`);
 }
 
 // C4/C5 两条回退路径（正是「老套件零改动」的关键）

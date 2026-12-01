@@ -1780,10 +1780,30 @@
   // 第 104 轮：歌单是独立数据，不阻塞首屏（失败只留空态，观影页照常能用）
   loadSongs();
 
+  /* 第 162 轮：首屏数据内联（window.__WATCH_BOOT，由 inline-watch.mjs 构建期写入）。
+     策略与 index 的 __BOOT 不同——watch 用户会经网页加号直推新片（只改 json 不重跑
+     build），内联数据可能落后。所以：
+       ① 有内联数据 → 立刻用它渲染海报墙（零请求、零空白等待）；
+       ② 后台静默 loadData() 取最新数据，对比 updated_at：
+          一样 → 什么都不做（画面不动，零闪烁）；
+          不同 → 悄悄替换 ALL 并重绘（用户刚录的片刷新即见）。
+     没有内联数据（老页面缓存 / 构建未跑）→ 走原来的等待加载路径。 */
+  var boot = window.__WATCH_BOOT;
+  var bootUsed = false;
+  if (boot && Array.isArray(boot.items) && boot.items.length) {
+    bootUsed = true;
+    ALL = boot.items.slice().sort(cmpTime);
+    if (boot.updated_at) updatedEl.textContent = '更新于 ' + String(boot.updated_at).slice(0, 10);
+    paint();  // 秒渲染：DOM 解析到这里海报墙就出来了，不等任何网络请求
+  }
+
   loadData()
     .then(function (res) {
+      var stamp = res.updated_at || '';
+      // 内联数据与最新数据一致 → 画面已是对的，别重绘（避免闪烁 + 省一次全墙重建）
+      if (bootUsed && stamp === (boot.updated_at || '')) return;
       ALL = res.items.slice().sort(cmpTime);
-      updatedEl.textContent = res.updated_at ? '更新于 ' + String(res.updated_at).slice(0, 10) : '';
+      updatedEl.textContent = stamp ? '更新于 ' + String(stamp).slice(0, 10) : '';
       paint();
     })
     .catch(function (err) {
