@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T21:21:21+08:00",
+  "updated_at": "2026-12-01T21:27:37+08:00",
   "items": [
     {
       "id": "2026-11-29-item",
@@ -2592,6 +2592,29 @@
         "美国",
         "中国"
       ]
+    },
+    {
+      "id": "2020-02-21-item",
+      "title": "声之形",
+      "kind": "movie",
+      "watched_at": "2020-02-21",
+      "added_at": "2026-12-01T21:27:37+08:00",
+      "poster": "img/watch/item-b3acaf00.webp",
+      "poster_w": 640,
+      "poster_h": 936,
+      "poster_320": "img/watch/item-b3acaf00-320.webp",
+      "poster_480": "img/watch/item-b3acaf00-480.webp",
+      "title_en": "聲の形",
+      "year": 2016,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "接纳自己，不要放弃"
     },
     {
       "id": "2020-02-16-1566",
