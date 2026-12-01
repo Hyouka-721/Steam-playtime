@@ -196,6 +196,7 @@ node tests/watch/verify107_watch.mjs
 - 🔴 雨滴是装饰层：`rain.js` 必须 **async** 引入，并在 index 骨架屏退场后再铺水滴；`#rain-layer` fixed / `pointer-events:none` / z=6，关时整层 `hidden`。cream 用 `.rain-drop` 独立规则，**禁止再用 `filter:invert(1)`**（会把高光翻成脏灰）。判据 `verify120`/`verify120_watch`/`verify121`。
 - 数据体量：134 部影视 / 9 组 90 首歌 / 66 张缩略图（体量随用户直推增长，以 watch.json 为准）
 - 🔴 **首屏数据内联（第 162 轮）**：`scripts/build/inline-watch.mjs` 把 watch.json 的 items 写进 `watch.html` 的 `window.__WATCH_BOOT`（标记块幂等，build.mjs 自动串跑）。`watch.js` 启动先读内联秒渲染（HTML 就绪→海报出现实测 27~32ms），再后台静默 `loadData()` 对比 `updated_at`：一样不重绘（零闪烁），不同则替换+重绘（用户网页加号直推的新片刷新即见）。**与 index 的 __BOOT 不同**：watch 用户会直推新片（只改 json 不跑 build），不能靠「36 小时时效」丢弃内联数据，必须靠 updated_at 校验。改数据时若 HTML 内联块没同步，后台校验会自动兜底——但 CI build 会自动重内联。
+- 🔴 **图片淡入闪烁（第 163 轮修）**：用户反馈内联后刷新仍闪一下。逐帧实测：图片 68ms 就绪却要 300ms 后才 visible——元凶是 `.poster-pic img` 默认 `opacity:0` + `is-loaded` 走 320ms 淡入。修复：CSS 加 `.is-instant`（opacity:1、transition 只留 transform）；`wireImages` 在 load 回调用 **Resource Timing 的 `transferSize===0`** 判缓存命中 → 加 `is-instant` 零动画，首访（transferSize>0）仍走 `is-loaded` 柔和淡入。🔴 别用「load 耗时阈值」判缓存——本地缓存命中也要 159~223ms，区分不了。**测法**：必须同一 context 预热后 `reload()` 才是真实刷新；新 context 等于首访。（线上实测刷新亮度全程 78.4、波动 0）
 - 已知未做：线上首屏总耗时仍受 Pages CDN 首包限制（TTFB 320~580ms，10s+ 是网络排队）；此部分非体量问题，内联已消除数据请求的额外往返。
 
 ---
