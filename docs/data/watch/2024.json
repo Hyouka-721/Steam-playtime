@@ -96,6 +96,32 @@
       ]
     },
     {
+      "id": "2024-11-23-arcane-season-2",
+      "title": "双城之战 第二季",
+      "kind": "series",
+      "watched_at": "2024-11-23",
+      "added_at": "2026-12-01T21:21:21+08:00",
+      "poster": "blob:https://hyouka-721.github.io/e6848d7c-feef-4231-976d-507480c1a0f3",
+      "poster_w": 640,
+      "poster_h": 800,
+      "poster_320": "blob:https://hyouka-721.github.io/64bbe489-cae9-4cad-afc3-49a7874ff5e4",
+      "poster_480": "blob:https://hyouka-721.github.io/0ce0cb49-db01-4593-9588-86e1aa787ee4",
+      "title_en": "Arcane Season 2",
+      "year": 2024,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "你所讨厌的人或许正是自己",
+      "__posterPath": "img/watch/arcane-season-2-d2b600cd.webp",
+      "__poster320Path": "img/watch/arcane-season-2-d2b600cd-320.webp",
+      "__poster480Path": "img/watch/arcane-season-2-d2b600cd-480.webp"
+    },
+    {
       "id": "2024-11-17-item",
       "title": "侧耳倾听",
       "kind": "movie",
