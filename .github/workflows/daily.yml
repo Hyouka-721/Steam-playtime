@@ -1,11 +1,20 @@
 name: Daily Steam Playtime Snapshot
 
-# UTC 15:30 = Asia/Shanghai 23:30（cron 一律按 UTC 解释，不要再加 timezone 参数）
+# 两个时段（cron 一律按 UTC 解释，不要再加 timezone 参数）：
+#   UTC 15:30 = 北京 23:30 —— 主时段
+#   UTC 22:30 = 北京 06:30 —— 第 166 轮新增的错峰兜底
+# 背景：GitHub Actions 的 schedule 严重延迟（计划 23:30 实测拖到次日 6~10 点，
+#       偶尔整天不跑），导致 fetch 的「北京 hour<12 归属前一天」兜底失效，
+#       11-30 / 12-01 连续两天数据错位或丢失。
+# 两个时段都归属同一天、写同一个快照文件；6:30 那次带 FORCE，用「前一天完整终态」
+# 覆盖 23:30 那次的「当天 23:30 状态」——用 github.event.schedule 区分（官方支持）。
+# 若 23:30 整段漏跑，6:30 这次会直接补上缺失日。
 # 注意：公开仓库若 60 天无任何活动，schedule 会被自动禁用；
 #      届时到 Actions 页面点一次 "Enable workflow" 或手动 Run workflow 即可恢复。
 on:
   schedule:
     - cron: '30 15 * * *'
+    - cron: '30 22 * * *'
   workflow_dispatch:
     inputs:
       backfill_date:
@@ -44,7 +53,10 @@ jobs:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           STEAM_ID64: ${{ secrets.STEAM_ID64 }}
           OVERRIDE_DATE: ${{ inputs.backfill_date }}
-          FORCE: ${{ inputs.force }}
+          # 6:30 错峰时段强制覆盖：它抓的是「前一天完整终态」，比 23:30 那次的
+          # 「当天 23:30 状态」更准；不 FORCE 的话会被槽位保护跳过、白跑一趟。
+          # 手动触发仍用用户选的 force；23:30 主时段保持幂等（已有则跳过）。
+          FORCE: ${{ github.event.schedule == '30 22 * * *' && 'true' || inputs.force }}
         run: node scripts/pipeline/fetch.mjs
 
       - name: Compute daily deltas
