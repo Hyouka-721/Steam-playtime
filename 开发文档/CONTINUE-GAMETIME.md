@@ -13,13 +13,14 @@
 
 - 仓库：`Hyouka-721/Steam-playtime`；本地 `C:\Users\33329\WorkBuddy\2026-10-13-18-17-49\steam-playtime`
 - 发布根 = `docs/`（**改 docs 里的文件就等于改线上**）
-- 数据链路：GitHub Actions 每天 UTC 15:30（北京 23:30）抓 Steam 快照 → 差分成每日时长 → `scripts/pipeline/build.mjs` 生成 `docs/data/*` → 提交 → Pages 发布
+- 数据链路：GitHub Actions 每天抓 Steam 快照 → 差分成每日时长 → `scripts/pipeline/build.mjs` 生成 `docs/data/*` → 提交 → Pages 发布。
+  采集时段（第 166 轮起两个）：UTC 15:30（北京 23:30）主时段 + UTC 22:30（北京 06:30）错峰兜底。两时段归属同一天、写同一快照文件；**6:30 用 FORCE 覆盖**（`github.event.schedule == '30 22 * * *'` 区分），以「前一天完整终态」替换 23:30 的「当天 23:30 状态」；23:30 漏跑时 6:30 直接补上。契约由 `tests/unit/daily-workflow.test.mjs` 4 条守着。
 - Steam Web API **没有「某天玩了多久」**：当日时长 = `playtime_forever(今) − playtime_forever(上次快照)`。所以历史不可回溯，首份快照只作基准。
 - 🔴 **cron 延迟 / 漏采（第 160 轮踩过）**：GitHub Actions 的 `schedule` 不保证准时，实测计划 23:30 会拖到次日凌晨 6~10 点，偶尔整天不跑。`fetch.mjs` 的 `resolveDataDate` 用「北京 hour<12 → 归属前一天」来兜底，但**若延迟到 12:00 后才抓，就会被误判为当天**，把漏采那天的增量吞进去（表现：前一天数据消失、当天数据"出来很晚"且带 `gap_filled`）。
   - **判据**：快照里的 `rtime_last_played`（游戏最后游玩的 UTC 时间戳）是铁证——若某份快照里所有有增量的游戏 rtime 都在前一天，说明累计值实为前一天终态。
   - **修正流程**：把该快照复制成缺失日的快照（`date`/`data_date` 改为缺失日，`note` 说明依据），再 `npm run diff && npm run build`。缺的那天会拿回增量、当天归零。历史数据由 diff 幂等重放，改完自动全对。
   - **降低发生率**：可在 Actions 页面手动 Run workflow，或给 `daily.yml` 加一个错峰的第二时段（如 UTC 00:30）兜底——但改 cron 会影响数据节奏，需用户确认。
-  - **用户决策（2026-12-01）**：**保持现状，不增设错峰时段**。cron 不动；将来再遇漏采，按上面的手册补快照 + diff + build 即可。
+  - **决策变更（2026-12-02，第 166 轮）**：原先决定「保持现状、不增错峰」，但 12-01 又整段漏采，用户改口「先加北京早 6:30 再跑一次看看效果」→ 已加第二个 cron（UTC 22:30）+ FORCE 覆盖，观察后续几天的采集稳定性。若效果不好再评估外部定时器（cron-job.org 之类）。遇漏采仍可按手册补快照 + diff + build。
   - **手动补采（第 165 轮实战验证）**：若漏采当天已过去、新快照能拿到当前累计值，就请用户在 Actions 页面 `Run workflow`（`daily.yml`，参数留空）触发一次采集；新快照落地后，用它的**累计值**回填缺失日的快照（`date`/`data_date` 改成缺失日），再 diff + build。判据仍是 rtime：第 165 轮 12-02 快照的 rtime=`12-01 20:28`，证明增量 71min 属 12-01，回填后 12-01=71、12-02=0。⚠️ 本机无 Steam API 凭据 / gh CLI / GitHub API 网络，无法代用户触发，只能引导用户手动点。
 
 页面内容：概览卡 + 终身时长榜 + 一年点阵热力图 + 成就（勋章墙 + 列表）+ 游戏库时间轴 + 数据页（阶段报告 / 周目标 / 换算 / 采集健康）。
