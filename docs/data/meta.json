@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-02T10:08:23.219Z",
+  "generated_at": "2026-12-02T10:08:59.866Z",
   "generated_at_local": "2026-12-02",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-02",
@@ -37,8 +37,8 @@
     "total_hours": 102,
     "tracked_days": 50,
     "active_days": 48,
-    "current_streak": 1,
-    "longest_streak": 40,
+    "current_streak": 0,
+    "longest_streak": 41,
     "week_minutes": 140,
     "played_games": 7,
     "best_day": {
@@ -93,7 +93,7 @@
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "total_minutes": 748,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-02"
+      "last_day": "2026-12-01"
     },
     "3009140": {
       "appid": "3009140",
