@@ -2,10 +2,10 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-02T13:10:30.370Z",
-  "generated_at_local": "2026-12-02",
+  "generated_at": "2026-12-03T10:55:52.742Z",
+  "generated_at_local": "2026-12-03",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2026-12-02",
+  "last_snapshot_date": "2026-12-03",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
@@ -13,9 +13,9 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 885,
+    "unlocked": 890,
     "total": 2641,
-    "pct": 33.5,
+    "pct": 33.7,
     "games": 33
   },
   "ach_perfect": [
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 87843,
-    "lifetime_hours": 1464.1,
+    "lifetime_minutes": 87981,
+    "lifetime_hours": 1466.4,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 6119,
-    "total_hours": 102,
-    "tracked_days": 50,
-    "active_days": 48,
-    "current_streak": 0,
+    "total_minutes": 6257,
+    "total_hours": 104.3,
+    "tracked_days": 51,
+    "active_days": 49,
+    "current_streak": 1,
     "longest_streak": 41,
-    "week_minutes": 140,
+    "week_minutes": 278,
     "played_games": 7,
     "best_day": {
       "date": "2026-11-14",
@@ -59,9 +59,9 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 929,
+      "total_minutes": 1002,
       "first_day": "2026-10-13",
-      "last_day": "2026-11-29"
+      "last_day": "2026-12-03"
     },
     "246420": {
       "appid": "246420",
@@ -83,17 +83,17 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 10,
+      "total_minutes": 23,
       "first_day": "2026-11-29",
-      "last_day": "2026-11-30"
+      "last_day": "2026-12-03"
     },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 748,
+      "total_minutes": 800,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-01"
+      "last_day": "2026-12-03"
     },
     "3009140": {
       "appid": "3009140",
@@ -130,8 +130,8 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8726,
-      "last_played": "2026-11-29"
+      "lifetime_minutes": 8799,
+      "last_played": "2026-12-02"
     },
     "246420": {
       "appid": "246420",
@@ -249,8 +249,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 10,
-      "last_played": "2026-11-30"
+      "lifetime_minutes": 23,
+      "last_played": "2026-12-02"
     },
     "489830": {
       "appid": "489830",
@@ -305,8 +305,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 30540,
-      "last_played": "2026-12-01"
+      "lifetime_minutes": 30592,
+      "last_played": "2026-12-02"
     },
     "683320": {
       "appid": "683320",

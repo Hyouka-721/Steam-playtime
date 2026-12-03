@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-02T13:10:30.270Z",
+  "generated_at": "2026-12-03T10:55:52.641Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -27,6 +27,33 @@
       "source": "auto",
       "flags": [],
       "games": []
+    },
+    "2026-12-03": {
+      "total_minutes": 138,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": [
+        {
+          "appid": "227300",
+          "name": "Euro Truck Simulator 2",
+          "minutes": 73,
+          "is_new": false
+        },
+        {
+          "appid": "646570",
+          "name": "Slay the Spire",
+          "minutes": 52,
+          "is_new": false
+        },
+        {
+          "appid": "458710",
+          "name": "Kingdom Rush Frontiers",
+          "minutes": 13,
+          "is_new": false
+        }
+      ]
     }
   }
 }
