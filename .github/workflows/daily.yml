@@ -26,6 +26,11 @@ on:
         required: false
         type: boolean
         default: false
+      external_trigger:
+        description: '外部定时器触发（cron-job.org 等）：归属日固定为北京当天，不按抓取小时猜前一天'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,15 +53,20 @@ jobs:
         with:
           node-version: '22'
 
+      # 第 167 轮：外部定时器（cron-job.org）触发时，归属日固定为「北京当天」。
+      # 原因：fetch 的 resolveDataDate 按抓取小时猜归属（0~11 点算前一天），
+      # 外部定时器可能任意时刻触发，猜错就会把今天的游玩算到昨天。
+      # 只有 external_trigger=true 时设置；手动补录仍用 backfill_date 指定。
       - name: Fetch snapshot from Steam
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           STEAM_ID64: ${{ secrets.STEAM_ID64 }}
           OVERRIDE_DATE: ${{ inputs.backfill_date }}
-          # 6:30 错峰时段强制覆盖：它抓的是「前一天完整终态」，比 23:30 那次的
-          # 「当天 23:30 状态」更准；不 FORCE 的话会被槽位保护跳过、白跑一趟。
-          # 手动触发仍用用户选的 force；23:30 主时段保持幂等（已有则跳过）。
-          FORCE: ${{ github.event.schedule == '30 22 * * *' && 'true' || inputs.force }}
+          # 外部定时器触发时归属日固定北京当天（fetch.mjs 内部处理，不靠 workflow 传日期）
+          EXTERNAL_TRIGGER: ${{ inputs.external_trigger }}
+          # 6:30 错峰时段 + 外部定时器都强制覆盖：抓的是最新终态，
+          # 不 FORCE 会被槽位保护跳过、白跑一趟。手动补录用用户选的 force。
+          FORCE: ${{ github.event.schedule == '30 22 * * *' && 'true' || inputs.external_trigger && 'true' || inputs.force }}
         run: node scripts/pipeline/fetch.mjs
 
       - name: Compute daily deltas

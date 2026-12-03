@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Time — Time in Motion</title>
+<style>
+/* ============================================================
+   Game Time · 第二版实验
+   方向：Time in Motion / 电影式滚动叙事
+   - 不做仪表盘，用 5 个场景讲“时间如何积累”
+   - 动效是骨架，UI 只保留必要信息
+   - 全部 transform / opacity；无外部依赖；支持 reduced-motion
+   ============================================================ */
+:root {
+  --bg: #080706;
+  --bg-2: #0e0c0a;
+  --fg: #f5ede2;
+  --fg-soft: #c8bbae;
+  --muted: #8d8175;
+  --faint: #5c534a;
+  --gold: #e8a04d;
+  --gold-2: #f4c58f;
+  --line: rgba(245, 237, 226, .13);
+  --line-strong: rgba(245, 237, 226, .24);
+  --paper: #f1e8da;
+  --ink: #18130f;
+  --ease: cubic-bezier(.22, .72, .2, 1);
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: auto; }
+body {
+  margin: 0; color: var(--fg); font-family: var(--font);
+  background:
+    radial-gradient(900px 560px at 8% -6%, rgba(232, 160, 77, .13), transparent 62%),
+    radial-gradient(1100px 700px at 96% 16%, rgba(125, 93, 60, .09), transparent 64%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .20;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+::selection { background: var(--gold); color: #1a1208; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  display: flex; align-items: center; gap: 22px; height: 62px; padding: 0 26px;
+  color: var(--fg); text-shadow: 0 1px 14px rgba(0,0,0,.42);
+  transition: color .35s var(--ease);
+}
+.hud.on-light { color: var(--ink); text-shadow: none; }
+.hud-brand { display: flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; }
+.hud-brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 18px rgba(232,160,77,.8); }
+.hud-rail { flex: 1; height: 1px; background: rgba(245,237,226,.20); overflow: hidden; }
+.hud.on-light .hud-rail { background: rgba(24,19,15,.16); }
+.hud-rail i { display: block; height: 100%; width: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.hud-chapter { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; color: rgba(245,237,226,.55); white-space: nowrap; }
+.hud.on-light .hud-chapter { color: rgba(24,19,15,.48); }
+.hud-chapter b { color: var(--gold-2); font-weight: 500; }
+.hud.on-light .hud-chapter b { color: #a35d24; }
+
+/* ---------- scene base ---------- */
+.scene { position: relative; }
+.scene-hero { height: 100svh; min-height: 620px; overflow: hidden; }
+.scene-heat, .scene-games, .scene-ach { height: 300vh; }
+.scene-outro { height: 100svh; min-height: 600px; background: var(--paper); color: var(--ink); }
+.sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.kicker { display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.kicker::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .55; }
+
+/* ---------- Scene 1 · number ---------- */
+.hero-inner {
+  position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+  justify-content: center; padding: 0 6vw;
+}
+#dust { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-glow { position: absolute; z-index: 1; width: 46vw; height: 46vw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232,160,77,.18), transparent 62%);
+  transform: translate(-50%, -50%); left: 50%; top: 46%; transition: transform .6s var(--ease); }
+.hero-kicker { margin-bottom: 24px; }
+.hero-number {
+  margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  font-family: var(--mono); font-weight: 700; letter-spacing: -.075em;
+  font-size: clamp(74px, 15.5vw, 248px); line-height: .82; color: var(--fg);
+}
+.hero-number .u { font-size: .19em; letter-spacing: .04em; font-weight: 400; color: var(--muted); margin: 0 10px 0 18px; }
+.hero-number .m { font-size: .44em; color: var(--gold-2); letter-spacing: -.05em; }
+.hero-line { width: min(760px, 72vw); height: 1px; margin-top: 28px; background: var(--line); overflow: hidden; }
+.hero-line i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold), transparent); transform: scaleX(0); transform-origin: left; animation: line-grow 1.4s var(--ease) .15s forwards; }
+.hero-meta { display: flex; gap: clamp(22px, 5vw, 70px); margin-top: 24px; flex-wrap: wrap; }
+.hero-meta div b { display: block; font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--fg); }
+.hero-meta div span { display: block; margin-top: 4px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+.hero-cue { position: absolute; left: 6vw; bottom: 30px; display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: .20em; text-transform: uppercase; color: var(--faint); }
+.hero-cue i { display: block; width: 1px; height: 32px; background: var(--line); position: relative; overflow: hidden; }
+.hero-cue i::after { content: ""; position: absolute; left: 0; top: -32px; width: 1px; height: 32px; background: var(--gold); animation: cue 1.8s var(--ease) infinite; }
+
+/* ---------- Scene 2 · heat ---------- */
+.heat-stage { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 74px 5vw 44px; }
+.heat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 34px; }
+.heat-head h2 { margin: 16px 0 0; font-size: clamp(38px, 5vw, 78px); letter-spacing: -.05em; line-height: .95; font-weight: 600; }
+.heat-head p { max-width: 300px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.8; text-align: right; }
+.heat {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 4vw, 62px);
+  width: min(1080px, 100%); margin: 0 auto;
+}
+.month-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-content: start; }
+.month-cal h3 {
+  grid-column: 1 / -1; margin: 0 0 7px; font-family: var(--mono);
+  font-size: 10px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.month-cal h3 b { color: var(--fg); font-weight: 500; margin-right: 7px; }
+.heat-pad { aspect-ratio: 1; }
+.heat-cell {
+  aspect-ratio: 1; border-radius: 4px; background: rgba(245,237,226,.055);
+  opacity: 0; transform: scale(.55); transition: opacity .5s var(--ease), transform .5s var(--ease), background .4s;
+  transition-delay: calc(var(--i) * 2.2ms);
+}
+.heat.in .heat-cell { opacity: 1; transform: none; }
+.heat-cell[data-v="1"] { background: rgba(232,160,77,.22); }
+.heat-cell[data-v="2"] { background: rgba(232,160,77,.42); }
+.heat-cell[data-v="3"] { background: rgba(232,160,77,.68); }
+.heat-cell[data-v="4"] { background: var(--gold); box-shadow: 0 0 12px rgba(232,160,77,.35); }
+.heat-cell:hover { outline: 1px solid var(--fg); outline-offset: 2px; }
+.heat-hint { display: none; margin-top: 12px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.heat-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+.heat-stats b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 500; }
+.heat-stats span { display: block; margin-top: 5px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+
+/* ---------- Scene 3 · games ---------- */
+.game-stage { height: 100%; position: relative; overflow: hidden; }
+.game-cover {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.08); transition: opacity .8s var(--ease), transform 1.2s var(--ease);
+  filter: saturate(.72) brightness(.52);
+}
+.game-cover.on { opacity: 1; transform: scale(1); }
+.game-cover::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(8,7,6,.86) 0%, rgba(8,7,6,.18) 40%, rgba(8,7,6,.88) 100%),
+  linear-gradient(90deg, rgba(8,7,6,.82), transparent 62%); }
+.game-ui { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 72px 6vw 42px; }
+.game-ghost {
+  position: absolute; right: 3vw; top: 50%; transform: translateY(-42%);
+  font: 700 clamp(180px, 34vw, 560px)/.8 var(--mono); letter-spacing: -.1em;
+  color: transparent; -webkit-text-stroke: 1px rgba(245,237,226,.15); pointer-events: none;
+}
+.game-copy { position: relative; z-index: 2; max-width: 720px; margin-top: auto; }
+.game-copy.swap { animation: copy-in .55s var(--ease); }
+.game-rank { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; color: var(--gold); }
+.game-copy h2 { margin: 12px 0 0; font-size: clamp(44px, 7vw, 112px); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
+.game-hours { margin-top: 18px; font-family: var(--mono); font-size: clamp(20px, 2.6vw, 34px); color: var(--gold-2); letter-spacing: -.04em; }
+.game-sub { margin: 10px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.game-dots { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); z-index: 3; display: grid; gap: 10px; }
+.game-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(245,237,226,.26); transition: transform .3s, background .3s; }
+.game-dots i.on { background: var(--gold); transform: scale(1.7); }
+
+/* ---------- Scene 4 · achievements ---------- */
+.ach-stage { height: 100%; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 4vw; padding: 80px 8vw 50px; }
+.ach-left h2 { margin: 16px 0 0; font-size: clamp(38px, 5.4vw, 84px); line-height: .92; letter-spacing: -.055em; font-weight: 600; }
+.ach-left p { max-width: 360px; margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+.ring-wrap { position: relative; width: min(34vw, 420px); aspect-ratio: 1; margin-left: auto; }
+.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring-bg { fill: none; stroke: rgba(245,237,226,.10); stroke-width: 6; }
+.ring-fg { fill: none; stroke: var(--gold); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 879.6; stroke-dashoffset: 879.6; filter: drop-shadow(0 0 10px rgba(232,160,77,.45)); }
+.ring-core { position: absolute; inset: 18%; border-radius: 50%; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 50% 35%, rgba(232,160,77,.13), transparent 65%); }
+.ring-core b { display: block; font-family: var(--mono); font-size: clamp(30px, 4vw, 58px); letter-spacing: -.07em; }
+.ring-core span { display: block; margin-top: 8px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+.badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 34px; }
+.badge { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1; opacity: 0; transform: translateY(12px) scale(.94); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 70ms + 200ms); }
+.ach.in .badge { opacity: 1; transform: none; }
+.badge img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9) brightness(.85); }
+.badge span { position: absolute; inset: auto 4px 4px; font-size: 8px; color: rgba(255,248,238,.82); background: rgba(0,0,0,.45); padding: 2px 4px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Scene 5 · outro ---------- */
+.outro-inner { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 8vw; position: relative; }
+.outro-inner .kicker { color: rgba(24,19,15,.45); }
+.outro-inner h2 { margin: 22px 0 0; font-size: clamp(64px, 13vw, 210px); line-height: .82; letter-spacing: -.08em; font-weight: 700; }
+.outro-inner h2 span { display: block; }
+.outro-inner h2 span:nth-child(2) { margin-left: 12vw; color: var(--gold); }
+.outro-inner h2 span:nth-child(3) { margin-left: 3vw; }
+.outro-sign { display: flex; align-items: center; gap: 16px; margin-top: 44px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; }
+.outro-sign i { width: 60px; height: 1px; background: rgba(24,19,15,.35); }
+.outro-note { position: absolute; right: 8vw; bottom: 34px; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(24,19,15,.40); }
+
+/* ---------- motion ---------- */
+@keyframes line-grow { to { transform: scaleX(1); } }
+@keyframes cue { 0% { transform: translateY(0); } 100% { transform: translateY(64px); } }
+@keyframes copy-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .heat-cell, .badge { opacity: 1 !important; transform: none !important; }
+  .hero-line i { transform: none !important; }
+}
+
+@media (max-width: 820px) {
+  .hud { padding: 0 15px; height: 54px; }
+  .hud-chapter { display: none; }
+  .hero-inner { padding: 0 20px; }
+  .hero-number { font-size: clamp(64px, 18vw, 120px); }
+  .hero-meta { gap: 18px; }
+  .hero-cue { left: 20px; bottom: 22px; }
+  .heat-stage { padding: 62px 15px 30px; }
+  .heat-head { display: block; margin-bottom: 22px; }
+  .heat-head h2 { font-size: 36px; }
+  .heat-head p { text-align: left; margin-top: 12px; font-size: 10px; }
+  .heat {
+    grid-template-columns: repeat(3, minmax(210px, 1fr)); gap: 16px;
+    width: 100%; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none;
+  }
+  .heat::-webkit-scrollbar { display: none; }
+  .heat-hint { display: block; }
+  .month-cal { gap: 4px; }
+  .heat-cell { border-radius: 3px; }
+  .heat-stats { gap: 10px; margin-top: 22px; }
+  .heat-stats b { font-size: 14px; }
+  .game-ui { padding: 62px 20px 30px; }
+  .game-ghost { right: -4vw; font-size: 54vw; }
+  .game-copy h2 { font-size: clamp(40px, 13vw, 70px); }
+  .game-dots { right: 12px; }
+  .ach-stage { grid-template-columns: 1fr; align-content: center; gap: 30px; padding: 70px 20px 30px; }
+  .ach-left h2 { font-size: 40px; }
+  .ach-left p { display: none; }
+  .ring-wrap { width: 62vw; margin: 0 auto; }
+  .badges { grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 22px; }
+  .outro-inner { padding: 0 20px; }
+  .outro-inner h2 { font-size: 18vw; }
+  .outro-inner h2 span:nth-child(2) { margin-left: 5vw; }
+  .outro-sign { margin-top: 30px; font-size: 10px; }
+  .outro-note { left: 20px; right: auto; bottom: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-brand"><i></i> Game Time / 2026</div>
+  <div class="hud-rail"><i id="rail"></i></div>
+  <div class="hud-chapter"><b id="chapNo">01</b> / <span id="chapName">TOTAL</span></div>
+</header>
+
+<main>
+  <!-- 01 · NUMBER -->
+  <section class="scene scene-hero" id="s1">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="hero-glow" id="glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="kicker hero-kicker">Personal play archive · 2026</div>
+      <h1 class="hero-number">
+        <span id="total">0</span><span class="u">h</span><span class="m" id="mins">00</span><span class="u">min</span>
+      </h1>
+      <div class="hero-line"><i></i></div>
+      <div class="hero-meta">
+        <div><b>48</b><span>active days</span></div>
+        <div><b>41</b><span>longest streak</span></div>
+        <div><b>7 h 16</b><span>best day · 11-14</span></div>
+        <div><b>39 / 55</b><span>games played</span></div>
+      </div>
+      <div class="hero-cue"><i></i> scroll to play</div>
+    </div>
+  </section>
+
+  <!-- 02 · YEAR -->
+  <section class="scene scene-heat" id="s2">
+    <div class="sticky">
+      <div class="heat-stage">
+        <div class="heat-head">
+          <div>
+            <div class="kicker">02 · The year</div>
+            <h2>Every day<br>leaves a mark.</h2>
+          </div>
+          <p>从 2026-10 开始记录。<br>亮起的每一格，都是一天真正坐下来玩过的时间。</p>
+        </div>
+        <div class="heat" id="heat"></div>
+        <div class="heat-hint">横向滑动查看 12 月 →</div>
+        <div class="heat-stats">
+          <div><b>48</b><span>active days</span></div>
+          <div><b>41 days</b><span>longest streak</span></div>
+          <div><b>7 h 16</b><span>best day · 11-14</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · GAMES -->
+  <section class="scene scene-games" id="s3">
+    <div class="sticky">
+      <div class="game-stage">
+        <div class="game-cover on" data-i="0" style="background-image:url('https://hyouka-721.github.io/Steam-playtime/img/covers/646570.webp')"></div>
+        <div class="game-cover" data-i="1" style="background-image:url('https://hyouka-721.github.io/Steam-playtime/img/covers/105600.webp')"></div>
+        <div class="game-cover" data-i="2" style="background-image:url('https://hyouka-721.github.io/Steam-playtime/img/covers/227300.webp')"></div>
+        <div class="game-ui">
+          <div class="kicker">03 · Most played</div>
+          <div class="game-ghost" id="ghost">01</div>
+          <div class="game-copy" id="gameCopy">
+            <div class="game-rank" id="gameRank">#01 · ALL TIME</div>
+            <h2 id="gameName">杀戮尖塔</h2>
+            <div class="game-hours" id="gameHours">509 h 00 min</div>
+            <p class="game-sub" id="gameSub">最近游玩 2026-12-01 · 占累计 34.8%</p>
+          </div>
+          <div class="game-dots"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · ACHIEVEMENTS -->
+  <section class="scene scene-ach" id="s4">
+    <div class="sticky">
+      <div class="ach-stage ach">
+        <div class="ach-left">
+          <div class="kicker">04 · Achievements</div>
+          <h2>Not every hour<br>is measured<br>in hours.</h2>
+          <p>33 款游戏有成就记录，8 款已经全成就。数字之外，还有一些“终于做到了”的时刻。</p>
+        </div>
+        <div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 300 300" aria-hidden="true">
+              <circle class="ring-bg" cx="150" cy="150" r="140"></circle>
+              <circle class="ring-fg" id="ring" cx="150" cy="150" r="140"></circle>
+            </svg>
+            <div class="ring-core"><div><b id="achPct">0%</b><span>885 / 2641 unlocked</span></div></div>
+          </div>
+          <div class="badges">
+            <div class="badge" style="--i:0"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/105600.webp" alt=""><span>泰拉瑞亚</span></div>
+            <div class="badge" style="--i:1"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/246420.webp" alt=""><span>王国保卫战</span></div>
+            <div class="badge" style="--i:2"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/3167020.webp" alt=""><span>逃离鸭科夫</span></div>
+            <div class="badge" style="--i:3"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/431960.webp" alt=""><span>Wallpaper</span></div>
+            <div class="badge" style="--i:4"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/557600.webp" alt=""><span>画中世界</span></div>
+            <div class="badge" style="--i:5"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/646570.webp" alt=""><span>杀戮尖塔</span></div>
+            <div class="badge" style="--i:6"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/733070.webp" alt=""><span>数独宇宙</span></div>
+            <div class="badge" style="--i:7"><img src="https://hyouka-721.github.io/Steam-playtime/img/covers/990630.webp" alt=""><span>最后的篝火</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · OUTRO -->
+  <section class="scene scene-outro" id="s5">
+    <div class="outro-inner">
+      <div class="kicker">05 · End of reel</div>
+      <h2><span>Time</span><span>well</span><span>spent.</span></h2>
+      <div class="outro-sign"><i></i> 2026 · 1464 h · 39 games</div>
+      <div class="outro-note">data synced 2026-12-02 18:08</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---------- 01 数字 ---------- */
+  (function count() {
+    const total = $('#total'), mins = $('#mins');
+    if (!total || !mins) return;
+    if (reduce) { total.textContent = '1,464'; mins.textContent = '21'; return; }
+    const t0 = performance.now(), dur = 1100;
+    const tick = (t) => {
+      const k = clamp((t - t0) / dur, 0, 1);
+      const e = 1 - Math.pow(1 - k, 3);
+      total.textContent = Math.round(1464 * e).toLocaleString('zh-CN');
+      mins.textContent = String(Math.round(21 * e)).padStart(2, '0');
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+
+  /* ---------- 02 热力图 ---------- */
+  (function heat() {
+    const box = $('#heat');
+    if (!box) return;
+    const today = new Date(2026, 11, 2);
+    const trackStart = new Date(2026, 9, 13); // 实际开始记录：2026-10-13
+    const months = [
+      { y: 2026, m: 9, label: '10月' },
+      { y: 2026, m: 10, label: '11月' },
+      { y: 2026, m: 11, label: '12月' },
+    ];
+    let seed = 20261202;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    let idx = 0;
+
+    months.forEach((m) => {
+      const block = document.createElement('div');
+      block.className = 'month-cal';
+      const head = document.createElement('h3');
+      head.innerHTML = `<b>${m.label}</b> ${new Date(m.y, m.m + 1, 0).getDate()} days`;
+      block.appendChild(head);
+
+      const first = new Date(m.y, m.m, 1);
+      const offset = (first.getDay() + 6) % 7; // 周一开头
+      for (let p = 0; p < offset; p++) {
+        const pad = document.createElement('i');
+        pad.className = 'heat-pad';
+        block.appendChild(pad);
+      }
+
+      const days = new Date(m.y, m.m + 1, 0).getDate();
+      for (let day = 1; day <= days; day++) {
+        const d = new Date(m.y, m.m, day);
+        const cell = document.createElement('i');
+        cell.className = 'heat-cell';
+        cell.style.setProperty('--i', idx++);
+        let v = rnd() < .46 ? 0 : 1 + Math.floor(rnd() * 4);
+        if (d > today || d < trackStart) v = 0;
+        cell.dataset.v = v;
+        const h = v === 0 ? 0 : Math.round(v * 47 + rnd() * 35);
+        cell.title = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} · ${Math.floor(h / 60)} h ${h % 60} min`;
+        block.appendChild(cell);
+      }
+      box.appendChild(block);
+    });
+  })();
+
+  /* ---------- 场景进入 ---------- */
+  const heat = $('#heat'), ach = $('.ach'), s2 = $('#s2'), s4 = $('#s4');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.target === s2 && e.isIntersecting) heat && heat.classList.add('in');
+      if (e.target === s4 && e.isIntersecting) ach && ach.classList.add('in');
+    });
+  }, { threshold: .18 });
+  if (s2) io.observe(s2);
+  if (s4) io.observe(s4);
+
+  /* ---------- 03 游戏场景 ---------- */
+  const games = [
+    { rank:'01', name:'杀戮尖塔', hours:'509 h 00 min', sub:'最近游玩 2026-12-01 · 占累计 34.8%' },
+    { rank:'02', name:'泰拉瑞亚', hours:'199 h 59 min', sub:'最近游玩 2026-11-30 · 占累计 13.7%' },
+    { rank:'03', name:'欧洲卡车模拟2', hours:'145 h 26 min', sub:'最近游玩 2026-11-29 · 占累计 9.9%' },
+  ];
+  const covers = [...document.querySelectorAll('.game-cover')];
+  const dots = [...document.querySelectorAll('.game-dots i')];
+  const ghost = $('#ghost'), copy = $('#gameCopy'), gameName = $('#gameName'),
+        gameRank = $('#gameRank'), gameHours = $('#gameHours'), gameSub = $('#gameSub');
+  let gameIdx = -1;
+
+  function setGame(i) {
+    if (i === gameIdx) return;
+    gameIdx = i;
+    covers.forEach((c, k) => c.classList.toggle('on', k === i));
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    const g = games[i];
+    ghost.textContent = g.rank;
+    gameRank.textContent = '#' + g.rank + ' · ALL TIME';
+    gameName.textContent = g.name;
+    gameHours.textContent = g.hours;
+    gameSub.textContent = g.sub;
+    copy.classList.remove('swap');
+    void copy.offsetWidth;
+    copy.classList.add('swap');
+  }
+
+  /* ---------- 04 成就环 ---------- */
+  const ring = $('#ring'), achPct = $('#achPct');
+  const CIRC = 879.6;
+  function setAch(p) {
+    const pct = 33.5 * p;
+    if (ring) ring.style.strokeDashoffset = String(CIRC * (1 - pct / 100));
+    if (achPct) achPct.textContent = pct.toFixed(1) + '%';
+  }
+  setAch(0);
+
+  /* ---------- 滚动总控 ---------- */
+  const sections = [['01','TOTAL','s1'],['02','THE YEAR','s2'],['03','MOST PLAYED','s3'],['04','ACHIEVEMENTS','s4'],['05','END','s5']];
+  const rail = $('#rail'), chapNo = $('#chapNo'), chapName = $('#chapName'), hud = $('.hud');
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (rail) rail.style.transform = `scaleX(${clamp(y / max, 0, 1)})`;
+
+    // chapter
+    let active = 0;
+    sections.forEach((s, i) => {
+      const el = document.getElementById(s[2]);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * .45) active = i;
+    });
+    if (chapNo) chapNo.textContent = sections[active][0];
+    if (chapName) chapName.textContent = sections[active][1];
+    if (hud) hud.classList.toggle('on-light', active === 4);
+
+    // games progress
+    const gs = document.getElementById('s3');
+    if (gs) {
+      const top = gs.offsetTop, h = gs.offsetHeight - window.innerHeight;
+      const p = clamp((y - top) / h, 0, .999);
+      setGame(Math.floor(p * 3));
+    }
+
+    // achievement progress
+    if (s4) {
+      const top = s4.offsetTop, h = s4.offsetHeight - window.innerHeight;
+      const p = clamp((y - top) / h, 0, 1);
+      setAch(p);
+    }
+
+    // hero glow parallax
+    const glow = $('#glow');
+    if (glow && y < window.innerHeight) {
+      glow.style.transform = `translate(-50%, -50%) translateY(${y * .12}px)`;
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  /* ---------- hero dust ---------- */
+  (function dust() {
+    if (reduce) return;
+    const cv = $('#dust');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    let w = 0, h = 0, dpr = 1, parts = [];
+    function resize() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(52, Math.round(w * h / 26000));
+      parts = Array.from({ length: n }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: .5 + Math.random() * 1.4,
+        vx: -.06 + Math.random() * .12,
+        vy: -.16 - Math.random() * .22,
+        a: .08 + Math.random() * .20,
+      }));
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        if (p.x < -8) p.x = w + 8;
+        if (p.x > w + 8) p.x = -8;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(232,160,77,${p.a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    resize();
+    addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  })();
+
+  /* ---------- hero pointer glow ---------- */
+  (function pointer() {
+    if (reduce || matchMedia('(pointer: coarse)').matches) return;
+    const glow = $('#glow'), hero = $('#s1');
+    if (!glow || !hero) return;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      glow.style.left = (e.clientX - r.left) + 'px';
+      glow.style.top = (e.clientY - r.top) + 'px';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -37,3 +37,17 @@ test('两个时段归属同一天：6:30 的 hour<12 回退规则仍在', () => 
   const fetch = fs.readFileSync(ROOT + 'scripts/pipeline/fetch.mjs', 'utf8');
   assert.match(fetch, /hour < 12 \? addDays\(today, -1\) : today/);
 });
+
+test('第 167 轮：外部定时器触发时归属日固定北京当天（不按抓取小时猜）', () => {
+  assert.match(yml, /external_trigger:/);
+  assert.match(yml, /EXTERNAL_TRIGGER:\s*\$\{\{\s*inputs\.external_trigger/);
+  const fetch = fs.readFileSync(ROOT + 'scripts/pipeline/fetch.mjs', 'utf8');
+  assert.match(fetch, /externalTrigger \? shanghaiDate\(\) : resolveDataDate\(\)/);
+  // OVERRIDE_DATE（手动补录）优先级仍最高
+  assert.match(fetch, /process\.env\.OVERRIDE_DATE\?\.trim\(\) \|\|/);
+});
+
+test('外部定时器触发强制 FORCE 覆盖（否则槽位保护跳过）', () => {
+  const m = yml.match(/FORCE:\s*\$\{\{([^}]+)\}\}/);
+  assert.match(m[1], /inputs\.external_trigger && 'true'/);
+});

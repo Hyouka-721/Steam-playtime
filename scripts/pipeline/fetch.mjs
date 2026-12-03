@@ -264,7 +264,13 @@ async function main() {
   if (!/^\d{17}$/.test(steamid)) die(`STEAM_ID64 应为 17 位数字，当前为: ${steamid.length} 位`);
 
   const force = String(process.env.FORCE ?? '').toLowerCase() === 'true';
-  const date = process.env.OVERRIDE_DATE?.trim() || resolveDataDate();
+  /* 第 167 轮：外部定时器（cron-job.org）触发时，归属日固定为「北京当天」。
+     原因：resolveDataDate 按抓取小时猜归属（0~11 点算前一天），而外部定时器
+     可能任意时刻触发，猜错会把今天的游玩算到昨天。OVERRIDE_DATE 优先级更高
+     （手动补录指定日期时不受影响）。 */
+  const externalTrigger = String(process.env.EXTERNAL_TRIGGER ?? '').toLowerCase() === 'true';
+  const date = process.env.OVERRIDE_DATE?.trim() ||
+    (externalTrigger ? shanghaiDate() : resolveDataDate());
 
   // 把真实内容日暴露给 daily.yml 的提交信息，避免用「当前日期」掩盖归属错位
   if (process.env.GITHUB_ENV) {
