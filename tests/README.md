@@ -719,13 +719,13 @@ tests/
 
 ## 补记 · 第 172 轮：数据卡改显示最近更新时间（2026-12-03，本地未推送）
 
-**需求**：用户截图「数据」卡显示 `2026-12-03`，要求改成最近数据更新时间，格式「月.日 时:分」；时区经确认选**北京时间**。
+**需求**：用户截图「数据」卡显示 `2026-12-03`，要求改成最近数据更新时间，格式「月-日 时:分」；时区经确认选**北京时间**。用户随后把分隔符从「.」改成「-」，示例 `12-03 13:00`。
 
-**做法**：`app.js` 新增 `fmtDataStamp(iso)`，取 `state.meta.generated_at`（UTC ISO）后 `+8h`，用 UTC 取件拼 `MM.DD HH:mm`（不依赖 `toLocaleString` 的 locale 差异）。`#c-data` 改用该值；`savePaintSnapshot()` 第 5 项同步，避免刷新时先恢复旧日期再覆盖。数据页「数据截至 <last_snapshot_date>」口径不动。
+**做法**：`app.js` 新增 `fmtDataStamp(iso)`，取 `state.meta.generated_at`（UTC ISO）后 `+8h`，用 UTC 取件拼 `MM-DD HH:mm`（不依赖 `toLocaleString` 的 locale 差异）。`#c-data` 改用该值；`savePaintSnapshot()` 第 5 项同步，避免刷新时先恢复旧日期再覆盖。数据页「数据截至 <last_snapshot_date>」口径不动。
 
 **bump**：只 `app.js` 143→144，纯文本 + 正则转义 + 裸串 `'143'` + `pages-poll.mjs` 大写常量四种形态全同步（30 文件）；本轮没再漏裸串。
 
-**验收**：新增 `verify172.mjs` **7/0**（静态 3 + 运行时 4，含「卡片值 == generated_at 现算北京时间」「快照同值」「数据页口径不变」「零异常」）；`npm test` **76/0**；index 全量 **38/38**；卡片实拍 `12.03 21:01`，无截断/溢出。
+**验收**：新增 `verify172.mjs` **7/0**（静态 3 + 运行时 4，含「卡片值 == generated_at 现算北京时间」「快照同值」「数据页口径不变」「零异常」）；`npm test` **76/0**；index 全量 **38/38**；卡片实拍 `12-03 21:01`，无截断/溢出。
 
 **当前规模**：index 38 / watch 54 / online 71 / unit 10（npm test 76 条）；运行清单已改动态枚举，见本文开头。
 

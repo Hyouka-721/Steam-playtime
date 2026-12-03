@@ -1,6 +1,6 @@
-/* verify172.mjs — 第 172 轮：「数据」卡显示数据最后更新时间（北京时间 月.日 时:分）
+/* verify172.mjs — 第 172 轮：「数据」卡显示数据最后更新时间（北京时间 月-日 时:分）
    用户反馈：卡片原先显示 2026-12-03（数据归属日），改成「最近数据更新的时间」，
-   格式 12.03 21:01 这种「月.日 时:分」（时区按用户选择 = Asia/Shanghai / UTC+8）。
+   格式 12-03 21:01 这种「月-日 时:分」（时区按用户选择 = Asia/Shanghai / UTC+8）。
 
    契约：
      ① app.js?v=144；fmtDataStamp() 用 UTC 取件 +8h，不依赖浏览器 locale；
@@ -26,7 +26,7 @@ ok('A1 版本：app.js?v=144（本轮只改 app.js）',
   /app\.js\?v=144/.test(idx) && /style\.css\?v=161/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
-ok('A2 时间格式化：UTC ISO → +8h → 月.日 时:分，不依赖 locale',
+ok('A2 时间格式化：UTC ISO → +8h → 月-日 时:分，不依赖 locale',
   /function fmtDataStamp\(iso\)/.test(js) &&
   /new Date\(t \+ 8 \* 3600 \* 1000\)/.test(js) &&
   /getUTCMonth\(\) \+ 1/.test(js) && /getUTCHours\(\)/.test(js) && /getUTCMinutes\(\)/.test(js),
@@ -53,7 +53,7 @@ const r = await page.evaluate(() => {
   const t = Date.parse(iso);
   const d = new Date(t + 8 * 3600 * 1000);
   const p = (n) => String(n).padStart(2, '0');
-  const expected = Number.isFinite(t) ? `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}` : null;
+  const expected = Number.isFinite(t) ? `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}` : null;
   const snap = JSON.parse(sessionStorage.getItem('index.paint.v1') || 'null');
   return {
     iso, expected,
@@ -64,8 +64,8 @@ const r = await page.evaluate(() => {
   };
 });
 
-ok('B1 卡片显示北京时间「月.日 时:分」，与 generated_at 现算一致',
-  /^\d{2}\.\d{2} \d{2}:\d{2}$/.test(r.card) && r.card === r.expected && r.card !== r.asOf, r);
+ok('B1 卡片显示北京时间「月-日 时:分」，与 generated_at 现算一致',
+  /^\d{2}-\d{2} \d{2}:\d{2}$/.test(r.card) && r.card === r.expected && r.card !== r.asOf, r);
 
 ok('B2 首屏快照第 5 项与新卡片一致（刷新不闪回旧日期）',
   r.snapCard === r.card, { snapCard: r.snapCard, card: r.card });

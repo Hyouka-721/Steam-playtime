@@ -562,15 +562,15 @@
   }
 
   /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
-     按北京时间（UTC+8）转成「月.日 时:分」。用 UTC 取件后再 +8h，避免依赖
-     浏览器 locale / toLocaleString 的输出差异；时区固定，端口一致。 */
+     按北京时间（UTC+8）转成「月-日 时:分」。用 UTC 取件后再 +8h，避免依赖
+     浏览器 locale / toLocaleString 的输出差异；时区固定，跨浏览器一致。 */
   function fmtDataStamp(iso) {
     if (!iso) return '等待采集';
     const t = Date.parse(iso);
     if (!Number.isFinite(t)) return '等待采集';
     const d = new Date(t + 8 * 3600 * 1000);
     const p = (n) => String(n).padStart(2, '0');
-    return `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+    return `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
   }
 
   function renderCards() {
@@ -592,7 +592,7 @@
       $('c-ach').textContent = '—';
     }
 
-    // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月.日 时:分」
+    // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月-日 时:分」
     $('c-data').textContent = dataStamp;
 
     const dr = $('data-range');
