@@ -561,9 +561,22 @@
     return { minutes, start, end };
   }
 
+  /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
+     按北京时间（UTC+8）转成「月.日 时:分」。用 UTC 取件后再 +8h，避免依赖
+     浏览器 locale / toLocaleString 的输出差异；时区固定，端口一致。 */
+  function fmtDataStamp(iso) {
+    if (!iso) return '等待采集';
+    const t = Date.parse(iso);
+    if (!Number.isFinite(t)) return '等待采集';
+    const d = new Date(t + 8 * 3600 * 1000);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  }
+
   function renderCards() {
     const s = state.meta.stats ?? {};
     const asOf = state.meta.last_snapshot_date;
+    const dataStamp = fmtDataStamp(state.meta.generated_at);
     clearCardSkeleton(); // 有值了就把占位块撤掉（HTML 里预置的 sk-value 类）
 
     // 第 83 轮：四张卡（原「游戏库」并入游戏时长视图），数字从 0 滚上来
@@ -579,8 +592,8 @@
       $('c-ach').textContent = '—';
     }
 
-    // 数据卡：数据截止时间（不加速度前缀，保持卡片轻量）
-    $('c-data').textContent = asOf ?? '等待采集';
+    // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月.日 时:分」
+    $('c-data').textContent = dataStamp;
 
     const dr = $('data-range');
     if (dr) {
@@ -604,7 +617,7 @@
         hm(lastNDaysTotal(14).minutes),
         state.ach?.stats ? `${Number(state.ach.stats.pct).toFixed(1)}%` : '—',
         `${s.lifetime_played_games ?? 0} / ${s.owned_games ?? 0}`,
-        state.meta?.last_snapshot_date ?? '等待采集',
+        fmtDataStamp(state.meta?.generated_at),
       ];
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
