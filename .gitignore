@@ -7,3 +7,6 @@ Thumbs.db
 !.env.example
 *.local
 .workbuddy_bak/
+
+# 本地视觉实验产物（不入库）
+experiments/
