@@ -20,7 +20,13 @@
   - **判据**：快照里的 `rtime_last_played`（游戏最后游玩的 UTC 时间戳）是铁证——若某份快照里所有有增量的游戏 rtime 都在前一天，说明累计值实为前一天终态。
   - **修正流程**：把该快照复制成缺失日的快照（`date`/`data_date` 改为缺失日，`note` 说明依据），再 `npm run diff && npm run build`。缺的那天会拿回增量、当天归零。历史数据由 diff 幂等重放，改完自动全对。
   - **降低发生率**：可在 Actions 页面手动 Run workflow，或给 `daily.yml` 加一个错峰的第二时段（如 UTC 00:30）兜底——但改 cron 会影响数据节奏，需用户确认。
-  - **决策变更（2026-12-02，第 166 轮）**：原先决定「保持现状、不增错峰」，但 12-01 又整段漏采，用户改口「先加北京早 6:30 再跑一次看看效果」→ 已加第二个 cron（UTC 22:30）+ FORCE 覆盖，观察后续几天的采集稳定性。若效果不好再评估外部定时器（cron-job.org 之类）。遇漏采仍可按手册补快照 + diff + build。
+  - **决策变更（2026-12-02，第 166 轮）**：原先决定「保持现状、不增错峰」，但 12-01 又整段漏采，用户改口「先加北京早 6:30 再跑一次看看效果」→ 已加第二个 cron（UTC 22:30）+ FORCE 覆盖。
+  - 🔴 **外部定时器（第 167~168 轮，已上线并验证）**：GitHub 纯 cron 仍不可靠（12-02 又整段漏采），用户配置 cron-job.org 每 3 小时触发 `workflow_dispatch`，TEST RUN 返回 200 OK，成功拿到 12-03 快照并补回 12-02 数据。配置要点：
+    - workflow 加 `external_trigger` 输入；`fetch.mjs` 在该输入为 true 时用 `shanghaiDate()` 固定归属日（不按抓取小时猜），`OVERRIDE_DATE` 手动补录优先级更高
+    - `FORCE` 表达式加 `inputs.external_trigger && 'true'` 分支（否则槽位保护跳过）
+    - cron-job.org：POST `https://api.github.com/repos/Hyouka-721/Steam-playtime/actions/workflows/daily.yml/dispatches`，Header 四条（`Authorization: Bearer <PAT>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2026-03-10`、`Content-Type: application/json`），Body `{"ref":"main","inputs":{"external_trigger":true}}`，每 3 小时
+    - **PAT 权限**：classic token 必须勾 `repo` + `workflow`（只勾 repo 会 401）
+    - ⚠️ 用户已在聊天中暴露过一次 token，已提醒更新；今后凡涉及 token 截图，提醒用户事后轮换
   - **手动补采（第 165 轮实战验证）**：若漏采当天已过去、新快照能拿到当前累计值，就请用户在 Actions 页面 `Run workflow`（`daily.yml`，参数留空）触发一次采集；新快照落地后，用它的**累计值**回填缺失日的快照（`date`/`data_date` 改成缺失日），再 diff + build。判据仍是 rtime：第 165 轮 12-02 快照的 rtime=`12-01 20:28`，证明增量 71min 属 12-01，回填后 12-01=71、12-02=0。⚠️ 本机无 Steam API 凭据 / gh CLI / GitHub API 网络，无法代用户触发，只能引导用户手动点。
 
 页面内容：概览卡 + 终身时长榜 + 一年点阵热力图 + 成就（勋章墙 + 列表）+ 游戏库时间轴 + 数据页（阶段报告 / 周目标 / 换算 / 采集健康）。
