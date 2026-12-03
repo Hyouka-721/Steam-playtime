@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-02",
   "data_date": "2026-12-02",
-  "captured_at": "2026-12-02T10:08:02.040Z",
-  "captured_at_local": "02/12/2026 18:08:02",
+  "captured_at": "2026-12-03T10:55:29.305Z",
+  "captured_at_local": "03/12/2026 18:55:29",
   "source": "github-actions",
-  "run_id": "46858007153",
+  "run_id": "47090844968",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -42,9 +42,9 @@
       "appid": "227300",
       "name": "Euro Truck Simulator 2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "playtime_forever": 8726,
-      "playtime_2weeks": 453,
-      "rtime_last_played": 1795948797,
+      "playtime_forever": 8799,
+      "playtime_2weeks": 428,
+      "rtime_last_played": 1796220143,
       "origin": "owned"
     },
     "246420": {
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 785,
+      "playtime_2weeks": 698,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -195,9 +195,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 10,
-      "playtime_2weeks": 10,
-      "rtime_last_played": 1796034125,
+      "playtime_forever": 23,
+      "playtime_2weeks": 23,
+      "rtime_last_played": 1796213742,
       "origin": "owned"
     },
     "489830": {
@@ -267,9 +267,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 30540,
-      "playtime_2weeks": 539,
-      "rtime_last_played": 1796128137,
+      "playtime_forever": 30592,
+      "playtime_2weeks": 591,
+      "rtime_last_played": 1796210715,
       "origin": "owned"
     },
     "683320": {
@@ -506,5 +506,6 @@
       "rtime_last_played": 0,
       "origin": "owned"
     }
-  }
+  },
+  "note": "第168轮补录：原12-02快照(12-02 18:08抓取)未含当日晚间游玩。用外部定时器触发的12-03快照(rtime全在12-02)回填为12-02终态。"
 }

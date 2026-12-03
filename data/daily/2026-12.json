@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-03T10:55:52.641Z",
+  "generated_at": "2026-12-03T10:56:19.258Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -21,14 +21,6 @@
       ]
     },
     "2026-12-02": {
-      "total_minutes": 0,
-      "span_days": 1,
-      "confidence": "high",
-      "source": "auto",
-      "flags": [],
-      "games": []
-    },
-    "2026-12-03": {
       "total_minutes": 138,
       "span_days": 1,
       "confidence": "high",
@@ -54,6 +46,14 @@
           "is_new": false
         }
       ]
+    },
+    "2026-12-03": {
+      "total_minutes": 0,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": []
     }
   }
 }
