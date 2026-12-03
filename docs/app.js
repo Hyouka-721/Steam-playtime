@@ -955,8 +955,6 @@
      月份间隙」三个值，让 53 列 + 11 个月份间隙刚好铺满。列模板由 JS 拼成
      `var(--hx) … var(--hx-mgap) …`，月份边界处插入一个更窄的「间隙列」（7 个 .hx-mgap 占满一列）。
      窗口变化时只改这三个 CSS 变量，不重绘 DOM。 */
-  const HX_DOW_W = { 26: 26 };   // 与 CSS 的 .hx 首列宽度保持一致
-
   function hxFit(cols, spaces) {
     const root = $('hx-root');
     if (!root) return;
@@ -1284,13 +1282,6 @@
     if (n < 60) return `${n}min`;
     const h = Math.round((n / 60) * 10) / 10;
     return `${h % 1 === 0 ? Math.round(h) : h.toFixed(1)}h`;
-  }
-
-  /** 热力图格子里用的短时长：数字与单位之间留一个空格（「49 min」「4.4 h」）。
-      第 89 轮用户要求；只在热力图的可见文字与 aria-label 里用，时间轴角标仍是紧凑写法。 */
-  function heatTime(m) {
-    const s = hoursShort(m);
-    return s === '0' ? s : s.replace(/^([\d.]+)(.+)$/, '$1 $2');
   }
 
   /** 该日期所在周的周一（Asia/Shanghai 无关紧要：数据本身就是日期字符串） */

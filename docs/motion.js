@@ -1,6 +1,7 @@
 /* motion.js — 第 135 轮：滚动错峰淡入（第 147 轮：卡片/榜单行退出动画）
  * 只给 .tl-item / .st-panel 这类滚动区元素加 .rv，临近视口时加 .in。
- * ⚠️ 不碰 .poster（verify128 B5 要 w-fade-in），不碰标题/页眉（verify56/58/133）。
+ * ⚠️ 不碰 .poster（第 155 轮摘除入场动画，第 171 轮连 w-fade-in 一并删除），
+ *    不碰标题/页眉（verify56/58/133）。
  * reduced-motion 直接跳过绑定，元素保持可见。
  *
  * 第 146 轮：.rank-item 退出动画，解决第 8 行透明与刷新闪烁；

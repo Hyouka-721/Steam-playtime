@@ -24,7 +24,8 @@
    .rv 初始为隐藏态，JS 在元素临近视口时加 .in。
    translateY 只有 8px 且 0.42s 结束，不参与任何 getBoundingClientRect 的稳态断言
    —— 测稳态时动画早已结束（verify 都 waitForTimeout ≥ 500ms）。
-   ⚠️ 绝不应用到 .poster：它有 verify128 B5「入场动画必须是 w-fade-in」的契约。 */
+   ⚠️ 绝不应用到 .poster：第 155 轮摘除其入场动画（筛选/排序会闪），
+      第 171 轮连 w-fade-in 定义一并删除；海报只用图片自身的 .is-loaded 淡入。 */
 .rv { opacity: 0; transform: translateY(8px); }
 .rv.in {
   opacity: 1; transform: none;

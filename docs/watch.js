@@ -843,7 +843,7 @@
      纯静态站没有后端，所以这里的「保存」= 用本机保存的 fine-grained PAT 调
      GitHub Contents API，把海报与 docs/data/watch.json 一起提交进仓库，
      Pages 约 15~40 秒后全设备可见。
-     · Token 只存本机 localStorage（键 watch-gh-token），页面源码里没有任何密钥
+     · Token 第 171 轮起默认只在本次会话有效（sessionToken）；勾选「记住本机」才写 localStorage（键 watch-gh-token）
      · 压图 / 内容哈希命名 / 同 id 即更新 / 倒序重排 —— 与 scripts/watch-add.mjs 同一套规则
      · 不选海报时自动生成一张带片名的 2:3 深色占位图，保证网格视图不缺图 */
   var GH = { owner: 'Hyouka-721', repo: 'Steam-playtime', branch: 'main' };
@@ -868,13 +868,33 @@
   var previewPhEl = document.getElementById('add-poster-ph');
   var tokenEl = document.getElementById('add-token');
   var tokenStateEl = document.getElementById('add-token-state');
+  var tokenRememberEl = document.getElementById('add-token-remember');
   var toastEl = document.getElementById('w-toast');
 
-  function getToken() {
+  /* 第 171 轮：默认「用时输入、不持久化」——输入的 PAT 只进 sessionToken，
+     刷新即失效；勾选「记住本机」才写 localStorage。旧用户已存的 token 仍可读，
+     勾选框会按已存状态回显，避免悄悄丢掉便利。 */
+  var sessionToken = '';
+  function storedToken() {
     try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
   }
+  function getToken() { return sessionToken || storedToken(); }
   function syncTokenState() {
-    if (tokenStateEl) tokenStateEl.textContent = getToken() ? '已设置' : '未设置';
+    var saved = !!storedToken();
+    if (tokenRememberEl) tokenRememberEl.checked = saved;
+    if (tokenStateEl) tokenStateEl.textContent = getToken() ? (saved ? '已记住本机' : '仅本次会话') : '未设置';
+  }
+  /* 提交前把输入框里的 token 收进会话态；取消勾选会顺手清掉旧的本地副本。 */
+  function captureToken() {
+    var typed = (tokenEl && tokenEl.value || '').trim();
+    if (!typed) return;
+    sessionToken = typed;
+    if (tokenRememberEl && tokenRememberEl.checked) {
+      try { localStorage.setItem(TOKEN_KEY, typed); } catch (e) {}
+    } else {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    }
+    syncTokenState();
   }
   var toastTimer = 0;
   function toast(text, kind) {
@@ -1036,6 +1056,10 @@
 
   /* ---- 表单交互 ---- */
   var previewUrl = '';
+  /* 第 171 轮：录入成功后塞进 ALL 的 blob URL 也要显式释放。它们跟随当前页面
+     生命周期，刷新后会被正式上传路径替换；统一登记，pagehide 时一次性回收，
+     避免长时间停留在录入页反复添加时累积未完成释放的 Blob。 */
+  var ephemeralUrls = [];
   var FILE_NONE = '未选择文件';
   function resetPreview() {
     if (previewEl) { previewEl.hidden = true; previewEl.removeAttribute('src'); }
@@ -1297,6 +1321,7 @@
 
     var title = fieldVal('add-title');
     if (!title) { setMsg('片名不能为空', 'err'); return; }
+    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1398,6 +1423,7 @@
     var old = null;
     for (var i = 0; i < ALL.length; i++) if (ALL[i] && ALL[i].id === id) { old = ALL[i]; break; }
     if (!old) { setMsg('找不到这条记录，请刷新页面后重试', 'err'); return; }
+    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1448,6 +1474,7 @@
     var titleEl = document.getElementById('add-title');
     var title = titleEl ? titleEl.value.trim() : '';
     if (!title) { setMsg('片名不能为空', 'err'); if (titleEl) titleEl.focus(); return; }
+    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1591,10 +1618,12 @@
         // 本机立刻可见：海报先用 blob URL 顶着，Pages 生效后刷新即为正式路径
         item.__posterPath = item.poster;          // 第 69 轮：留一份真实路径给「编辑」用
         item.poster = URL.createObjectURL(pic.blob);
+        ephemeralUrls.push(item.poster);          // 第 171 轮：登记，退出页面时释放
         // 第 75 轮：变体同样先顶 blob URL，真实路径留底（__poster<N>Path）供编辑回写
         variants.forEach(function (v) {
           item['__poster' + v.w + 'Path'] = item['poster_' + v.w];
           item['poster_' + v.w] = URL.createObjectURL(v.blob);
+          ephemeralUrls.push(item['poster_' + v.w]);
         });
         ALL = ALL.filter(function (it) { return it && it.id !== item.id; });
         ALL.push(item);
@@ -1626,18 +1655,36 @@
   if (tokenSave) tokenSave.addEventListener('click', function () {
     var v = (tokenEl.value || '').trim();
     if (!v) { setMsg('Token 为空', 'err'); return; }
-    try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+    sessionToken = v;
+    if (tokenRememberEl && tokenRememberEl.checked) {
+      try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {}
+      setMsg('Token 已记住到本机（不会上传到任何地方）', 'ok');
+    } else {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      setMsg('Token 本次会话可用，刷新后需重新输入（勾选「记住本机」才会保存）', 'ok');
+    }
     tokenEl.value = '';
     syncTokenState();
-    setMsg('Token 已保存到本机（不会上传到任何地方）', 'ok');
   });
   var tokenClear = document.getElementById('add-token-clear');
   if (tokenClear) tokenClear.addEventListener('click', function () {
+    sessionToken = '';
+    if (tokenEl) tokenEl.value = '';
+    if (tokenRememberEl) tokenRememberEl.checked = false;
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
     syncTokenState();
-    setMsg('Token 已清除', 'ok');
+    setMsg('Token 已清除（本机与本次会话均已移除）', 'ok');
   });
   syncTokenState();
+
+  /* 第 171 轮：录入用的 blob URL 在页面退出时统一回收（含刷新 / 关闭标签页）。
+     用 pagehide 而非 unload：前者在 bfcache 与移动端都可靠触发，也不影响往返缓存。 */
+  window.addEventListener('pagehide', function () {
+    for (var i = 0; i < ephemeralUrls.length; i++) {
+      try { URL.revokeObjectURL(ephemeralUrls[i]); } catch (e) {}
+    }
+    ephemeralUrls.length = 0;
+  });
 
   /* ---------- 第 91 轮 A8：兼容双轨分片 ----------
      watch.json 仍是**权威源**；manifest.json + <年>.json 是它的按年投影，

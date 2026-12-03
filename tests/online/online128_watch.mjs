@@ -1,5 +1,5 @@
 /* online128_watch.mjs — 第 128 轮上线复验：Watch 页六项视觉精修
- * ① 指纹：线上 watch.html 引用 watch.css?v=45 / watch.js?v=43；
+ * ① 指纹：线上 watch.html 引用 watch.css?v=45 / watch.js?v=44；
  *    watch.html/watch.css/watch.js 字节 md5 与本地全等。
  * ② 静态：六项规则线上齐备（年份分隔/评分辉光/衬线/字距/dialog高光/入场淡入）+ 冻结值未回退。
  * ③ 运行时：短评衬线、年报标题字距、dialog 高光条、入场淡入、零异常。
@@ -31,20 +31,20 @@ const fp = await fpPage.evaluate(async ({ site }) => {
   const g = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { s: r.status, t: await r.text() }; };
   const cb = Date.now();
   const [w, c, j] = await Promise.all([
-    g('watch.html?cb=' + cb), g('watch.css?v=45&cb=' + cb), g('watch.js?v=43&cb=' + cb),
+    g('watch.html?cb=' + cb), g('watch.css?v=45&cb=' + cb), g('watch.js?v=44&cb=' + cb),
   ]);
   return { w: w.t, c: c.t, j: j.t, st: [w.s, c.s, j.s] };
 }, { site: SITE });
 ok('A1 线上 watch45/js35 三个资源全 200',
   fp.st.every((s) => s === 200) &&
-  /watch\.css\?v=45/.test(fp.w) && /watch\.js\?v=43/.test(fp.w), { st: fp.st });
+  /watch\.css\?v=45/.test(fp.w) && /watch\.js\?v=44/.test(fp.w), { st: fp.st });
 ok('A2 线上 watch.html/watch.css/watch.js md5 与本地全等',
   md5(fp.w) === md5(watLocal) && md5(fp.c) === md5(cssLocal) && md5(fp.j) === md5(jsLocal));
 const code = fp.c.replace(/\/\*[\s\S]*?\*\//g, '');
 ok('A3 六项规则线上齐备 + 冻结值未回退（跨度/w-grid/歌单列数/860=1）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) && /var\(--gold-soft\)/.test(code) &&
   /'Songti SC'/.test(code) && /\.st-panel h3, \.st-songs h3 \{ letter-spacing: \.6px/.test(code) &&
-  /\.w-add::before/.test(code) && /@keyframes w-fade-in/.test(code) &&
+  /\.w-add::before/.test(code) && !/@keyframes w-fade-in/.test(code) &&  // 第 171 轮：空 keyframes 已删
   /\.st-panel\[data-panel="months"\]\s*\{ grid-column: span 4/.test(code) &&
   /minmax\(234px, 1fr\)/.test(code) && /gap: 34px 12px/.test(code) &&
   /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(code) &&
@@ -66,8 +66,8 @@ const st = await page.evaluate(() => {
   return { notes: document.querySelectorAll('#w-grid .poster-note').length,
     fam: n ? getComputedStyle(n).fontFamily : null, anim: p ? getComputedStyle(p).animationName : null };
 });
-ok('B1 线上短评衬线族 + 海报入场淡入',
-  st.fam !== null && /Songti|serif|Georgia/.test(st.fam) && st.anim === 'w-fade-in', st);
+ok('B1 线上短评衬线族 + 海报无入场动画（第 171 轮改判：w-fade-in 已全站删除，原判据要求该动画）',
+  st.fam !== null && /Songti|serif|Georgia/.test(st.fam) && st.anim === 'none', st);
 await page.click('.w-fab');
 await page.waitForTimeout(250);
 const dlg = await page.evaluate(() => {

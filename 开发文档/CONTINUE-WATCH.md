@@ -3,7 +3,7 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：`docs/watch.html`（观影列表 / 时间轴 / 年度报告 / 年度歌单）、`docs/watch.js`、`docs/watch.css`、`docs/data/watch.json` 及其分片、`docs/data/songs.json`、`docs/img/watch/`、`docs/img/songs/`、`assets/songs/`、`scripts/watch/`、`tests/watch/`、`tests/online/online1xx_watch.mjs`。
 > **明确排除**：`docs/index.html`（Steam 游戏时长站）及其 `app.js` / `style.css` / `fx.js` / `docs/data/meta.json` / `scripts/pipeline/` / `tests/index/` —— 那半边看 `开发文档/CONTINUE-GAMETIME.md`，本文件不涉及、也不要改。
-> **最后同步**：2026-12-03（第 170 轮；实际版本以 docs/watch.html 为准：`watch.css?v=52` / `watch.js?v=42`）
+> **最后同步**：2026-12-03（第 171 轮；实际版本以 docs/watch.html 为准：`watch.css?v=53` / `watch.js?v=44`）
 
 ---
 
@@ -23,7 +23,7 @@
 | 海报墙 | `#w-grid` | 「看过」卡片网格，按观看时间倒序（同日先传的在前），支持按评分排序 |
 | 时间轴 | `#w-tl` | 按日期分组的时间轴视图 |
 | 年度报告 | `#w-stats` | 6 张统计卡 + 逐年趋势 / 评分分布 / 国别构成 + **年度影视** + **年度歌单** |
-| 录入弹窗 | `#w-add` | 右下角 **+**，直连 GitHub API 写海报 + `watch.json`（Token 只存本机 localStorage） |
+| 录入弹窗 | `#w-add` | 右下角 **+**，直连 GitHub API 写海报 + `watch.json`（第 171 轮起 Token 默认只在本次会话有效，勾选「记住本机」才写 localStorage） |
 
 页眉右上角切换「网格 / 时间轴」；年度报告按钮 `#w-stats-btn`。
 
@@ -44,8 +44,8 @@
 ### 🔴 十条红线（违反其中任何一条，之前的轮次就白做了）
 
 1. **`docs/` 是发布根，不许移动/改名其中的文件。** 相对路径全部被线上引用，移动 = 线上 404。要做「目录重组」只能动 `scripts/`、`tests/`、`assets/`、`开发文档/` 这些不发布的部分。
-2. **改 `watch.css` / `watch.js` 必须 bump 版本号**，且只 bump 真正改过的那个（js 没改就别动 `?v=35`，白白丢缓存）。改完必须全仓 `grep -rn "v=43"` 复查为 0。
-3. **bump 要覆盖两种字面量**：纯文本 `watch.css?v=44` 与测试里的正则转义 `watch\.css\?v=44`（文件字节是**单反斜杠**）。🔴 第 107 轮就栽在这：规则只写了纯文本形态，**残留守卫的正则还多写了一层转义**，显示「残留 0」是假绿，靠 `grep` 全仓复查才抓出来。现成的做法（`开发文档/` 外，脚本随做随删）是一条规则通吃：`/v=NN(?![0-9a-f])/g` —— 既覆盖两种写法，也不会把 `?v=43a1b2c3` 这种内容哈希误伤成 `?v=44a1b2c3`。
+2. **改 `watch.css` / `watch.js` 必须 bump 版本号**，且只 bump 真正改过的那个（js 没改就别动 `?v=35`，白白丢缓存）。改完必须全仓 `grep -rn "v=<旧号>"` 复查为 0。
+3. **bump 要覆盖两种字面量**：纯文本 `watch.css?v=44` 与测试里的正则转义 `watch\.css\?v=44`（文件字节是**单反斜杠**）。🔴 第 107 轮就栽在这：规则只写了纯文本形态，**残留守卫的正则还多写了一层转义**，显示「残留 0」是假绿，靠 `grep` 全仓复查才抓出来。现成的做法（`开发文档/` 外，脚本随做随删）是一条规则通吃：`/v=NN(?![0-9a-f])/g` —— 既覆盖两种写法，也不会把 `?v=4xxxxxx` 这种内容哈希误伤成 `?v=NN`。
 4. **`.st-songs` 绝不复用 `.st-panel`。** `verify94 B4`、`verify98 B1/C1/D1` 会按 `.st-panel` 遍历统计面板顺序，多出一块就 4 红。歌单自带同款卡片样式。
 5. **`.w-sort-btn.is-on` 的语义不许动**（当前视图 = 选中态），一堆套件按它取当前视图。
 6. **套件不许钉数据快照。** 用户随时在站点录片（同一天加片、改评分、加标签都很常见），写死 `125 部 / 7.70 / 46.4% / 116 天 / 15 个标签` 之类的套件会在代码没坏的情况下集体变红。一律走 `tests/tools/expect-stats.mjs` 按 `watch.js` 同口径**现算**；条数类断言改下界 `N >= 125`；页脚时间戳与本地 `updated_at` 比日期。
@@ -187,7 +187,7 @@ node tests/watch/verify107_watch.mjs
 | 127 | **Game Time 七项视觉精修**（index 侧，watch 未动）：style.css v144→145 | 本地 `63bbce8`，未 push |
 | 128 | **Watch 六项视觉精修**（视觉层级按用户要求跳过）：布局/配色/字体/留白/组件/动效，全为 watch.css 追加规则，watch.css v44→45 | ✅ 已上线 `6270415` |
 
-- 当前版本键（第 170 轮，以 docs/watch.html 为准）：`watch.css?v=52` / `watch.js?v=42` + 共用 `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=1` / `motion.js?v=5`
+- 当前版本键（第 171 轮，以 docs/watch.html 为准）：`watch.css?v=53` / `watch.js?v=44` + 共用 `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`
 - 🔴 **第 128 轮锁定项**（追加规则一律不碰）：`.st-panel` data-panel 跨度 4/2/2/4 + 12 栏栅格 + 860 复位（`verify94`）、`.w-grid` minmax(234px)+gap34/12（`verify60`）、歌单列数 10/5/2 与 `.st-songs` margin-top14+h3 font14（`verify104`）、`.poster-note` 12px 与色 `rgb(168,168,180)`（`verify85/86`）、`.poster-score` 描边0/padding0（`verify85`）、`.w-sort-btn.is-on` 语义、860 断点数量=1。只动 font-family / letter-spacing / box-shadow 装饰 / 新派生色 / 入场 opacity。
 - 🔴 `verify128_watch` 踩坑：年报按钮 `#w-stats-btn` 初始 hidden 且**只在时间轴视图出现**（第 93 轮），须先点 `#w-avatar` 再展开；海报入场动画须在切视图前测。
 - 第 125 轮验收：`verify120_watch` **18/0**、`verify121` **11/0**、`verify122` **11/0**、`verify123` **7/0**、`verify124` **9/0**、`verify125` **12/0**、`online125` watch 侧 **6/0**；两线全量 **69 套件 1651 → 1650/1**（唯一红 `verify56 B11`）；`npm test` **52/0**。
@@ -223,12 +223,12 @@ node tests/watch/verify107_watch.mjs
 - ~~年度影视海报没走缩略图流程~~ —— **第 158 轮已补**：`st-top-img` 加 `srcset + sizes`（复用网格的 `posterSrcset` 与 `SIZES_ATTR`），DPR1 选 320w、DPR2 选 640w，9 张全生效。
 - `tests/watch/verify55~93` 这批老套件仍在断言各轮历史细节：**第 158 轮评估=暂不重构**（31 个 / 7505 行 / 425 断言，重写风险远超收益；历史版本号假红已由 bump 双形态同步解决）。
 
-### 第 170 轮全仓体检发现的已知欠账（评估后暂不动）
+### 第 170 轮全仓体检发现的已知欠账 → 第 171 轮处理记录
 
-按「不为整理破坏基线」原则，以下都是**低风险但低收益**的清理项，本轮未动，留给后续有需要时处理：
+按「不为整理破坏基线」原则先只读盘点，第 171 轮按用户要求逐项处理。**5 项全部完成（本地，未推送）**：
 
-- **死代码**：`docs/app.js` 的 `heatTime()` / `HX_DOW_W` 全仓无引用；`docs/style.css` 的 `.chart-tall` / `.suggest` 无 HTML/JS 引用；`docs/watch.css:1223` 的 `@keyframes w-fade-in` 只为 verify128 存在性断言保留。清理会触发 bump + 一堆判据改判，收益不抵风险。
-- **`watch.js` blob URL**：录入时 `URL.createObjectURL` 生成的三个 URL 未显式 `revokeObjectURL`（预览 URL 有释放）。跟随页面生命周期，关页自动回收，实际泄漏很小。
-- **`ambience.js` 单点依赖**：`ready()` 要求 `__fx` + `__rain` 同时就绪，任一脚本加载失败则 120×80ms 后静默放弃、用户已保存的动效模式不恢复。影响面小（装饰层）。
-- **`sw.js` 重复逻辑**：`DATA_RE` 分支手抄了 `netFirst` 等价逻辑；可改调 helper，但动 SW 有回归风险。
-- **PAT 机制**：网页表单把 PAT 长期存 `localStorage`（README 已加安全提示，前端行为未改）。理想是"用时输入、不持久化"，属产品改动，需单独一轮。
+- ~~**死代码**~~ —— **第 171 轮已清**：`app.js` 的 `heatTime()` / `HX_DOW_W`、`style.css` 的 `.chart-tall` / `.suggest`、`watch.css` 的空 `@keyframes w-fade-in` 全部删除。`hoursShort()` 仍有 3 处调用，保留。`verify128/154/155`、`online128/135` 中原先「keyframes 必须存在 / 动画名必须是 w-fade-in」的判据已改判为「全站零残留、动画名 none」，理由写进 ok 文案；`motion.js` / `motion.css` 注释同步（注释-only 改动不 bump）。
+- ~~**`watch.js` blob URL**~~ —— **第 171 轮已修**：录入成功后正式海报与 320/480 变体的 blob URL 登记到 `ephemeralUrls`，`pagehide` 统一 `revokeObjectURL`（bfcache / 移动端可靠触发）；预览 URL 原有的即时释放不变。新增 `tests/unit/watch-blob-url.test.mjs` 守三处 createObjectURL 都有释放路径。
+- ~~**`ambience.js` 单点依赖**~~ —— **第 171 轮已修**：`__fx` / `__rain` 各自记账、谁先到谁先恢复用户设置，不再互相等 120×80ms；`ready()` 增补可选参数 `'fx'`/`'rain'` 做独立探测，无参仍保持两引擎都就绪的旧语义（`verify120/125` 依赖）。因模式先同步、引擎后应用，`verify120.mjs B7` / `verify120_watch.mjs B5` 的等待条件补上 `__rain.enabled()`（判据 rain=true 不变）。新增 `tests/unit/ambience-ready.test.mjs`（vm 里跑真实脚本，用 setTimeout 不排程证明「首轮即应用」）。
+- ~~**`sw.js` 重复逻辑**~~ —— **第 171 轮已修**：`DATA_RE` 分支改调 `netFirst(req, DATA_CACHE, { cache:'reload' })`，与导航 / APP_DATA 共用同一 helper；`sw-cache.test.mjs` 与 `verify80 A8` 同步改判（分支内不得再出现裸 `fetch(req`）。
+- ~~**PAT 机制**~~ —— **第 171 轮已改（用户选「默认不存＋可选记住」）**：输入先进 `sessionToken`（刷新即失效），只有勾选 `#add-token-remember` 才写 localStorage；取消勾选 / 点「清除」会同时清掉会话态与本机副本。旧用户已存的 token 仍可读，勾选框按已存状态回显。三个提交入口（新增/编辑/删除）统一先 `captureToken()`。`verify57 B5` 改判并补 B5b/B5c，新增 `tests/unit/watch-token.test.mjs` 3 条守契约；README 安全提示同步更新。

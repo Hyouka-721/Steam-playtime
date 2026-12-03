@@ -32,7 +32,7 @@ ok('A1 两页都有三态控件，旧 #fx-seg / #rain-toggle 已删除',
     /data-amb="off"/.test(h) && /data-amb="meteor"/.test(h) && /data-amb="rain"/.test(h)) &&
   !/id="fx-seg"/.test(idx + wat) && !/id="rain-toggle"/.test(idx + wat));
 ok('A2 两页都引入 ambience.js；状态键 ambience.mode，统一调度两个引擎',
-  /ambience\.js\?v=1/.test(idx) && /ambience\.js\?v=1/.test(wat) &&
+  /ambience\.js\?v=2/.test(idx) && /ambience\.js\?v=2/.test(wat) &&
   /ambience\.mode/.test(amb) && /window\.__fx\.toggle\(\)/.test(amb) && /window\.__rain\.set\(mode === 'rain'\)/.test(amb));
 ok('A3 雨丝 z=12（> 页眉 10）、流星 z=20；watch 也有 #fx-canvas',
   /#rain-layer \{[\s\S]*?z-index: 12;/.test(css) && /#fx-canvas \{[\s\S]*?z-index: 20;/.test(css) &&

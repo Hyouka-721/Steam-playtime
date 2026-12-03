@@ -36,20 +36,20 @@ const fp = await fpPage.evaluate(async ({ site }) => {
   const cb = Date.now();
   const [i, w, j, c, a] = await Promise.all([
     g('index.html?cb=' + cb), g('watch.html?cb=' + cb),
-    g('rain.js?v=7&cb=' + cb), g('rain.css?v=7&cb=' + cb), g('ambience.js?v=1&cb=' + cb),
+    g('rain.js?v=7&cb=' + cb), g('rain.css?v=7&cb=' + cb), g('ambience.js?v=2&cb=' + cb),
   ]);
   return { i: i.t, w: w.t, j: j.t, c: c.t, a: a.t, st: [i.s, w.s, j.s, c.s, a.s] };
 }, { site: SITE });
 ok('A1 线上两页 v=7 且五个资源全 200',
   fp.st.every((s) => s === 200) &&
-  /rain\.css\?v=7/.test(fp.i) && /rain\.js\?v=7/.test(fp.i) && /ambience\.js\?v=1/.test(fp.i) &&
-  /rain\.css\?v=7/.test(fp.w) && /rain\.js\?v=7/.test(fp.w) && /ambience\.js\?v=1/.test(fp.w), { st: fp.st });
+  /rain\.css\?v=7/.test(fp.i) && /rain\.js\?v=7/.test(fp.i) && /ambience\.js\?v=2/.test(fp.i) &&
+  /rain\.css\?v=7/.test(fp.w) && /rain\.js\?v=7/.test(fp.w) && /ambience\.js\?v=2/.test(fp.w), { st: fp.st });
 ok('A2 线上 index/watch/rain.js/rain.css/ambience.js md5 与本地全等',
   md5(fp.i) === md5(idxLocal) && md5(fp.w) === md5(watLocal) &&
   md5(fp.j) === md5(rainJs) && md5(fp.c) === md5(rainCss) && md5(fp.a) === md5(ambJs));
 ok('A3 既有版本号未动（144/129/19、44/35）',
   /style\.css\?v=144/.test(fp.i) && /app\.js\?v=133/.test(fp.i) && /fx\.js\?v=19/.test(fp.i) &&
-  /watch\.css\?v=44/.test(fp.w) && /watch\.js\?v=43/.test(fp.w));
+  /watch\.css\?v=44/.test(fp.w) && /watch\.js\?v=44/.test(fp.w));
 ok('A4 两页三态控件齐备，旧 #fx-seg / #rain-toggle 已删，watch 有 #fx-canvas',
   /id="ambience-seg"/.test(fp.i) && /id="ambience-seg"/.test(fp.w) &&
   /data-amb="off"/.test(fp.i) && /data-amb="meteor"/.test(fp.i) && /data-amb="rain"/.test(fp.i) &&

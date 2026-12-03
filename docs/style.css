@@ -556,7 +556,6 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .seg button.active { background: var(--tint-2); color: var(--accent); border-color: var(--tint-border); }
 
 .chart { width: 100%; height: 320px; }
-.chart-tall { height: 420px; }
 
 /* ---- 游戏列表 ---- */
 /* 表头（游戏 / 游戏时长 / 最近游玩时间 + 下划线）已按用户要求移除（2026-10-17）。
@@ -1392,9 +1391,6 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   filter: blur(48px) saturate(0.8) brightness(1.05);
   transition: opacity .45s ease;
 }
-
-/* #14 接下来玩什么 */
-.suggest { display: flex; flex-direction: column; gap: 8px; }
 
 /* #12 全成就勋章墙 */
 .badges { display: flex; flex-wrap: wrap; gap: 12px; }

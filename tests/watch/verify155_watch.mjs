@@ -36,17 +36,16 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=52（本轮只改 css）',
-  /watch\.css\?v=52"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.css?v=53（本轮只改 css）',
+  /watch\.css\?v=53"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
 
-ok('A2 @keyframes w-fade-in 保留（verify128 A 守其存在），但不再应用到海报/年报面板',
-  /@keyframes w-fade-in/.test(css) &&
-  !/#w-grid > \.poster \{ animation: w-fade-in/.test(css) &&
-  !/\.st-panel[^{]*\{[^}]*w-fade-in/.test(css));
+ok('A2 w-fade-in 全站清除（第 171 轮：不再保留空 @keyframes）',
+  !/w-fade-in/.test(css));
 
-ok('A3 reduced-motion 兜底仍在（防御性保留）',
+ok('A3 reduced-motion 兜底仍在（第 171 轮改为全局时长归零 + 图片直显）',
   /@media \(prefers-reduced-motion: reduce\)/.test(css) &&
-  /#w-grid > \.poster \{ animation: none; \}/.test(css));
+  /\* \{ animation-duration: \.01ms !important; transition-duration: \.01ms !important; \}/.test(css) &&
+  /\.poster-pic img \{ opacity: 1; \}/.test(css));
 
 /* ================= B 运行时 ================= */
 console.log('== B 运行时 ==');

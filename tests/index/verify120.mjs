@@ -31,7 +31,7 @@ ok('A1 两页均以 v=8 引用 rain.css、v=7 引用 rain.js',
   /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
   /rain.css\?v=9["']/.test(watchHtml) && /rain\.js\?v=7["']/.test(watchHtml));
 ok('A2 不动已上线版本号（css144 / app129 / fx19 原样保留）',
-  /style\.css\?v=160["']/.test(html) && /app\.js\?v=142["']/.test(html) && /fx\.js\?v=19["']/.test(html));
+  /style\.css\?v=161["']/.test(html) && /app\.js\?v=143["']/.test(html) && /fx\.js\?v=19["']/.test(html));
 ok('A3 第 123 轮改判：DOM 雨丝，不再依赖 canvas / backdrop-filter',
   /<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /el\.className = 'rain-streak'/.test(rainJs) &&
@@ -122,9 +122,12 @@ await page.reload({ waitUntil: 'load' });
 // 第148轮：首屏快照恢复会增加一点启动工作，__rain.ready() 可能早于
 // ambience.boot() 的下一个 80ms tick。这里等到 ambience 真正应用完存储态再断言，
 // 判据本身不变（仍是 rain=true），只是不再抢跑。
+// 第171轮改判：ambience 改为「先同步按钮模式、再逐引擎应用」，__ambience.mode()
+// 会先于晚到的 __rain 就绪；等待条件补上实际启用态，避免抢跑判红。
 await page.waitForFunction(() => window.__rain && window.__rain.ready() &&
-  window.__ambience && window.__ambience.mode() === 'rain', null, { timeout: 20000 });
-ok('B7 刷新后沿用 localStorage 的开启态｜第148轮等待 ambience 应用完成', await page.evaluate(() => window.__rain.enabled() === true));
+  window.__ambience && window.__ambience.mode() === 'rain' &&
+  window.__rain.enabled() === true, null, { timeout: 20000 });
+ok('B7 刷新后沿用 localStorage 的开启态｜第148轮等待应用完成，第171轮改等实际启用态', await page.evaluate(() => window.__rain.enabled() === true));
 
 for (const w of [1440, 1280, 1088, 900, 390]) {
   await page.setViewportSize({ width: w, height: 900 });

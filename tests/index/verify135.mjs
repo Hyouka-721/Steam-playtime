@@ -86,7 +86,7 @@ await p2.waitForTimeout(900);
 const pv = await p2.evaluate(() => ({ poster: document.querySelectorAll('.poster').length,
   rvPoster: document.querySelectorAll('.poster.rv').length,
   anim: (() => { const e = document.querySelector('#w-grid .poster'); return e ? getComputedStyle(e).animationName : 'no-el'; })() }));
-ok('B3 poster 未被 rv 接管，仍是 w-fade-in', pv.poster > 0 && pv.rvPoster === 0 && (pv.anim === 'w-fade-in' || pv.anim === 'none'), pv);
+ok('B3 poster 未被 rv 接管且无入场动画（第 171 轮改判：w-fade-in 已删）', pv.poster > 0 && pv.rvPoster === 0 && pv.anim === 'none', pv);
 await c2.close();
 
 // reduced-motion：rv 不生效

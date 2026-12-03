@@ -9,7 +9,7 @@
  *   - 旧数据迁移：没有新键时依次读 'fx-mode'、'rain.enabled'
  *
  * 本文件不直接画任何东西：流星交给 window.__fx，雨丝交给 window.__rain；
- *   两者都未就绪时短暂轮询（rain.js 是 async 引入，可能晚到）。
+ *   两者独立探测、谁先到谁先应用（rain.js 是 async 引入，可能晚到或不来）。
  * ========================================================================== */
 (function () {
   'use strict';
@@ -22,6 +22,10 @@
   var mode = 'off';
   var buttons = [].slice.call(seg.querySelectorAll('button'));
   var bootTimer = 0, bootTries = 0;
+  /* 第 171 轮：两个引擎分别记账。原实现要求 __fx 与 __rain 同时就绪才 apply，
+     任一脚本加载失败时另一个也要等满 120×80ms 才恢复设置（或被放弃）。
+     现在谁先到谁先应用，彼此不再互相阻塞。 */
+  var fxSeen = false, rainSeen = false;
 
   function valid(v) { return v === 'off' || v === 'meteor' || v === 'rain'; }
 
@@ -45,37 +49,65 @@
     }
   }
 
+  /* 单引擎接管：先到的引擎按当前 mode 立即恢复，不等另一个。 */
+  function applyFx() {
+    if (fxSeen || !window.__fx) return;
+    fxSeen = true;
+    var want = mode === 'meteor' ? 'meteor' : 'off';
+    if (window.__fx.mode() !== want) window.__fx.toggle();
+  }
+  function applyRain() {
+    if (rainSeen || !window.__rain) return;
+    rainSeen = true;
+    window.__rain.set(mode === 'rain');
+  }
+
   function apply(next, persist) {
     mode = valid(next) ? next : 'off';
     if (reduced.matches && mode !== 'off') mode = 'off';
     if (persist !== false) {
       try { localStorage.setItem(KEY, mode); } catch (e) {}
     }
+    /* 用户点击时两个引擎可能都已就绪，因此这里不靠 seen 标记，直接同步两者。 */
     if (window.__fx) {
       var wantFx = mode === 'meteor' ? 'meteor' : 'off';
       if (window.__fx.mode() !== wantFx) window.__fx.toggle();
     }
     if (window.__rain) window.__rain.set(mode === 'rain');
+    fxSeen = !!window.__fx;
+    rainSeen = !!window.__rain;
     sync();
     return mode;
   }
 
   function set(next) { return apply(next, true); }
 
-  /* 只要两个引擎的 API 已存在就能 apply：rain.js 还在等骨架屏退场时，
-     __rain.set(true) 会先记下状态，build() 完成后按 on 显示，不必等 ready。 */
-  function ready() {
+  /* 可传 'fx' / 'rain' 单独探测；不传参时保持旧语义（两者都就绪），
+     既有套件用 ready() 等待完整初始化，行为不变。 */
+  function ready(name) {
+    if (name === 'fx') return !!window.__fx;
+    if (name === 'rain') return !!window.__rain;
     return !!(window.__fx && window.__rain);
   }
 
+  /* rain.js 是 async 引入，可能晚到；但即使它永远不来，__fx 也该按用户设置恢复。
+     __rain.set(true) 在 build() 完成前只会记账，后续按 on 显示，不必等它 ready。 */
   function boot() {
-    if (!ready() && bootTries < 120) {
-      bootTries++;
-      bootTimer = setTimeout(boot, 80);
+    mode = readStored();
+    if (reduced.matches && mode !== 'off') mode = 'off';
+    sync();                 // 按钮状态先就绪，不等脚本
+    step();
+  }
+
+  function step() {
+    applyFx();
+    applyRain();
+    if ((fxSeen && rainSeen) || bootTries >= 120) {
+      clearTimeout(bootTimer);
       return;
     }
-    clearTimeout(bootTimer);
-    apply(readStored(), false);
+    bootTries++;
+    bootTimer = setTimeout(step, 80);
   }
 
   seg.addEventListener('click', function (e) {

@@ -157,20 +157,10 @@ self.addEventListener('fetch', function (e) {
   // 第 80 轮：数据 —— 网络优先。fetch 先走，成功就顺手更新缓存；只有网络真失败
   // （离线 / DNS 挂）才回落到上一次成功的副本，避免断网时整页空白。
   if (DATA_RE.test(url.pathname)) {
-    e.respondWith(
-      /* 第 169 轮：与 APP_DATA 同理，绕开 Pages 的 max-age=600 HTTP 缓存，
-         否则 watch.json 更新后 10 分钟内用户拿到的还是旧数据。 */
-      fetch(req, { cache: 'reload' }).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(DATA_CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () {
-        return caches.open(DATA_CACHE).then(function (c) { return c.match(req); })
-          .then(function (hit) { return hit || Response.error(); });
-      })
-    );
+    /* 第 169 轮：绕开 Pages 的 max-age=600 HTTP 缓存，否则 watch.json 更新后
+       10 分钟内用户拿到的还是旧数据。第 171 轮：与 APP_DATA / 导航分支共用
+       netFirst（原本手抄了一份等价逻辑，改一处容易漏一处）。 */
+    e.respondWith(netFirst(req, DATA_CACHE, { cache: 'reload' }));
     return;
   }
 

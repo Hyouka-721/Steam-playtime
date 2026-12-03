@@ -38,8 +38,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=52 / watch.js?v=43',
-  /watch\.css\?v=52/.test(html) && /watch\.js\?v=43/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=53 / watch.js?v=44',
+  /watch\.css\?v=53/.test(html) && /watch\.js\?v=44/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const cInput = (html.match(/<input[^>]*id="add-country"[^>]*>/) || [''])[0];
@@ -221,16 +221,22 @@ console.log('== B5 录入归一化 ==');
     return t && !t.hidden && /已提交/.test(t.textContent || '');
   }, null, { timeout: 20000 }).catch(() => {});
 
+  /* 第 171 轮加固：录入是「先传海报、再写 watch.json」两步 PUT。原判据只等 toast
+     出现就立刻扫 puts，慢机器上第一步刚落地、第二步还在飞 → 假红（实测 3 跑 2 红）。
+     改为轮询等待数据 PUT 落定（最多 12s），判据本身不变。 */
   let saved = null;
-  for (const p of puts) {
-    if (!/\/contents\/docs\/data\/watch\.json$/.test(p.url.split('?')[0])) continue;
-    try {
-      const body = JSON.parse(p.body || '{}');
-      const text = Buffer.from(String(body.content || ''), 'base64').toString('utf8');
-      const parsed = JSON.parse(text);
-      saved = (parsed.items || []).find((it) => it.title === '第95轮国别探针');
-      if (saved) break;
-    } catch (e) { /* 继续找 */ }
+  for (let i = 0; i < 60 && !saved; i++) {
+    for (const p of puts) {
+      if (!/\/contents\/docs\/data\/watch\.json$/.test(p.url.split('?')[0])) continue;
+      try {
+        const body = JSON.parse(p.body || '{}');
+        const text = Buffer.from(String(body.content || ''), 'base64').toString('utf8');
+        const parsed = JSON.parse(text);
+        saved = (parsed.items || []).find((it) => it.title === '第95轮国别探针');
+        if (saved) break;
+      } catch (e) { /* 继续找 */ }
+    }
+    if (!saved) await p3.waitForTimeout(200);
   }
   ok('B5 录入「美, USA、日本; 香港 / 日本」落库为 ["美国","日本","中国香港"]（归一化 + 去重 + 保序）',
     !!saved && Array.isArray(saved.countries) &&
@@ -283,16 +289,20 @@ console.log('== B7 编辑预填与清空 ==');
     const t = document.getElementById('w-toast');
     return t && !t.hidden && /已/.test(t.textContent || '');
   }, null, { timeout: 20000 }).catch(() => {});
+  /* 第 171 轮加固：同 B5，编辑保存也是异步 PUT，轮询等数据落定，判据不变。 */
   let saved = null;
-  for (const p of puts) {
-    if (!/\/contents\/docs\/data\/watch\.json$/.test(p.url.split('?')[0])) continue;
-    try {
-      const body = JSON.parse(p.body || '{}');
-      const parsed = JSON.parse(Buffer.from(String(body.content || ''), 'base64').toString('utf8'));
-      // id 会跟随「观看日期 + slug」重算（第 72 轮契约），所以按片名找而不是按旧 id
-      saved = (parsed.items || []).find((it) => it.title === '国别编辑探针');
-      if (saved) break;
-    } catch (e) { /* nope */ }
+  for (let i = 0; i < 60 && !saved; i++) {
+    for (const p of puts) {
+      if (!/\/contents\/docs\/data\/watch\.json$/.test(p.url.split('?')[0])) continue;
+      try {
+        const body = JSON.parse(p.body || '{}');
+        const parsed = JSON.parse(Buffer.from(String(body.content || ''), 'base64').toString('utf8'));
+        // id 会跟随「观看日期 + slug」重算（第 72 轮契约），所以按片名找而不是按旧 id
+        saved = (parsed.items || []).find((it) => it.title === '国别编辑探针');
+        if (saved) break;
+      } catch (e) { /* nope */ }
+    }
+    if (!saved) await p4.waitForTimeout(200);
   }
   ok('B8 清空国别后保存：字段被删除（编辑表单已预填，清空即用户主动清除）',
     !!saved && !('countries' in saved), saved ? JSON.stringify(saved.countries) : `没抓到 PUT（${puts.length} 次）`);

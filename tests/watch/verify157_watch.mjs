@@ -31,8 +31,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=43（本轮只改 js）',
-  /watch\.js\?v=43"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=44（本轮只改 js）',
+  /watch\.js\?v=44"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 toggleLayout 里年报态直接 statsOn=false + setLayout(grid)，键盘复用同一函数',
   /if \(statsOn\) \{ statsOn = false; setLayout\('grid'\); return; \}/.test(js) &&

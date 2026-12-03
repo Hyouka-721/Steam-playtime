@@ -77,8 +77,8 @@ const r2 = await p2.evaluate(() => ({
   rvPosters: document.querySelectorAll('.poster.rv').length,
   anim: (() => { const e = document.querySelector('#w-grid .poster'); return e ? getComputedStyle(e).animationName : 'no-el'; })()
 }));
-ok('B2 WatchList：poster 未被 rv 接管，仍 w-fade-in（verify128 契约）',
-  r2.posters > 0 && r2.rvPosters === 0 && (r2.anim === 'w-fade-in' || r2.anim === 'none'), r2);
+ok('B2 WatchList：poster 未被 rv 接管，且无入场动画（第 171 轮改判：原判据接受 w-fade-in，现已删除）',
+  r2.posters > 0 && r2.rvPosters === 0 && r2.anim === 'none', r2);
 await c2.close();
 
 // 运行时：reduced-motion

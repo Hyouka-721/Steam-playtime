@@ -28,16 +28,16 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 只 bump watch.css→v45；watch.js?v=43 未动',
-  /watch\.css\?v=52/.test(html) && /watch\.js\?v=43/.test(html) &&
-  !/watch\.css\?v=44/.test(html));
-ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/入场淡入',
+ok('A1 版本：watch.css?v=53 / watch.js?v=44（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=53/.test(html) && /watch\.js\?v=44/.test(html) &&
+  !/watch\.css\?v=52/.test(html));
+ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
   /var\(--gold-soft\)/.test(code) &&
   /'Songti SC'/.test(code) && /serif/.test(code) &&
   /\.st-panel h3, \.st-songs h3 \{ letter-spacing: \.6px/.test(code) &&
   /\.w-add::before/.test(code) &&
-  /@keyframes w-fade-in/.test(code));
+  !/@keyframes w-fade-in/.test(code));   // 第 171 轮：原判据要求其存在，现已全站删除
 ok('A3 冻结值未动：st-panel 跨度4/2/2/4、12栏、860复位、w-grid 234+gap34/12、歌单10/5/2、st-songs margin14',
   /\.st-panel\[data-panel="months"\]\s*\{ grid-column: span 4/.test(code) &&
   /\.st-panel\[data-panel="buckets"\]\s*\{ grid-column: span 2/.test(code) &&

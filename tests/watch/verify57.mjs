@@ -23,8 +23,8 @@ ok('A2 表单字段齐全（片名/英文名/类型/年份/日期/评分/标签/
 ok('A3 使用原生 <dialog>（Esc / 焦点圈免费拿到）', /<dialog class="w-add" id="w-add"/.test(html));
 ok('A4 有 Token 折叠区与保存/清除按钮',
   /id="add-token-box"/.test(html) && /id="add-token-save"/.test(html) && /id="add-token-clear"/.test(html));
-ok('A5 版本号 bump：watch.css?v=52 / watch.js?v=43',
-  /watch\.css\?v=52"/.test(html) && /watch\.js\?v=43"/.test(html));
+ok('A5 版本号 bump：watch.css?v=53 / watch.js?v=44',
+  /watch\.css\?v=53"/.test(html) && /watch\.js\?v=44"/.test(html));
 ok('A6 watch.js 走 GitHub Contents API 且仓库/分支可核',
   /api\.github\.com/.test(js) && /owner: 'Hyouka-721'/.test(js) && /repo: 'Steam-playtime'/.test(js) && /branch: 'main'/.test(js));
 ok('A7 压图规则与 CLI 一致（宽 640 / WebP / 只缩不放 / 内容哈希命名）',
@@ -135,8 +135,26 @@ console.log('\n== B 交互实测（GitHub API 模拟）==');
     stored: localStorage.getItem('watch-gh-token'),
     input: document.getElementById('add-token').value,
   }));
-  ok('B5 Token 保存进 localStorage 且输入框被清空', tokState.label === '已设置' && tokState.stored === 'github_pat_TESTTOKEN_1234567890' && tokState.input === '',
+  /* 第 171 轮改判：Token 默认只在本次会话有效、不写 localStorage。
+     原判据要求「点保存后必须写盘且标签为已设置」，与新策略相反，故改判。 */
+  ok('B5 Token 默认只进会话态、不落 localStorage 且输入框被清空（第 171 轮改判）',
+    tokState.label === '仅本次会话' && tokState.stored === null && tokState.input === '',
     JSON.stringify(tokState));
+  const remState = await page.evaluate(() => {
+    const c = document.getElementById('add-token-remember');
+    return { has: !!c, checked: c ? c.checked : null };
+  });
+  ok('B5b 「记住本机」勾选框存在且默认不勾选（第 171 轮）', remState.has && remState.checked === false, remState);
+  await page.evaluate(() => { const c = document.getElementById('add-token-remember'); if (c) c.checked = true; });
+  await page.fill('#add-token', 'github_pat_REMEMBER_1234567890');
+  await page.click('#add-token-save');
+  await page.waitForTimeout(150);
+  const remembered = await page.evaluate(() => ({
+    label: document.getElementById('add-token-state').textContent,
+    stored: localStorage.getItem('watch-gh-token'),
+  }));
+  ok('B5c 勾选「记住本机」后才写入 localStorage（第 171 轮）',
+    remembered.label === '已记住本机' && remembered.stored === 'github_pat_REMEMBER_1234567890', remembered);
   await ctx.close();
 }
 

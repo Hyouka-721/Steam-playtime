@@ -795,8 +795,11 @@ select.w-input { cursor: pointer; }
 .w-token summary::before { content: '▸'; color: var(--accent); font-size: 11px; }
 .w-token[open] summary::before { content: '▾'; }
 .w-token-tip { margin: 9px 0; font-size: 12px; line-height: 1.55; color: var(--text-faint); }
-.w-token-row { display: flex; gap: 8px; }
+.w-token-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .w-token-row .w-input { flex: 1 1 auto; min-width: 0; }
+/* 第 171 轮：默认不落盘，勾选才记住本机 */
+.w-token-remember { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.w-token-remember input { accent-color: var(--accent); }
 
 /* 按钮 */
 .w-btn {
@@ -1213,17 +1216,10 @@ select.w-input { cursor: pointer; }
 }
 .st-songs:hover { box-shadow: var(--card-shine), 0 4px 18px rgba(0, 0, 0, .18); }
 
-/* ⑥ 动效：第 128 轮的海报/年报卡入场淡入（纯 opacity，不位移）。
-   第 154 轮修年报切换闪：年报面板/歌单已摘出。
-   第 155 轮修筛选/排序闪：网格海报每次切类型/排序都会整块 innerHTML 重建，
-   127 张 poster 同时从 opacity:0 淡入 → 暗像素瞬时冲高 5~8% = 又一处「闪一下」
-   （逐帧实测：正常模式峰值 66.9% vs reduced 恒定 58.5%）。
-   海报容器改为即时显示；图片自身仍有 .is-loaded 淡入，首屏过渡依旧柔和。
-   @keyframes 保留（verify128 A 守其存在），只是不再应用。 */
-@keyframes w-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  #w-grid > .poster { animation: none; }
-}
+/* ⑥ 动效（第 171 轮清理）：第 128 轮加入的入场淡入动画，在第 154/155 轮
+   为修「切换闪一下」先后从年报面板、歌单、网格海报上摘除，此后全站零应用。
+   既无元素使用，其 @keyframes 定义也一并删除；柔和过渡改由图片自身的
+   .is-loaded 淡入承担，缓存命中图走 .is-instant 即时显示，reduced-motion 下同样不重放动画。 */
 
 /* 第 133 轮：给「My Watch List」加固定宽度，消除切换页面 / 字体替换瞬间的水平跳动。
    背景：本页字体 font-display:block，字体到位前先用回退字体（PingFang SC）渲染，

@@ -3,7 +3,7 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：只研究 `docs/index.html`（Steam 游戏时长统计界面）及其采集管线。
 > **明确排除**：`docs/watch.html` 观影列表及其 `watch.*` / `docs/data/watch.json` / `docs/img/watch/` / `scripts/watch/` / `tests/watch/` —— 本文件不涉及，也不要改。
-> **最后同步**：2026-12-03（第 170 轮：外部定时器 + SW 缓存根治；实际版本以 docs/*.html 为准：`style.css?v=160` / `app.js?v=141`）
+> **最后同步**：2026-12-03（第 171 轮：欠账清理；实际版本以 docs/*.html 为准：`style.css?v=161` / `app.js?v=143`）
 
 ---
 
@@ -47,7 +47,7 @@
 
 ### 🔴 发布纪律
 
-1. **改哪个文件 bump 哪条版本号**：`style.css?v=NN` / `app.js?v=NN` / `fx.js?v=NN` 三条独立（当前 `144 / 129 / 19`）。同批次再改同文件就再 bump 一次。
+1. **改哪个文件 bump 哪条版本号**：`style.css?v=NN` / `app.js?v=NN` / `fx.js?v=NN` 三条独立（当前以 `docs/index.html` 现场为准）。同批次再改同文件就再 bump 一次。
 2. bump 要覆盖多种字面量：`style.css?v=NN`、正则转义 `style\.css\?v=NN`、裸串 `cssV === 'NN'` / `appV === 'NN'` / `CSS_V` / `APP_V`。**只改 docs + tests/index + tests/tools/pages-poll，不碰 tests/online 历史与 tests/retired**。
 3. **没收到「推送」指令就不推**；推送前 `git fetch`，落后就 `git merge origin/main`（**禁 rebase、禁 --force**）。
 4. `docs/` 就是线上，不放临时文件 / 草稿 / `.bak`。
@@ -180,7 +180,7 @@ steam-playtime/
 - **第 124 轮（v=6）**：倾角与轨迹对齐。`drift = -tan(tilt) × (1.1h + len)`，三档倾角 4~8 / 8~12 / 10~15°；元素 `top: calc(-1 * var(--rain-len))`，keyframes 从 `translate3d(0,0,0)` 到 `translate3d(drift, 110vh, 0)`。🔴 JS 不许写 inline `top`（之前 `el.style.top='0'` 会覆盖 CSS 的 `-len`，导致半空开始）。`verify124` 9 条守着 drift/tan 误差 ≤2%。
 - **第 125 轮（v=7）**：三态氛围 + 两页同步。
   - `#rain-layer` z-index **6 → 12**：页眉 z=10 且带背景，6 会让雨丝在页眉区域被整块盖住；12 高于页眉、低于流星画布 20 / FAB40 / toast50 / 弹层60。
-  - 新增 `docs/ambience.js?v=1`：单键 `localStorage['ambience.mode']`（off / meteor / rain）统一调度 `window.__fx` 与 `window.__rain`；两页统一 `#ambience-seg` 三按钮，删 `#fx-seg` / `#rain-toggle`。旧数据迁移顺序 `ambience.mode` → `fx-mode` → `rain.enabled`。
+  - 新增 `docs/ambience.js?v=1`（第 125 轮当时的版本；第 171 轮已 bump 到 v=2）：单键 `localStorage['ambience.mode']`（off / meteor / rain）统一调度 `window.__fx` 与 `window.__rain`；两页统一 `#ambience-seg` 三按钮，删 `#fx-seg` / `#rain-toggle`。旧数据迁移顺序 `ambience.mode` → `fx-mode` → `rain.enabled`。
   - watch 补 `#fx-canvas` 与 `fx.js?v=19`（未改 fx.js，避免历史套件全红），流星与雨丝跨页保持同一状态。
   - 🔴 `rain.js` 不再读写 `rain.enabled`；骨架等待只看**可见** `.sk-block`（隐藏视图里也有，全局 querySelector 会白等 3s），build 后不再强制 `setEnabled(false)`（否则覆盖 ambience 已设状态）。`verify125` 12 条。
 - 容器 `#rain-layer` fixed / `pointer-events:none` / `z-index:6`，不参与布局、CLS=0；`rain.js` 仍 **async** 引入，并在 index 骨架屏 `.sk-block` 退场后再铺水滴（最多 3s 兜底），避免首帧抖动。
@@ -210,7 +210,7 @@ cinema 专属规则必须带 `[data-theme="cinema"]` 前缀（切回 cream 时 `
 
 | 项 | 值 |
 |---|---|
-| 版本 | 以 `docs/index.html` 现场为准（第 170 轮）：`style.css?v=160` / `app.js?v=141` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=1` / `motion.js?v=5` |
+| 版本 | 以 `docs/index.html` 现场为准（第 171 轮）：`style.css?v=161` / `app.js?v=143` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5` |
 | 本地回归 | 两线全量 **69 套件 1651 条 → 1650 PASS / 1 FAIL**（唯一红 `verify56 B11`）；`verify120` **24/0**、`verify120_watch` **18/0**、`verify121` **11/0**、`verify122` **11/0**、`verify123` **7/0**、`verify124` **9/0**、`verify125` **12/0**；`npm test` **52 条 0 FAIL** |
 | 线上复验 | `online125` **13/0**（三态控件 + 两页同步 + 雨丝盖过页眉 + 三档零溢出 + 零异常）；`online119` **11/0**、`online104_watch` **21/0**、`online103_watch` **16/0**；旧 `online124/123/...` 钉旧版本号复跑假红属预期 |
 | 性能红线 | 二次访问 FCP ≤100ms / 滚动 >50ms 帧 = 0 / **CLS = 0.000** |

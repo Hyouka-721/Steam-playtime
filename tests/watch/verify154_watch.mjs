@@ -38,16 +38,13 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=52 / motion.js?v=5（本轮改了 css 与 motion，两个都 bump）',
-  /watch\.css\?v=52"/.test(html) && /motion\.js\?v=5"/.test(html) && /motion\.js\?v=5"/.test(indexHtml),
+ok('A1 版本：watch.css?v=53 / motion.js?v=5（本轮改了 css 与 motion，两个都 bump）',
+  /watch\.css\?v=53"/.test(html) && /motion\.js\?v=5"/.test(html) && /motion\.js\?v=5"/.test(indexHtml),
   `watch: ${(html.match(/(watch\.css|motion\.js)\?v=\d+/g)||[]).join(' ')} / index: ${(indexHtml.match(/motion\.js\?v=\d+/g)||[]).join(' ')}`);
 
-/* 第 155 轮改判：网格海报的 w-fade-in 也摘除了（筛选/排序时同样闪），
-   现在 w-fade-in 只剩 @keyframes 定义、没有任何元素应用它。 */
-ok('A2 w-fade-in 已从年报面板/歌单与网格海报全部摘出（第 155 轮连海报也摘除）',
-  !/#w-grid > \.poster \{ animation: w-fade-in/.test(css) &&
-  !/\.st-panel[^{]*\{[^}]*w-fade-in/.test(css) &&
-  /@keyframes w-fade-in/.test(css));
+/* 第 155 轮摘除应用；第 171 轮连 @keyframes 一并删除，CSS 里应彻底无此符号。 */
+ok('A2 w-fade-in 已从年报面板/歌单/网格海报及 @keyframes 全部清除（第 171 轮）',
+  !/w-fade-in/.test(css));
 
 ok('A3 motion.js 有年报面板豁免（SKIP）且 bind 时跳过并清理旧 class',
   /var SKIP = '#w-stats \.st-panel'/.test(motion) &&

@@ -11,7 +11,7 @@
    D 删除（7）：只在编辑模式出现、两段确认、无 Token 零请求、有 Token 一次 PUT 且数据真的少了、
       390px 页脚不把提示压成一字一行
    E 实体数据（2）：tags 字段全部保留、词表符合约定
-   ⚠️ 版本号：watch.css?v=52 / watch.js?v=43（第 81 轮 bump）
+   ⚠️ 版本号：watch.css?v=53 / watch.js?v=44（第 81 轮 bump）
    ⚠️ 所有 mock 上下文都带 serviceWorkers:'block' —— 第 80 轮起 SW 也拦 watch.json
       （网络优先），屏蔽 SW 才能保证 page.route 造数绝对生效。 */
 import { createRequire } from 'module';
@@ -36,8 +36,8 @@ const P = 'img/minion-0ef9a202.webp';
 
 /* ================= A 静态指纹 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号 bump：watch.css?v=52 / watch.js?v=43',
-  /watch\.css\?v=52"/.test(html) && /watch\.js\?v=43"/.test(html));
+ok('A1 版本号 bump：watch.css?v=53 / watch.js?v=44',
+  /watch\.css\?v=53"/.test(html) && /watch\.js\?v=44"/.test(html));
 
 ok('A2 胶片颗粒：body::before 两层点阵 + pointer-events:none（不挡点击）',
   /body::before \{[\s\S]{0,420}pointer-events: none/.test(cssNC) &&
@@ -72,19 +72,20 @@ ok('A7 P6 删除：按钮在表单页脚、两段式确认、走 PUT 覆盖 JSON
   /deleteBtn\.hidden = true/.test(jsNC) && /deleteBtn\.hidden = false/.test(jsNC));
 
 /* 第 170 轮改判：第 169 轮给 DATA 分支加了 {cache:'reload'} 绕开 Pages 的
-   max-age=600 HTTP 缓存。原断言只认裸 fetch(req)，会把正确实现判红。 */
-ok('A8 P7 SW 缓存数据：独立缓存名 + 网络优先且绕开 HTTP 缓存（第 169 轮）',
+   max-age=600 HTTP 缓存。原断言只认裸 fetch(req)，会把正确实现判红。
+   第 171 轮再改判：分支改为调用与导航/APP_DATA 共用的 netFirst helper，
+   原判据要求分支内出现裸 fetch + catch + cache.match，会把去重后的实现判红。 */
+ok('A8 P7 SW 缓存数据：独立缓存名 + 复用 netFirst 且绕开 HTTP 缓存（第 169/171 轮）',
   /var DATA_CACHE = 'watch-data-v1';/.test(swNC) &&
   /var DATA_RE = \/\\\/data\\\/watch\\\.json\$\/;/.test(swNC) &&
   (() => {
     const a = swNC.indexOf('if (DATA_RE.test(url.pathname))');
     const b = swNC.indexOf('if (!IMMUTABLE_RE.test(url.pathname))');
     const seg = swNC.slice(a, b);
-    const iFetch = seg.indexOf("fetch(req, { cache: 'reload' })");
-    const iCatch = seg.indexOf('.catch(function ()');
-    const iMatch = seg.indexOf('c.match(req)');
-    return a > 0 && b > a && iFetch >= 0 && iCatch > iFetch && iMatch > iCatch;
-  })(), "网络优先：fetch(req, {cache:'reload'}) → catch → cache.match");
+    return a > 0 && b > a &&
+      seg.includes("netFirst(req, DATA_CACHE, { cache: 'reload' })") &&
+      !seg.includes('fetch(req');
+  })(), "网络优先：netFirst(req, DATA_CACHE, {cache:'reload'})，断网回落由 helper 内的 catch → cache.match 负责");
 
 ok('A9 P7 activate 保留两个缓存（否则每次发布都把数据缓存清掉）',
   // 第 84 轮：首页也进了同一个 SW，缓存从 2 个变 4 个（app-shell / app-data 新增）

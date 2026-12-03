@@ -27,10 +27,13 @@ test('APP_DATA（meta + daily）绕开 HTTP 缓存（第 169 轮）', () => {
   assert.match(m[0], /netFirst\(req, APP_DATA, \{ cache: 'reload' \}\)/);
 });
 
-test('DATA（watch.json）绕开 HTTP 缓存（第 169 轮）', () => {
+test('DATA（watch.json）绕开 HTTP 缓存且复用 netFirst（第 169/171 轮）', () => {
   const m = sw.match(/if \(DATA_RE\.test\(url\.pathname\)\) \{[\s\S]*?\n  \}/);
   assert.ok(m, '找不到 DATA 分支');
-  assert.match(m[0], /fetch\(req, \{ cache: 'reload' \}\)/);
+  // 第 171 轮改判：原判据要求分支内手写 fetch(req,{cache:'reload'})，
+  // 现改为调用与导航/APP_DATA 共用的 netFirst，等价且不会两处逻辑漂移。
+  assert.match(m[0], /netFirst\(req, DATA_CACHE, \{ cache: 'reload' \}\)/);
+  assert.doesNotMatch(m[0], /fetch\(req/);
 });
 
 test('断网回落仍保留（reload 失败时读 Cache Storage）', () => {
