@@ -54,12 +54,12 @@ await p0.waitForFunction(() => document.querySelectorAll('#w-grid .poster').leng
 
 const html = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.html?t=' + TS);
 const liveCss = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.css?v=44&t=' + TS);
-const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=42&t=' + TS);
+const liveJs = await p0.evaluate(async (u) => (await fetch(u, { cache: 'reload' })).text(), SITE + 'watch.js?v=43&t=' + TS);
 const liveJsNC = stripLineCmt(stripJsCmt(liveJs));
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
 
-ok('A1 线上 watch.html 引用 watch.css?v=44（css 未动）/ watch.js?v=42',
-  /watch\.css\?v=44/.test(html) && /watch\.js\?v=42/.test(html),
+ok('A1 线上 watch.html 引用 watch.css?v=44（css 未动）/ watch.js?v=43',
+  /watch\.css\?v=44/.test(html) && /watch\.js\?v=43/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 ok('A2 线上 watch.css 字节 md5 与本地全等（EOL 归一）', md5txt(liveCss) === md5txt(localCss),
   `${md5txt(liveCss).slice(0, 12)} / ${md5txt(localCss).slice(0, 12)}`);

@@ -57,8 +57,8 @@ self.addEventListener('install', function (e) {
  *  版本号是变的，所以这里**从 index.html 现场解析**（?v=NN），不在 SW 里写死。 */
 function warmup() {
   return caches.open(SHELL).then(function (cache) {
-    // 第 134 轮：字体已内联，预热列表同步移除 blackrose.woff2（否则断网首次仍会去抓它）
-    var base = ['./', 'index.html', 'manifest.webmanifest', 'img/icon-game-192-fb74092c.png', 'img/icon-game-512-fb74092c.png'];
+    // 第 170 轮：直接复用 SHELL_LIST（原来逐字重复一份，改一处漏一处会漂移）
+    var base = SHELL_LIST.slice();
     return fetch('index.html', { cache: 'reload' })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .catch(function () { return ''; })

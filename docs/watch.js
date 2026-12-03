@@ -1849,9 +1849,12 @@
     })
     .catch(function (err) {
       emptyEl.hidden = false;
-      emptyEl.querySelector('.w-empty-title').textContent = '数据加载失败';
-      emptyEl.querySelector('.w-empty-tip').textContent =
-        '无法读取 ' + DATA_URL + '（' + err.message + '）。若是本地直接双击打开，请用本地服务访问。';
+      /* 第 170 轮：错误路径也判空——HTML 结构稍变时，这里原本会在错误处理中
+         二次抛 TypeError，用户连「数据加载失败」都看不到。 */
+      var t = emptyEl.querySelector('.w-empty-title');
+      var tip = emptyEl.querySelector('.w-empty-tip');
+      if (t) t.textContent = '数据加载失败';
+      if (tip) tip.textContent = '无法读取 ' + DATA_URL + '（' + (err && err.message) + '）。若是本地直接双击打开，请用本地服务访问。';
       var pre = emptyEl.querySelector('.w-empty-code');
       if (pre) pre.hidden = true;
       console.error('[watch] load failed', err);

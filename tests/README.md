@@ -33,27 +33,15 @@ tests/
   ```
   C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe tests/index/verify117.mjs
   ```
-- 跑 **index 侧全部 16 个活跃套件**（改 index 必跑）：
+- 跑 **index / watch 全部活跃套件**（第 170 轮改为动态枚举——手写清单从 16/44 个滞后到 37/54 个，漏跑 31 个套件，新功能回归无人守）：
   ```bash
   NODE="C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe"
-  for s in verify6 verify54 verify82_index verify83_index verify91 verify92 \
-           verify103 verify104 verify105 verify106 verify108 verify111 \
-           verify113 verify115 verify116 verify117 verify118 verify119 verify120 verify121 verify122 verify123 verify124 verify125 verify127; do
-    echo "== $s =="; "$NODE" tests/index/$s.mjs 2>&1 | tail -2
+  for f in tests/index/verify*.mjs tests/watch/verify*.mjs; do
+    out=$("$NODE" "$f" 2>&1) || echo "FAIL $f: $(echo "$out" | grep '^FAIL' | head -1)"
   done
   ```
-- 跑 **watch 侧活跃套件**（改 `docs/watch.*` 才需要）：
-  ```bash
-  for s in verify55 verify56 verify57 verify58 verify60 verify62 verify63 verify64 verify65 \
-           verify66 verify67 verify68 verify69 verify70 verify72 verify73 verify75 verify78 \
-           verify79 verify80 verify82 verify83 verify84_watch verify85_watch verify86_watch \
-           verify87_watch verify89_watch verify90_watch verify91_watch verify92_watch \
-           verify93_watch verify94_watch verify95_watch verify96_watch verify97_watch \
-           verify98_watch verify99_watch verify100_watch verify101_watch verify102_watch verify103_watch verify104_watch \
-           verify105_watch verify107_watch verify120_watch verify128_watch; do
-    echo "== $s =="; "$NODE" tests/watch/$s.mjs 2>&1 | tail -2
-  done
-  ```
+  （当前规模：index 37 / watch 54。分批跑避免超时：watch 可按 `verify5* 6* 7*` / `verify8* 9* 1*` 两组。）
+  > ⚠️ 不要用 `&&` 串联套件——某个红会中断后续套件，误以为"全绿"。
 - 单元测试：`npm test`（`tests/unit/*.test.mjs`，只测采集与差分算法）
 - `tests/retired/` **一律不跑**：`verify47/48/49` 断言的「当日明细浮层」在第 113 轮已整段删除；`verify88/90` 断言的是已被一年点阵取代的旧月历。它们留作历史，**不改判据、不调阈值、不复活**。
 
@@ -111,11 +99,11 @@ tests/
 
 **修复**：`app.js` 渲染完成后把五张卡最终文本 + `#lt-list` HTML 存 `sessionStorage['index.paint.v1']`（schema=1，跳过骨架态）；`index.html` 在 app.js 之前用内联脚本恢复卡片文本、榜单 HTML，并把前 8 张封面 `data-src` 直接赋 `src`；app.js 到位后再原地覆盖。只用 sessionStorage，关标签页即清。bump `app.js?v=135`→`v=141`，style.css 未动不 bump。
 
-**验收**：新增 `verify148.mjs` **6/0**（首次渲染写入 5 卡 + 56KB 榜单快照；阻断 app.js 后刷新 300ms 内卡片/榜单已恢复、无 sk-value/sk-row；正常加载后仍 8 整行）；`verify120` / `verify125` 的等待条件补上“ambience 已应用”，判据未变、理由写进注释；index 全部 **37 套件 0 FAIL**，`npm test` **52/0**。已提交 `2bb3501` 并 push `0a5a67a..2bb3501`；线上 HTML 第 6 轮轮询到 `app.js?v=141`，线上实测快照 56,307B，阻断 app.js 后刷新 300ms 内五卡仍显示 1458 h 等真实数字、榜单 38 行、无 sk-value/sk-row。
+**验收**：新增 `verify148.mjs` **6/0**（首次渲染写入 5 卡 + 56KB 榜单快照；阻断 app.js 后刷新 300ms 内卡片/榜单已恢复、无 sk-value/sk-row；正常加载后仍 8 整行）；`verify120` / `verify125` 的等待条件补上“ambience 已应用”，判据未变、理由写进注释；index 全部 **37 套件 0 FAIL**，`npm test` **52/0**。已提交 `2bb3501` 并 push `0a5a67a..2bb3501`；线上 HTML 第 6 轮轮询到 `app.js?v=142`，线上实测快照 56,307B，阻断 app.js 后刷新 300ms 内五卡仍显示 1458 h 等真实数字、榜单 38 行、无 sk-value/sk-row。
 
 ## 当前基线 · watch 线第 104 轮（✅ **已上线** 2026-11-15）
 
-**版本**：`watch.css?v=44` / `watch.js?v=42`（第 108 轮：删 `.st-row-track` 死码只动了 `watch.css`，**单侧 bump** —— `watch.js` 一个字节没动，文件没变还 bump 只会让浏览器白丢缓存）。本轮 bump 扫 68 个非 md 文件、**183 处**，规则是 `/v=43(?![0-9a-f])/g` **一条通吃两种字面量**（纯文本 `watch.css?v=44` + 正则转义 `watch\.css\?v=44`），残留 0；`songs.json` 里 90 个 `?v=<8位哈希>` 一个没动。🔴 上一轮（第 107 轮，`v=42→43` / `v=34→35`）是双 bump，扫 68 文件 909 个非 md 文件：纯文本 205 处 + 正则转义 124 处，合计 **329 处**，但**转义写法是单独一遍补的** —— 详见补记 10 的假绿坑。
+**版本**：`watch.css?v=44` / `watch.js?v=43`（第 108 轮：删 `.st-row-track` 死码只动了 `watch.css`，**单侧 bump** —— `watch.js` 一个字节没动，文件没变还 bump 只会让浏览器白丢缓存）。本轮 bump 扫 68 个非 md 文件、**183 处**，规则是 `/v=43(?![0-9a-f])/g` **一条通吃两种字面量**（纯文本 `watch.css?v=44` + 正则转义 `watch\.css\?v=44`），残留 0；`songs.json` 里 90 个 `?v=<8位哈希>` 一个没动。🔴 上一轮（第 107 轮，`v=42→43` / `v=34→35`）是双 bump，扫 68 文件 909 个非 md 文件：纯文本 205 处 + 正则转义 124 处，合计 **329 处**，但**转义写法是单独一遍补的** —— 详见补记 10 的假绿坑。
 
 **用户需求**：「为年度报告的年度影视栏目下面添加一个年度歌单的功能，涵盖歌曲的封面、歌曲名称、歌手，稍后我会录入每年的10首歌曲」。经确认：① 用户稍后把清单发到对话 → 我写进独立数据文件；② 封面随清单给图片或链接（本地 `img/songs/` 相对路径或完整 URL）。
 
@@ -284,7 +272,7 @@ tests/
 - **真死码只有一处**：`watch.css` 的 `.st-row-track` 家族（轨道 / `::after` 刻度 / `i` 填充，共 12 行）。第 101 轮删掉「类型构成 / 高频标签」两个面板后，`watch.js` 里再也搜不到 `st-row-track`，`verify94 B9` 也一直断言运行时轨道数为 0 —— 只剩这段「美观 #6 刻度跑道」在空转。全量扫描确认：`watch.css` 129 个类里未引用的仅此 1 个，`@keyframes` 孤儿 0。
 - **判据反转（不是放宽）**：`verify94 A8` 原判据是「守 `.st-row-track::after` 的 25% 刻度规则**必须存在**」，本轮改成「守它**已删净**」（`!/st-row-track/.test(css)`，`css` 已 stripCmt 所以不会被新加的说明注释命中），`B9` 文案同步成「CSS 侧由 A8 守着连样式也没有」。断言强度没降，方向跟着代码走，理由写在 `ok` 文案里。
 - **源素材与发布产物分离**：`docs/img/songs/` 根层 72 张封面原图（37 MB）页面从来只读 `t/` 里的 480 px 缩略图，但它们跟着 `docs/` 一起部署上了 Pages → 整体 `git mv` 到仓库根 `assets/songs/`。`docs/img/songs/` 从 39 MB 降到 **1.9 MB**，发布体积 **-37 MB**；回滚能力不变（72 张一张没删）。判据同步：`verify105 A6` 原图根 `docs/img/songs/` → `assets/songs/`，**并新增「`docs/img/songs/` 里不许再残留原图文件」**；`verify107 A5` 的夕颜新旧图路径同步。
-- **版本 bump 只做单侧**：本轮只改 `watch.css`，`watch.js` 一个字节没动 → `watch.css?v=43→44`，`watch.js?v=42` **保持不动**（文件没变还 bump 只会让浏览器白丢缓存）。规则用 `/v=43(?![0-9a-f])/g` **一条通吃纯文本与正则转义两种字面量**，命中 **183 处 / 68 个文件**，残留 0；`songs.json` 里 90 个 `?v=<8位哈希>` 一个没动（前瞻 `(?![0-9a-f])` 就是防这个）。🔴 第 107 轮那个「只替纯文本 + 残留守卫正则写错 → 假绿」的坑，这次用同一条规则彻底绕开了。
+- **版本 bump 只做单侧**：本轮只改 `watch.css`，`watch.js` 一个字节没动 → `watch.css?v=43→44`，`watch.js?v=43` **保持不动**（文件没变还 bump 只会让浏览器白丢缓存）。规则用 `/v=43(?![0-9a-f])/g` **一条通吃纯文本与正则转义两种字面量**，命中 **183 处 / 68 个文件**，残留 0；`songs.json` 里 90 个 `?v=<8位哈希>` 一个没动（前瞻 `(?![0-9a-f])` 就是防这个）。🔴 第 107 轮那个「只替纯文本 + 残留守卫正则写错 → 假绿」的坑，这次用同一条规则彻底绕开了。
 - **顺带修掉第 107 轮的一处漏改**：`tests/unit/watch-shard.test.mjs` 的 `KNOWN_TAGS` 还钉着 **14 词**，而 `verify80` / `verify91` 当时已补到 15 —— 用户在《心灵奇旅》标「音乐」后 `npm test` 直接 **51/1 红**（代码没坏）。词表补「音乐」后 **52/0**。⚠️ 这说明「同一份词表散在多处」本身就是坑，下次改词表要 `grep -rn "纪录" tests/` 一次改全。
 - **文档归类**：`CONTINUE-GAMETIME.md` 从仓库根移入新建的 `开发文档/`，新增 `开发文档/CONTINUE-WATCH.md`（watch 侧交接提示词：红线 / 目录地图 / 数据契约 / 封面链路 / 套件体系 / SOP）与 `开发文档/目录结构.md`（全仓地图 + 能动与不能动的目录 + 本轮清理记录 + 「看着像冗余其实不能删」清单）。`README.md` 留根并加了「开发文档」索引。**`docs/` 一个文件都没动位置** —— 它是发布根，移动即线上 404。
 - **验收**：本地全量 **60 套件 1520 条 → 1519 PASS / 1 FAIL**（唯一红仍是 `verify56 B11` 两页页眉差 1px，不许抹平）；`npm test` **52/0**；bump 残留 `v=43` **0 处**。线上未动，`online*` 套件在推送前会因版本号不一致报红，属预期。
@@ -532,7 +520,7 @@ tests/
   - ④ 留白：年报 `.st-panel h3` / `.st-songs h3` 字距 `.6px`（标题短，不改字号/高度）。
   - ⑤ 组件风格：录入 dialog 顶部金高光条（`.w-add::before` 绝对定位）+ 歌单 hover 柔金内高光。
   - ⑥ 动效：海报/年报卡入场 `w-fade-in` 纯 opacity（不位移、不动最终几何，避免动 `getBoundingClientRect`），reduced-motion 关闭。
-- **版本 bump**：只 `watch.css?v=44→45`（watch.js?v=42 未动）。watch 线惯例 —— **43 个活跃文件**共 **87 处** v=44 全同步（两个字面量形态通吃，规则 `/v=44(?![0-9a-f])/g`）；无裸串形态；bump 作用域残留 0；online 历史套件 31 处钉 44 保持不动（预期假红）。
+- **版本 bump**：只 `watch.css?v=44→45`（watch.js?v=43 未动）。watch 线惯例 —— **43 个活跃文件**共 **87 处** v=44 全同步（两个字面量形态通吃，规则 `/v=44(?![0-9a-f])/g`）；无裸串形态；bump 作用域残留 0；online 历史套件 31 处钉 44 保持不动（预期假红）。
 - **判据**：新增 `verify128_watch`（13 条：静态 6 + 运行时 6 + 零异常 1），含冻结值静态实测（跨度/栅格/断点/歌单列数）+ 入场动画不位移。⚠️ 踩坑：年报按钮 `#w-stats-btn` 初始 hidden、且**只在时间轴视图出现**（第 93 轮契约），须先点 `#w-avatar` 切时间轴再展开；海报动画须在切视图**之前**测。
 - **验收**：`verify128_watch` **13/0**；`npm test` **52/0**；watch 全量 46 套件全绿（唯一红 `verify56 B11` 页眉 1px 历轮已知）、index 关键 `verify6/118/119/125/127` 全绿；1920 网格+录入弹窗、1440 年报歌单、390 窄屏截图目视通过（歌单年份分隔线清晰、封面 10 列整齐、无横向溢出）。
 
@@ -670,7 +658,7 @@ tests/
 - **现象**（用户反馈）：「位移没有了，但柱子背后的背景依然跳变。点击切换的一瞬间，柱子会变成对应颜色，后面的背景却要到切换结束才会变。」
 - **根因**：`::-webkit-scrollbar-track { background: transparent; }` —— 轨道透明，透出的是 `html` 元素背景；而 html 背景要等 `finish()` 里 `applyTheme()`（动画 2040ms 结束）才切。滑块因第 141 轮补修3 已内联锁 `--scroll-thumb` 所以立刻变色 → 两者割裂。
 - **修复**：①`style.css` 新增 `--scroll-track`（cream `#fbf7f1` / cinema `#0b0b0e`，即各主题背景色），`::-webkit-scrollbar-track` 改 `var(--scroll-track, transparent)`；②`app.js` 动画首帧从揭示层（data-theme=目标主题）一并读出 `--scroll-thumb` + `--scroll-track` 内联锁到 `<html>`，`cleanup()` 一并 removeProperty。**不要用 `scrollbar-color`**——它会切换 Chrome 到系统原生滚动条（Windows ~17px），占位宽变化 → 位移；只用 `::-webkit-scrollbar-*`，宽度恒 10px。
-- **验证**：点击前 thumb `#dccdbb`/track `#fbf7f1` → 点击后 250ms 双双变为 `#2c2c37`/`#0b0b0e`；结束后内联清空、computed 同值。深→浅同样正确。verify141 新增 **B4e**，套件 **27/0**；index **37 套件全绿**、npm 52/0；watch 3 红为历史旧红（太平年评分数据漂移 / verify57 缺 `poster_test.png`）。版本 `style.css?v=160`/`app.js?v=141`。
+- **验证**：点击前 thumb `#dccdbb`/track `#fbf7f1` → 点击后 250ms 双双变为 `#2c2c37`/`#0b0b0e`；结束后内联清空、computed 同值。深→浅同样正确。verify141 新增 **B4e**，套件 **27/0**；index **37 套件全绿**、npm 52/0；watch 3 红为历史旧红（太平年评分数据漂移 / verify57 缺 `poster_test.png`）。版本 `style.css?v=160`/`app.js?v=142`。
 - 🔴 **本轮最大的坑：仓库状态误判**。开工时按记忆当作第 141 轮，实际 HEAD 已是第 148 轮（`2197c45`）；首次 bump 用错基准（以为 156/133，实际 158/136），**误改了一批历史 online 套件的期望版本号**，发现后 `git checkout --` 全部恢复。**教训：动手前必须先 `git log -1` + 读 `docs/index.html` 里的实际版本串，绝不凭记忆猜。** 另外本项目的 bump 惯例是**全仓同步所有 index 套件**钉的版本号（第 142~148 轮都如此），不是只改活跃套件。
 
 ## 第 150 轮：液流起点定稿（跟随视口右缘）
@@ -682,7 +670,7 @@ tests/
   const LIQUID_ORIGIN_Y = 0;        // 视口顶端
   ```
   计算在 `applyThemeLiquid`：`cx = X==='right' ? innerWidth : X ?? (r.left + r.width/2)`、`cy = Y ?? r.bottom`。
-- **验证**：1440/1920/2560 三视口圆心均精确等于 `innerWidth`（首帧 `M.x` = 圆心 − 半径 8）；verify140 **14/0**、verify141 **27/0**、index **37 全绿**。版本 `app.js?v=141`。
+- **验证**：1440/1920/2560 三视口圆心均精确等于 `innerWidth`（首帧 `M.x` = 圆心 − 半径 8）；verify140 **14/0**、verify141 **27/0**、index **37 全绿**。版本 `app.js?v=142`。
 - ⚠️ 圆心在边缘线上 → 液柱仅左半（约 9px）可见。若需整条可见，把 `'right'` 分支改成 `innerWidth - 10`。
 
 ## 第 151 轮：揭示层复刻 cinema 点阵（修「浅→深揭层闪一下」）
@@ -692,6 +680,29 @@ tests/
 - **修复**：新增 `#liquid-reveal[data-theme="cinema"]::before` 复刻同款点阵（gradient / `3px 3px, 5px 5px` / `0 0, 1px 2px` / `opacity .62` / `z 2` 与 `body::before` 逐项相同；同为 `fixed` 相对视口 → 图案逐像素重合；`clip-path` 使点阵只出现在已揭示区）；并给 `#liquid-reveal` 背景补上原先漏掉的 140×140 SVG 噪点。
 - **验证**：computed style 逐项一致；深→浅实测揭层前后颗粒 `35.06→35.06`；verify141 新增 **B4f**、**B4g** → **29/0**；index 37 全绿、npm 52/0。版本 `style.css?v=160`。
 - 🔴 **通用教训**：`body::before/::after` 这类伪元素装饰层，任何克隆型覆盖层（揭示层/幽灵层/快照）都必须手动复刻。排查"某方向才闪"时，先查两主题在非 DOM 层面（伪元素、`color-scheme`、原生控件）的差异。
+
+## 补记 · 第 152~170 轮（2026-11-29 ~ 12-03，按主题归并）
+
+> 逐轮详细记录见各轮归档 `Documents/Misc/对话成果/<日期_主题>/归档清单.md`。这里只列回归套件与关键判据。
+
+**数据与显示**
+- **152**：年度影视 `st-top-img` 补 srcset（复用 `posterSrcset`/`SIZES_ATTR`），DPR1 选 320w / DPR2 选 640w。
+- **156**：两款王国保卫战改名（overrides + build），补 458710/816340 本地封面。**新游戏入库必须同步跑 `fetch-covers` + `cover-variants`**，否则封面退化成 Steam 32×32 图标。
+- **159**：用户网页直推 6 部新片（133 条）。**直推的分片带 `blob:` 临时地址 + `__posterPath` 中间字段**，必须本地 `npm run shard` 重建。流程：fetch → merge → shard → check → 回归 → push。
+- **161/165/168**：三次漏采补数据（12-01=71 / 12-02=138），判据均靠 `rtime_last_played` 定位真实归属日。
+- **166~168**：GitHub 纯 cron 不可靠 → 加 6:30 错峰 + cron-job.org 外部定时器（每 3 小时 `workflow_dispatch`，PAT 需 `repo`+`workflow`）。套件 `tests/unit/daily-workflow.test.mjs` 6 条守契约。
+
+**闪烁三连修（关键教训）**
+- **157**：年报下点史蒂夫直接回网格（`toggleLayout` 里先 `statsOn=false`）。新增 `verify157_watch` 10/0；`verify93`/`online93`/`online92` 相关断言改判。
+- **158**：清历史旧红（verify57 改 sharp 自造 PNG；verify66/67 太平年评分改现算；爆裂鼓手 tags 数据已补齐）。新增 `verify158_watch` 7/0。
+- **162**：首屏数据内联（`inline-watch.mjs` 写 `window.__WATCH_BOOT`，HTML 22KB→79KB，首张海报 27~32ms）。新增 `verify162_watch` 8/0。
+- **163**：图片 `is-instant`（缓存命中走 transferSize===0 → 跳过 opacity 淡入）。新增 `verify163_watch` 7/0。
+- **164**：**首屏快照恢复**（`sessionStorage['watch.paint.v1']`，watch.html 在 watch.js 之前恢复 DOM）。用户点刷新按钮时强刷有 500ms 空窗，恢复后 33~44ms。新增 `verify164_watch` 8/0。
+- 🔴 **测闪烁必须模拟用户真实操作**：普通 `page.reload()` 测不出空窗，要 `setExtraHTTPHeaders({'Cache-Control':'no-cache'})` 才是"点刷新按钮"。
+- **169**：**根治"昨天数据跑到今天"**——SW 数据分支（`meta`/`daily`/`watch.json`）用裸 `fetch` 命中 Pages 的 `max-age=600` HTTP 缓存，用户看到旧快照。修法：都传 `{cache:'reload'}`。新增 `tests/unit/sw-cache.test.mjs` 4 条；`verify144` A3/B2 改判（原断言"数据不传 reload"正是 bug 根源）。
+- 🔴 **"网络优先"≠真走网络**——普通 fetch 会命中 HTTP 缓存，必须显式 `cache:'reload'`。
+
+**当前规模**：index 37 / watch 54 / online 71 / unit 7（npm test 67 条）；运行清单已改动态枚举，见本文开头。
 
 ## 关于旧脚本
 

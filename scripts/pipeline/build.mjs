@@ -63,13 +63,23 @@ function loadTimelineExtra() {
   }
 }
 
-/** 最新快照里的游戏元信息（名称/图标），权威来源是 Steam */
-function loadGameMetaFromLatestSnapshot() {  if (!fs.existsSync(SNAP_DIR)) return {};
+/** 最新快照里的游戏元信息（名称/图标），权威来源是 Steam
+ *  第 170 轮：加 try/catch 与逐份回退。原实现直接读最新一份、无异常保护，
+ *  快照写坏（采集中断/磁盘满）会让整个 build 崩溃、发布停摆。 */
+function loadGameMetaFromLatestSnapshot() {
+  if (!fs.existsSync(SNAP_DIR)) return {};
   const files = fs.readdirSync(SNAP_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
-  if (!files.length) return {};
-  const latest = readJson(path.join(SNAP_DIR, files[files.length - 1]));
-  // date 取内容日：凌晨抓的快照（cron 延迟）data_date 已修正为前一天，站点应显示数据的真实截止日
-  return { games: latest.games ?? {}, hash: latest.steamid_hash ?? null, date: latest.data_date ?? latest.date ?? null };
+  // 从最新往回找第一份可解析的快照，跳过损坏文件
+  for (let i = files.length - 1; i >= 0; i--) {
+    try {
+      const latest = readJson(path.join(SNAP_DIR, files[i]));
+      // date 取内容日：凌晨抓的快照（cron 延迟）data_date 已修正为前一天，站点应显示数据的真实截止日
+      return { games: latest.games ?? {}, hash: latest.steamid_hash ?? null, date: latest.data_date ?? latest.date ?? null };
+    } catch (e) {
+      console.warn(`[build] WARN: 快照 ${files[i]} 解析失败，回退上一份:`, e.message);
+    }
+  }
+  return {};
 }
 
 /** 读取最新一份成就快照（成就解锁是累积状态，最新一份即权威） */
@@ -363,13 +373,16 @@ function main() {
   // 最后把首屏数据内联进 index.html（2026-10-18）：GitHub Pages 每个请求的
   // TTFB 要 320~580ms，为此让首屏少发 1~2 次请求比省几 KB 更值钱。
   // 单独拆成脚本是为了可以幂等重跑；这里自动串上，避免 CI 产出过期内联数据。
+  /* 第 170 轮：内联失败改为中止构建。原实现只 log 警告继续，导致 CI 产出
+     「数据文件是新的、HTML 内联却是旧的」的不一致页面（首屏展示过期数据）。
+     内联是发布链路的一部分，失败必须让 build 非零退出、阻断发布。 */
   const r = spawnSync(process.execPath, [path.join(__dirname, '..', 'build', 'inline-boot.mjs')], { stdio: 'inherit' });
-  if (r.status !== 0) log('⚠ inline-boot 失败，首屏将回退到 fetch 取数');
+  if (r.error || r.status !== 0) throw new Error(`inline-boot 失败：${r.error?.message ?? 'exit ' + r.status}`);
 
   // 第 162 轮：观影页首屏数据内联（与 index 同理，消除刷新时的空白等待）。
   // 独立脚本、幂等可重跑；CI 每次 build 自动串上，避免产出过期的内联数据。
   const rw = spawnSync(process.execPath, [path.join(__dirname, '..', 'build', 'inline-watch.mjs')], { stdio: 'inherit' });
-  if (rw.status !== 0) log('⚠ inline-watch 失败，观影页首屏将回退到 fetch 取数');
+  if (rw.error || rw.status !== 0) throw new Error(`inline-watch 失败：${rw.error?.message ?? 'exit ' + rw.status}`);
 
   // 第 93 轮：曾经在这里内联 style.css（脚本已于 2026-11-14 清理时删除，见 git 历史），**已回退**。
   // 原因：内联后 HTML 变成 42KB(gzip)，而外链时是 HTML 12.8KB + CSS 29.6KB **两个请求

@@ -3,7 +3,7 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：`docs/watch.html`（观影列表 / 时间轴 / 年度报告 / 年度歌单）、`docs/watch.js`、`docs/watch.css`、`docs/data/watch.json` 及其分片、`docs/data/songs.json`、`docs/img/watch/`、`docs/img/songs/`、`assets/songs/`、`scripts/watch/`、`tests/watch/`、`tests/online/online1xx_watch.mjs`。
 > **明确排除**：`docs/index.html`（Steam 游戏时长站）及其 `app.js` / `style.css` / `fx.js` / `docs/data/meta.json` / `scripts/pipeline/` / `tests/index/` —— 那半边看 `开发文档/CONTINUE-GAMETIME.md`，本文件不涉及、也不要改。
-> **最后同步**：2026-11-15（第 108 轮：清理死码 + `watch.css?v=44` + 封面原图移出发布根）
+> **最后同步**：2026-12-03（第 170 轮；实际版本以 docs/watch.html 为准：`watch.css?v=52` / `watch.js?v=42`）
 
 ---
 
@@ -112,7 +112,7 @@ steam-playtime/
 ```
 
 - 排序：`items` 按 `watched_at` 倒序，同一天按 `added_at` **正序**（先传的居前）。
-- 当前体量：**125 部**（2026-11-15）。这个数字会变，套件里不许写死。
+- 当前体量（2026-12-03）：**136 部**，以 `docs/data/watch.json` 为准。这个数字会变，套件里不许写死。
 
 ### `docs/data/songs.json`
 
@@ -187,14 +187,14 @@ node tests/watch/verify107_watch.mjs
 | 127 | **Game Time 七项视觉精修**（index 侧，watch 未动）：style.css v144→145 | 本地 `63bbce8`，未 push |
 | 128 | **Watch 六项视觉精修**（视觉层级按用户要求跳过）：布局/配色/字体/留白/组件/动效，全为 watch.css 追加规则，watch.css v44→45 | ✅ 已上线 `6270415` |
 
-- 当前版本键：`watch.css?v=46`（✅ 已上线 `7b6fbae`；第132轮两页页眉对齐 173→172）/ `watch.js?v=35` + 共用 `rain.css?v=7` / `rain.js?v=7` / `ambience.js?v=1`
+- 当前版本键（第 170 轮，以 docs/watch.html 为准）：`watch.css?v=52` / `watch.js?v=42` + 共用 `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=1` / `motion.js?v=5`
 - 🔴 **第 128 轮锁定项**（追加规则一律不碰）：`.st-panel` data-panel 跨度 4/2/2/4 + 12 栏栅格 + 860 复位（`verify94`）、`.w-grid` minmax(234px)+gap34/12（`verify60`）、歌单列数 10/5/2 与 `.st-songs` margin-top14+h3 font14（`verify104`）、`.poster-note` 12px 与色 `rgb(168,168,180)`（`verify85/86`）、`.poster-score` 描边0/padding0（`verify85`）、`.w-sort-btn.is-on` 语义、860 断点数量=1。只动 font-family / letter-spacing / box-shadow 装饰 / 新派生色 / 入场 opacity。
 - 🔴 `verify128_watch` 踩坑：年报按钮 `#w-stats-btn` 初始 hidden 且**只在时间轴视图出现**（第 93 轮），须先点 `#w-avatar` 再展开；海报入场动画须在切视图前测。
 - 第 125 轮验收：`verify120_watch` **18/0**、`verify121` **11/0**、`verify122` **11/0**、`verify123` **7/0**、`verify124` **9/0**、`verify125` **12/0**、`online125` watch 侧 **6/0**；两线全量 **69 套件 1651 → 1650/1**（唯一红 `verify56 B11`）；`npm test` **52/0**。
 - 🔴 watch 现在也有 `#fx-canvas` 与 `fx.js?v=19`；流星/雨丝状态由 `ambience.mode` 跨页保持，别再单独写 `fx-mode` / `rain.enabled`。
 - 🔴 雨丝禁止再回到 `backdrop-filter` / `.rain-drop` / `radial-gradient` 圆底 / `box-shadow` 灰边；`verify123` 守着。🔴 JS 不许写 inline `top`，`verify124 B4` 守着。
 - 🔴 雨滴是装饰层：`rain.js` 必须 **async** 引入，并在 index 骨架屏退场后再铺水滴；`#rain-layer` fixed / `pointer-events:none` / z=6，关时整层 `hidden`。cream 用 `.rain-drop` 独立规则，**禁止再用 `filter:invert(1)`**（会把高光翻成脏灰）。判据 `verify120`/`verify120_watch`/`verify121`。
-- 数据体量：134 部影视 / 9 组 90 首歌 / 66 张缩略图（体量随用户直推增长，以 watch.json 为准）
+- 数据体量（2026-12-03）：136 部影视 / 9 组 90 首歌 / 66 张缩略图（体量随用户直推增长，以 watch.json 为准）
 - 🔴 **首屏数据内联（第 162 轮）**：`scripts/build/inline-watch.mjs` 把 watch.json 的 items 写进 `watch.html` 的 `window.__WATCH_BOOT`（标记块幂等，build.mjs 自动串跑）。`watch.js` 启动先读内联秒渲染（HTML 就绪→海报出现实测 27~32ms），再后台静默 `loadData()` 对比 `updated_at`：一样不重绘（零闪烁），不同则替换+重绘（用户网页加号直推的新片刷新即见）。**与 index 的 __BOOT 不同**：watch 用户会直推新片（只改 json 不跑 build），不能靠「36 小时时效」丢弃内联数据，必须靠 updated_at 校验。改数据时若 HTML 内联块没同步，后台校验会自动兜底——但 CI build 会自动重内联。
 - 🔴 **图片淡入闪烁（第 163 轮修）**：用户反馈内联后刷新仍闪一下。逐帧实测：图片 68ms 就绪却要 300ms 后才 visible——元凶是 `.poster-pic img` 默认 `opacity:0` + `is-loaded` 走 320ms 淡入。修复：CSS 加 `.is-instant`（opacity:1、transition 只留 transform）；`wireImages` 在 load 回调用 **Resource Timing 的 `transferSize===0`** 判缓存命中 → 加 `is-instant` 零动画，首访（transferSize>0）仍走 `is-loaded` 柔和淡入。🔴 别用「load 耗时阈值」判缓存——本地缓存命中也要 159~223ms，区分不了。**测法**：必须同一 context 预热后 `reload()` 才是真实刷新；新 context 等于首访。（线上实测刷新亮度全程 78.4、波动 0）
 - 🔴 **首屏快照恢复（第 164 轮修「点刷新按钮海报墙整片消失」）**：前两轮（内联数据 + 图片 is-instant）后用户仍看到闪。逐帧实测**强刷**（等价点刷新按钮 + 绕缓存）：1536ms w-grid 存在但海报 0 张、2058ms 才 136 张——500ms 空窗。根因：`__WATCH_BOOT` 内联数据要等 watch.js 执行才 paint，强刷时外部资源阻塞脚本。修复照搬 index 第 148 轮：`watch.js` 的 `paint()` 用 `try/finally` 包 `paintInner()`，所有分支完成后把三个视图 innerHTML 存 `sessionStorage['watch.paint.v1']`；`watch.html` 在 `#w-grid` 之后立即内联脚本恢复 DOM（早于 watch.js）。实测强刷海报 33~44ms 到位、**空窗帧 0**。⚠️ `syncCount()` 必须留在 `paint()` 开头（verify82 A2 守），别挪进 paintInner。
@@ -222,3 +222,13 @@ node tests/watch/verify107_watch.mjs
 - ~~「同曲共用封面」无校验~~ —— **第 158 轮已补**：同一单测守「不同歌不得共用同一封面 / 封面文件必须存在 / 同曲跨年封面 URL 一致」。当前 90 首全通过。
 - ~~年度影视海报没走缩略图流程~~ —— **第 158 轮已补**：`st-top-img` 加 `srcset + sizes`（复用网格的 `posterSrcset` 与 `SIZES_ATTR`），DPR1 选 320w、DPR2 选 640w，9 张全生效。
 - `tests/watch/verify55~93` 这批老套件仍在断言各轮历史细节：**第 158 轮评估=暂不重构**（31 个 / 7505 行 / 425 断言，重写风险远超收益；历史版本号假红已由 bump 双形态同步解决）。
+
+### 第 170 轮全仓体检发现的已知欠账（评估后暂不动）
+
+按「不为整理破坏基线」原则，以下都是**低风险但低收益**的清理项，本轮未动，留给后续有需要时处理：
+
+- **死代码**：`docs/app.js` 的 `heatTime()` / `HX_DOW_W` 全仓无引用；`docs/style.css` 的 `.chart-tall` / `.suggest` 无 HTML/JS 引用；`docs/watch.css:1223` 的 `@keyframes w-fade-in` 只为 verify128 存在性断言保留。清理会触发 bump + 一堆判据改判，收益不抵风险。
+- **`watch.js` blob URL**：录入时 `URL.createObjectURL` 生成的三个 URL 未显式 `revokeObjectURL`（预览 URL 有释放）。跟随页面生命周期，关页自动回收，实际泄漏很小。
+- **`ambience.js` 单点依赖**：`ready()` 要求 `__fx` + `__rain` 同时就绪，任一脚本加载失败则 120×80ms 后静默放弃、用户已保存的动效模式不恢复。影响面小（装饰层）。
+- **`sw.js` 重复逻辑**：`DATA_RE` 分支手抄了 `netFirst` 等价逻辑；可改调 helper，但动 SW 有回归风险。
+- **PAT 机制**：网页表单把 PAT 长期存 `localStorage`（README 已加安全提示，前端行为未改）。理想是"用时输入、不持久化"，属产品改动，需单独一轮。

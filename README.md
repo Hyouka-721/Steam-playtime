@@ -31,9 +31,11 @@ Steam Web API **没有「某天玩了多久」这个接口**，只提供 `playti
 
 ## 观影记录页
 
-`watch.html` 是完全独立的观影记录页，自带影院黑主题，不加载 index 的资源。页眉右上角可切换「网格 / 时间轴」；网格视图支持按观看时间（默认）或评分排序，选择记在本机浏览器里，刷新不丢。
+`watch.html` 是完全独立的观影记录页，自带影院黑主题，不加载 index 的资源。页眉右上角可切换「网格 / 时间轴」；网格视图支持按评分（默认）或观看时间排序，排序固定默认值、不跨刷新持久化（第 75 轮起）。
 
-添加记录有三种方式：网页右下角 **+** 表单（直接调 GitHub API 提交海报 + `watch.json`，首次需配一次 [GitHub Token](<https://github.com/settings/personal-access-tokens/new?name=Steam-playtime+watch&description=Watch+list+upload&contents=write&expires_in=none&target_name=Hyouka-721>)，只存本机 `localStorage`）、`node scripts/watch/watch-add.mjs`（压成 WebP → 按内容哈希命名 → 去重合并 `watch.json` → 按观影时间倒序重排），或直接在 GitHub 网页编辑 `docs/data/watch.json`。`docs/` 下的改动必须推送才会生效，约 15~40 秒后随 Pages 更新。
+添加记录有三种方式：网页右下角 **+** 表单（直接调 GitHub API 提交海报 + `watch.json`，首次需配一次 GitHub Token，只存本机 `localStorage`）、`node scripts/watch/watch-add.mjs`（压成 WebP → 按内容哈希命名 → 去重合并 `watch.json` → 按观影时间倒序重排），或直接在 GitHub 网页编辑 `docs/data/watch.json`。`docs/` 下的改动必须推送才会生效，约 15~40 秒后随 Pages 更新。
+
+> 🔴 **Token 安全**（第 170 轮）：网页表单用的 PAT 建议**设置有效期（如 90 天）**，权限只勾 `repo` + `workflow`，别用「永不过期」。它存在浏览器 `localStorage` 里，XSS / 浏览器扩展 / 公用机都可能读到。定期在 GitHub Settings → Developer settings → Tokens 轮换；泄露后立即 Revoke。（此前 README 的链接硬编码 `expires_in=none`，已移除。）
 
 ## 开发文档
 

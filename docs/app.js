@@ -185,8 +185,17 @@
       `<p><strong>⚠ ${msg}</strong></p>` +
       '<p class="load-error-sub">可能是网络波动，或站点正在重新部署（刚推送过更新）。</p>' +
       '<button class="btn" id="btn-reload">重新加载</button>';
-    document.querySelector('.cards')?.insertAdjacentElement('afterend', el);
-    $('btn-reload').addEventListener('click', () => location.reload());
+    /* 第 170 轮：按钮可能没插进去（.cards 不存在时 insertAdjacentElement 不执行），
+       原来直接 $('btn-reload').addEventListener 会在错误处理路径二次抛错 → 真白屏。 */
+    const host = document.querySelector('.cards');
+    if (host) {
+      host.insertAdjacentElement('afterend', el);
+      el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
+    } else {
+      // 连 .cards 都没有（旧缓存 HTML）：直接塞进 body，保证错误信息至少可见
+      document.body?.appendChild(el);
+      el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
+    }
   }
 
   // ---------- 主题 ----------

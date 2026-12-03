@@ -264,13 +264,13 @@ async function main() {
   if (!/^\d{17}$/.test(steamid)) die(`STEAM_ID64 应为 17 位数字，当前为: ${steamid.length} 位`);
 
   const force = String(process.env.FORCE ?? '').toLowerCase() === 'true';
-  /* 第 167 轮：外部定时器（cron-job.org）触发时，归属日固定为「北京当天」。
-     原因：resolveDataDate 按抓取小时猜归属（0~11 点算前一天），而外部定时器
-     可能任意时刻触发，猜错会把今天的游玩算到昨天。OVERRIDE_DATE 优先级更高
-     （手动补录指定日期时不受影响）。 */
-  const externalTrigger = String(process.env.EXTERNAL_TRIGGER ?? '').toLowerCase() === 'true';
-  const date = process.env.OVERRIDE_DATE?.trim() ||
-    (externalTrigger ? shanghaiDate() : resolveDataDate());
+  /* 第 167 轮原设 external_trigger 时「固定北京当天」，第 170 轮撤回：
+     外部定时器每 3 小时跑（0/3/6/9/12/15/18/21 点），凌晨那几次抓到的其实是
+     前一天终态，固定当天会把前一天的游玩算到当天——正是 11-30/12-01 的错位。
+     resolveDataDate 的「hour<12 归前一天」本就是为这种场景设计的，直接复用；
+     OVERRIDE_DATE（手动补录指定日期）优先级仍最高。
+     EXTERNAL_TRIGGER 现在只用于 workflow 的 FORCE 分支，不再改日期。 */
+  const date = process.env.OVERRIDE_DATE?.trim() || resolveDataDate();
 
   // 把真实内容日暴露给 daily.yml 的提交信息，避免用「当前日期」掩盖归属错位
   if (process.env.GITHUB_ENV) {

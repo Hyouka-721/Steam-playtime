@@ -38,13 +38,15 @@ test('两个时段归属同一天：6:30 的 hour<12 回退规则仍在', () => 
   assert.match(fetch, /hour < 12 \? addDays\(today, -1\) : today/);
 });
 
-test('第 167 轮：外部定时器触发时归属日固定北京当天（不按抓取小时猜）', () => {
+test('第 170 轮改判：外部定时器也走 resolveDataDate（凌晨抓归前一天）', () => {
+  /* 第 167 轮原设「固定北京当天」，但定时器每 3 小时跑，凌晨抓的是前一天终态，
+     固定当天会把前一天游玩算到当天——正是 11-30/12-01 错位场景。
+     resolveDataDate 的 hour<12 规则本就为此设计，external_trigger 不再覆盖日期。 */
   assert.match(yml, /external_trigger:/);
   assert.match(yml, /EXTERNAL_TRIGGER:\s*\$\{\{\s*inputs\.external_trigger/);
   const fetch = fs.readFileSync(ROOT + 'scripts/pipeline/fetch.mjs', 'utf8');
-  assert.match(fetch, /externalTrigger \? shanghaiDate\(\) : resolveDataDate\(\)/);
-  // OVERRIDE_DATE（手动补录）优先级仍最高
-  assert.match(fetch, /process\.env\.OVERRIDE_DATE\?\.trim\(\) \|\|/);
+  assert.match(fetch, /process\.env\.OVERRIDE_DATE\?\.trim\(\) \|\| resolveDataDate\(\)/);
+  assert.doesNotMatch(fetch, /externalTrigger \? shanghaiDate\(\)/);
 });
 
 test('外部定时器触发强制 FORCE 覆盖（否则槽位保护跳过）', () => {
