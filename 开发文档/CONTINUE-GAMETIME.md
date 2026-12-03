@@ -41,7 +41,7 @@
 | 字体 | `docs/blackrose.woff2` 单文件（woff 兜底已于 2026-11-14 删除），只给标题族；正文走系统栈 |
 | 数据 | 静态 JSON：`docs/data/{meta,achievements}.json` + `docs/data/daily/YYYY-MM.json` |
 | 首屏 | `scripts/build/inline-boot.mjs` 把 meta + 当月 daily **内联**进 index.html（`window.__BOOT`）；36h 内视为新鲜，过期回退 fetch |
-| 缓存 | `docs/sw.js`：html/meta/daily 网络优先，图片 cache-first，成就 SWR；版本号从 index.html 现场解析，不写死 |
+| 缓存 | `docs/sw.js`：html/meta/daily/watch.json 网络优先且**都带 `{cache:'reload'}` 绕开 Pages 的 max-age=600 HTTP 缓存**（第 169 轮修）；图片 cache-first，成就 SWR；版本号从 index.html 现场解析，不写死。🔴 只写「网络优先」不够——普通 `fetch(req)` 会命中浏览器 HTTP 缓存，SW 误以为走了网络。数据修完后用户看到旧快照（「昨天数据跑到今天」反复三次）皆源于此，必须硬刷才对 |
 | 主题 | **只有两套**：`cream` 暖阳米（浅）/ `cinema` 影院黑（深）；点头像来回切；不要新增 |
 | 响应式 | ≥861px 单栏；≤860px 转「两行」窄屏布局；`.cards` 另有 1080 / 720 断点 |
 
