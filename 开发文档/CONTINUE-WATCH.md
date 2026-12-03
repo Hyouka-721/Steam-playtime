@@ -225,7 +225,7 @@ node tests/watch/verify107_watch.mjs
 
 ### 第 170 轮全仓体检发现的已知欠账 → 第 171 轮处理记录
 
-按「不为整理破坏基线」原则先只读盘点，第 171 轮按用户要求逐项处理。**5 项全部完成（本地，未推送）**：
+按「不为整理破坏基线」原则先只读盘点，第 171 轮按用户要求逐项处理。**5 项全部完成（已上线 `b6d7423`，2026-12-03）**：
 
 - ~~**死代码**~~ —— **第 171 轮已清**：`app.js` 的 `heatTime()` / `HX_DOW_W`、`style.css` 的 `.chart-tall` / `.suggest`、`watch.css` 的空 `@keyframes w-fade-in` 全部删除。`hoursShort()` 仍有 3 处调用，保留。`verify128/154/155`、`online128/135` 中原先「keyframes 必须存在 / 动画名必须是 w-fade-in」的判据已改判为「全站零残留、动画名 none」，理由写进 ok 文案；`motion.js` / `motion.css` 注释同步（注释-only 改动不 bump）。
 - ~~**`watch.js` blob URL**~~ —— **第 171 轮已修**：录入成功后正式海报与 320/480 变体的 blob URL 登记到 `ephemeralUrls`，`pagehide` 统一 `revokeObjectURL`（bfcache / 移动端可靠触发）；预览 URL 原有的即时释放不变。新增 `tests/unit/watch-blob-url.test.mjs` 守三处 createObjectURL 都有释放路径。

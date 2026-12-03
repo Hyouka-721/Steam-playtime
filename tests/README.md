@@ -714,6 +714,9 @@ tests/
 
 **新增**：`tests/unit/ambience-ready.test.mjs`（4 条，vm 里跑真实脚本 + `setTimeout` 不排程，证明单引擎首轮即应用）、`tests/unit/watch-blob-url.test.mjs`（2 条，守三处 createObjectURL 都有释放路径）、`tests/unit/watch-token.test.mjs`（3 条，守 PAT 不落盘契约）。
 
+**上线**：✅ 已推送 `b6d7423`，Pages 第 2 次轮询 READY（约 42s）；线上 `index/watch` 两页版本串正确，`watch.css` / `watch.js` / `ambience.js` / `app.js` / `sw.js` 五份资源字节 md5 与本地全等，`data/watch.json` 136 条；运行时冒烟确认 PAT 默认不勾选、提示文案已更新、三引擎就绪、零 JS 异常。`online104_watch` 因 `waitUntil:'load'` 等全量海报超时（Pages HTTP/2 已知瓶颈），改用不依赖图片加载的指纹直查。
+> ⚠️ 历史 online 套件（如 `online101~103`、`online110b~141`）钉的是各轮旧版本，bump 后**预期假红**，不代表回归；本轮已同步的只有活跃套件与本次改判涉及的断言。
+
 **当前规模**：index 37 / watch 54 / online 71 / unit 10（npm test 76 条）；运行清单已改动态枚举，见本文开头。
 
 ## 关于旧脚本

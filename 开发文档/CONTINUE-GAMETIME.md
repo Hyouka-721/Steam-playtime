@@ -3,7 +3,7 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：只研究 `docs/index.html`（Steam 游戏时长统计界面）及其采集管线。
 > **明确排除**：`docs/watch.html` 观影列表及其 `watch.*` / `docs/data/watch.json` / `docs/img/watch/` / `scripts/watch/` / `tests/watch/` —— 本文件不涉及，也不要改。
-> **最后同步**：2026-12-03（第 171 轮：欠账清理；实际版本以 docs/*.html 为准：`style.css?v=161` / `app.js?v=143`）
+> **最后同步**：2026-12-03（第 171 轮：欠账清理，**已上线 `b6d7423`**；实际版本以 docs/*.html 为准：`style.css?v=161` / `app.js?v=143`）
 
 ---
 
