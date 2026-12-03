@@ -7,9 +7,11 @@
    契约：
      ① sw.js 的 SHELL 缓存名 bump 到 v2，旧 shell 在 activate 时清掉；
      ② netFirst 接受 init 并把原样交给 fetch；
-     ③ 导航分支传 { cache: 'reload' }，APP_DATA 分支仍不传（数据另有语义）；
+     ③ 导航分支传 { cache: 'reload' }；APP_DATA 分支第 144 轮原「不传」，
+        第 169 轮改判为「也传」（Pages max-age=600 让数据缓存 10 分钟不更新，
+        三次「昨天数据跑到今天」皆源于此）；
      ④ 用 vm 注入假 fetch/caches，真实执行 sw.js 的 fetch 监听器，
-        断言导航调用带 reload、数据调用不带；
+        断言导航与数据调用都带 reload；
      ⑤ 浏览器内 SW 接管后重载仍是 8 整行，且版本指向 v158/v135。
    用法：node tests/index/verify144.mjs */
 import { createRequire } from 'module';
@@ -36,11 +38,15 @@ ok('A2 SHELL 缓存名 bump 到 v2，旧 shell 会在 activate 清掉',
   /return \(k === CACHE \|\| k === DATA_CACHE \|\| k === SHELL \|\| k === APP_DATA\) \? null : caches\.delete\(k\)/.test(sw),
   '理由：导航策略变了，旧 app-shell-v1 里缓存的旧 HTML 必须随 activate 清掉');
 
-ok('A3 netFirst 把 init 原样交给 fetch，导航分支传 reload',
+/* 第 169 轮改判：原断言「APP_DATA 不传 reload」被证明是错的——
+   Pages 给数据文件 max-age=600，普通 fetch 命中旧 HTTP 缓存，导致数据更新后
+   10 分钟内用户看到旧快照（「昨天数据跑到今天」反复三次）。数据分支现在也传
+   {cache:'reload'}，与导航同理。netFirst 把 init 原样交给 fetch 的契约不变。 */
+ok('A3 netFirst 把 init 原样交给 fetch；导航与 APP_DATA 都传 reload（第 169 轮改判）',
   /function netFirst\(req, cacheName, init\) \{[\s\S]{0,120}return fetch\(req, init\)/.test(sw) &&
   /e\.respondWith\(netFirst\(req, SHELL, \{ cache: 'reload' \}\)\)/.test(sw) &&
-  /e\.respondWith\(netFirst\(req, APP_DATA\)\)/.test(sw),
-  '理由：只让导航绕开 HTTP 缓存；数据仍走原有网络优先语义，避免误改数据缓存');
+  /e\.respondWith\(netFirst\(req, APP_DATA, \{ cache: 'reload' \}\)\)/.test(sw),
+  '理由：第144轮只让导航绕开缓存，数据仍走普通 fetch → 用户三次看到过期数据；第169轮数据也绕开');
 
 /* ---- B 用 vm 真跑 sw.js 的 fetch 监听器 ---- */
 const listeners = {};
@@ -85,8 +91,10 @@ ok('B1 真实执行 fetch 监听器：导航 fetch 带 cache:reload',
 
 calls.length = 0;
 await fireFetch('https://example.test/Steam-playtime/data/meta.json', 'cors');
-ok('B2 APP_DATA 分支仍走普通 fetch（不误伤数据缓存）',
-  calls.length === 1 && calls[0].init === undefined, calls);
+/* 第 169 轮改判：APP_DATA 现在也带 cache:'reload'（与导航同理，绕开 Pages 的
+   max-age=600）。原来断言「不传 init」正是三次过期数据 bug 的根源。 */
+ok('B2 APP_DATA 分支也带 cache:reload（第 169 轮改判，原为不传）',
+  calls.length === 1 && calls[0].init?.cache === 'reload', calls);
 
 /* ---- C 浏览器冒烟：SW 接管后重载仍是 8 整行 ---- */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

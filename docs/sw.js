@@ -158,7 +158,9 @@ self.addEventListener('fetch', function (e) {
   // （离线 / DNS 挂）才回落到上一次成功的副本，避免断网时整页空白。
   if (DATA_RE.test(url.pathname)) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      /* 第 169 轮：与 APP_DATA 同理，绕开 Pages 的 max-age=600 HTTP 缓存，
+         否则 watch.json 更新后 10 分钟内用户拿到的还是旧数据。 */
+      fetch(req, { cache: 'reload' }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(DATA_CACHE).then(function (c) { c.put(req, copy); });
@@ -172,9 +174,14 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  /* ---- 第 84 轮：首页数据（meta / 月度）—— 网络优先 ---- */
+  /* ---- 第 84 轮：首页数据（meta / 月度）—— 网络优先 ----
+     第 169 轮修：必须传 { cache:'reload' } 绕开 HTTP 缓存。
+     原实现用 netFirst(req) 默认走浏览器 HTTP 缓存，而 Pages 给数据文件
+     max-age=600 —— 数据更新后 10 分钟内 fetch 直接拿旧副本，SW 以为走了网络、
+     不再更新缓存，用户看到的就是「昨天数据跑到今天」的旧快照。
+     与第 144 轮导航 HTML 的修复同理。 */
   if (APP_DATA_RE.test(url.pathname)) {
-    e.respondWith(netFirst(req, APP_DATA));
+    e.respondWith(netFirst(req, APP_DATA, { cache: 'reload' }));
     return;
   }
 
