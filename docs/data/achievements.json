@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-03T10:56:19.394Z",
+  "generated_at": "2026-12-03T13:01:14.194Z",
   "snapshot_date": "2026-12-03",
   "stats": {
     "unlocked": 890,
@@ -2131,7 +2131,7 @@
           "name": "狸猫时光",
           "desc": "和熊一起跑 500 米。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/418240/0e4b7a63f720b6bdffd6b04ab1bd7816be94bcf4.jpg",
-          "percent": 21.1,
+          "percent": 21,
           "ts": 1767010279
         },
         {
@@ -2139,7 +2139,7 @@
           "name": "仍是潜入",
           "desc": "在去妙义关口的时候，躲在货车内。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/418240/04df3e6a5ee4a6f674c5df055cefd315be1aff07.jpg",
-          "percent": 12.1,
+          "percent": 12,
           "ts": 1766983366
         },
         {
@@ -2203,7 +2203,7 @@
           "name": "飞石",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/418240/7e843d11e684d4d33bd74ffb538e82de9b90fc42.jpg",
-          "percent": 23.8,
+          "percent": 23.7,
           "ts": 1762265079
         },
         {
@@ -2243,7 +2243,7 @@
           "name": "营救琢磨",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/418240/da4810f790bcb9dc79537bb816c95eedc93be970.jpg",
-          "percent": 32.1,
+          "percent": 32,
           "ts": 1761877821
         },
         {
@@ -2251,7 +2251,7 @@
           "name": "伪装",
           "desc": "穿上爱子的伪装。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/418240/18f6c05ef4096a23556c17c6ddaab5e52eb2056c.jpg",
-          "percent": 33.5,
+          "percent": 33.4,
           "ts": 1761833146
         },
         {
@@ -3203,7 +3203,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.8,
+          "percent": 45.9,
           "ts": 1766481498
         }
       ]
