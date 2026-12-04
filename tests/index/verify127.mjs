@@ -28,8 +28,8 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 // ---- A. 静态契约 ----
 ok('A1 只 bump style.css→v147（第131轮修数据视图越界）；app129/fx19 未动',
-  /style\.css\?v=162/.test(idx) && /app\.js\?v=145/.test(idx) && /fx\.js\?v=19/.test(idx) &&
-  !/v=145/.test(code));
+  /style\.css\?v=163/.test(idx) && /app\.js\?v=146/.test(idx) && /fx\.js\?v=19/.test(idx) &&
+  !/v=146/.test(code));
 // 第 129 轮：导航卡顶部短线按用户要求删除（数据视图保留）→ A2 去掉短线要求，改守其余六项
 // 第 131 轮：数据页 grid 必须限定在 .view.active#view-data（不能用裸 #view-data 的 ID 选择器，
 //            否则权重压过 .view{display:none} → 数据视图在其他卡下也常驻显示）
