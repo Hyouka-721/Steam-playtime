@@ -1418,6 +1418,66 @@
   }
 
   // ---------- ④ 数据页 ----------
+  /* 第 173 轮：游戏时长占比饼图。
+     口径 = 追踪期内「每日记录」的分钟数（state.days），不是 Steam 终身累计；
+     按 appid 汇总后取前 5，其余合并为 Others。颜色复用两套主题都有的图表色变量，
+     不新增 CSS 变量；SVG 直接用 viewBox 缩放，不依赖 canvas 的 DPR 处理。
+     图例长名靠 CSS 省略号，不写 title 属性（verify82 守全站零 title）。 */
+  const PIE_COLORS = [
+    'var(--chart-line)', 'var(--chart-cum-a)', 'var(--ok)',
+    'var(--chart-line2)', 'var(--chart-cum-b)', 'var(--chart-legend-off)'
+  ];
+  function pieArc(cx, cy, r, a0, a1) {
+    const pt = (a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+    const large = (a1 - a0) > Math.PI ? 1 : 0;
+    return `M ${cx} ${cy} L ${pt(a0)} A ${r} ${r} 0 ${large} 1 ${pt(a1)} Z`;
+  }
+  function renderGameShare() {
+    const box = $('game-share');
+    if (!box) return;
+    const by = new Map();
+    for (const date of state.allDates) {
+      const day = state.days.get(date);
+      for (const g of day?.games ?? []) {
+        const id = String(g.appid ?? '');
+        const m = Number(g.minutes) || 0;
+        if (!id || m <= 0) continue;
+        const cur = by.get(id) ?? { appid: id, name: '', minutes: 0 };
+        cur.minutes += m;
+        if (!cur.name && g.name) cur.name = g.name;
+        by.set(id, cur);
+      }
+    }
+    const rows = [...by.values()].sort((a, b) => b.minutes - a.minutes);
+    if (!rows.length) { box.innerHTML = '<p class="hint">暂无每日游戏时长数据</p>'; return; }
+    const top = rows.slice(0, 5);
+    const rest = rows.slice(5).reduce((n, r) => n + r.minutes, 0);
+    if (rest > 0) top.push({ appid: 'others', name: 'Others', minutes: rest });
+    const total = top.reduce((n, r) => n + r.minutes, 0);
+    let a0 = -Math.PI / 2;
+    const slices = top.map((r, i) => {
+      const frac = r.minutes / total;
+      const a1 = a0 + frac * Math.PI * 2;
+      const color = PIE_COLORS[i % PIE_COLORS.length];
+      const shape = frac >= 0.999999
+        ? `<circle cx="110" cy="110" r="88" fill="${color}"/>`
+        : `<path d="${pieArc(110, 110, 88, a0, a1)}" fill="${color}"/>`;
+      a0 = a1;
+      return shape;
+    }).join('');
+    const legend = top.map((r, i) => {
+      const color = PIE_COLORS[i % PIE_COLORS.length];
+      const pct = (r.minutes / total * 100).toFixed(1) + '%';
+      const name = escapeHtml(r.name || '未知游戏');
+      return `<div class="pie-item"><span class="pie-dot" style="background:${color}"></span>` +
+        `<span class="pie-name">${name}</span>` +
+        `<span class="pie-val">${hm(r.minutes)} · ${pct}</span></div>`;
+    }).join('');
+    box.innerHTML = `<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="游戏时长占比饼图">` +
+      `${slices}<text x="110" y="116" text-anchor="middle">${top.length} 项</text></svg>` +
+      `<div class="pie-legend">${legend}</div>`;
+  }
+
   function renderHealth() {
     const h = state.meta.health ?? {};
     const s = state.meta.stats ?? {};
@@ -1890,6 +1950,7 @@
       renderLifetime();
       renderAch();      // 此处只有 stats 摘要，成就页显示骨架
       renderHealth();
+      renderGameShare();  // 第 173 轮：前 5 名 + Others 时长占比饼图
       buildAchSelect();
       // 第 83 轮新增块：热力图 / 勋章墙 / 推荐 / 阶段报告，以及新交互的一次性绑定
       bindMore();

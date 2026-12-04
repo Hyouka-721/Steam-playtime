@@ -1,0 +1,108 @@
+/* verify173.mjs — 第 173 轮：数据页「游戏时长占比」饼图（前 5 名 + Others）
+ *
+ * 口径：追踪期内每日记录（docs/data/daily/*.json 的 days[].games）按 appid 汇总，
+ *       取前 5，剩余合并为 Others；与 Steam 终身累计无关。
+ *
+ * 契约：
+ *   ① app.js?v=145 / style.css?v=162，view-data 有 #game-share 面板；
+ *   ② 图例条数 = min(游戏数,5) + (有剩余 ? 1 : 0)，顺序按分钟降序，末项 Others；
+ *   ③ 每条百分比与本地数据现算一致，合计约 100%；SVG 扇区数与图例一致；
+ *   ④ 点数据卡才显示，390 窄屏零横向溢出，全程零 JS 异常。
+ * 用法：node tests/index/verify173.mjs */
+import { createRequire } from 'module';
+import fs from 'fs';
+
+const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
+const { chromium } = require('playwright');
+
+const ROOT = new URL('../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const LOCAL = 'http://127.0.0.1:8895/index.html';
+let pass = 0, fail = 0;
+const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ? '' : '— ' + JSON.stringify(x))) : (fail++, console.log('FAIL ', n, '— ' + JSON.stringify(x))); };
+
+const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
+const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
+const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
+
+ok('A1 版本：app.js?v=145 / style.css?v=162',
+  /app\.js\?v=145/.test(idx) && /style\.css\?v=162/.test(idx),
+  (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
+
+ok('A2 数据页新增饼图面板，渲染函数按 appid 汇总且 Others 单独成项',
+  /id="game-share"/.test(idx) && /id="share-hint"/.test(idx) &&
+  /function renderGameShare\(\)/.test(js) && /renderGameShare\(\);/.test(js) &&
+  /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css),
+  '理由：新面板 + 新渲染入口 + 图例样式三者缺一不可');
+
+/* 本地数据现算期望值（不写死条数/比例，随数据变化自动跟随） */
+const by = new Map();
+const dir = ROOT + 'docs/data/daily/';
+for (const f of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))) {
+  const d = JSON.parse(fs.readFileSync(dir + f, 'utf8'));
+  for (const day of Object.values(d.days ?? {})) {
+    for (const g of day.games ?? []) {
+      const id = String(g.appid ?? '');
+      const m = Number(g.minutes) || 0;
+      if (!id || m <= 0) continue;
+      const cur = by.get(id) ?? { name: g.name || '', minutes: 0 };
+      cur.minutes += m;
+      by.set(id, cur);
+    }
+  }
+}
+const rows = [...by.values()].sort((a, b) => b.minutes - a.minutes);
+const total = rows.reduce((n, r) => n + r.minutes, 0);
+const expected = rows.slice(0, 5).map((r) => ({ name: r.name, pct: (r.minutes / total * 100).toFixed(1) + '%' }));
+const rest = rows.slice(5).reduce((n, r) => n + r.minutes, 0);
+if (rest > 0) expected.push({ name: 'Others', pct: (rest / total * 100).toFixed(1) + '%' });
+
+const browser = await chromium.launch({ args: ['--no-proxy-server'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+const page = await ctx.newPage();
+const errs = [];
+page.on('pageerror', (e) => errs.push(String(e)));
+await page.goto(LOCAL + '?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+await page.waitForFunction(() => document.querySelector('#game-share .pie-svg'), null, { timeout: 20000 });
+
+const before = await page.evaluate(() => getComputedStyle(document.getElementById('view-data')).display);
+ok('B1 饼图只在数据视图内，初始不在前台（视图用 display 切换，不是 hidden 属性）',
+  before === 'none', { display: before });
+await page.click('#card-data');
+await page.waitForTimeout(350);
+
+const r = await page.evaluate(() => ({
+  items: [...document.querySelectorAll('#game-share .pie-item')].map((e) => ({
+    name: (e.querySelector('.pie-name') || {}).textContent || '',
+    val: (e.querySelector('.pie-val') || {}).textContent || '',
+  })),
+  slices: document.querySelectorAll('#game-share .pie-svg path, #game-share .pie-svg circle').length,
+  visible: getComputedStyle(document.getElementById('view-data')).display !== 'none',
+  hint: (document.getElementById('share-hint') || {}).textContent || '',
+}));
+
+const got = r.items.map((it) => ({ name: it.name, pct: (it.val.split('·').pop() || '').trim() }));
+ok('B2 图例顺序与本地数据一致：前 5 名降序 + Others 收尾',
+  JSON.stringify(got.map((g) => g.name)) === JSON.stringify(expected.map((e) => e.name)),
+  { got: got.map((g) => g.name), expected: expected.map((e) => e.name) });
+
+ok('B3 每条占比与本地数据现算一致（不写死比例）',
+  JSON.stringify(got.map((g) => g.pct)) === JSON.stringify(expected.map((e) => e.pct)),
+  { got: got.map((g) => g.pct), expected: expected.map((e) => e.pct) });
+
+ok('B4 SVG 扇区数与图例条数一致，且 Others 确实存在',
+  r.slices === expected.length && r.visible && got.some((g) => g.name === 'Others'),
+  { slices: r.slices, len: expected.length, visible: r.visible });
+
+const sum = got.reduce((n, g) => n + parseFloat(g.pct), 0);
+ok('B5 占比合计约 100%（四舍五入误差 ≤0.5）', Math.abs(sum - 100) <= 0.5, { sum });
+
+await page.setViewportSize({ width: 390, height: 844 });
+await page.waitForTimeout(250);
+const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+ok('B6 390 窄屏零横向溢出', ov <= 0, { ov });
+
+ok('C1 全程零 JS 异常', errs.length === 0, errs.slice(0, 3));
+
+console.log(`\n第 173 轮游戏时长占比饼图：${pass} PASS / ${fail} FAIL`);
+await browser.close();
+process.exit(fail ? 1 : 0);
