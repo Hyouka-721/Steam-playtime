@@ -1467,10 +1467,11 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 }
 /* 第 173 轮：本周目标 + 占比图同一行（图在右侧，整块缩小） */
 .pace-row {
-  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  display: flex; align-items: center; gap: 36px; flex-wrap: wrap; justify-content: flex-start;
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
 }
-.pace-row .pace { flex: 1 1 320px; margin: 0; padding: 0; border-top: 0; }
+/* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
+.pace-row .pace { flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; }
 .pie-side { display: flex; flex-direction: column; gap: 7px; flex: 0 1 auto; min-width: 0; }
 .pie-side-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .pie-side-title { font-size: 13px; font-weight: 600; color: var(--text-strong); }
@@ -1485,7 +1486,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 23px; color: var(--text-strong); font-variant-numeric: tabular-nums;
 }
-.pace-txt { flex: 1 1 180px; min-width: 0; }
+.pace-txt { flex: 0 1 auto; min-width: 0; }
 .pace-main { font-size: 17px; color: var(--text-strong); }
 .pace-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
 

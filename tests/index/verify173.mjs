@@ -113,17 +113,20 @@ const pos = await page.evaluate(() => {
   const wrap = wrapEl.getBoundingClientRect();
   const pace = document.getElementById('pace').getBoundingClientRect();
   const paceRing = document.querySelector('#pace .pace-ring').getBoundingClientRect();
+  const text = document.querySelector('#pace .pace-txt').getBoundingClientRect();
   return {
     svgRight: svg.right, svgW: svg.width, legLeft: leg.left, svgTop: svg.top, legTop: leg.top,
-    wrapLeft: wrap.left, paceRight: pace.right, paceRingW: paceRing.width,
+    wrapLeft: wrap.left, paceRight: pace.right, paceRingW: paceRing.width, textRight: text.right,
+    gapTextToPie: wrap.left - text.right,
     inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-report'),
   };
 });
-ok('B7 图在周环比右侧、图例在圆环右侧，周环比环与饼图同尺寸',
+ok('B7 图紧跟本周文案、图例在圆环右侧，周环比环与饼图同尺寸',
   pos.inRow && pos.inReport && pos.wrapLeft >= pos.paceRight - 1 &&
+  pos.gapTextToPie >= 0 && pos.gapTextToPie <= 80 &&
   pos.svgW <= 150 && Math.abs(pos.paceRingW - pos.svgW) <= 2 &&
   pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
-  { ...pos, reason: '用户要求把本周时间圆环放大到与饼图一致；图例不能落回下方' });
+  { ...pos, reason: '用户要求大幅缩小周环比与饼图间距（文案右缘到图左缘 ≤80px），图例不能落回下方' });
 
 /* B8 超过上周时多画一圈：把时钟拨到 2026-11-20（当周 1380min / 上周 1115min，比值 1.24） */
 const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });

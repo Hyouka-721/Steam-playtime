@@ -740,6 +740,8 @@ tests/
 
 **周目标删除 + 周环比环（用户第四次反馈）**：删掉 `goalHours()`、`#week-goal` 输入与 change 监听、`weekGoalH` 持久化；文案改为两行「本周 X」「比上周少 Y%」。左侧环从「对目标完成度」改为 **本周/上周比值**：`ratio = cur/prev`，`radii=[26,18,10]` 逐圈画，超过 1 倍时内圈继续（`pr-fill-2/3` 换色）；`prev=0` 时中心显示「—」。`verify83 B10/B11` 改判（原「周目标可改并持久化」与产品相反），`verify173 B8` 用 Playwright 时钟拨到 2026-11-20（1380 vs 1115）实测出 2 圈、中心 124%。
 
+**收紧间距（用户第六次反馈）**：`.pace-row .pace` 由 `flex:1 1 320px` 改 `flex:0 1 auto`、`.pace-txt` 改 `flex:0 1 auto`，周环比不再撑满整行，饼图紧跟文案右侧；文案右缘到图左缘实测 **36px**（原约 750px）。`verify173 B7` 增加 `gapTextToPie ≤80` 断言。
+
 **删除时间换算 + 环放大（用户第五次反馈）**：按截图删掉 `#convert` 整块（「这些时间还能换算成」+ 四个 chip）、`renderConvert()` 与 `.cv-*` 样式；删除图例上方「Steam 终身累计 · 前 5 + Others」说明；周环比环 64→132px、`svg{width/height:100%}`、中心字号 23px，与饼图同尺寸；文案拆成 `.pace-main` + `.pace-sub` 两行。`verify83 B10` 改判 `#convert` 不存在、B11 守两行文案；`verify173 A2` 守无 `#share-hint`/无 `#convert`，B7 守 `paceRingW ≈ svgW`。
 
 **bump**：`style.css` 161→162 / `app.js` 144→145，四种形态（纯文本、正则转义、裸串、pages-poll 大写常量）同步；历史记录里误伤的一行已还原。
