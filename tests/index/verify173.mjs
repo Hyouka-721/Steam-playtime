@@ -104,10 +104,20 @@ ok('B5 无中心「N 项」文字，图例也不再显示游玩时间（只留�
 const sum = got.reduce((n, g) => n + parseFloat(g.pct), 0);
 ok('B6 占比合计约 100%（四舍五入误差 ≤0.5）', Math.abs(sum - 100) <= 0.5, { sum });
 
+const pos = await page.evaluate(() => {
+  const svg = document.querySelector('#game-share .pie-svg').getBoundingClientRect();
+  const leg = document.querySelector('#game-share .pie-legend').getBoundingClientRect();
+  const wrap = document.querySelector('#game-share').getBoundingClientRect();
+  return { svgRight: svg.right, legLeft: leg.left, svgTop: svg.top, legTop: leg.top, wrapW: wrap.width };
+});
+ok('B7 宽屏图例在圆环右侧（不再落到下方），且面板独占整行',
+  pos.wrapW > 700 && pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 60,
+  { ...pos, reason: '用户要求下方注释放在圆环右侧；面板需独占整行，否则半列宽会把图例挤到下方' });
+
 await page.setViewportSize({ width: 390, height: 844 });
 await page.waitForTimeout(250);
 const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-ok('B7 390 窄屏零横向溢出', ov <= 0, { ov });
+ok('B8 390 窄屏零横向溢出', ov <= 0, { ov });
 
 ok('C1 全程零 JS 异常', errs.length === 0, errs.slice(0, 3));
 

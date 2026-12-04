@@ -1300,14 +1300,14 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 
 /* 第 173 轮：数据页「游戏时长占比」环形图 + 图例（前 5 名，其余合并 Others）
    第 173 轮美化：六个色相拉开、扇区之间留缝、中心挖空不放文字；图例只留名称与百分比。 */
-.pie-wrap { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; padding: 10px 4px 4px; }
+.pie-wrap { display: flex; align-items: center; gap: 34px; flex-wrap: nowrap; padding: 10px 4px 4px; }
 .pie-svg {
   width: 224px; height: 224px; flex: 0 0 224px; overflow: visible;
   filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .13));
 }
 .pie-slice { stroke: var(--panel); stroke-width: 2.5; stroke-linejoin: round; }
 .pie-hole { fill: var(--panel); }
-.pie-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; flex: 1 1 340px; }
+.pie-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; flex: 1 1 340px; min-width: 0; }
 .pie-item {
   display: flex; align-items: center; gap: 10px; min-width: 0;
   padding-bottom: 7px; border-bottom: 1px solid var(--border);
@@ -1319,7 +1319,8 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
 }
 @media (max-width: 700px) {
-  .pie-wrap { gap: 18px; justify-content: center; }
+  /* 窄屏放不下并排：圆环在上、图例在下 */
+  .pie-wrap { gap: 18px; justify-content: center; flex-wrap: wrap; }
   .pie-svg { width: 190px; height: 190px; flex-basis: 190px; }
   .pie-legend { flex-basis: 100%; grid-template-columns: 1fr; gap: 10px 0; }
 }
@@ -1742,6 +1743,8 @@ html.liquid-vt *::after {
   }
   /* 阶段报告内容多，独占整行；其余三块按 auto-fit 铺 */
   .view.active#view-data > #panel-report { grid-column: 1 / -1; }
+  /* 第 173 轮：占比图独占整行，图例才能稳定落在圆环右侧（半列宽会挤到下方） */
+  .view.active#view-data > #panel-share { grid-column: 1 / -1; }
 }
 
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，
