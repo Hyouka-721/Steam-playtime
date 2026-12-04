@@ -1318,11 +1318,23 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   color: var(--text-strong); font-size: 13px; font-weight: 600;
   font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
 }
+/* 紧凑版：放在本周目标右侧，整体缩小；图例单列 6 行，去掉分隔线 */
+.pie-wrap-compact { gap: 14px; padding: 0; flex-wrap: nowrap; }
+.pie-wrap-compact .pie-svg { width: 132px; height: 132px; flex-basis: 132px; }
+.pie-wrap-compact .pie-legend { grid-template-columns: 1fr; gap: 5px 0; flex: 0 1 auto; min-width: 150px; }
+.pie-wrap-compact .pie-item { padding-bottom: 3px; border-bottom: 0; gap: 7px; }
+.pie-wrap-compact .pie-dot { width: 8px; height: 8px; flex-basis: 8px; }
+.pie-wrap-compact .pie-name { font-size: 12px; }
+.pie-wrap-compact .pie-val { font-size: 12px; }
+
 @media (max-width: 700px) {
   /* 窄屏放不下并排：圆环在上、图例在下 */
   .pie-wrap { gap: 18px; justify-content: center; flex-wrap: wrap; }
   .pie-svg { width: 190px; height: 190px; flex-basis: 190px; }
   .pie-legend { flex-basis: 100%; grid-template-columns: 1fr; gap: 10px 0; }
+  .pie-wrap-compact { gap: 10px; }
+  .pie-wrap-compact .pie-svg { width: 128px; height: 128px; flex-basis: 128px; }
+  .pie-wrap-compact .pie-legend { flex-basis: auto; min-width: 140px; }
 }
 
 /* 第 97 轮：行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，
@@ -1453,6 +1465,16 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
 }
+/* 第 173 轮：本周目标 + 占比图同一行（图在右侧，整块缩小） */
+.pace-row {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
+}
+.pace-row .pace { flex: 1 1 320px; margin: 0; padding: 0; border-top: 0; }
+.pie-side { display: flex; flex-direction: column; gap: 7px; flex: 0 1 auto; min-width: 0; }
+.pie-side-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pie-side-title { font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.pie-side-hint { font-size: 11.5px; color: var(--text-dim); }
 .pace-ring { position: relative; width: 64px; height: 64px; flex: none; }
 .pace-ring svg { transform: rotate(-90deg); display: block; }
 .pr-track { fill: none; stroke: var(--track); stroke-width: 6; }
@@ -1743,8 +1765,6 @@ html.liquid-vt *::after {
   }
   /* 阶段报告内容多，独占整行；其余三块按 auto-fit 铺 */
   .view.active#view-data > #panel-report { grid-column: 1 / -1; }
-  /* 第 173 轮：占比图独占整行，图例才能稳定落在圆环右侧（半列宽会挤到下方） */
-  .view.active#view-data > #panel-share { grid-column: 1 / -1; }
 }
 
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，

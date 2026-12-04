@@ -28,13 +28,14 @@ ok('A1 版本：app.js?v=145 / style.css?v=162',
   /app\.js\?v=145/.test(idx) && /style\.css\?v=162/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
-ok('A2 数据页新增占比面板，取终身累计且 Others 单独成项',
-  /id="game-share"/.test(idx) && /id="share-hint"/.test(idx) &&
-  /Steam 终身累计/.test(idx) &&
+ok('A2 占比图嵌在本周目标右侧，取终身累计且 Others 单独成项',
+  /id="game-share"/.test(idx) && /id="share-hint"/.test(idx) && /class="pace-row"/.test(idx) &&
+  /Steam 终身累计/.test(idx) && /pie-wrap-compact/.test(idx) &&
   /function renderGameShare\(\)/.test(js) && /renderGameShare\(\);/.test(js) &&
   /games_lifetime/.test(js) && /lifetime_minutes/.test(js) &&
-  /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css),
-  '理由：用户要求所有游戏时长（终身累计），不能再取 state.days 的每日记录');
+  /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css) &&
+  /\.pace-row \{/.test(css) && /\.pie-wrap-compact \.pie-svg/.test(css),
+  '理由：用户要求所有游戏时长（终身累计），并把缩小后的图放到本周目标右侧');
 
 ok('A3 美化契约：专用六色色板、扇区留缝、中心挖空，不写 title',
   /--pie-1:/.test(css) && /--pie-6:/.test(css) &&
@@ -107,12 +108,19 @@ ok('B6 占比合计约 100%（四舍五入误差 ≤0.5）', Math.abs(sum - 100)
 const pos = await page.evaluate(() => {
   const svg = document.querySelector('#game-share .pie-svg').getBoundingClientRect();
   const leg = document.querySelector('#game-share .pie-legend').getBoundingClientRect();
-  const wrap = document.querySelector('#game-share').getBoundingClientRect();
-  return { svgRight: svg.right, legLeft: leg.left, svgTop: svg.top, legTop: leg.top, wrapW: wrap.width };
+  const wrapEl = document.getElementById('game-share');
+  const wrap = wrapEl.getBoundingClientRect();
+  const pace = document.getElementById('pace').getBoundingClientRect();
+  return {
+    svgRight: svg.right, svgW: svg.width, legLeft: leg.left, svgTop: svg.top, legTop: leg.top,
+    wrapLeft: wrap.left, paceRight: pace.right,
+    inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-report'),
+  };
 });
-ok('B7 宽屏图例在圆环右侧（不再落到下方），且面板独占整行',
-  pos.wrapW > 700 && pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 60,
-  { ...pos, reason: '用户要求下方注释放在圆环右侧；面板需独占整行，否则半列宽会把图例挤到下方' });
+ok('B7 图在「本周目标」右侧、图例在圆环右侧，且整体已缩小',
+  pos.inRow && pos.inReport && pos.wrapLeft >= pos.paceRight - 1 &&
+  pos.svgW <= 150 && pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
+  { ...pos, reason: '用户要求缩小整体并放到本周目标右侧；圆环需 ≤150px，图例不能落回下方' });
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.waitForTimeout(250);

@@ -289,15 +289,18 @@
       <div class="ctrl"><span class="hint" id="report-range">—</span></div>
     </div>
     <div class="report" id="report"></div>
-    <div class="pace" id="pace"></div>
-    <div class="convert" id="convert"></div>
-  </div>
-  <div class="panel panel-lo" id="panel-share">
-    <div class="panel-head">
-      <div class="panel-title"><h2>游戏时长占比</h2></div>
-      <div class="ctrl"><span class="hint" id="share-hint">Steam 终身累计 · 前 5 名 + Others</span></div>
+    <!-- 第 173 轮：本周目标与占比图同一行，图在目标右侧 -->
+    <div class="pace-row">
+      <div class="pace" id="pace"></div>
+      <div class="pie-side">
+        <div class="pie-side-head">
+          <span class="pie-side-title">游戏时长占比</span>
+          <span class="pie-side-hint" id="share-hint">Steam 终身累计 · 前 5 + Others</span>
+        </div>
+        <div class="pie-wrap pie-wrap-compact" id="game-share"></div>
+      </div>
     </div>
-    <div class="pie-wrap" id="game-share"></div>
+    <div class="convert" id="convert"></div>
   </div>
   <div class="panel panel-lo">
     <div class="panel-head"><h2>导出</h2></div>
