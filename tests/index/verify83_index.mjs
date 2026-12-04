@@ -200,15 +200,20 @@ const report = await page.evaluate(() => ({
   cv: document.querySelectorAll('#convert .cv-item').length,
   range: (document.getElementById('report-range') || {}).textContent || '',
 }));
-ok('B10 阶段报告：四块统计 + 最常玩 + 周目标环 + 四条换算',
+ok('B10 阶段报告：四块统计 + 最常玩 + 本周/上周环 + 四条换算',
   report.cells >= 4 && report.ring && report.cv === 4 && /→/.test(report.range), JSON.stringify(report));
 
-await page.fill('#week-goal', '9');
-await page.dispatchEvent('#week-goal', 'change');
-await page.waitForTimeout(300);
-ok('B11 周目标可改并持久化（9h 立刻写进 localStorage 与文案）',
-  await page.evaluate(() => localStorage.getItem('weekGoalH') === '9' &&
-    /目标 9 h/.test(document.querySelector('#pace .pace-main').textContent)));
+/* 第 173 轮改判：用户要求删掉周目标设置，环改成「本周 / 上周」比值。
+   原判据「可改周目标并写 localStorage」已与产品相反，故改为守「输入不存在 + 新文案 + 环有填充」。 */
+const paceNew = await page.evaluate(() => ({
+  goalInput: !!document.getElementById('week-goal'),
+  sub: !!document.querySelector('#pace .pace-sub'),
+  text: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  fills: document.querySelectorAll('#pace .pr-fill').length,
+}));
+ok('B11 周目标输入已删除，环改本周/上周比值（第 173 轮改判）',
+  !paceNew.goalInput && !paceNew.sub && /本周 .* \/ (比上周|上周没有记录)/.test(paceNew.text) && paceNew.fills >= 1,
+  paceNew);
 
 /* 第 115 轮：单游戏详情（占比 / 期段 / 成就）随下钻整条线一起删除 */
 await page.click('#card-lifetime');

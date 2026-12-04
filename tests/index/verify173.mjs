@@ -122,10 +122,30 @@ ok('B7 图在「本周目标」右侧、图例在圆环右侧，且整体已缩�
   pos.svgW <= 150 && pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
   { ...pos, reason: '用户要求缩小整体并放到本周目标右侧；圆环需 ≤150px，图例不能落回下方' });
 
+/* B8 超过上周时多画一圈：把时钟拨到 2026-11-20（当周 1380min / 上周 1115min，比值 1.24） */
+const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
+const p2 = await ctx2.newPage();
+await p2.clock.install({ time: new Date('2026-11-20T12:00:00+08:00') });
+const errs2 = [];
+p2.on('pageerror', (e) => errs2.push(String(e)));
+await p2.goto(LOCAL + '?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+await p2.waitForFunction(() => document.querySelector('#pace .pace-ring'), null, { timeout: 20000 });
+const multi = await p2.evaluate(() => ({
+  fills: document.querySelectorAll('#pace .pr-fill').length,
+  text: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  center: (document.querySelector('#pace .pace-num') || {}).textContent || '',
+  goal: !!document.getElementById('week-goal'),
+  sub: !!document.querySelector('#pace .pace-sub'),
+}));
+ok('B8 本周超过上周时多画一圈（拨钟 11-20：1380 vs 1115）',
+  multi.fills >= 2 && /比上周多/.test(multi.text) && parseInt(multi.center, 10) > 100 && !multi.goal && !multi.sub,
+  { ...multi, errs: errs2.slice(0, 2) });
+await ctx2.close();
+
 await page.setViewportSize({ width: 390, height: 844 });
 await page.waitForTimeout(250);
 const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-ok('B8 390 窄屏零横向溢出', ov <= 0, { ov });
+ok('B9 390 窄屏零横向溢出', ov <= 0, { ov });
 
 ok('C1 全程零 JS 异常', errs.length === 0, errs.slice(0, 3));
 

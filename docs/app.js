@@ -1602,41 +1602,39 @@
     return sum;
   }
 
-  function goalHours() {
-    try {
-      const v = Number(localStorage.getItem('weekGoalH'));
-      return v > 0 && v <= 168 ? v : 10;
-    } catch (e) { return 10; }
-  }
-
   function renderPace() {
     const box = $('pace');
     if (!box) return;
-    const goal = goalHours();
     const cur = weekMinutes(0);
     const prev = weekMinutes(-1);
-    const pct = Math.max(0, Math.min(1, cur / (goal * 60)));
-    const R = 26;
-    const C = 2 * Math.PI * R;
+    const ratio = prev > 0 ? cur / prev : 0;
     const delta = prev > 0 ? Math.round(((cur - prev) / prev) * 100) : null;
-    const deltaTxt = delta === null ? '上周没有记录，这是起点' : delta >= 0 ? `比上周多 ${delta}%` : `比上周少 ${-delta}%`;
+    const deltaTxt = delta === null ? '上周没有记录' : delta >= 0 ? `比上周多 ${delta}%` : `比上周少 ${-delta}%`;
+    /* 第 173 轮：用户要求删掉周目标，环改成「本周 / 上周」的比值；
+       超过 1 倍时多画一圈（最多 3 圈），内圈用不同颜色区分。 */
+    const radii = [26, 19, 12];
+    let left = ratio;
+    let rings = '';
+    for (let i = 0; i < radii.length && left > 0; i++) {
+      const r = radii[i];
+      const C = 2 * Math.PI * r;
+      const frac = Math.min(1, left);
+      const cls = i === 0 ? 'pr-fill' : `pr-fill pr-fill-${i + 1}`;
+      rings += `<circle cx="32" cy="32" r="${r}" class="pr-track"></circle>` +
+        `<circle cx="32" cy="32" r="${r}" class="${cls}" stroke-dasharray="${C.toFixed(1)}"` +
+        ` stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"></circle>`;
+      left -= 1;
+    }
+    if (!rings) rings = '<circle cx="32" cy="32" r="26" class="pr-track"></circle>';
+    const center = prev > 0 ? `${Math.round(ratio * 100)}%` : '—';
     box.innerHTML = `
       <div class="pace-ring">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-          <circle cx="32" cy="32" r="${R}" class="pr-track"></circle>
-          <circle cx="32" cy="32" r="${R}" class="pr-fill"
-                  stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}"></circle>
-        </svg>
-        <div class="pace-num">${Math.round(pct * 100)}%</div>
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${rings}</svg>
+        <div class="pace-num">${center}</div>
       </div>
       <div class="pace-txt">
-        <div class="pace-main">本周 ${hm(cur)} <span class="pace-dim">/ 目标 ${goal} h</span></div>
-        <div class="pace-sub">${deltaTxt}</div>
-      </div>
-      <label class="pace-set">周目标
-        <input type="number" id="week-goal" min="1" max="168" step="1" value="${goal}" aria-label="周目标小时数">
-        <span>h</span>
-      </label>`;
+        <div class="pace-main">本周 ${hm(cur)} <span class="pace-dim">/ ${deltaTxt}</span></div>
+      </div>`;
   }
 
   /* ---------- #16 时间换算 ---------- */
@@ -1728,16 +1726,6 @@
     }
     /* 第 115 轮：勋章墙与「临门一脚」里的 [data-appid] 徽章原本点击会下钻到单游戏详情，
        下钻删除后它们只是展示用的标记（悬停底纹仍按 data-appid 走 setHero）。 */
-    const pace = $('pace');
-    if (pace) {
-      pace.addEventListener('change', (e) => {
-        if (!e.target || e.target.id !== 'week-goal') return;
-        const v = Number(e.target.value);
-        if (!(v >= 1 && v <= 168)) return;
-        try { localStorage.setItem('weekGoalH', String(Math.round(v))); } catch (err) { /* 隐私模式忽略 */ }
-        renderPace();
-      });
-    }
     window.addEventListener('hashchange', () => { applyHash(); });
   }
   // ---------- tabs / init ----------

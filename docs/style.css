@@ -1479,6 +1479,9 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pace-ring svg { transform: rotate(-90deg); display: block; }
 .pr-track { fill: none; stroke: var(--track); stroke-width: 6; }
 .pr-fill { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+/* 第 173 轮：本周超过上周时，多出的圈用内圈继续画 */
+.pr-fill-2 { stroke: var(--accent-2); }
+.pr-fill-3 { stroke: var(--ok); }
 .pace-num {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 13.5px; color: var(--text-strong); font-variant-numeric: tabular-nums;
@@ -1486,12 +1489,6 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pace-txt { flex: 1 1 180px; min-width: 0; }
 .pace-main { font-size: 15px; color: var(--text-strong); }
 .pace-dim { font-size: 13px; color: var(--text-dim); }
-.pace-sub { font-size: 13px; color: var(--text-dim); margin-top: 3px; }
-.pace-set { font-size: 13px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 6px; }
-.pace-set input {
-  width: 62px; padding: 4px 8px; border-radius: 7px; font: inherit;
-  border: 1px solid var(--border-hi); background: var(--panel); color: var(--text);
-}
 
 /* #16 时间换算 */
 .convert { margin-top: 12px; }
