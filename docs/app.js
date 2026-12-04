@@ -1418,11 +1418,11 @@
   }
 
   // ---------- ④ 数据页 ----------
-  /* 第 173 轮：游戏时长占比饼图。
-     口径 = 追踪期内「每日记录」的分钟数（state.days），不是 Steam 终身累计；
-     按 appid 汇总后     取前 5，其余合并为 Others。第 173 轮美化：六个专用色相拉开，扇区留缝、
-     中心挖空不放文字；图例只留名称 + 百分比，不写 title 属性（verify82 守全站零 title）。
-     SVG 用 viewBox 缩放，不依赖 canvas 的 DPR 处理。 */
+  /* 第 173 轮：游戏时长占比图。
+     口径 = Steam 终身累计（meta.games_lifetime 的 lifetime_minutes）——用户明确要求
+     「所有游戏时长」而不是最近每日记录；取前 5，其余合并为 Others。
+     美化：六个专用色相拉开，扇区留缝、中心挖空不放文字；图例只留名称 + 百分比，
+     不写 title 属性（verify82 守全站零 title）。SVG 用 viewBox 缩放。 */
   const PIE_COLORS = [
     'var(--pie-1)', 'var(--pie-2)', 'var(--pie-3)',
     'var(--pie-4)', 'var(--pie-5)', 'var(--pie-6)'
@@ -1435,21 +1435,17 @@
   function renderGameShare() {
     const box = $('game-share');
     if (!box) return;
-    const by = new Map();
-    for (const date of state.allDates) {
-      const day = state.days.get(date);
-      for (const g of day?.games ?? []) {
-        const id = String(g.appid ?? '');
-        const m = Number(g.minutes) || 0;
-        if (!id || m <= 0) continue;
-        const cur = by.get(id) ?? { appid: id, name: '', minutes: 0 };
-        cur.minutes += m;
-        if (!cur.name && g.name) cur.name = g.name;
-        by.set(id, cur);
-      }
-    }
-    const rows = [...by.values()].sort((a, b) => b.minutes - a.minutes);
-    if (!rows.length) { box.innerHTML = '<p class="hint">暂无每日游戏时长数据</p>'; return; }
+    /* 终身累计来自 meta.games_lifetime（Steam playtime_forever），
+       只取有实际时长的游戏；0 分钟的拥有项不进占比。 */
+    const rows = Object.values(state.meta?.games_lifetime ?? {})
+      .map((g) => ({
+        appid: String(g.appid ?? ''),
+        name: g.name || '',
+        minutes: Number(g.lifetime_minutes) || 0,
+      }))
+      .filter((g) => g.appid && g.minutes > 0)
+      .sort((a, b) => b.minutes - a.minutes);
+    if (!rows.length) { box.innerHTML = '<p class="hint">暂无游戏时长数据</p>'; return; }
     const top = rows.slice(0, 5);
     const rest = rows.slice(5).reduce((n, r) => n + r.minutes, 0);
     if (rest > 0) top.push({ appid: 'others', name: 'Others', minutes: rest });

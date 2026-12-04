@@ -1,7 +1,7 @@
 /* verify173.mjs — 第 173 轮：数据页「游戏时长占比」饼图（前 5 名 + Others）
  *
- * 口径：追踪期内每日记录（docs/data/daily/*.json 的 days[].games）按 appid 汇总，
- *       取前 5，剩余合并为 Others；与 Steam 终身累计无关。
+ * 口径：Steam 终身累计（docs/data/meta.json 的 games_lifetime[].lifetime_minutes），
+ *       取前 5，剩余合并为 Others。用户明确要求「所有游戏时长」，不是最近每日记录。
  *
  * 契约：
  *   ① app.js?v=145 / style.css?v=162，view-data 有 #game-share 面板；
@@ -28,11 +28,13 @@ ok('A1 版本：app.js?v=145 / style.css?v=162',
   /app\.js\?v=145/.test(idx) && /style\.css\?v=162/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
-ok('A2 数据页新增饼图面板，渲染函数按 appid 汇总且 Others 单独成项',
+ok('A2 数据页新增占比面板，取终身累计且 Others 单独成项',
   /id="game-share"/.test(idx) && /id="share-hint"/.test(idx) &&
+  /Steam 终身累计/.test(idx) &&
   /function renderGameShare\(\)/.test(js) && /renderGameShare\(\);/.test(js) &&
+  /games_lifetime/.test(js) && /lifetime_minutes/.test(js) &&
   /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css),
-  '理由：新面板 + 新渲染入口 + 图例样式三者缺一不可');
+  '理由：用户要求所有游戏时长（终身累计），不能再取 state.days 的每日记录');
 
 ok('A3 美化契约：专用六色色板、扇区留缝、中心挖空，不写 title',
   /--pie-1:/.test(css) && /--pie-6:/.test(css) &&
@@ -41,26 +43,19 @@ ok('A3 美化契约：专用六色色板、扇区留缝、中心挖空，不写 
   '理由：第 173 轮用户反馈区分度低、要求删中心文字与时长，改成环形+留缝+高区分色板');
 
 /* 本地数据现算期望值（不写死条数/比例，随数据变化自动跟随） */
-const by = new Map();
-const dir = ROOT + 'docs/data/daily/';
-for (const f of fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))) {
-  const d = JSON.parse(fs.readFileSync(dir + f, 'utf8'));
-  for (const day of Object.values(d.days ?? {})) {
-    for (const g of day.games ?? []) {
-      const id = String(g.appid ?? '');
-      const m = Number(g.minutes) || 0;
-      if (!id || m <= 0) continue;
-      const cur = by.get(id) ?? { name: g.name || '', minutes: 0 };
-      cur.minutes += m;
-      by.set(id, cur);
-    }
-  }
-}
-const rows = [...by.values()].sort((a, b) => b.minutes - a.minutes);
+const meta = JSON.parse(fs.readFileSync(ROOT + 'docs/data/meta.json', 'utf8'));
+const rows = Object.values(meta.games_lifetime ?? {})
+  .map((g) => ({ name: g.name || '', minutes: Number(g.lifetime_minutes) || 0, appid: String(g.appid ?? '') }))
+  .filter((g) => g.appid && g.minutes > 0)
+  .sort((a, b) => b.minutes - a.minutes);
 const total = rows.reduce((n, r) => n + r.minutes, 0);
 const expected = rows.slice(0, 5).map((r) => ({ name: r.name, pct: (r.minutes / total * 100).toFixed(1) + '%' }));
 const rest = rows.slice(5).reduce((n, r) => n + r.minutes, 0);
 if (rest > 0) expected.push({ name: 'Others', pct: (rest / total * 100).toFixed(1) + '%' });
+
+ok('A4 终身累计口径下第一名是杀戮尖塔（用户点名确认）',
+  expected[0]?.name === '杀戮尖塔',
+  { top: expected[0], reason: '用户要求用所有游戏时长，并明确说最长的应该是杀戮尖塔；若数据日后变化需重新确认' });
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
