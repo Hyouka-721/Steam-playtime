@@ -744,6 +744,8 @@ tests/
 
 **踩坑**：图例最初写了 `title="${name}"`，`verify82` 守「全站零 title 属性」直接判红；改为纯 CSS 省略号，不加 title。视图切换用 `display` 而非 `hidden` 属性，`verify173 B1` 相应读 computed display。
 
+**上线**：✅ 合并远端 11 个数据提交后推送 `d3dc6eb`，Pages 第 2 次轮询 READY（约 30s）；线上实测卡片 `12-04 21:01`、占比图 6 扇区/第一名杀戮尖塔 35.0%、`本周 8 h 51 min / 比上周少 10%`、无 `#week-goal`、图在 `#pace` 右侧、app.js 字节全等、零异常。
+
 **验收**：新增 `verify173` **14/0**（终身累计口径：第一名杀戮尖塔、top5+Others 与 meta.json 现算一致、百分比、扇区数、中心无文字、图例无时长、合计 100%、390 零溢出、零异常）；`npm test` **76/0**；index **39/39**、watch **54/54**；浅色 + 深色实拍均为环形、高区分色、图例清爽对齐。
 
 **当前规模**：index 39 / watch 54 / online 71 / unit 10（npm test 76 条）；运行清单已改动态枚举，见本文开头。
