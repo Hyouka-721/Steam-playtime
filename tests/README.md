@@ -740,6 +740,8 @@ tests/
 
 **周目标删除 + 周环比环（用户第四次反馈）**：删掉 `goalHours()`、`#week-goal` 输入与 change 监听、`weekGoalH` 持久化；文案改为两行「本周 X」「比上周少 Y%」。左侧环从「对目标完成度」改为 **本周/上周比值**：`ratio = cur/prev`，`radii=[26,18,10]` 逐圈画，超过 1 倍时内圈继续（`pr-fill-2/3` 换色）；`prev=0` 时中心显示「—」。`verify83 B10/B11` 改判（原「周目标可改并持久化」与产品相反），`verify173 B8` 用 Playwright 时钟拨到 2026-11-20（1380 vs 1115）实测出 2 圈、中心 124%。
 
+**阶段报告并入导出（用户第八次反馈）**：删除 `#panel-report` 独立面板，把统计四卡、周环比、占比图、导出按钮全部并进 `#panel-export`（标题「导出」，`grid-column:1/-1` 独占整行）；导出按钮 `margin-left:auto` 与图表同一行靠右。`#panel-report` 的栅格与 liquid-reveal 规则同步改成 `#panel-export`，`verify127 B4` 改判；`verify173 B7` 增加「导出按钮在同一栏」断言。`style.css` 163→**164**（app 未改不 bump）。
+
 **删标题/最常玩 + 补 bump（用户第七次反馈）**：用户截图显示线上仍是旧版（环 64、单行斜杠），根因是前面几次改动**没有 bump**，浏览器一直用缓存的 `v=145/162`。本次删掉「游戏时长占比」标题（`pie-side-head`/`pie-side-title` 一并删）、删掉「期内最常玩」整块（`renderReport` 的 `top`/`rp-wide`/`rp-top` 与样式），并把 `style.css` 162→**163**、`app.js` 145→**146**，四形态同步；`verify173 A2` 守 `!游戏时长占比`/`!期内最常玩`，`verify83 B10` 守 `.rp-top`/`.rp-wide` 不存在。
 
 **收紧间距（用户第六次反馈）**：`.pace-row .pace` 由 `flex:1 1 320px` 改 `flex:0 1 auto`、`.pace-txt` 改 `flex:0 1 auto`，周环比不再撑满整行，饼图紧跟文案右侧；文案右缘到图左缘实测 **36px**（原约 750px）。`verify173 B7` 增加 `gapTextToPie ≤80` 断言。

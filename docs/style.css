@@ -1281,6 +1281,8 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 
 /* ---- 数据页 ---- */
 .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+/* 第 173 轮：导出按钮并进导出面板，靠右与周环比/占比图同一行 */
+.export-actions { margin-left: auto; }
 .btn {
   background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px;
@@ -1559,7 +1561,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
     display: grid; gap: 20px; align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
-  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-report { grid-column: 1 / -1; }
+  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-export { grid-column: 1 / -1; }
 }
 /* 第 141 轮修闪：动画期间冻结底层所有颜色过渡。
    body/页眉/卡片/面板/榜单都有 .15~.3s 的 background-color/color transition，
@@ -1742,8 +1744,8 @@ html.liquid-vt *::after {
     display: grid; gap: 20px; align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
-  /* 阶段报告内容多，独占整行；其余三块按 auto-fit 铺 */
-  .view.active#view-data > #panel-report { grid-column: 1 / -1; }
+  /* 第 173 轮：阶段报告已并入导出，整块独占一行；其余三块按 auto-fit 铺 */
+  .view.active#view-data > #panel-export { grid-column: 1 / -1; }
 }
 
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，

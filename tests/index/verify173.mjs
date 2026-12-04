@@ -4,7 +4,7 @@
  *       取前 5，剩余合并为 Others。用户明确要求「所有游戏时长」，不是最近每日记录。
  *
  * 契约：
- *   ① app.js?v=146 / style.css?v=163，view-data 有 #game-share 面板；
+ *   ① app.js?v=146 / style.css?v=164，view-data 有 #game-share 面板；
  *   ② 图例条数 = min(游戏数,5) + (有剩余 ? 1 : 0)，顺序按分钟降序，末项 Others；
  *   ③ 每条百分比与本地数据现算一致，合计约 100%；SVG 扇区数与图例一致；
  *   ④ 点数据卡才显示，390 窄屏零横向溢出，全程零 JS 异常。
@@ -24,12 +24,14 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 
-ok('A1 版本：app.js?v=146 / style.css?v=163',
-  /app\.js\?v=146/.test(idx) && /style\.css\?v=163/.test(idx),
+ok('A1 版本：app.js?v=146 / style.css?v=164',
+  /app\.js\?v=146/.test(idx) && /style\.css\?v=164/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',
   /id="game-share"/.test(idx) && /class="pace-row"/.test(idx) && /pie-wrap-compact/.test(idx) &&
+  /id="panel-export"/.test(idx) && !/id="panel-report"/.test(idx) &&
+  /export-actions/.test(idx) && /\.export-actions \{/.test(css) &&
   !/id="share-hint"/.test(idx) && !/Steam 终身累计/.test(idx) &&
   !/游戏时长占比/.test(idx) && !/期内最常玩/.test(js) && !/rp-top/.test(js) &&
   !/id="convert"/.test(idx) && !/function renderConvert\(/.test(js) &&
@@ -119,11 +121,14 @@ const pos = await page.evaluate(() => {
     svgRight: svg.right, svgW: svg.width, legLeft: leg.left, svgTop: svg.top, legTop: leg.top,
     wrapLeft: wrap.left, paceRight: pace.right, paceRingW: paceRing.width, textRight: text.right,
     gapTextToPie: wrap.left - text.right,
-    inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-report'),
+    inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-export'),
+    actionsInRow: !!document.querySelector('#panel-export .pace-row .export-actions'),
+    panelTitle: (document.querySelector('#panel-export .panel-title') || {}).textContent || '',
   };
 });
-ok('B7 图紧跟本周文案、图例在圆环右侧，周环比环与饼图同尺寸',
-  pos.inRow && pos.inReport && pos.wrapLeft >= pos.paceRight - 1 &&
+ok('B7 图紧跟本周文案、图例在圆环右侧，导出按钮与图同一栏',
+  pos.inRow && pos.inReport && pos.actionsInRow && pos.panelTitle.includes('导出') &&
+  pos.wrapLeft >= pos.paceRight - 1 &&
   pos.gapTextToPie >= 0 && pos.gapTextToPie <= 80 &&
   pos.svgW <= 150 && Math.abs(pos.paceRingW - pos.svgW) <= 2 &&
   pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,

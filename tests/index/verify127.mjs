@@ -28,7 +28,7 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 // ---- A. 静态契约 ----
 ok('A1 只 bump style.css→v147（第131轮修数据视图越界）；app129/fx19 未动',
-  /style\.css\?v=163/.test(idx) && /app\.js\?v=146/.test(idx) && /fx\.js\?v=19/.test(idx) &&
+  /style\.css\?v=164/.test(idx) && /app\.js\?v=146/.test(idx) && /fx\.js\?v=19/.test(idx) &&
   !/v=146/.test(code));
 // 第 129 轮：导航卡顶部短线按用户要求删除（数据视图保留）→ A2 去掉短线要求，改守其余六项
 // 第 131 轮：数据页 grid 必须限定在 .view.active#view-data（不能用裸 #view-data 的 ID 选择器，
@@ -102,11 +102,11 @@ const grid = await page.evaluate(() => {
   const v = document.getElementById('view-data');
   const cs = getComputedStyle(v);
   const cols = cs.gridTemplateColumns.split(' ').filter(Boolean).length;
-  const report = document.getElementById('panel-report');
+  const report = document.getElementById('panel-export');
   const rc = getComputedStyle(report).gridColumnStart + '/' + getComputedStyle(report).gridColumnEnd;
   return { display: cs.display, cols, reportCol: rc, active: v.classList.contains('active') };
 });
-ok('B4 数据页 grid 至少两列、阶段报告独占整行（active 时才 grid）',
+ok('B4 数据页 grid 至少两列、导出（含阶段报告）独占整行（active 时才 grid）',
   grid.display === 'grid' && grid.cols >= 2 && grid.reportCol === '1/-1' && grid.active, grid);
 
 // ⑤ 字距
