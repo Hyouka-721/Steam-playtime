@@ -28,14 +28,15 @@ ok('A1 版本：app.js?v=145 / style.css?v=162',
   /app\.js\?v=145/.test(idx) && /style\.css\?v=162/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
-ok('A2 占比图嵌在本周目标右侧，取终身累计且 Others 单独成项',
-  /id="game-share"/.test(idx) && /id="share-hint"/.test(idx) && /class="pace-row"/.test(idx) &&
-  /Steam 终身累计/.test(idx) && /pie-wrap-compact/.test(idx) &&
+ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',
+  /id="game-share"/.test(idx) && /class="pace-row"/.test(idx) && /pie-wrap-compact/.test(idx) &&
+  !/id="share-hint"/.test(idx) && !/Steam 终身累计/.test(idx) &&
+  !/id="convert"/.test(idx) && !/function renderConvert\(/.test(js) &&
   /function renderGameShare\(\)/.test(js) && /renderGameShare\(\);/.test(js) &&
   /games_lifetime/.test(js) && /lifetime_minutes/.test(js) &&
   /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css) &&
   /\.pace-row \{/.test(css) && /\.pie-wrap-compact \.pie-svg/.test(css),
-  '理由：用户要求所有游戏时长（终身累计），并把缩小后的图放到本周目标右侧');
+  '理由：用户要求所有游戏时长（终身累计），并删掉「Steam 终身累计」说明与整块时间换算');
 
 ok('A3 美化契约：专用六色色板、扇区留缝、中心挖空，不写 title',
   /--pie-1:/.test(css) && /--pie-6:/.test(css) &&
@@ -111,16 +112,18 @@ const pos = await page.evaluate(() => {
   const wrapEl = document.getElementById('game-share');
   const wrap = wrapEl.getBoundingClientRect();
   const pace = document.getElementById('pace').getBoundingClientRect();
+  const paceRing = document.querySelector('#pace .pace-ring').getBoundingClientRect();
   return {
     svgRight: svg.right, svgW: svg.width, legLeft: leg.left, svgTop: svg.top, legTop: leg.top,
-    wrapLeft: wrap.left, paceRight: pace.right,
+    wrapLeft: wrap.left, paceRight: pace.right, paceRingW: paceRing.width,
     inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-report'),
   };
 });
-ok('B7 图在「本周目标」右侧、图例在圆环右侧，且整体已缩小',
+ok('B7 图在周环比右侧、图例在圆环右侧，周环比环与饼图同尺寸',
   pos.inRow && pos.inReport && pos.wrapLeft >= pos.paceRight - 1 &&
-  pos.svgW <= 150 && pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
-  { ...pos, reason: '用户要求缩小整体并放到本周目标右侧；圆环需 ≤150px，图例不能落回下方' });
+  pos.svgW <= 150 && Math.abs(pos.paceRingW - pos.svgW) <= 2 &&
+  pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
+  { ...pos, reason: '用户要求把本周时间圆环放大到与饼图一致；图例不能落回下方' });
 
 /* B8 超过上周时多画一圈：把时钟拨到 2026-11-20（当周 1380min / 上周 1115min，比值 1.24） */
 const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });
@@ -132,13 +135,13 @@ await p2.goto(LOCAL + '?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 })
 await p2.waitForFunction(() => document.querySelector('#pace .pace-ring'), null, { timeout: 20000 });
 const multi = await p2.evaluate(() => ({
   fills: document.querySelectorAll('#pace .pr-fill').length,
-  text: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  main: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  sub: (document.querySelector('#pace .pace-sub') || {}).textContent || '',
   center: (document.querySelector('#pace .pace-num') || {}).textContent || '',
   goal: !!document.getElementById('week-goal'),
-  sub: !!document.querySelector('#pace .pace-sub'),
 }));
 ok('B8 本周超过上周时多画一圈（拨钟 11-20：1380 vs 1115）',
-  multi.fills >= 2 && /比上周多/.test(multi.text) && parseInt(multi.center, 10) > 100 && !multi.goal && !multi.sub,
+  multi.fills >= 2 && /比上周多/.test(multi.sub) && parseInt(multi.center, 10) > 100 && !multi.goal,
   { ...multi, errs: errs2.slice(0, 2) });
 await ctx2.close();
 

@@ -1474,31 +1474,20 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pie-side { display: flex; flex-direction: column; gap: 7px; flex: 0 1 auto; min-width: 0; }
 .pie-side-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .pie-side-title { font-size: 13px; font-weight: 600; color: var(--text-strong); }
-.pie-side-hint { font-size: 11.5px; color: var(--text-dim); }
-.pace-ring { position: relative; width: 64px; height: 64px; flex: none; }
-.pace-ring svg { transform: rotate(-90deg); display: block; }
-.pr-track { fill: none; stroke: var(--track); stroke-width: 6; }
-.pr-fill { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+.pace-ring { position: relative; width: 132px; height: 132px; flex: none; }
+.pace-ring svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
+.pr-track { fill: none; stroke: var(--track); stroke-width: 7; }
+.pr-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
 /* 第 173 轮：本周超过上周时，多出的圈用内圈继续画 */
 .pr-fill-2 { stroke: var(--accent-2); }
 .pr-fill-3 { stroke: var(--ok); }
 .pace-num {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 13.5px; color: var(--text-strong); font-variant-numeric: tabular-nums;
+  font-size: 23px; color: var(--text-strong); font-variant-numeric: tabular-nums;
 }
 .pace-txt { flex: 1 1 180px; min-width: 0; }
-.pace-main { font-size: 15px; color: var(--text-strong); }
-.pace-dim { font-size: 13px; color: var(--text-dim); }
-
-/* #16 时间换算 */
-.convert { margin-top: 12px; }
-.cv-title { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
-.cv-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.cv-item {
-  font-size: 13.5px; color: var(--text-dim); padding: 6px 11px; border-radius: 999px;
-  background: var(--tint-1); border: 1px solid var(--border);
-}
-.cv-item b { color: var(--accent); font-size: 15px; margin-right: 2px; font-variant-numeric: tabular-nums; }
+.pace-main { font-size: 17px; color: var(--text-strong); }
+.pace-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
 
 /* #11 视图切换过渡（View Transitions API，不支持的浏览器自动忽略） */
 @media (prefers-reduced-motion: no-preference) {

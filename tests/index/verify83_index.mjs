@@ -69,9 +69,10 @@ ok('A11 窄屏两行榜单规则仍在（进度条没有被 display:none）',
   !/\.rank-bar,\s*\.rank-last\s*\{\s*display:\s*none/.test(css) &&
   /\.rank-bar\s*\{[^}]*grid-row:\s*2/.test(css));
 
-ok('A12 保留的新模块函数齐全（热力图/勋章/报告/目标/换算/深链；第 115 轮起没有单游戏详情）',
-  ['renderDrill', 'hxYears', 'hxTipShow', 'renderHxDay', 'renderBadges', 'renderReport', 'renderPace', 'renderConvert', 'syncHash', 'countUp']
-    .every((f) => new RegExp(`function ${f}\\(`).test(js)));
+ok('A12 保留的新模块函数齐全（热力图/勋章/报告/周环比/深链；第 173 轮删除时间换算）',
+  ['renderDrill', 'hxYears', 'hxTipShow', 'renderHxDay', 'renderBadges', 'renderReport', 'renderPace', 'syncHash', 'countUp']
+    .every((f) => new RegExp(`function ${f}\\(`).test(js)) &&
+  !/function renderConvert\(/.test(js));
 
 /* ================= B 运行时 ================= */
 console.log('== B 运行时 ==');
@@ -198,21 +199,23 @@ const report = await page.evaluate(() => ({
   cells: document.querySelectorAll('#report .rp-cell').length,
   ring: !!document.querySelector('#pace .pace-ring'),
   cv: document.querySelectorAll('#convert .cv-item').length,
+  convertBox: !!document.getElementById('convert'),
   range: (document.getElementById('report-range') || {}).textContent || '',
 }));
-ok('B10 阶段报告：四块统计 + 最常玩 + 本周/上周环 + 四条换算',
-  report.cells >= 4 && report.ring && report.cv === 4 && /→/.test(report.range), JSON.stringify(report));
+ok('B10 阶段报告：四块统计 + 最常玩 + 本周/上周环，时间换算整块已删',
+  report.cells >= 4 && report.ring && report.cv === 0 && !report.convertBox && /→/.test(report.range), JSON.stringify(report));
 
 /* 第 173 轮改判：用户要求删掉周目标设置，环改成「本周 / 上周」比值。
    原判据「可改周目标并写 localStorage」已与产品相反，故改为守「输入不存在 + 新文案 + 环有填充」。 */
 const paceNew = await page.evaluate(() => ({
   goalInput: !!document.getElementById('week-goal'),
-  sub: !!document.querySelector('#pace .pace-sub'),
-  text: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  main: (document.querySelector('#pace .pace-main') || {}).textContent || '',
+  sub: (document.querySelector('#pace .pace-sub') || {}).textContent || '',
   fills: document.querySelectorAll('#pace .pr-fill').length,
 }));
-ok('B11 周目标输入已删除，环改本周/上周比值（第 173 轮改判）',
-  !paceNew.goalInput && !paceNew.sub && /本周 .* \/ (比上周|上周没有记录)/.test(paceNew.text) && paceNew.fills >= 1,
+ok('B11 周目标输入已删除，文案两行、环改本周/上周比值（第 173 轮改判）',
+  !paceNew.goalInput && /^本周 /.test(paceNew.main) && !/\//.test(paceNew.main) &&
+  /(比上周|上周没有记录)/.test(paceNew.sub) && paceNew.fills >= 1,
   paceNew);
 
 /* 第 115 轮：单游戏详情（占比 / 期段 / 成就）随下钻整条线一起删除 */

@@ -1612,7 +1612,7 @@
     const deltaTxt = delta === null ? '上周没有记录' : delta >= 0 ? `比上周多 ${delta}%` : `比上周少 ${-delta}%`;
     /* 第 173 轮：用户要求删掉周目标，环改成「本周 / 上周」的比值；
        超过 1 倍时多画一圈（最多 3 圈），内圈用不同颜色区分。 */
-    const radii = [26, 19, 12];
+    const radii = [26, 18, 10];
     let left = ratio;
     let rings = '';
     for (let i = 0; i < radii.length && left > 0; i++) {
@@ -1633,30 +1633,9 @@
         <div class="pace-num">${center}</div>
       </div>
       <div class="pace-txt">
-        <div class="pace-main">本周 ${hm(cur)} <span class="pace-dim">/ ${deltaTxt}</span></div>
+        <div class="pace-main">本周 ${hm(cur)}</div>
+        <div class="pace-sub">${deltaTxt}</div>
       </div>`;
-  }
-
-  /* ---------- #16 时间换算 ---------- */
-  function renderConvert() {
-    const box = $('convert');
-    if (!box) return;
-    const m = state.meta?.stats?.lifetime_minutes ?? 0;
-    if (!m) { box.innerHTML = ''; return; }
-    /* 第 88 轮修：量词只能出现一次。原先把单位写在 label 开头（「场电影」「集 30 分钟的剧」），
-       模板又在数字后补了一次 unit → 渲染成「694场 场电影」「2,776集 集 30 分钟的剧」。
-       现在 label 只留「是什么」，量词统一由模板拼在数字后面。 */
-    const items = [
-      ['电影（2 小时一部）', m / 120, '场'],
-      ['30 分钟的剧', m / 30, '集'],
-      ['《战争与和平》（约 35 小时）', m / (60 * 35), '遍'],
-      ['通勤（每天 1 小时）', m / (60 * 365), '年'],
-    ];
-    const fmt = (v) => (v >= 10 ? Math.round(v).toLocaleString('zh-CN') : v.toFixed(1));
-    box.innerHTML =
-      '<div class="cv-title">这些时间还能换算成</div><div class="cv-list">' +
-      items.map(([label, v, unit]) => `<span class="cv-item"><b>${fmt(v)}</b>${unit} ${label}</span>`).join('') +
-      '</div>';
   }
 
   /* ---------- #15 阶段报告 ---------- */
@@ -1689,7 +1668,6 @@
       $('report-range').textContent = dates.length ? `${dates[0]} → ${dates[dates.length - 1]}` : '—';
     }
     renderPace();
-    renderConvert();
     void gl;
   }
 
