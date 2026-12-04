@@ -53,6 +53,9 @@
   --text: #241c15; --text-dim: #564a3f; --text-faint: #7d6e5f; --text-strong: #1a120c;
   --accent: #d9762f; --accent-2: #b85c1c;
   --warn: #b45309; --ok: #15803d;
+  /* 第 173 轮饼图专用色板：六个色相拉开，Others 用中性灰 */
+  --pie-1: #d2691e; --pie-2: #2f8f9d; --pie-3: #7c5cc4;
+  --pie-4: #d94f70; --pie-5: #4f8f3a; --pie-6: #9a8c7a;
   --tint-1: rgba(217, 118, 47, 0.06);
   --tint-2: rgba(217, 118, 47, 0.12);
   --tint-border: rgba(217, 118, 47, 0.45);
@@ -189,6 +192,9 @@
   --accent-2: #c08a2e;
   --warn: #e0a24a;
   --ok: #5ad6a0;
+  /* 第 173 轮饼图专用色板（暗色下提高明度与饱和） */
+  --pie-1: #f0a35c; --pie-2: #4fc3d7; --pie-3: #b39ddb;
+  --pie-4: #ff7a9c; --pie-5: #7ddb8b; --pie-6: #8b8b99;
   --tint-1: rgba(232, 176, 75, 0.08);
   --tint-2: rgba(232, 176, 75, 0.16);
   --tint-border: rgba(232, 176, 75, 0.45);
@@ -1292,19 +1298,30 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .h-value.warn { color: var(--warn); }
 .h-value.ok { color: var(--ok); }
 
-/* 第 173 轮：数据页「游戏时长占比」饼图 + 图例（前 5 名，其余合并 Others） */
-.pie-wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 6px 2px 2px; }
-.pie-svg { width: 220px; height: 220px; flex: 0 0 220px; overflow: visible; }
-.pie-svg text { fill: var(--text-strong); font-size: 15px; font-weight: 600; }
-.pie-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 18px; flex: 1 1 320px; }
-.pie-item { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.pie-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+/* 第 173 轮：数据页「游戏时长占比」环形图 + 图例（前 5 名，其余合并 Others）
+   第 173 轮美化：六个色相拉开、扇区之间留缝、中心挖空不放文字；图例只留名称与百分比。 */
+.pie-wrap { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; padding: 10px 4px 4px; }
+.pie-svg {
+  width: 224px; height: 224px; flex: 0 0 224px; overflow: visible;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .13));
+}
+.pie-slice { stroke: var(--panel); stroke-width: 2.5; stroke-linejoin: round; }
+.pie-hole { fill: var(--panel); }
+.pie-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; flex: 1 1 340px; }
+.pie-item {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  padding-bottom: 7px; border-bottom: 1px solid var(--border);
+}
+.pie-dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 11px; }
 .pie-name { color: var(--text); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pie-val { color: var(--text-dim); font-size: 12px; margin-left: auto; white-space: nowrap; }
+.pie-val {
+  color: var(--text-strong); font-size: 13px; font-weight: 600;
+  font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
+}
 @media (max-width: 700px) {
-  .pie-wrap { gap: 16px; justify-content: center; }
-  .pie-svg { width: 180px; height: 180px; flex-basis: 180px; }
-  .pie-legend { flex-basis: 100%; }
+  .pie-wrap { gap: 18px; justify-content: center; }
+  .pie-svg { width: 190px; height: 190px; flex-basis: 190px; }
+  .pie-legend { flex-basis: 100%; grid-template-columns: 1fr; gap: 10px 0; }
 }
 
 /* 第 97 轮：行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，

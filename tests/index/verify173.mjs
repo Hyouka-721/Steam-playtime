@@ -34,6 +34,12 @@ ok('A2 数据页新增饼图面板，渲染函数按 appid 汇总且 Others 单�
   /name: 'Others'/.test(js) && /\.pie-wrap/.test(css) && /\.pie-legend/.test(css),
   '理由：新面板 + 新渲染入口 + 图例样式三者缺一不可');
 
+ok('A3 美化契约：专用六色色板、扇区留缝、中心挖空，不写 title',
+  /--pie-1:/.test(css) && /--pie-6:/.test(css) &&
+  /\.pie-slice \{ stroke: var\(--panel\)/.test(css) && /\.pie-hole \{ fill: var\(--panel\)/.test(css) &&
+  /class="pie-hole"/.test(js) && !/title=/.test(js.slice(js.indexOf('function renderGameShare'), js.indexOf('function renderHealth'))),
+  '理由：第 173 轮用户反馈区分度低、要求删中心文字与时长，改成环形+留缝+高区分色板');
+
 /* 本地数据现算期望值（不写死条数/比例，随数据变化自动跟随） */
 const by = new Map();
 const dir = ROOT + 'docs/data/daily/';
@@ -75,7 +81,10 @@ const r = await page.evaluate(() => ({
     name: (e.querySelector('.pie-name') || {}).textContent || '',
     val: (e.querySelector('.pie-val') || {}).textContent || '',
   })),
-  slices: document.querySelectorAll('#game-share .pie-svg path, #game-share .pie-svg circle').length,
+  slices: document.querySelectorAll('#game-share .pie-svg .pie-slice').length,
+  holes: document.querySelectorAll('#game-share .pie-svg .pie-hole').length,
+  centerText: document.querySelectorAll('#game-share .pie-svg text').length,
+  vals: [...document.querySelectorAll('#game-share .pie-val')].map((e) => e.textContent.trim()),
   visible: getComputedStyle(document.getElementById('view-data')).display !== 'none',
   hint: (document.getElementById('share-hint') || {}).textContent || '',
 }));
@@ -89,17 +98,21 @@ ok('B3 每条占比与本地数据现算一致（不写死比例）',
   JSON.stringify(got.map((g) => g.pct)) === JSON.stringify(expected.map((e) => e.pct)),
   { got: got.map((g) => g.pct), expected: expected.map((e) => e.pct) });
 
-ok('B4 SVG 扇区数与图例条数一致，且 Others 确实存在',
-  r.slices === expected.length && r.visible && got.some((g) => g.name === 'Others'),
-  { slices: r.slices, len: expected.length, visible: r.visible });
+ok('B4 SVG 扇区数与图例条数一致，中心挖空且 Others 确实存在',
+  r.slices === expected.length && r.holes === 1 && r.visible && got.some((g) => g.name === 'Others'),
+  { slices: r.slices, holes: r.holes, len: expected.length, visible: r.visible });
+
+ok('B5 无中心「N 项」文字，图例也不再显示游玩时间（只留百分比）',
+  r.centerText === 0 && r.vals.every((v) => /^\d+\.\d%$/.test(v) && !/h\b|min/.test(v)),
+  { centerText: r.centerText, vals: r.vals });
 
 const sum = got.reduce((n, g) => n + parseFloat(g.pct), 0);
-ok('B5 占比合计约 100%（四舍五入误差 ≤0.5）', Math.abs(sum - 100) <= 0.5, { sum });
+ok('B6 占比合计约 100%（四舍五入误差 ≤0.5）', Math.abs(sum - 100) <= 0.5, { sum });
 
 await page.setViewportSize({ width: 390, height: 844 });
 await page.waitForTimeout(250);
 const ov = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-ok('B6 390 窄屏零横向溢出', ov <= 0, { ov });
+ok('B7 390 窄屏零横向溢出', ov <= 0, { ov });
 
 ok('C1 全程零 JS 异常', errs.length === 0, errs.slice(0, 3));
 

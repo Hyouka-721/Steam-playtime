@@ -1420,12 +1420,12 @@
   // ---------- ④ 数据页 ----------
   /* 第 173 轮：游戏时长占比饼图。
      口径 = 追踪期内「每日记录」的分钟数（state.days），不是 Steam 终身累计；
-     按 appid 汇总后取前 5，其余合并为 Others。颜色复用两套主题都有的图表色变量，
-     不新增 CSS 变量；SVG 直接用 viewBox 缩放，不依赖 canvas 的 DPR 处理。
-     图例长名靠 CSS 省略号，不写 title 属性（verify82 守全站零 title）。 */
+     按 appid 汇总后     取前 5，其余合并为 Others。第 173 轮美化：六个专用色相拉开，扇区留缝、
+     中心挖空不放文字；图例只留名称 + 百分比，不写 title 属性（verify82 守全站零 title）。
+     SVG 用 viewBox 缩放，不依赖 canvas 的 DPR 处理。 */
   const PIE_COLORS = [
-    'var(--chart-line)', 'var(--chart-cum-a)', 'var(--ok)',
-    'var(--chart-line2)', 'var(--chart-cum-b)', 'var(--chart-legend-off)'
+    'var(--pie-1)', 'var(--pie-2)', 'var(--pie-3)',
+    'var(--pie-4)', 'var(--pie-5)', 'var(--pie-6)'
   ];
   function pieArc(cx, cy, r, a0, a1) {
     const pt = (a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
@@ -1460,8 +1460,8 @@
       const a1 = a0 + frac * Math.PI * 2;
       const color = PIE_COLORS[i % PIE_COLORS.length];
       const shape = frac >= 0.999999
-        ? `<circle cx="110" cy="110" r="88" fill="${color}"/>`
-        : `<path d="${pieArc(110, 110, 88, a0, a1)}" fill="${color}"/>`;
+        ? `<circle class="pie-slice" cx="110" cy="110" r="88" fill="${color}"/>`
+        : `<path class="pie-slice" d="${pieArc(110, 110, 88, a0, a1)}" fill="${color}"/>`;
       a0 = a1;
       return shape;
     }).join('');
@@ -1471,10 +1471,10 @@
       const name = escapeHtml(r.name || '未知游戏');
       return `<div class="pie-item"><span class="pie-dot" style="background:${color}"></span>` +
         `<span class="pie-name">${name}</span>` +
-        `<span class="pie-val">${hm(r.minutes)} · ${pct}</span></div>`;
+        `<span class="pie-val">${pct}</span></div>`;
     }).join('');
-    box.innerHTML = `<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="游戏时长占比饼图">` +
-      `${slices}<text x="110" y="116" text-anchor="middle">${top.length} 项</text></svg>` +
+    box.innerHTML = `<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="游戏时长占比环形图">` +
+      `${slices}<circle class="pie-hole" cx="110" cy="110" r="56"/></svg>` +
       `<div class="pie-legend">${legend}</div>`;
   }
 
