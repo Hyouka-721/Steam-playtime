@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-03T13:01:14.194Z",
-  "snapshot_date": "2026-12-03",
+  "generated_at": "2026-12-04T13:01:12.221Z",
+  "snapshot_date": "2026-12-04",
   "stats": {
     "unlocked": 890,
     "total": 2641,
@@ -3203,7 +3203,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.9,
+          "percent": 45.8,
           "ts": 1766481498
         }
       ]
