@@ -2,8 +2,8 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-04T13:01:12.224Z",
-  "generated_at_local": "2026-12-04",
+  "generated_at": "2026-12-04T16:01:09.957Z",
+  "generated_at_local": "2026-12-05",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-04",
   "steamid_hash": "a8474caf",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 88234,
-    "lifetime_hours": 1470.6,
+    "lifetime_minutes": 88288,
+    "lifetime_hours": 1471.5,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 6510,
-    "total_hours": 108.5,
+    "total_minutes": 6564,
+    "total_hours": 109.4,
     "tracked_days": 52,
     "active_days": 51,
     "current_streak": 44,
     "longest_streak": 44,
-    "week_minutes": 531,
+    "week_minutes": 585,
     "played_games": 7,
     "best_day": {
       "date": "2026-11-14",
@@ -83,15 +83,15 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 23,
+      "total_minutes": 29,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-02"
+      "last_day": "2026-12-04"
     },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 1053,
+      "total_minutes": 1101,
       "first_day": "2026-10-16",
       "last_day": "2026-12-04"
     },
@@ -249,8 +249,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 23,
-      "last_played": "2026-12-02"
+      "lifetime_minutes": 29,
+      "last_played": "2026-12-04"
     },
     "489830": {
       "appid": "489830",
@@ -305,7 +305,7 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 30845,
+      "lifetime_minutes": 30893,
       "last_played": "2026-12-04"
     },
     "683320": {

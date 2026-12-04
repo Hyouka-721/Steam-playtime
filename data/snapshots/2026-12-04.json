@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-04",
   "data_date": "2026-12-04",
-  "captured_at": "2026-12-04T13:00:50.746Z",
-  "captured_at_local": "04/12/2026 21:00:50",
+  "captured_at": "2026-12-04T16:00:47.229Z",
+  "captured_at_local": "05/12/2026 00:00:47",
   "source": "github-actions",
-  "run_id": "47339571273",
+  "run_id": "47371116363",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -43,7 +43,7 @@
       "name": "Euro Truck Simulator 2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
       "playtime_forever": 8799,
-      "playtime_2weeks": 421,
+      "playtime_2weeks": 332,
       "rtime_last_played": 1796220143,
       "origin": "owned"
     },
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 603,
+      "playtime_2weeks": 569,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -195,9 +195,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 23,
-      "playtime_2weeks": 23,
-      "rtime_last_played": 1796213742,
+      "playtime_forever": 29,
+      "playtime_2weeks": 29,
+      "rtime_last_played": 1796394541,
       "origin": "owned"
     },
     "489830": {
@@ -267,9 +267,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 30845,
-      "playtime_2weeks": 791,
-      "rtime_last_played": 1796388490,
+      "playtime_forever": 30893,
+      "playtime_2weeks": 839,
+      "rtime_last_played": 1796391369,
       "origin": "owned"
     },
     "683320": {
