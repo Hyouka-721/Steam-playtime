@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-03",
-  "captured_at": "2026-12-03T22:01:13.123Z",
-  "captured_at_local": "04/12/2026 06:01:13",
+  "captured_at": "2026-12-04T01:01:46.102Z",
+  "captured_at_local": "04/12/2026 09:01:46",
   "game_count": 33,
   "games": {
     "730": {
@@ -3726,7 +3726,7 @@
           "name": "A",
           "desc": "A",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/7bfa8510a27b23f3db79ec9ace114956568d5cda.jpg",
-          "percent": 44.9,
+          "percent": 45,
           "ts": 1759238039
         },
         {
@@ -3854,7 +3854,7 @@
           "name": "1",
           "desc": "1",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/3c49904e0f6a719c64f6185edaace89e2c999205.jpg",
-          "percent": 31.8,
+          "percent": 31.9,
           "ts": 1759325060
         },
         {
@@ -3934,7 +3934,7 @@
           "name": "Й",
           "desc": "Й",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/ac385386042d582f2a74c09b1376b13cfbd18045.jpg",
-          "percent": 24.2,
+          "percent": 24.3,
           "ts": 1759398507
         },
         {
@@ -4238,7 +4238,7 @@
           "name": " ",
           "desc": " ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/d91d760f8a5d8d927f5d55054ffed920392af332.jpg",
-          "percent": 10,
+          "percent": 10.1,
           "ts": 1763285723
         },
         {
