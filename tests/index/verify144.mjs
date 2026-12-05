@@ -29,8 +29,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const sw = fs.readFileSync(ROOT + 'docs/sw.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本未动：style.css?v=170 / app.js?v=149（本轮只改 sw.js）',
-  /style\.css\?v=170/.test(html) && /app\.js\?v=149/.test(html),
+ok('A1 版本未动：style.css?v=171 / app.js?v=150（本轮只改 sw.js）',
+  /style\.css\?v=171/.test(html) && /app\.js\?v=150/.test(html),
   '理由：第144轮只改 sw.js 缓存策略，css/js 一字节未动，按红线2不 bump');
 
 ok('A2 SHELL 缓存名 bump 到 v2，旧 shell 会在 activate 清掉',
@@ -114,15 +114,19 @@ const m = await page.evaluate(() => {
   const r = (el) => el.getBoundingClientRect();
   return {
     sw: !!navigator.serviceWorker.controller,
-    css: [...document.styleSheets].some((s) => (s.href || '').includes('style.css?v=170')),
-    js: [...document.scripts].some((s) => (s.src || '').includes('app.js?v=149')),
+    css: [...document.styleSheets].some((s) => (s.href || '').includes('style.css?v=171')),
+    js: [...document.scripts].some((s) => (s.src || '').includes('app.js?v=150')),
     full: items.filter((el) => r(el).bottom <= vh + 0.5).length,
     partial: items.filter((el) => r(el).top < vh - 0.5 && r(el).bottom > vh + 0.5).length,
     varH: L.style.getPropertyValue('--rank-row-h'),
   };
 });
-ok('C1 SW 接管、新版本资源、刷新即 8 整行',
-  m.sw && m.css && m.js && m.full === 8 && m.partial === 0 && m.varH === '66.6px', m);
+/* 第176轮：卡区 143→130px，fitRankRows 反解出的行高随之从 66.6px 变成 67.9px。
+   原判据写死了 66.6px（等于把卡区高度钉死）；改为「行高落在 RANK_FIT 的 54~100 区间 + 8 行完整」，
+   意图不变：SW 接管后仍是刷新即 8 整行。 */
+ok('C1 SW 接管、新版本资源、刷新即 8 整行（行高按 RANK_FIT 区间校验，第176轮卡区变矮后为 67.9px）',
+  m.sw && m.css && m.js && m.full === 8 && m.partial === 0 &&
+  parseFloat(m.varH) >= 54 && parseFloat(m.varH) <= 100, m);
 ok('C2 零 JS 异常',
   errs.filter((s) => !/steamstatic|steamcdn|Failed to load resource/i.test(s)).length === 0, errs.slice(0, 3));
 

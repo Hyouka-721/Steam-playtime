@@ -459,7 +459,7 @@ a { color: var(--accent); }
 .card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius); padding: 10px 14px;
+  border-radius: var(--radius); padding: 16px 16px;
   /* 第 97 轮：顶部 1px 高光 + 外阴影 = 「浮起」。深色主题下高光是 5% 白，
      浅色下是 70% 白 —— 同一个变量，两种明暗关系。
      ⚠️ 第 175 轮：上下内边距 18 → 12。四张小卡各多了一行口径副行（约 20px），
@@ -506,39 +506,11 @@ a { color: var(--accent); }
   background: linear-gradient(90deg, var(--accent-2), var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* 副行：一行口径说明（环比 / 已解锁数 / 已玩占比 / 数据截止），不抢数字的层级。
-   ⚠️ 即使还没渲染也必须占位（min-height + 不写 :empty 隐藏）：
-     副行是数据到位后才写的，若先塌陷再撑开，卡区会在 fitRankRows 之后变高，
-     首屏整行数和 CLS 都会跟着抖（第 143 轮的 8 款契约就是这么被打破的）。 */
-.card-sub { display: flex; align-items: center; gap: 8px; margin-top: 3px; min-height: 14px; font-size: 11px; line-height: 1.35; color: var(--text-faint); }
-/* 环是 32px 的方块，压在副行右侧会顶到文案，所以只给它让位；
-   进度条只有 6px 高，直接当副行的一部分排在右端（margin-left:auto），不必让位。 */
-.card-sub:has(.mini-ring) { padding-right: 48px; }
-.card-note { color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-note.up { color: var(--ok); }
-.card-chip {
-  display: inline-flex; align-items: center; padding: 1px 7px; border-radius: var(--radius);
-  border: 1px solid var(--tint-border); background: var(--tint-2); color: var(--accent-2);
-  font-size: 11px; white-space: nowrap;
-}
-/* 影院黑里 accent-2(#c08a2e) 压在 16% 金色底上几乎糊成一片 → 改用更亮的 accent */
-[data-theme="cinema"] .card-chip { color: var(--accent); }
-/* 30 天走势：只做趋势，不给刻度 */
+/* 30 天走势条：横向排在主卡右侧，只画趋势，不给刻度 */
 .card-spark { flex: 0 0 96px; width: 96px; height: 40px; color: var(--accent); opacity: .85; }
 .card-spark .spark-line { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .card-spark .spark-area { fill: currentColor; stroke: none; opacity: .14; }
-/* 成就环 / 已玩条：占副行右侧，尺寸小、只做定性参考 */
-.mini-ring {
-  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-  width: 32px; height: 32px; border-radius: 50%;
-  /* 轨道用中性灰（两套主题都看得见）：--sunken 在影院黑里几乎等于卡底色，环会只剩一段孤零零的弧 */
-  background: conic-gradient(var(--accent) calc(var(--p) * 1%), rgba(140, 140, 155, .30) 0);
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 60%, #000 61%);
-  mask: radial-gradient(circle at 50% 50%, transparent 60%, #000 61%);
-}
-.mini-bar { flex: 0 0 62px; margin-left: auto; width: 62px; height: 6px; border-radius: 2px; background: var(--border-hi); overflow: hidden; }
-.mini-bar > i { display: block; height: 100%; border-radius: 2px; background: var(--accent); }
-.mini-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上会自己咬自己；
    走势条吃掉剩余的横向空间，否则宽卡上会「数字在左、线在右、中间一大段空白」。
    ⚠️ 必须写在这里（.card-spark 之后），否则被上面的 flex:0 0 96px 按顺序压掉。 */

@@ -573,96 +573,31 @@
     return `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
   }
 
-  /* 第 175 轮：统计区副行。所有副行都从**同一套已渲染的数字**推导，不另立口径：
-     近 14 天 = lastNDaysTotal(14)；环比基数 = 紧邻的前 14 天；走势 = 近 30 天每日时长。
-     副行整块用 innerHTML 写（含成就环 / 已玩条的 inline 样式），首屏快照也照此存原文。 */
-  function rangeMinutes(start, end) {
-    let m = 0;
-    if (!start || !end) return 0;
-    for (const d of eachDate(start, end)) m += state.days.get(d)?.total_minutes ?? 0;
-    return m;
-  }
-  /* 差值文案：无基数时不下结论（「首次记录」），有基数才给 ±，别把 0 悄悄显示成上涨 */
-  function deltaParts(cur, prev) {
-    const d = Math.round(cur - prev);
-    return {
-      up: d > 0,
-      abs: hm(Math.abs(d)),
-      hasBase: prev > 0,
-    };
-  }
-
-  function renderStatsSubs(l14) {
-    const s = state.meta.stats ?? {};
-    const prev = rangeMinutes(addDaysStr(l14.start, -14), addDaysStr(l14.start, -1));
-    const d14 = deltaParts(l14.minutes, prev);
-
-    const subLt = $('sub-lifetime');
-    if (subLt) {
-      /* 主卡副行只放本周：环比留给「最近游玩」自己说，避免同一句话在两处重复。
-         追踪天数这类口径说明不放在这里 —— 五列时主卡只有 ~270px，多一段就会省略号。 */
-      subLt.innerHTML = `<span class="card-chip">本周 ${hm(s.week_minutes ?? 0)}</span>`;
-    }
-
-    const subRecent = $('sub-recent');
-    if (subRecent) {
-      subRecent.innerHTML = d14.hasBase
-        ? `<span class="card-note${d14.up ? ' up' : ''}">${d14.up ? '↑' : '↓'} ${d14.abs}</span><span class="card-note">较上两周</span>`
-        : '<span class="card-note">首两周</span>';
-    }
-
-    const subAch = $('sub-ach');
-    if (subAch) {
-      const ach = state.ach?.stats ?? state.meta.ach_stats;
-      subAch.innerHTML = ach
-        ? `<span class="card-note">${ach.unlocked ?? 0} / ${ach.total ?? 0}</span>` +
-          `<span class="mini-ring" style="--p:${Number(ach.pct) || 0}"></span>`
-        : '<span class="card-note">暂无成就数据</span>';
-    }
-
-    const subGames = $('sub-games');
-    if (subGames) {
-      const played = s.lifetime_played_games ?? 0;
-      const owned = s.owned_games ?? 0;
-      const pct = owned ? Math.round((played / owned) * 100) : 0;
-      subGames.innerHTML =
-        `<span class="card-note">已玩 ${pct}%</span>` +
-        `<span class="mini-bar"><i style="width:${pct}%"></i></span>`;
-    }
-
-    const subData = $('sub-data');
-    if (subData) {
-      const asOf = state.meta.last_snapshot_date;
-      subData.innerHTML =
-        `<span class="mini-dot"></span>` +
-        `<span class="card-note">${asOf ? `数据截至 ${asOf.slice(5)}` : '等待首次采集'}</span>`;
-    }
-
-    /* 30 天走势：只画趋势线，不做刻度/图例（要精确值去「最近游玩」看热力图）。
-       日时长本身起伏太大，直接连点会像噪波 —— 取 7 日均线，
-       为此要多读 6 天前置数据（窗口尾对齐到数据最后一天）。 */
+  /* 第 176 轮：统计区只留「标签 + 数字」，副行（本周 / 环比 / 已解锁数 / 已玩占比 / 数据截止）
+     已按用户要求全部删除。这里只剩主卡的 30 天走势 —— 它画的是真实每日时长，
+     取 7 日均线（日值直接连点像噪波），窗口尾对齐到数据最后一天。 */
+  function renderSpark(l14) {
     const area = $('spark-area');
     const line = $('spark-line');
-    if (area && line && l14.end) {
-      const WIN = 7, N = 30;
-      const raw = eachDate(addDaysStr(l14.end, -(N + WIN - 2)), l14.end)
-        .map((d) => state.days.get(d)?.total_minutes ?? 0);
-      const vals = [];
-      for (let i = 0; i < N && i < raw.length; i++) {
-        let sum = 0;
-        for (let k = 0; k < WIN; k++) sum += raw[i + k] ?? 0;
-        vals.push(sum / WIN);
-      }
-      const max = Math.max(1, ...vals);
-      const W = 96, H = 40, pad = 3;
-      const pts = vals.map((v, i) => [
-        Math.round((i / Math.max(1, vals.length - 1)) * W * 10) / 10,
-        Math.round((H - pad - (v / max) * (H - pad * 2)) * 10) / 10,
-      ]);
-      const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join('');
-      line.setAttribute('d', d);
-      area.setAttribute('d', `${d}L${W},${H}L0,${H}Z`);
+    if (!area || !line || !l14.end) return;
+    const WIN = 7, N = 30;
+    const raw = eachDate(addDaysStr(l14.end, -(N + WIN - 2)), l14.end)
+      .map((d) => state.days.get(d)?.total_minutes ?? 0);
+    const vals = [];
+    for (let i = 0; i < N && i < raw.length; i++) {
+      let sum = 0;
+      for (let k = 0; k < WIN; k++) sum += raw[i + k] ?? 0;
+      vals.push(sum / WIN);
     }
+    const max = Math.max(1, ...vals);
+    const W = 96, H = 40, pad = 3;
+    const pts = vals.map((v, i) => [
+      Math.round((i / Math.max(1, vals.length - 1)) * W * 10) / 10,
+      Math.round((H - pad - (v / max) * (H - pad * 2)) * 10) / 10,
+    ]);
+    const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join('');
+    line.setAttribute('d', d);
+    area.setAttribute('d', `${d}L${W},${H}L0,${H}Z`);
   }
 
   function renderCards() {
@@ -688,8 +623,8 @@
     // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月-日 时:分」
     $('c-data').textContent = dataStamp;
 
-    // 第 175 轮：卡片副行与 30 天走势（与上面的数字同源，避免两套口径打架）
-    renderStatsSubs(l14);
+    // 第 176 轮：只画主卡的 30 天走势（副行已删）
+    renderSpark(l14);
 
     const dr = $('data-range');
     if (dr) {
@@ -715,14 +650,11 @@
         `${s.lifetime_played_games ?? 0} / ${s.owned_games ?? 0}`,
         fmtDataStamp(state.meta?.generated_at),
       ];
-      /* 第 175 轮：副行与走势同样是渲染结果 —— 只存五张卡的文字，
-         刷新时副行会先空一行再长出来，等于把第 148 轮修掉的那次闪回又请回来。 */
-      const subs = ['sub-lifetime', 'sub-recent', 'sub-ach', 'sub-games', 'sub-data']
-        .map((id) => $(id)?.innerHTML ?? '');
+      /* 第 176 轮：副行已删，快照只多存主卡走势的两条 path（折线不该等 app.js 才出现）。 */
       const spark = [$('spark-area')?.getAttribute('d') ?? '', $('spark-line')?.getAttribute('d') ?? ''];
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
-      sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, subs, spark, list: list.innerHTML }));
+      sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, spark, list: list.innerHTML }));
     } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
   }
 

@@ -798,6 +798,24 @@ tests/
 
 **验收**：index **40 套件 0 红**；`npm test` 0 fail；watch 全量另跑；实拍 cream/cinema × 桌面/390，`overflow=0 / err=0`。**未推送**（用户未说上线）。
 
+## 补记 · 第 176 轮：统计区删掉全部副行（2026-12-05，✅ 上线）
+
+**用户原话**：删除所有注释性文字，例如「本周11h51min」「19h22min较上两周」「890/2641」「已玩71%」「数据截至12-04」，上线。
+
+**改法（不是隐藏，是彻底删）**：
+- `index.html` 删掉 5 个 `sub-*` 容器；只留 `card-label` + `card-value`（主卡仍有 `.card-hero-main` + 走势）。
+- `app.js` 删 `renderStatsSubs()` / `rangeMinutes()` / `deltaParts()`，只保留 `renderSpark(l14)`；首屏快照去掉 `subs` 字段、保留 `spark`。
+- `style.css` 删 `.card-sub` / `.card-chip` / `.card-note` / `.mini-ring` / `.mini-bar` / `.mini-dot` 与 `:has()` 让位规则；补回 `.card-spark` 的尺寸（它当时被一起切掉，导致 SVG 撑到 325×135、卡区一度涨到 207px）。
+- 卡片内边距从 10/14 恢复 16px（副行没了，垂直空间用得上）；卡区 **130px**（第 175 轮 140~142、最初 143）→ 首屏 8 款的预算反而更宽松。
+
+**判据改动**：
+- `verify175` 重写为「骨架 + 无副行」：删掉 5 条副行文案断言（功能已删），新增 A4「副行类名在 HTML/CSS/JS 三层清零」与 B3「卡片里没有第三段文字」；B6 快照断言改成 `subs === undefined`。17/0。
+- `verify144 C1` 原来写死 `varH === '66.6px'`（等价于把卡区高度钉死）；卡区变矮后拟合出行高 67.9px。改为「行高落在 RANK_FIT 的 54~100 区间 + 8 行完整」，理由写进 ok 文案。
+
+**bump**：`style.css` 170→171 / `app.js` 149→150（四种形态同步）。
+
+**验收**：index **40 套件 0 红**、watch 54 套件 0 红、`npm test` **76/0**；实拍 cream 1440 / 390 + cinema 1440，`overflow=0 / err=0`。
+
 ## 关于旧脚本
 
 第 1~46 轮的一堆一次性诊断脚本（`dbg*` / `diag*` / `measure*` / `cal*` / `ab*` 等）**没有**收进仓库——它们是一次性实验，无复用价值，仍留在本机临时目录与各轮归档 `Documents/Misc/对话成果/Steam游戏时长站/06_验证截图/` 里。需要考古时去归档目录按轮次找。
