@@ -1481,12 +1481,15 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 /* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
 .pace-row .pace { flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; }
 /* 第 173 轮：导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
+.export-meta { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .export-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 26px; align-items: start; }
 .export-body .report { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .export-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .export-side .pace-row { margin-top: 0; padding-top: 0; border-top: 0; gap: 24px; }
 .export-side .export-actions { margin-left: 0; }
-.pace-ring { position: relative; width: 132px; height: 132px; flex: none; }
+/* 饼图 SVG 内留了 10% 边距（r88/110），132px 框实际只画到约 106px；
+   圆环按 116px 渲染，外径约 107px，与饼图视觉尺寸一致 */
+.pace-ring { position: relative; width: 116px; height: 116px; flex: none; }
 .pace-ring svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
 .pr-track { fill: none; stroke: var(--track); stroke-width: 7; }
 .pr-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
@@ -1495,7 +1498,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pr-fill-3 { stroke: var(--ok); }
 .pace-num {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 23px; color: var(--text-strong); font-variant-numeric: tabular-nums;
+  font-size: 21px; color: var(--text-strong); font-variant-numeric: tabular-nums;
 }
 .pace-txt { flex: 0 1 auto; min-width: 0; }
 .pace-main { font-size: 17px; color: var(--text-strong); }

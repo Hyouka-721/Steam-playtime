@@ -4,7 +4,7 @@
  *       取前 5，剩余合并为 Others。用户明确要求「所有游戏时长」，不是最近每日记录。
  *
  * 契约：
- *   ① app.js?v=146 / style.css?v=165，view-data 有 #game-share 面板；
+ *   ① app.js?v=146 / style.css?v=166，view-data 有 #game-share 面板；
  *   ② 图例条数 = min(游戏数,5) + (有剩余 ? 1 : 0)，顺序按分钟降序，末项 Others；
  *   ③ 每条百分比与本地数据现算一致，合计约 100%；SVG 扇区数与图例一致；
  *   ④ 点数据卡才显示，390 窄屏零横向溢出，全程零 JS 异常。
@@ -24,14 +24,15 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 
-ok('A1 版本：app.js?v=146 / style.css?v=165',
-  /app\.js\?v=146/.test(idx) && /style\.css\?v=165/.test(idx),
+ok('A1 版本：app.js?v=146 / style.css?v=166',
+  /app\.js\?v=146/.test(idx) && /style\.css\?v=166/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',
   /id="game-share"/.test(idx) && /class="pace-row"/.test(idx) && /pie-wrap-compact/.test(idx) &&
   /id="panel-export"/.test(idx) && !/id="panel-report"/.test(idx) &&
   /export-actions/.test(idx) && /\.export-actions \{/.test(css) &&
+  !/<h2>导出<\/h2>/.test(idx) && /class="export-meta"/.test(idx) &&
   !/id="share-hint"/.test(idx) && !/Steam 终身累计/.test(idx) &&
   !/游戏时长占比/.test(idx) && !/期内最常玩/.test(js) && !/rp-top/.test(js) &&
   !/id="convert"/.test(idx) && !/function renderConvert\(/.test(js) &&
@@ -124,16 +125,19 @@ const pos = await page.evaluate(() => {
     inRow: !!wrapEl.closest('.pace-row'), inReport: !!wrapEl.closest('#panel-export'),
     actionsInSide: !!document.querySelector('#panel-export .export-side .export-actions'),
     exportBody: !!document.querySelector('#panel-export .export-body'),
-    panelTitle: (document.querySelector('#panel-export .panel-title') || {}).textContent || '',
+    hasTitle: !!document.querySelector('#panel-export h2'),
   };
 });
-ok('B7 图紧跟本周文案、图例在圆环右侧，导出按钮在右侧栏',
-  pos.inRow && pos.inReport && pos.actionsInSide && pos.exportBody && pos.panelTitle.includes('导出') &&
+/* 实际绘制外径：圆环 r26 + stroke7/2，viewBox 64；饼图 r88，viewBox 220 */
+const ringOuter = pos.paceRingW * (29.5 * 2) / 64;
+const pieOuter = pos.svgW * (88 * 2) / 220;
+ok('B7 图紧跟本周文案、图例在圆环右侧，圆环与饼图实际外径一致',
+  pos.inRow && pos.inReport && pos.actionsInSide && pos.exportBody && !pos.hasTitle &&
   pos.wrapLeft >= pos.paceRight - 1 &&
   pos.gapTextToPie >= 0 && pos.gapTextToPie <= 80 &&
-  pos.svgW <= 150 && Math.abs(pos.paceRingW - pos.svgW) <= 2 &&
+  Math.abs(ringOuter - pieOuter) <= 4 &&
   pos.legLeft >= pos.svgRight - 1 && Math.abs(pos.legTop - pos.svgTop) < 40,
-  { ...pos, reason: '用户要求大幅缩小周环比与饼图间距（文案右缘到图左缘 ≤80px），图例不能落回下方' });
+  { ...pos, ringOuter, pieOuter, reason: '饼图 SVG 内含 10% 边距，圆环需按 116px 渲染才能与饼图实际外径一致（差 ≤4px）' });
 
 /* B8 超过上周时多画一圈：把时钟拨到 2026-11-20（当周 1380min / 上周 1115min，比值 1.24） */
 const ctx2 = await browser.newContext({ viewport: { width: 1440, height: 1000 }, serviceWorkers: 'block' });

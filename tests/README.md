@@ -740,6 +740,8 @@ tests/
 
 **周目标删除 + 周环比环（用户第四次反馈）**：删掉 `goalHours()`、`#week-goal` 输入与 change 监听、`weekGoalH` 持久化；文案改为两行「本周 X」「比上周少 Y%」。左侧环从「对目标完成度」改为 **本周/上周比值**：`ratio = cur/prev`，`radii=[26,18,10]` 逐圈画，超过 1 倍时内圈继续（`pr-fill-2/3` 换色）；`prev=0` 时中心显示「—」。`verify83 B10/B11` 改判（原「周目标可改并持久化」与产品相反），`verify173 B8` 用 Playwright 时钟拨到 2026-11-20（1380 vs 1115）实测出 2 圈、中心 124%。
 
+**删导出标题 + 环径校正（用户第十次反馈）**：删掉导出面板 `<h2>导出</h2>`，日期范围改为右上角 `.export-meta`。用户反馈「环比饼图大」——根因是饼图 SVG `viewBox 220` 但只画到 `r88`（132px 框实际 105.6px），圆环 `viewBox 64` 画到 `r26+stroke3.5`（132px 框实际 121.7px）；圆环容器 132→**116px**，实际外径 106.9px，与饼图 105.6px 差 ≤2px。`verify173 B7` 改为按 `ringW*59/64` 与 `svgW*176/220` 比较实际外径（差 ≤4px），并断言无 `h2`。`style.css` 165→**166**。
+
 **数据页重排（用户第九次反馈）**：导出面板内部改 `.export-body` 两栏（`auto-fit minmax(520px,1fr)`）——左统计 2×2、右图表 + 按钮；健康度改整行六格（`#panel-health` 与 `#panel-about` 都 `grid-column:1/-1`），1000px 以下 3 列、700 以下 2 列；关于数据要点双列 + 自绘圆点、正文拆两段。`verify173 B7` 改判「按钮在 `.export-side`、`.export-body` 存在」。`style.css` 164→**165**。
 
 **阶段报告并入导出（用户第八次反馈）**：删除 `#panel-report` 独立面板，把统计四卡、周环比、占比图、导出按钮全部并进 `#panel-export`（标题「导出」，`grid-column:1/-1` 独占整行）；导出按钮 `margin-left:auto` 与图表同一行靠右。`#panel-report` 的栅格与 liquid-reveal 规则同步改成 `#panel-export`，`verify127 B4` 改判；`verify173 B7` 增加「导出按钮在同一栏」断言。`style.css` 163→**164**（app 未改不 bump）。
