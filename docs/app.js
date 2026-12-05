@@ -673,13 +673,17 @@
     return map;
   }
 
+  /* 第 178 轮（用户）：色板换「适度鲜艳」方向 —— 饱和度整体拉高一档但不到霓虹级，
+     cinema 深底上够亮、cream 浅底上仍可读；顺序与旧板一一对应（橙蓝绿金紫…）。 */
   const topPalette = [
-    '#f0a35c', '#4ba3e3', '#7fd1a8', '#e8b13a', '#c98ad1',
-    '#9d8cff', '#66c0f4', '#e8766a', '#5ad0c0', '#b8d45a',
+    '#ff9243', '#33a1ff', '#31d07e', '#ffc230', '#c874ea',
+    '#927dff', '#4fc4ff', '#ff6d5f', '#28d8c5', '#b0e032',
   ];
-  /* 三处榜单行共用的序号类名 / 进度条样式 */
+  /* 三处榜单行共用的序号类名 / 进度条样式。
+   🔴 第 178 轮：background 简写改为 background-color —— inline 简写会重置 CSS 里的
+   background-image（流光渐变），导致渐变永远画不出来；拆开两者才能叠加。 */
   const noCls = (i) => (i < 3 ? ` r${i + 1}` : '');
-  const barStyle = (pct, i) => `width:${pct}%` + (topPalette[i] ? `;background:${topPalette[i]}` : '');
+  const barStyle = (pct, i) => `width:${pct}%` + (topPalette[i] ? `;background-color:${topPalette[i]}` : '');
 
   /* 「最近游玩」首行日期上方的「游玩日历」入口图标 —— **第 87 轮已删除**：
      它负责的「点日期看当天玩了哪些游戏、各多久」已并入「游戏时长」下钻里的

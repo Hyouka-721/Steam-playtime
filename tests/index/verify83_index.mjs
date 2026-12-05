@@ -133,8 +133,8 @@ const bar = await page.evaluate(() => {
   const el = document.querySelector('#lt-list .rank-item .rank-bar > span');
   return el ? el.getAttribute('style') : '';
 });
-ok('B3 进度条回到固定色板（首行 = topPalette 第一色 #f0a35c，不再有 hsl）',
-  /#f0a35c/i.test(bar) && !/hsl\(/.test(bar), bar.slice(0, 70));
+ok('B3 进度条固定色板（首行 = topPalette 第一色；第 178 轮换鲜艳板 #ff9243 且改 background-color 单属性）',
+  /#ff9243/i.test(bar) && !/hsl\(/.test(bar), bar.slice(0, 70));
 
 await page.click('#card-games');
 await page.waitForTimeout(700);
