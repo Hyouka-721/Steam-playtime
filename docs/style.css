@@ -528,7 +528,7 @@ a { color: var(--accent); }
 .card-value .cv-big { font-size: clamp(24px, 3.1vw, 44px); font-weight: 500; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.05; }
 .card-value .cv-small { font-size: clamp(12.5px, 1.1vw, 15px); font-weight: 500; color: var(--text-strong); margin-left: 2px; }
 /* 第 186 轮（用户）：次级数字（58、55）与主卡分钟数字（.lv-m clamp 13~22px）同大小；
-   小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.5vw。 */
+   小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.53vw（1.5 在 1440 下不触顶）。 */
 .card-value .cv-mid { font-size: clamp(13px, 1.53vw, 22px); font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
