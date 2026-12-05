@@ -23,7 +23,7 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
 ok('A1 版本：app.js?v=150（本轮只改 app.js）',
-  /app\.js\?v=150/.test(idx) && /style\.css\?v=171/.test(idx),
+  /app\.js\?v=150/.test(idx) && /style\.css\?v=172/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 时间格式化：UTC ISO → +8h → 月-日 时:分，不依赖 locale',

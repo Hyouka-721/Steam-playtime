@@ -5,7 +5,7 @@
              改成守「副行类名在 HTML/CSS/JS 三层都已清零」+ 主卡走势仍在。
 
    仍然有效的骨架契约：
-     ① 版本 style.css?v=171 / app.js?v=150，本轮只动这两支；
+     ① 版本 style.css?v=172 / app.js?v=150，本轮只动这两支；
      ② 五张卡与标签顺序不变；主卡有 30 天走势（两条 path），副行类名一个不剩；
      ③ 桌面五列 / ≤1080 四列且主卡跨整行 / ≤720 两列；860 断点数量没增加；
      ④ 主卡数字不折行，字号跟列宽（容器单位 cqw）；
@@ -34,8 +34,8 @@ const meta = JSON.parse(fs.readFileSync(ROOT + 'docs/data/meta.json', 'utf8'));
 const s = meta.stats || {};
 
 /* ---------- A 静态契约 ---------- */
-ok('A1 版本 style.css?v=171 / app.js?v=150（本轮只动这两支资源）',
-  /style\.css\?v=171/.test(html) && /app\.js\?v=150/.test(html),
+ok('A1 版本 style.css?v=172 / app.js?v=150（本轮只动这两支资源）',
+  /style\.css\?v=172/.test(html) && /app\.js\?v=150/.test(html),
   '理由：第176轮删副行只改 index.html / style.css / app.js，按红线2只 bump 真改过的文件');
 
 const labels = [...html.matchAll(/<div class="card-label">([^<]+)<\/div>/g)].map((m) => m[1]);
