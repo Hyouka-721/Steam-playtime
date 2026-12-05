@@ -5,7 +5,7 @@
              （小时数字大 / 分钟数字小 / 无区隔逗号「1464h」）。
 
    仍然有效的骨架契约：
-     ① 版本 style.css?v=180 / app.js?v=155，本轮只动这两支；
+     ① 版本 style.css?v=180 / app.js?v=156，本轮只动这两支；
      ② 五张卡与标签顺序不变；spark 三层清零（HTML 无 SVG / CSS 无 .card-spark / JS 无 renderSpark）；
      ③ 桌面五列 / ≤1080 四列且主卡跨整行 / ≤720 两列；860 断点数量没增加；
      ④ 主卡大数字三层排版（.lv-h 大 / .lv-m 小 / .lv-u 单位）且不折行、字号跟列宽；
@@ -33,8 +33,8 @@ const meta = JSON.parse(fs.readFileSync(ROOT + 'docs/data/meta.json', 'utf8'));
 const s = meta.stats || {};
 
 /* ---------- A 静态契约 ---------- */
-ok('A1 版本 style.css?v=180 / app.js?v=155（本轮只动这两支资源）',
-  /style\.css\?v=180/.test(html) && /app\.js\?v=155/.test(html),
+ok('A1 版本 style.css?v=180 / app.js?v=156（本轮只动这两支资源）',
+  /style\.css\?v=180/.test(html) && /app\.js\?v=156/.test(html),
   '理由：第176轮删副行只改 index.html / style.css / app.js，按红线2只 bump 真改过的文件');
 
 const labels = [...html.matchAll(/<div class="card-label">([^<]+)<\/div>/g)].map((m) => m[1]);
@@ -73,8 +73,8 @@ ok('A8 小卡与主卡同字号同字重、颜色全部白色，数据卡时间�
   /\.card-value \.cv-big \{[^}]*font-size: clamp\(24px, 3\.1vw, 44px\)/.test(css) &&
   /\.card-value \.cv-big \{[^}]*color: var\(--text-strong\)/.test(css) &&
   /\.card-value \.cv-small \{[^}]*color: var\(--text-strong\)/.test(css) &&
-  js.includes("cvBig(`${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`"),
-  '理由：184 轮用户改为「字号同主卡 + 全部白色」；数据卡时间调到日期前面；186 轮 3vw→3.1vw 对齐主卡 44px（1440 视口下 3vw=43.2 取整差 1px）');
+  js.includes("cvMid(`${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`"),
+  '理由：184 轮用户改为「字号同主卡 + 全部白色」；数据卡时间调到日期前面；186 轮 3vw→3.1vw 对齐主卡 44px；187 轮数据卡日期升 cv-mid（同主卡分钟 22px）');
 
 /* ---------- B 运行时 ---------- */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
