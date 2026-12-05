@@ -126,8 +126,8 @@ await page.click('#card-lifetime');
 await page.waitForTimeout(500);
 
 const card = await page.evaluate(() => document.getElementById('c-lifetime').textContent.trim());
-ok('B2 概览卡数字滚动后落在真实值上',
-  card.startsWith(`${Math.floor(meta.stats.lifetime_minutes / 60)} h`), card);
+ok('B2 概览卡数字滚动后落在真实值上（第 179 轮起主卡 textContent 为 {h}h{m}min 无空格格式）',
+  card.startsWith(`${Math.floor(meta.stats.lifetime_minutes / 60)}h`), card);
 
 const bar = await page.evaluate(() => {
   const el = document.querySelector('#lt-list .rank-item .rank-bar > span');
