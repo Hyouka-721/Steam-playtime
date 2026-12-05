@@ -1654,9 +1654,6 @@
       cell('期内总时长', hm(s.total_minutes ?? 0), `日均 ${hm(Math.round((s.total_minutes ?? 0) / Math.max(1, trackedDays)))}`) +
       cell('最长连续', `${s.longest_streak ?? 0} 天`, `当前 ${s.current_streak ?? 0} 天`) +
       cell('最佳单日', best ? hm(best.minutes) : '—', best ? best.date : '');
-    if ($('report-range')) {
-      $('report-range').textContent = dates.length ? `${dates[0]} → ${dates[dates.length - 1]}` : '—';
-    }
     renderPace();
   }
 

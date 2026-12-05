@@ -529,19 +529,8 @@ a { color: var(--accent); }
   gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
 }
 .panel-head h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
-/* 第 93 轮：热力图面板的标题在容器内**水平居中**（用户反馈它明显偏左）。
-   实测 1440 下标题中心 224.9 vs 面板中心 720，偏了 495px。
-   用绝对定位是为了绕开「返回按钮 + 标题 + 右侧月份导航」的两端对齐结构：
-   标题不占流，左侧返回按钮与右侧导航的排布完全不变。
-   ⚠️ 只对 #lt-detail 这一处生效 —— .panel-head 在导出/健康度/关于数据等面板里
-   是「只有一个 h2」的结构，那里居中会显得怪。
-   ⚠️ 只在 ≥861px 启用：窄屏标题会换行，绝对定位会压到返回按钮上。 */
-@media (min-width: 861px) {
-  #lt-detail .panel-head { position: relative; }
-  #lt-detail .panel-head > .panel-title > h2 {
-    position: absolute; left: 50%; transform: translateX(-50%);
-  }
-}
+/* 第 173 轮：热力图标题已删，只剩年份选择器，靠右对齐 */
+#lt-detail .hx-head { justify-content: flex-end; }
 .panel-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hint { font-size: 13px; color: var(--text-dim); }
@@ -1481,7 +1470,6 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 /* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
 .pace-row .pace { flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; }
 /* 第 173 轮：导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
-.export-meta { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .export-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 26px; align-items: start; }
 .export-body .report { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .export-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }

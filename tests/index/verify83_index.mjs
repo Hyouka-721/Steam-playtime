@@ -202,11 +202,11 @@ const report = await page.evaluate(() => ({
   convertBox: !!document.getElementById('convert'),
   topBlock: !!document.querySelector('#report .rp-top'),
   wideBlock: document.querySelectorAll('#report .rp-wide').length,
-  range: (document.getElementById('report-range') || {}).textContent || '',
+  rangeBox: !!document.getElementById('report-range'),
 }));
-ok('B10 阶段报告：四块统计 + 本周/上周环；期内最常玩与时间换算均已删',
+ok('B10 阶段报告：四块统计 + 本周/上周环；日期范围、期内最常玩、时间换算均已删',
   report.cells >= 4 && report.ring && report.cv === 0 && !report.convertBox &&
-  !report.topBlock && report.wideBlock === 0 && /→/.test(report.range), JSON.stringify(report));
+  !report.topBlock && report.wideBlock === 0 && !report.rangeBox, JSON.stringify(report));
 
 /* 第 173 轮改判：用户要求删掉周目标设置，环改成「本周 / 上周」比值。
    原判据「可改周目标并写 localStorage」已与产品相反，故改为守「输入不存在 + 新文案 + 环有填充」。 */

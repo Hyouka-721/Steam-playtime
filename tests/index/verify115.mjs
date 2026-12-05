@@ -22,7 +22,7 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本参数 CSS 166 / APP 136', html.includes('style.css?v=166') && html.includes('app.js?v=146'),
+ok('A1 版本参数 CSS 167 / APP 136', html.includes('style.css?v=167') && html.includes('app.js?v=147'),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 const deadJs = ['openDrill', 'closeDrill', 'renderDrillMore', 'drill.appid', 'drill-more', "id === 'g'"].filter((k) => new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(js));
 ok('A2 app.js 里没有下钻相关标识符', deadJs.length === 0, deadJs);
@@ -78,8 +78,8 @@ ok('B3 连点另外三行仍停在累计榜', a2.view === b1.view && a2.hash ===
 await page.click('#card-recent');
 await page.waitForTimeout(900);
 const total = await snap();
-ok('B4 「最近游玩」总点阵照旧：365 格 / 标题仍是「游玩热力图」',
-  total.view === 'view-recent' && total.cells >= 365 && total.title === '游玩热力图', total);
+ok('B4 「最近游玩」总点阵照旧：365 格 / 标题已按用户要求删除',
+  total.view === 'view-recent' && total.cells >= 365 && total.title === '', total);
 
 /* B5 点格子仍能展开当天列表（功能没被误伤） */
 await page.locator('#hx-grid .hx-c[role="button"]').nth(4).click();

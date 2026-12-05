@@ -81,8 +81,8 @@ await page.click('#card-recent');
 await page.waitForSelector('#hx-grid .hx-c', { timeout: 30000 });
 await page.waitForTimeout(900);
 const total = await snap();
-ok('B4 线上「最近游玩」总点阵照旧 365 格、标题仍是「游玩热力图」',
-  total.view === 'view-recent' && total.cells >= 365 && total.title === '游玩热力图', total);
+ok('B4 线上「最近游玩」总点阵照旧 365 格、标题已按用户要求删除',
+  total.view === 'view-recent' && total.cells >= 365 && total.title === '', total);
 
 const y0 = await page.evaluate(() => window.scrollY);
 await page.locator('#hx-grid .hx-c[role="button"]').nth(4).click();

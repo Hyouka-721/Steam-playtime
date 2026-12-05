@@ -87,12 +87,12 @@ await cell.hover();
 await page.waitForTimeout(350);
 const tip = await page.evaluate(() => {
   const t = document.querySelector('#hx-tip');
-  const title = document.querySelector('.hx-title').getBoundingClientRect();
+  const panel = document.querySelector('#lt-detail .panel').getBoundingClientRect();
   const tr = t.getBoundingClientRect();
-  return { hidden: t.hidden, text: t.textContent, aboveTitle: tr.top >= title.bottom, w: Math.round(tr.width) };
+  return { hidden: t.hidden, text: t.textContent, inPanel: tr.top >= panel.top && tr.bottom <= panel.bottom, w: Math.round(tr.width) };
 });
 ok('B9 悬停出气泡，含日期与当天时长', !tip.hidden && /\d{4}年\d{1,2}月\d{1,2}日/.test(tip.text) && /游玩时长：/.test(tip.text), tip.text);
-ok('B10 气泡不遮挡面板标题', tip.aboveTitle && tip.w > 80, { top: tip.aboveTitle, w: tip.w });
+ok('B10 气泡不超出热力图面板（标题已删）', tip.inPanel && tip.w > 80, { inPanel: tip.inPanel, w: tip.w });
 
 /* 点击 → 下方展开 */
 await cell.click();
