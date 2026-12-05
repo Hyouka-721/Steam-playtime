@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-04T22:39:23.102Z",
+  "generated_at": "2026-12-05T01:01:04.766Z",
   "generated_at_local": "2026-12-05",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-04",
@@ -306,7 +306,7 @@
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "lifetime_minutes": 30893,
-      "last_played": "2026-12-04"
+      "last_played": "2026-12-05"
     },
     "683320": {
       "appid": "683320",
