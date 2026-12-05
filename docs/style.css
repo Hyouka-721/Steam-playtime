@@ -510,12 +510,14 @@ a { color: var(--accent); }
      颜色不再是金色渐变：cream 下深墨（可读），cinema 下暖象牙白（被卡底暖光晕衬亮，
      正是参考图「1,464」从暗背景里亮起的关系）。分钟数字琥珀橙（--accent），单位弱色大字距。 */
   font-size: clamp(24px, 17cqw, 44px); line-height: 1.05;
-  font-weight: 900; letter-spacing: -0.02em;
+  /* 第 182 轮（用户「字体再细一些」）：900 在 Windows 雅黑下渲染为最粗档，降到 500
+     （Regular 档）变化才可见；小时/分钟两层同步，保持粗细一致。 */
+  font-weight: 500; letter-spacing: -0.02em;
   color: var(--text-strong);
 }
-/* 第 181 轮（用户）：分钟数字与小时数字同字重 900 —— 参考图里「21」与「1,464」
-   粗细一致、只是字号小；800 会让两组数字观感粗细不一。 */
-.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 900; color: var(--accent); margin-left: 2px; letter-spacing: 0; }
+/* 第 181 轮（用户）：分钟数字与小时数字同字重 —— 参考图里「21」与「1,464」
+   粗细一致、只是字号小；第 182 轮随 .lv-h 一起降到 500。 */
+.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 500; color: var(--accent); margin-left: 2px; letter-spacing: 0; }
 .card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 500; color: var(--text-dim); margin-left: 4px; letter-spacing: .14em; }
 [data-theme="cinema"] .card-hero .card-value { color: #f2ecdd; }
 
