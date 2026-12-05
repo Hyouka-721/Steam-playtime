@@ -575,13 +575,13 @@
 
   /* 第 183 轮（用户）：四张小卡统一「金色大数字 + 白色小字」结构化排版。 */
   const cvBig = (big, small) => `<b class="cv-big">${big}</b><span class="cv-small">${small}</span>`;
-  function cvHM(m) { // 小卡时长：大的是小时数，小字是 h{分钟}min（无逗号无空格）
+  function cvHM(m) { // 小卡时长：大的是小时数，小字是「h 58 min」带空格（第 185 轮用户指定格式）
     const n = Math.round(Number(m) || 0);
     if (n <= 0) return cvBig('0', 'min');
     if (n < 60) return cvBig(n, 'min');
     const h = Math.floor(n / 60);
     const r = n % 60;
-    return r === 0 ? cvBig(h, 'h') : cvBig(h, `h${r}min`);
+    return r === 0 ? cvBig(h, 'h') : cvBig(h, `h ${r} min`);
   }
   /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
      按北京时间（UTC+8）转成。第 183 轮（用户）：时间与日期调换位置 ——
