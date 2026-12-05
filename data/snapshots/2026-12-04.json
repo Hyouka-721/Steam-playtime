@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-04",
   "data_date": "2026-12-04",
-  "captured_at": "2026-12-04T22:00:47.200Z",
-  "captured_at_local": "05/12/2026 06:00:47",
+  "captured_at": "2026-12-05T01:00:44.865Z",
+  "captured_at_local": "05/12/2026 09:00:44",
   "source": "github-actions",
-  "run_id": "47434047780",
+  "run_id": "47458435289",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -269,7 +269,7 @@
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "playtime_forever": 30893,
       "playtime_2weeks": 839,
-      "rtime_last_played": 1796391369,
+      "rtime_last_played": 1796431680,
       "origin": "owned"
     },
     "683320": {
