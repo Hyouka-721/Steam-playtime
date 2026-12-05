@@ -53,18 +53,17 @@
     {
       "id": "2022-09-14-yes-minister",
       "title": "是大臣",
-      "kind": "series",
-      "watched_at": "2022-09-14",
-      "poster": "img/watch/yes-minister-ed97481e.webp",
-      "added_at": "2026-10-30T18:48:52+08:00",
-      "poster_w": 640,
-      "poster_h": 906,
-      "poster_320": "img/watch/yes-minister-ed97481e-320.webp",
-      "poster_480": "img/watch/yes-minister-ed97481e-480.webp",
       "title_en": "Yes, Minister",
+      "kind": "series",
       "year": 1980,
+      "watched_at": "2022-09-14",
       "rating": 9.9,
       "order": 0,
+      "poster": "img/watch/yes-minister-081630f6.webp",
+      "poster_w": 640,
+      "poster_h": 960,
+      "poster_320": "img/watch/yes-minister-081630f6-320.webp",
+      "poster_480": "img/watch/yes-minister-081630f6-480.webp",
       "countries": [
         "英国"
       ],
@@ -72,7 +71,8 @@
         "喜剧",
         "剧情"
       ],
-      "note": "Yes, Minister"
+      "note": "Yes, Minister",
+      "added_at": "2026-10-30T18:48:52+08:00"
     },
     {
       "id": "2022-08-09-item",

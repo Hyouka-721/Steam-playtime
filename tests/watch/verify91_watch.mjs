@@ -44,8 +44,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=53 / watch.js?v=44',
-  /watch\.css\?v=53/.test(html) && /watch\.js\?v=44/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=54 / watch.js?v=45',
+  /watch\.css\?v=54/.test(html) && /watch\.js\?v=45/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -277,10 +277,10 @@ const MOCK3 = {
   /* 第 101 轮改判（用户「删除类型构成和高频标签两个选项卡」）：两个面板连同 stRows 横条
      与 .st-chip 一起删光，所以「类型 3 行 / chips>0」改成「两者均为 0」。其余口径原样守住。 */
   /* 第 153 轮改判：年份下拉已删，不再有「10 个年份选项」；标题固定「全部年份」。 */
-  ok('C7 A4 内容齐备：6 卡 / 12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 无年份下拉；类型与标签已删净（第 153 轮年份筛选删除）',
+  ok('C7 A4 内容齐备：6 卡 / 12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度影视 9 条 / 无年份下拉、无标题；类型与标签已删净',
     r.cards === 6 && r.barsMonth === 12 && r.barsYear === Object.keys(yearCounts).length &&
     r.rowsKind === 0 && r.rowsBucket === 5 && r.chips === 0 &&
-    r.top === 9 && r.years === 0 && r.v0 === String(N) && /全部年份/.test(r.title),
+    r.top === 9 && r.years === 0 && r.v0 === String(N),
     `cards=${r.cards} 月=${r.barsMonth} 年=${r.barsYear} 类型=${r.rowsKind} 区间=${r.rowsBucket} chips=${r.chips} 年份选项=${r.years} 总数=${r.v0}`);
 
   /* 第 153 轮：C8「年份下拉切换」断言整条删除（功能已不存在）。 */

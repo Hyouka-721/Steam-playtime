@@ -37,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=53 / watch.js?v=44（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=53"/.test(html) && /watch\.js\?v=44"/.test(html),
+ok('A1 版本：watch.css?v=54 / watch.js?v=45（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=54"/.test(html) && /watch\.js\?v=45"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 注意：页面还有「类型」筛选的 <option>、文件导入的 change 监听，都不是年份下拉，
@@ -50,8 +50,8 @@ ok('A2 JS 年份筛选链路删净：无 statsYear / st-year / 全部年份选�
 ok('A3 CSS 年份下拉样式删净：.st-pick / .st-select 规则不在',
   !/\.st-pick\s*\{/.test(cssNC) && !/\.st-select\s*[,{]/.test(cssNC));
 
-ok('A4 标题固定「观影统计 · 全部年份」、statsScope 恒回流 visible()、songGroups 恒等于 SONGS',
-  /观影统计 · 全部年份/.test(jsNC) &&
+ok('A4 标题「观影统计 · 全部年份」已删、statsScope 恒回流 visible()、songGroups 恒等于 SONGS',
+  !/观影统计 · 全部年份/.test(jsNC) && !/st-title/.test(jsNC) &&
   /function statsScope\(\)\s*\{\s*return visible\(\);\s*\}/.test(jsNC) &&
   /var songGroups = SONGS/.test(jsNC));
 
@@ -76,7 +76,7 @@ await page.waitForTimeout(600);
 
 const r = await page.evaluate(() => ({
   yearSelect: document.querySelectorAll('#st-year').length,
-  title: (document.querySelector('.st-title') || {}).textContent.trim(),
+  titleGone: !document.querySelector('.st-title'),
   v0: (document.querySelector('.st-card .st-v') || {}).textContent.trim(),
   barsYear: document.querySelectorAll('[data-panel="years"] .st-bar').length,
   onYear: document.querySelectorAll('[data-panel="years"] .st-bar-lab.is-on').length,
@@ -87,9 +87,9 @@ const r = await page.evaluate(() => ({
 const years = [...new Set(ITEMS.map((x) => String(x.watched_at || '').slice(0, 4)))].filter(Boolean).length;
 const songTotal = songs.years.reduce((n, g) => n + g.songs.length, 0);
 
-ok('B1 年报里年份下拉彻底消失、标题固定全部年份',
-  r.yearSelect === 0 && /全部年份/.test(r.title),
-  `下拉=${r.yearSelect} 标题=${r.title}`);
+ok('B1 年报里年份下拉彻底消失、「观影统计 · 全部年份」标题已删',
+  r.yearSelect === 0 && r.titleGone,
+  `下拉=${r.yearSelect} 标题已删=${r.titleGone}`);
 
 ok('B2 统计卡为全部记录、逐年柱数=全部年份数、没有任何柱子高亮',
   r.v0 === String(N) && r.barsYear === years && r.onYear === 0,

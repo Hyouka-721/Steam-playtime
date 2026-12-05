@@ -501,11 +501,8 @@
       { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
       { k: '峰值月份', v: topMonthN ? topMonthK : '—', u: topMonthN ? topMonthN + ' 部' : '' }
     ];
-    /* 第 94 轮删副标题/「统计年份」字样；第 153 轮按用户要求整块年份下拉删除，
-       标题固定为「观影统计 · 全部年份」，年报只展示全部年份的数据。 */
-    var head = '<div class="st-head">' +
-      '<h2 class="st-title">观影统计 · 全部年份</h2>' +
-    '</div>';
+    /* 第 94 轮删副标题/「统计年份」字样；第 153 轮整块年份下拉删除；
+       第 174 轮按用户要求删掉「观影统计 · 全部年份」标题，年报直接以卡片开头。 */
     var cardHtml = '<div class="st-cards">' + cards.map(function (c) {
       return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
         '<b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div>';
@@ -570,8 +567,8 @@
         : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称 / 歌手，稍后补上</p>') +
       '</section>';
     statsEl.innerHTML = items.length
-      ? head + cardHtml + panels + topHtml + songsHtml
-      : head + '<p class="st-empty st-empty-main">这个范围内还没有观影记录</p>' + songsHtml;
+      ? cardHtml + panels + topHtml + songsHtml
+      : '<p class="st-empty st-empty-main">这个范围内还没有观影记录</p>' + songsHtml;
   }
 
   /* ---------- 第 91 轮 A9：录入防重复 ----------

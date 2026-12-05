@@ -39,8 +39,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.css?v=53 / watch.js?v=44（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=53"/.test(html) && /watch\.js\?v=44"/.test(html),
+ok('A1 watch.html 引用 watch.css?v=54 / watch.js?v=45（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=54"/.test(html) && /watch\.js\?v=45"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const yearShapeOk = songsJson.years.every((g) =>
@@ -72,8 +72,8 @@ ok('A4 歌单是「年度影视」下方的独立 section：不挂 data-panel、
   /class="st-songs" data-songs="annual"/.test(jsNC) &&
   !/class="st-panel st-songs"/.test(jsNC) &&
   jsNC.indexOf('var songsHtml') > jsNC.indexOf('var topHtml') &&
-  /\? head \+ cardHtml \+ panels \+ topHtml \+ songsHtml/.test(jsNC) &&
-  /head \+ '<p class="st-empty st-empty-main">这个范围内还没有观影记录<\/p>' \+ songsHtml;/.test(jsNC));
+  /\? cardHtml \+ panels \+ topHtml \+ songsHtml/.test(jsNC) &&
+  /'<p class="st-empty st-empty-main">这个范围内还没有观影记录<\/p>' \+ songsHtml;/.test(jsNC));
 
 ok('A5 CSS：桌面 10 列 / 860 块 5 列 / 480 块 2 列，三档都带 .w-stats 前缀（压过文件末尾基础规则）',
   /\.st-song-list \{[^}]*grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(css) &&

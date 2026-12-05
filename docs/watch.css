@@ -970,7 +970,6 @@ select.w-input { cursor: pointer; }
      第 92 轮：它搬到右排胶囊里，跟着 .w-sort 那一行走（3 等分），左排回到 4 档；
      年报面板在 390 下再收一档，Top5 隐藏日期列 */
   .w-sort .w-stats-btn { flex: 1; padding: 6px 8px; margin-right: 0; }
-  .w-stats .st-title { font-size: 19px; }
   .w-stats .st-cards { gap: 8px; }
   .w-stats .st-card { padding: 12px; flex-wrap: wrap; }
   .w-stats .st-v { font-size: 22px; }
@@ -1013,14 +1012,7 @@ select.w-input { cursor: pointer; }
 /* 第 96 轮：去掉 max-width: 1180px —— 海报网格是满宽的，年报缩在中间一列看着像另一套版式。
    现在跟 .w-main 同宽铺满；12 栅格与 6 卡的 auto-fit 自己会分配宽度，不需要外层限宽。 */
 .w-stats { width: 100%; }
-.st-head {
-  /* 第 94 轮：副标题与「统计年份」label 都删了，头部只剩标题 + 下拉，
-     align-items 从 flex-end 改 center（原来靠副标题托底，现在单行要垂直居中） */
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap; margin: 0 0 20px;
-}
-.st-title { margin: 0; font-size: 22px; font-weight: 600; color: var(--text-strong); }
-/* 第 153 轮：年份筛选删除，.st-pick / .st-select 样式随之移除（用户要求年报固定展示全部年份）。 */
+/* 第 153 轮：年份筛选删除；第 174 轮：「观影统计 · 全部年份」标题删除，.st-head/.st-title 一并移除。 */
 
 .st-cards {
   /* 第 94 轮 4 卡 → 6 卡：用 auto-fit 而不是写死 repeat(6)，

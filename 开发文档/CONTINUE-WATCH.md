@@ -3,7 +3,8 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：`docs/watch.html`（观影列表 / 时间轴 / 年度报告 / 年度歌单）、`docs/watch.js`、`docs/watch.css`、`docs/data/watch.json` 及其分片、`docs/data/songs.json`、`docs/img/watch/`、`docs/img/songs/`、`assets/songs/`、`scripts/watch/`、`tests/watch/`、`tests/online/online1xx_watch.mjs`。
 > **明确排除**：`docs/index.html`（Steam 游戏时长站）及其 `app.js` / `style.css` / `fx.js` / `docs/data/meta.json` / `scripts/pipeline/` / `tests/index/` —— 那半边看 `开发文档/CONTINUE-GAMETIME.md`，本文件不涉及、也不要改。
-> **最后同步**：2026-12-03（第 171 轮；实际版本以 docs/watch.html 为准：`watch.css?v=53` / `watch.js?v=44`）
+> **最后同步**：2026-12-05（第 174 轮；实际版本以 docs/watch.html 为准：`watch.css?v=54` / `watch.js?v=45`）
+> **第 174 轮改动**：删掉年报标题「观影统计 · 全部年份」；《是大臣》海报换成用户提供的新图（640×960，320/480 变体同步）。
 
 ---
 
@@ -187,7 +188,7 @@ node tests/watch/verify107_watch.mjs
 | 127 | **Game Time 七项视觉精修**（index 侧，watch 未动）：style.css v144→145 | 本地 `63bbce8`，未 push |
 | 128 | **Watch 六项视觉精修**（视觉层级按用户要求跳过）：布局/配色/字体/留白/组件/动效，全为 watch.css 追加规则，watch.css v44→45 | ✅ 已上线 `6270415` |
 
-- 当前版本键（第 171 轮，以 docs/watch.html 为准）：`watch.css?v=53` / `watch.js?v=44` + 共用 `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`
+- 当前版本键（第 171 轮，以 docs/watch.html 为准）：`watch.css?v=54` / `watch.js?v=45` + 共用 `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`
 - 🔴 **第 128 轮锁定项**（追加规则一律不碰）：`.st-panel` data-panel 跨度 4/2/2/4 + 12 栏栅格 + 860 复位（`verify94`）、`.w-grid` minmax(234px)+gap34/12（`verify60`）、歌单列数 10/5/2 与 `.st-songs` margin-top14+h3 font14（`verify104`）、`.poster-note` 12px 与色 `rgb(168,168,180)`（`verify85/86`）、`.poster-score` 描边0/padding0（`verify85`）、`.w-sort-btn.is-on` 语义、860 断点数量=1。只动 font-family / letter-spacing / box-shadow 装饰 / 新派生色 / 入场 opacity。
 - 🔴 `verify128_watch` 踩坑：年报按钮 `#w-stats-btn` 初始 hidden 且**只在时间轴视图出现**（第 93 轮），须先点 `#w-avatar` 再展开；海报入场动画须在切视图前测。
 - 第 125 轮验收：`verify120_watch` **18/0**、`verify121` **11/0**、`verify122` **11/0**、`verify123` **7/0**、`verify124` **9/0**、`verify125` **12/0**、`online125` watch 侧 **6/0**；两线全量 **69 套件 1651 → 1650/1**（唯一红 `verify56 B11`）；`npm test` **52/0**。
