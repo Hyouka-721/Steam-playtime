@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=164">
+<link rel="stylesheet" href="style.css?v=165">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -288,27 +288,32 @@
       <div class="panel-title"><h2>导出</h2></div>
       <div class="ctrl"><span class="hint" id="report-range">—</span></div>
     </div>
-    <div class="report" id="report"></div>
-    <!-- 第 173 轮：周环比与占比图同一行，图在环右侧 -->
-    <div class="pace-row">
-      <div class="pace" id="pace"></div>
-      <div class="pie-wrap pie-wrap-compact" id="game-share"></div>
-      <div class="row-actions export-actions">
-        <button class="btn" id="btn-csv-daily">下载每日时长 CSV</button>
-        <button class="btn" id="btn-csv-lifetime">下载游戏累计 CSV</button>
-        <a class="btn btn-ghost" href="data/meta.json" target="_blank" rel="noopener">查看 meta.json</a>
+    <div class="export-body">
+      <div class="report" id="report"></div>
+      <div class="export-side">
+        <!-- 第 173 轮：周环比与占比图同一行，图在环右侧 -->
+        <div class="pace-row">
+          <div class="pace" id="pace"></div>
+          <div class="pie-wrap pie-wrap-compact" id="game-share"></div>
+        </div>
+        <div class="row-actions export-actions">
+          <button class="btn" id="btn-csv-daily">下载每日时长 CSV</button>
+          <button class="btn" id="btn-csv-lifetime">下载游戏累计 CSV</button>
+          <a class="btn btn-ghost" href="data/meta.json" target="_blank" rel="noopener">查看 meta.json</a>
+        </div>
       </div>
     </div>
   </div>
-  <div class="panel panel-lo">
+  <div class="panel panel-lo" id="panel-health">
     <div class="panel-head"><h2>采集健康度</h2></div>
     <div id="health" class="health"></div>
   </div>
-  <div class="panel panel-lo">
+  <div class="panel panel-lo" id="panel-about">
     <div class="panel-head"><h2>关于数据</h2></div>
     <div class="about">
       <p class="day-summary" id="data-range">—</p>
-      <p><strong>累计游戏时长</strong>来自 Steam 服务器的终身统计（playtime_forever），截至最新快照日，包含开始追踪之前的全部历史。<strong>每日记录</strong>由 GitHub Actions 每日 23:30（北京时间）抓取快照并与上一份差分得出。</p>
+      <p><strong>累计游戏时长</strong>来自 Steam 服务器的终身统计（playtime_forever），截至最新快照日，包含开始追踪之前的全部历史。</p>
+      <p><strong>每日记录</strong>由 GitHub Actions 每日 23:30（北京时间）抓取快照，并与上一份差分得出。</p>
       <ul>
         <li>每日数据自基线日（首个快照日）开始积累，基线当天无法计算差分。</li>
         <li><strong>span_days &gt; 1</strong>：表示当天覆盖了对上一次采集之间的若干天（漏采），数值会偏高。</li>

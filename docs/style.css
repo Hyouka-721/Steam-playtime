@@ -1292,11 +1292,12 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .btn:hover { border-color: var(--accent-2); color: var(--accent); }
 .btn-ghost { background: transparent; }
 
-.health { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+/* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空 */
+.health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 
-.h-item { background: var(--sunken); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
-.h-label { font-size: 13px; color: var(--text-dim); }
-.h-value { font-size: 22px; font-weight: 600; color: var(--text-strong); margin-top: 4px; }
+.h-item { background: var(--sunken); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.h-label { font-size: 12px; color: var(--text-dim); }
+.h-value { font-size: 20px; font-weight: 600; color: var(--text-strong); margin-top: 2px; }
 .h-value.warn { color: var(--warn); }
 .h-value.ok { color: var(--ok); }
 
@@ -1329,6 +1330,10 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pie-wrap-compact .pie-name { font-size: 12px; }
 .pie-wrap-compact .pie-val { font-size: 12px; }
 
+@media (max-width: 1000px) {
+  .health { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 700px) {
   /* 窄屏放不下并排：圆环在上、图例在下 */
   .pie-wrap { gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -1337,15 +1342,21 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   .pie-wrap-compact { gap: 10px; }
   .pie-wrap-compact .pie-svg { width: 128px; height: 128px; flex-basis: 128px; }
   .pie-wrap-compact .pie-legend { flex-basis: auto; min-width: 140px; }
+  .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-value { font-size: 17px; }
+  #panel-about .about ul { grid-template-columns: 1fr; }
+  .export-body #report { grid-template-columns: 1fr; }
 }
 
 /* 第 97 轮：行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，
    连续七八行读起来很累，说明区从「说明书」变成「能读的文字」。 */
-.about { font-size: 14.5px; color: var(--text-dim); max-width: 780px; line-height: 1.75; }
+.about { font-size: 13.5px; color: var(--text-dim); line-height: 1.7; max-width: 1100px; }
 .about strong { color: var(--text); }
-.about p { margin: 0 0 14px; }
-.about ul { padding-left: 18px; }
-.about li { margin: 8px 0; }
+.about p { margin: 0 0 12px; }
+/* 第 173 轮：要点改双列 + 自绘圆点，压缩高度、避免一大段密文 */
+.about ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.about li { position: relative; margin: 0; padding-left: 14px; }
+.about li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
 
 .site-footer {
   padding: 16px 28px 30px; color: var(--text-faint); font-size: 13px;
@@ -1469,6 +1480,12 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 }
 /* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
 .pace-row .pace { flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; }
+/* 第 173 轮：导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
+.export-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 26px; align-items: start; }
+.export-body .report { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.export-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.export-side .pace-row { margin-top: 0; padding-top: 0; border-top: 0; gap: 24px; }
+.export-side .export-actions { margin-left: 0; }
 .pace-ring { position: relative; width: 132px; height: 132px; flex: none; }
 .pace-ring svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
 .pr-track { fill: none; stroke: var(--track); stroke-width: 7; }
@@ -1561,7 +1578,9 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
     display: grid; gap: 20px; align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
-  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-export { grid-column: 1 / -1; }
+  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-export,
+  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-health,
+  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-about { grid-column: 1 / -1; }
 }
 /* 第 141 轮修闪：动画期间冻结底层所有颜色过渡。
    body/页眉/卡片/面板/榜单都有 .15~.3s 的 background-color/color transition，
@@ -1744,8 +1763,10 @@ html.liquid-vt *::after {
     display: grid; gap: 20px; align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
-  /* 第 173 轮：阶段报告已并入导出，整块独占一行；其余三块按 auto-fit 铺 */
-  .view.active#view-data > #panel-export { grid-column: 1 / -1; }
+  /* 第 173 轮：阶段报告已并入导出，整块独占一行；健康度/关于数据也整行铺开 */
+  .view.active#view-data > #panel-export,
+  .view.active#view-data > #panel-health,
+  .view.active#view-data > #panel-about { grid-column: 1 / -1; }
 }
 
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，
