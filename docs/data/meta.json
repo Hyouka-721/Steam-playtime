@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-05T10:01:07.662Z",
+  "generated_at": "2026-12-05T13:01:07.088Z",
   "generated_at_local": "2026-12-05",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-05",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 88534,
-    "lifetime_hours": 1475.6,
+    "lifetime_minutes": 88661,
+    "lifetime_hours": 1477.7,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 6810,
-    "total_hours": 113.5,
+    "total_minutes": 6937,
+    "total_hours": 115.6,
     "tracked_days": 53,
     "active_days": 52,
     "current_streak": 45,
     "longest_streak": 45,
-    "week_minutes": 831,
+    "week_minutes": 958,
     "played_games": 7,
     "best_day": {
       "date": "2026-11-14",
@@ -83,15 +83,15 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 29,
+      "total_minutes": 45,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-04"
+      "last_day": "2026-12-05"
     },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 1316,
+      "total_minutes": 1427,
       "first_day": "2026-10-16",
       "last_day": "2026-12-05"
     },
@@ -249,8 +249,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 29,
-      "last_played": "2026-12-04"
+      "lifetime_minutes": 45,
+      "last_played": "2026-12-05"
     },
     "489830": {
       "appid": "489830",
@@ -305,7 +305,7 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 31108,
+      "lifetime_minutes": 31219,
       "last_played": "2026-12-05"
     },
     "683320": {

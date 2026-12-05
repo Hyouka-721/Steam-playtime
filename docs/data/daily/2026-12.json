@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-05T10:01:07.655Z",
+  "generated_at": "2026-12-05T13:01:07.078Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -84,7 +84,7 @@
       ]
     },
     "2026-12-05": {
-      "total_minutes": 120,
+      "total_minutes": 247,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -93,13 +93,19 @@
         {
           "appid": "646570",
           "name": "杀戮尖塔",
-          "minutes": 89,
+          "minutes": 200,
           "is_new": false
         },
         {
           "appid": "105600",
           "name": "泰拉瑞亚",
           "minutes": 31,
+          "is_new": false
+        },
+        {
+          "appid": "458710",
+          "name": "王国保卫战：前线",
+          "minutes": 16,
           "is_new": false
         }
       ]

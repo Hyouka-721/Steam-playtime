@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-05",
-  "captured_at": "2026-12-05T10:01:07.390Z",
-  "captured_at_local": "05/12/2026 18:01:07",
+  "captured_at": "2026-12-05T13:01:06.865Z",
+  "captured_at_local": "05/12/2026 21:01:06",
   "game_count": 33,
   "games": {
     "730": {
@@ -1135,7 +1135,7 @@
           "name": "探路达人",
           "desc": "探索至少4万公里的道路",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/227300/e403ff355f414e1d64d89c2f7fea3e7f7370deaa.jpg",
-          "percent": 5.3,
+          "percent": 5.4,
           "ts": 1789136959
         },
         {
@@ -1167,7 +1167,7 @@
           "name": "足不出户",
           "desc": "在线购买卡车",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/227300/e93a6b50924c6754bab19e1eaf734696d987964a.jpg",
-          "percent": 46.5,
+          "percent": 46.6,
           "ts": 1776144849
         },
         {
@@ -1279,7 +1279,7 @@
           "name": "尺寸问题",
           "desc": "完成一次超大货物的运输 （需要《特种运输》DLC）",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/227300/aae812bef97a7b5b3eca66583c819458ff395b40.jpg",
-          "percent": 75.7,
+          "percent": 75.8,
           "ts": 1773585333
         },
         {
@@ -5013,7 +5013,7 @@
           "name": "From The Beginning!",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/6a60cc4727984182dfa19edca3f72b2437c92bab.jpg",
-          "percent": 41.1,
+          "percent": 41.2,
           "ts": 1766383258
         },
         {
@@ -5053,7 +5053,7 @@
           "name": "Cheshire",
           "desc": "Find the Cheshire cat!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/c9c133d5403191dd07d5ac5d1fbf2600cdc2aac1.jpg",
-          "percent": 36.8,
+          "percent": 36.9,
           "ts": 1751285975
         },
         {
