@@ -756,7 +756,7 @@ tests/
 
 **踩坑**：图例最初写了 `title="${name}"`，`verify82` 守「全站零 title 属性」直接判红；改为纯 CSS 省略号，不加 title。视图切换用 `display` 而非 `hidden` 属性，`verify173 B1` 相应读 computed display。
 
-**上线**：✅ 最终版推送 `f913fbc`，Pages 第 4 次轮询 READY（约 50s）；线上实测 `v=164/146`、只有一个 `#panel-export`（标题「导出」，含 `#report`/`#pace`/`#game-share`/`.export-actions`，按钮在 `.pace-row` 内）、无 `#panel-report`、环 132px、图 132px、间距 36px、无 `#convert`/`#share-hint`/`#week-goal`、零异常。
+**上线**：✅ 最终版推送 `bb18372`，Pages 第 3 次轮询 READY（约 34s）；线上实测 `v=166/146`、无 `h2`/`.export-meta` 存在、环 116px（实际外径 106.9）与饼图 132px（实际 105.6）一致、健康度 6 列、关于数据整行、无 `#panel-report`、零异常。
 
 **验收**：新增 `verify173` **14/0**（终身累计口径：第一名杀戮尖塔、top5+Others 与 meta.json 现算一致、百分比、扇区数、中心无文字、图例无时长、合计 100%、390 零溢出、零异常）；`npm test` **76/0**；index **39/39**、watch **54/54**；浅色 + 深色实拍均为环形、高区分色、图例清爽对齐。
 
