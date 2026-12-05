@@ -684,6 +684,7 @@
       "kind": "movie",
       "watched_at": "2020-07-13",
       "poster": "img/watch/let-the-bullets-fly-b43a939b.webp",
+      "added_at": "2026-10-25T14:25:10+08:00",
       "poster_w": 640,
       "poster_h": 939,
       "poster_320": "img/watch/let-the-bullets-fly-b43a939b-320.webp",
@@ -691,16 +692,16 @@
       "title_en": "Let The Bullets Fly",
       "year": 2010,
       "rating": 8,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
       "tags": [
         "剧情",
         "喜剧",
         "犯罪"
       ],
-      "note": "让子弹飞",
-      "added_at": "2026-10-25T14:25:10+08:00",
-      "countries": [
-        "中国"
-      ]
+      "note": "让子弹飞一会"
     },
     {
       "id": "2020-07-04-item",
