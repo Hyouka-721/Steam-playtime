@@ -529,8 +529,9 @@ a { color: var(--accent); }
   gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
 }
 .panel-head h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
-/* 第 173 轮：热力图标题已删，只剩年份选择器，靠右对齐 */
-#lt-detail .hx-head { justify-content: flex-end; }
+/* 第 173 轮：热力图标题已删，概要移到左侧，与右侧年份选择器同一行 */
+#lt-detail .hx-head { justify-content: space-between; }
+#lt-detail .hx-head .hx-sum { margin: 0; }
 .panel-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hint { font-size: 13px; color: var(--text-dim); }

@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=167">
+<link rel="stylesheet" href="style.css?v=168">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -220,13 +220,13 @@
   <div id="lt-detail">
     <div class="panel panel-main">
       <div class="panel-head hx-head">
+        <p class="hx-sum" id="hx-sum">—</p>
         <div class="ctrl">
           <select class="hx-year" id="hx-year" aria-label="选择年份"></select>
         </div>
       </div>
       <!-- 一年点阵（第 111 轮，参考「听歌统计」插件）：7 行 = 周一~周日，每列 = 一周，
            一个点 = 一天。悬停出气泡、点击在下方展开当天玩过的游戏。由 renderDrill 渲染。 -->
-      <p class="hx-sum" id="hx-sum">—</p>
       <div class="hx" id="hx-root">
         <div class="hx-dow" aria-hidden="true">
           <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>

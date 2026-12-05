@@ -740,6 +740,8 @@ tests/
 
 **周目标删除 + 周环比环（用户第四次反馈）**：删掉 `goalHours()`、`#week-goal` 输入与 change 监听、`weekGoalH` 持久化；文案改为两行「本周 X」「比上周少 Y%」。左侧环从「对目标完成度」改为 **本周/上周比值**：`ratio = cur/prev`，`radii=[26,18,10]` 逐圈画，超过 1 倍时内圈继续（`pr-fill-2/3` 换色）；`prev=0` 时中心显示「—」。`verify83 B10/B11` 改判（原「周目标可改并持久化」与产品相反），`verify173 B8` 用 Playwright 时钟拨到 2026-11-20（1380 vs 1115）实测出 2 圈、中心 124%。
 
+**概要上移与年份平齐（用户第十二次反馈）**：`#hx-sum` 从面板头部下方移进 `.hx-head`，左侧概要 + 右侧年份选择器同一行（`justify-content:space-between`，`#lt-detail .hx-head .hx-sum{margin:0}`）；`verify111` 新增 **B8b** 断言两者垂直中心差 ≤3px（实测同为中心 377）。`style.css` 167→**168**。
+
 **删日期范围 + 热力图标题（用户第十一次反馈）**：删掉导出面板右上角 `#report-range`（`2026-10-13 → 2026-12-04`）及 `renderReport` 里的赋值、`.export-meta` 样式；删掉「最近游玩」的 `<h2 class="hx-title">游玩热力图</h2>`，`.hx-head` 改为 `justify-content:flex-end`，只留年份选择器。`verify173 A2` 守无 `report-range`/`export-meta`；`verify83 B10` 改判无 `#report-range`；`verify111 B10` 改判气泡不超出面板；`verify115 B4`/`online115 B4` 改判标题为空。bump **app147 / style167**。
 
 **删导出标题 + 环径校正（用户第十次反馈）**：删掉导出面板 `<h2>导出</h2>`，日期范围改为右上角 `.export-meta`。用户反馈「环比饼图大」——根因是饼图 SVG `viewBox 220` 但只画到 `r88`（132px 框实际 105.6px），圆环 `viewBox 64` 画到 `r26+stroke3.5`（132px 框实际 121.7px）；圆环容器 132→**116px**，实际外径 106.9px，与饼图 105.6px 差 ≤2px。`verify173 B7` 改为按 `ringW*59/64` 与 `svgW*176/220` 比较实际外径（差 ≤4px），并断言无 `h2`。`style.css` 165→**166**。

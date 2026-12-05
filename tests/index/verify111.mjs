@@ -67,6 +67,10 @@ const base = await page.evaluate(() => {
     year: document.querySelector('#hx-year')?.value,
     options: document.querySelectorAll('#hx-year option').length,
     sum: document.querySelector('#hx-sum')?.textContent?.trim(),
+    sumMid: (() => { const r = document.querySelector('#hx-sum').getBoundingClientRect(); return r.top + r.height / 2; })(),
+    yearMid: (() => { const r = document.querySelector('#hx-year').getBoundingClientRect(); return r.top + r.height / 2; })(),
+    sumLeft: document.querySelector('#hx-sum').getBoundingClientRect().left,
+    yearLeft: document.querySelector('#hx-year').getBoundingClientRect().left,
     gaps: Math.round(document.querySelectorAll('#hx-grid .hx-mgap').length / 7),   // 每个间隙列 = 7 个占位块
     fill: +(document.querySelector('#hx-grid').getBoundingClientRect().width / (document.querySelector('#hx-root').clientWidth - 26)).toFixed(3),
   };
@@ -80,6 +84,8 @@ ok('B5 深浅四档颜色各不相同', ['l1', 'l2', 'l3', 'l4'].every((k) => ba
 ok('B6 未采集的日子不可点（无 role）', base.untracked > 0 && base.clickable === base.cells - base.untracked, { untracked: base.untracked, clickable: base.clickable });
 ok('B7 年份选择器存在且默认最新数据年', base.year === '2026' && base.options >= 1, { year: base.year, options: base.options });
 ok('B8 汇总文案含年份 / 天数 / 峰值 / 合计', /^\d{4} 年 · \d+ 天有记录 · 峰值 .+ · 合计 .+$/.test(base.sum || ''), base.sum);
+ok('B8b 概要与年份选择器同一行、垂直居中对齐', Math.abs(base.sumMid - base.yearMid) <= 3 && base.sumLeft < base.yearLeft,
+  { sumMid: base.sumMid, yearMid: base.yearMid, sumLeft: base.sumLeft, yearLeft: base.yearLeft });
 
 /* 悬停气泡 */
 const cell = page.locator('#hx-grid .hx-c[role="button"]').first();
