@@ -4,7 +4,7 @@
 > **范围**：`docs/watch.html`（观影列表 / 时间轴 / 年度报告 / 年度歌单）、`docs/watch.js`、`docs/watch.css`、`docs/data/watch.json` 及其分片、`docs/data/songs.json`、`docs/img/watch/`、`docs/img/songs/`、`assets/songs/`、`scripts/watch/`、`tests/watch/`、`tests/online/online1xx_watch.mjs`。
 > **明确排除**：`docs/index.html`（Steam 游戏时长站）及其 `app.js` / `style.css` / `fx.js` / `docs/data/meta.json` / `scripts/pipeline/` / `tests/index/` —— 那半边看 `开发文档/CONTINUE-GAMETIME.md`，本文件不涉及、也不要改。
 > **最后同步**：2026-12-05（第 174 轮；实际版本以 docs/watch.html 为准：`watch.css?v=54` / `watch.js?v=45`）
-> **第 174 轮改动**：删掉年报标题「观影统计 · 全部年份」；《是大臣》海报换成用户提供的新图（640×960，320/480 变体同步）。
+> **第 174 轮改动**：删掉年报标题「观影统计 · 全部年份」；《是大臣》海报换成用户提供的新图（640×960，320/480 变体同步）。✅ 已上线 `81dc650`（Pages 第 7 次轮询 READY 约 35s）。
 
 ---
 
