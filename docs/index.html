@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=169">
+<link rel="stylesheet" href="style.css?v=170">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -115,27 +115,45 @@
        aria-label="切换浅色主题"></div>
 </header>
 
-<!-- 概览 · 五张统计卡（其中四张可点击导航，替代原 Tab 栏） -->
+<!-- 概览 · 五张统计卡（其中四张可点击导航，替代原 Tab 栏）
+     第 175 轮：统计区按「C 版」重排 —— 累计时长升级为主卡（大数字 + 近 14 天增量 + 30 天走势），
+     四张小卡各补一行口径副行（最近游玩环比 / 成就环 / 游戏库已玩占比 / 数据截止）。
+     ⚠️ 桌面仍是**一行五张**（不是 2×2）：2×2 会把卡区撑高约 70px，
+        1440×860 下首屏就从 8 整行退成 7 行（实测行高 54.3，下限 54）；
+        只有 ≤900px 不再受「首屏 8 款」约束时才排成 2×2，也就是 C 的原形。
+     副行由 app.js 整体写 innerHTML（含成就环 / 进度条的 inline 样式），
+     所以首屏快照也要一并存下来，否则刷新会先空一行再补。 -->
 <section class="cards" id="cards">
   <div class="card card-nav card-hero" id="card-lifetime" data-view="lifetime">
-    <div class="card-label">游戏时长</div>
-    <div class="card-value sk-value" id="c-lifetime">—</div>
+    <div class="card-hero-main">
+      <div class="card-label">游戏时长</div>
+      <div class="card-value sk-value" id="c-lifetime">—</div>
+      <div class="card-sub" id="sub-lifetime"></div>
+    </div>
+    <svg class="card-spark" id="card-spark" viewBox="0 0 96 40" preserveAspectRatio="none" aria-hidden="true">
+      <path class="spark-area" id="spark-area" d=""></path>
+      <path class="spark-line" id="spark-line" d=""></path>
+    </svg>
   </div>
   <div class="card card-nav" id="card-recent" data-view="recent">
     <div class="card-label">最近游玩</div>
     <div class="card-value sk-value" id="c-recent">—</div>
+    <div class="card-sub" id="sub-recent"></div>
   </div>
   <div class="card card-nav" id="card-ach" data-view="ach">
     <div class="card-label">成就</div>
     <div class="card-value sk-value" id="c-ach">—</div>
+    <div class="card-sub" id="sub-ach"></div>
   </div>
   <div class="card card-nav" id="card-games" data-view="timeline">
     <div class="card-label">游戏库</div>
     <div class="card-value sk-value" id="c-games">—</div>
+    <div class="card-sub" id="sub-games"></div>
   </div>
   <div class="card card-nav" id="card-data" data-view="data">
     <div class="card-label">数据</div>
     <div class="card-value sk-value" id="c-data">—</div>
+    <div class="card-sub" id="sub-data"></div>
   </div>
 </section>
 
@@ -196,6 +214,19 @@
               el.classList.remove('sk-value');
             }
           });
+          /* 第 175 轮：统计区多了副行（环比 / 成就环 / 已玩条 / 数据截止）与 30 天走势，
+             它们同样是渲染结果 —— 不跟着快照恢复的话，刷新时卡片会先空一行再「长」出来。 */
+          var subIds = ['sub-lifetime', 'sub-recent', 'sub-ach', 'sub-games', 'sub-data'];
+          subIds.forEach(function (id, i) {
+            var el = document.getElementById(id);
+            if (el && s.subs && s.subs[i]) el.innerHTML = s.subs[i];
+          });
+          if (s.spark && s.spark.length === 2) {
+            var sa = document.getElementById('spark-area');
+            var sl = document.getElementById('spark-line');
+            if (sa && s.spark[0]) sa.setAttribute('d', s.spark[0]);
+            if (sl && s.spark[1]) sl.setAttribute('d', s.spark[1]);
+          }
           var L = document.getElementById('lt-list');
           if (!L || !s.list) return;
           L.innerHTML = s.list;
@@ -341,7 +372,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=148" onerror="__appFail()"></script>
+<script src="app.js?v=149" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。

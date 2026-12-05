@@ -3,7 +3,7 @@
    格式 12-03 21:01 这种「月-日 时:分」（时区按用户选择 = Asia/Shanghai / UTC+8）。
 
    契约：
-     ① app.js?v=148；fmtDataStamp() 用 UTC 取件 +8h，不依赖浏览器 locale；
+     ① app.js?v=149；fmtDataStamp() 用 UTC 取件 +8h，不依赖浏览器 locale；
      ② #c-data 取 meta.generated_at，不再取 last_snapshot_date；
      ③ 首屏快照第 5 项同步新格式，刷新恢复时不会闪回旧日期；
      ④ 数据页「数据截至 …」口径不变。
@@ -22,8 +22,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
-ok('A1 版本：app.js?v=148（本轮只改 app.js）',
-  /app\.js\?v=148/.test(idx) && /style\.css\?v=169/.test(idx),
+ok('A1 版本：app.js?v=149（本轮只改 app.js）',
+  /app\.js\?v=149/.test(idx) && /style\.css\?v=170/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 时间格式化：UTC ISO → +8h → 月-日 时:分，不依赖 locale',

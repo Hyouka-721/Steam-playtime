@@ -3,7 +3,7 @@
 > **用法**：新开一个对话，把本文件**全文**粘进去即可无缝续做，不需要再解释项目。
 > **范围**：只研究 `docs/index.html`（Steam 游戏时长统计界面）及其采集管线。
 > **明确排除**：`docs/watch.html` 观影列表及其 `watch.*` / `docs/data/watch.json` / `docs/img/watch/` / `scripts/watch/` / `tests/watch/` —— 本文件不涉及，也不要改。
-> **最后同步**：2026-12-04（第 173 轮：数据页游戏时长占比图 + 周环比环，**已上线 `f73ec69`**；实际版本以 docs/*.html 为准：`style.css?v=169` / `app.js?v=148`）
+> **最后同步**：2026-12-05（第 175 轮：统计区落地「C 版」主卡 + 四张副行小卡，**本地已改、未推送**；实际版本以 docs/*.html 为准：`style.css?v=170` / `app.js?v=149`）
 
 ---
 
@@ -105,6 +105,23 @@ steam-playtime/
 | `ach` | 全成就勋章墙 `#badges`（展示块，不可点）+ 成就列表 `#ach-list` |
 | `timeline` | 按周分组的游玩时间轴 |
 | `data` | 阶段报告 `#report` / 周目标 `#pace` / 换算 `#convert` / 采集健康 `#health` |
+
+### 统计卡区（第 175 轮重排为「C 版」）
+
+五张卡仍是 `#cards` 的子元素、`data-view` 与点击行为不变，变的是**层级与信息密度**：
+
+| 卡 | 主值 | 副行（`sub-*`，由 `renderStatsSubs()` 写 innerHTML） |
+|---|---|---|
+| `#card-lifetime`（主卡） | 终身累计 `hm(minutes)` | `本周 X` 芯片 + 近 30 天 7 日均线走势（`#spark-line`/`#spark-area`，viewBox 96×40） |
+| `#card-recent` | 近 14 天总时长 | `↑/↓ Δ` + `较上两周`（基数 = 紧邻的前 14 天） |
+| `#card-ach` | 解锁百分比 | `unlocked / total` + 成就环（`.mini-ring`，`--p`） |
+| `#card-games` | 玩过 / 拥有 | `已玩 X%` + 进度条（`.mini-bar`，宽度 = 同一百分比） |
+| `#card-data` | 数据最后更新时间（第 172 轮口径） | 绿点 + `数据截至 MM-DD` |
+
+🔴 **桌面不是 2×2**：`2×2` 会把卡区长高约 70px，1440×860 的 `fitRankRows` 只剩约 20px 余量（第 8 行 54.3 / 下限 54），当场退成 7 款。所以 `>1080` 一行五张（主卡 1.5fr / 游戏库 0.9fr）、`≤1080` 主卡整行 + 四小卡、`≤720` 主卡 + 2×2（C 的原形）。卡区总高 140~142px，**不许再变高**。
+🔴 **副行必须常占位**：`.card-sub` 有 `min-height: 14px`，且不许写 `:empty { display: none }` —— 副行晚渲染、先塌再撑，`fitRankRows` 会用旧高度，8 整行与 CLS 一起回归。
+🔴 **主卡字号用容器单位** `clamp(19px, 14cqw, 34px)`（`.card-hero-main { container-type: inline-size }`）：五列时主卡仅 ~270px，写死 27px 会溢出 ~48px。
+🔴 首屏快照 `index.paint.v1` 除 `cards` 还存 `subs`(5 段 HTML) 与 `spark`(两条 path)，index.html 内联脚本同步恢复。
 
 ### 导航入口（第 103/104 轮定稿，改这里＝改需求）
 
@@ -210,8 +227,8 @@ cinema 专属规则必须带 `[data-theme="cinema"]` 前缀（切回 cream 时 `
 
 | 项 | 值 |
 |---|---|
-| 版本 | 以 `docs/index.html` 现场为准（第 173 轮）：`style.css?v=162` / `app.js?v=145` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5` |
-| 本地回归 | 两线全量 **69 套件 1651 条 → 1650 PASS / 1 FAIL**（唯一红 `verify56 B11`）；`verify120` **24/0**、`verify120_watch` **18/0**、`verify121` **11/0**、`verify122` **11/0**、`verify123` **7/0**、`verify124` **9/0**、`verify125` **12/0**；`npm test` **52 条 0 FAIL** |
+| 版本 | 以 `docs/index.html` 现场为准（第 175 轮）：`style.css?v=170` / `app.js?v=149` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`   (watch 侧 `watch.css?v=54` / `watch.js?v=45`) |
+| 本地回归（第 175 轮实测） | index **40 套件 0 红**（新增 `verify175` 20/0）、watch **54 套件 0 红**；`npm test` **76 条 0 FAIL** |
 | 线上复验 | `online125` **13/0**（三态控件 + 两页同步 + 雨丝盖过页眉 + 三档零溢出 + 零异常）；`online119` **11/0**、`online104_watch` **21/0**、`online103_watch` **16/0**；旧 `online124/123/...` 钉旧版本号复跑假红属预期 |
 | 性能红线 | 二次访问 FCP ≤100ms / 滚动 >50ms 帧 = 0 / **CLS = 0.000** |
 | 数据规模 | 以 `docs/data/meta.json` 为准，别写死数字 |

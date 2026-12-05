@@ -27,8 +27,17 @@ const sharp = require('sharp');
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SITE = 'http://127.0.0.1:8895/';
 
-/* 2026-11-17：原第 104 轮归档已整合进 Steam游戏时长站，映射表改指维护工具新家 */
-const MAP_FILE = 'C:/Users/33329/Documents/Misc/对话成果/Steam游戏时长站/维护工具/歌名_歌手映射.json';
+/* 2026-11-17：原第 104 轮归档已整合进 Steam游戏时长站，映射表改指维护工具新家。
+   2026-12-05：归档做极限精简，`维护工具/` 整体移入 `_整合备份_20261205/.../_已清走/维护工具/`，
+   于是改成「按候选路径找第一个存在的」——恢复归档时用旧路径，没恢复时用备份路径，两边都能跑。 */
+const MAP_CANDIDATES = [
+  'C:/Users/33329/Documents/Misc/对话成果/Steam游戏时长站/维护工具/歌名_歌手映射.json',
+  'C:/Users/33329/Documents/Misc/_整合备份_20261205/精简_20261205/_已清走/维护工具/歌名_歌手映射.json',
+];
+const MAP_FILE = MAP_CANDIDATES.find((p) => fs.existsSync(p));
+if (!MAP_FILE) {
+  console.log('SKIP A5/A7 映射表不存在（归档精简后维护工具在 _整合备份_20261205 里）');
+}
 const songsJson = JSON.parse(fs.readFileSync(ROOT + 'docs/data/songs.json', 'utf8'));
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const all = songsJson.years.flatMap((g) => g.songs);
@@ -78,10 +87,10 @@ ok('A4 缩略图统一 1:1 且边长 ≤ 480、格式 webp（覆盖 DPR 2 桌面
   dims.every((d) => d.fmt === 'webp' && d.w === d.h && d.w <= MAX_EDGE),
   `尺寸集合 ${[...new Set(dims.map((d) => d.w + '×' + d.h))].join(' / ')}`);
 
-const MAP = JSON.parse(fs.readFileSync(MAP_FILE, 'utf8'));
+const MAP = MAP_FILE ? JSON.parse(fs.readFileSync(MAP_FILE, 'utf8')) : {};
 const mapCv = Object.keys(MAP).filter((k) => k !== '_说明' && MAP[k].cv);
 ok('A5 映射表 cv 全部指向缩略图，cf 仍保留原始文件名（可追溯 / 可回滚）',
-  mapCv.length === rels.length && mapCv.every((k) => /^img\/songs\/t\/[^?#]+\.webp\?v=/.test(MAP[k].cv) && !!MAP[k].cf),
+  !!MAP_FILE && mapCv.length === rels.length && mapCv.every((k) => /^img\/songs\/t\/[^?#]+\.webp\?v=/.test(MAP[k].cv) && !!MAP[k].cf),
   `${mapCv.length} 项`);
 
 /* ⚠️ cf 记的是「来源目录里的原始文件名」，第 7 批的 `一程山路 (1).jpg` 入库时去掉了「 (1)」，

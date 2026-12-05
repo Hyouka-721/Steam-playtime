@@ -28,7 +28,7 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 // ---- A. 静态契约 ----
 ok('A1 只 bump style.css→v147（第131轮修数据视图越界）；app129/fx19 未动',
-  /style\.css\?v=169/.test(idx) && /app\.js\?v=148/.test(idx) && /fx\.js\?v=19/.test(idx) &&
+  /style\.css\?v=170/.test(idx) && /app\.js\?v=149/.test(idx) && /fx\.js\?v=19/.test(idx) &&
   !/v=148/.test(code));
 // 第 129 轮：导航卡顶部短线按用户要求删除（数据视图保留）→ A2 去掉短线要求，改守其余六项
 // 第 131 轮：数据页 grid 必须限定在 .view.active#view-data（不能用裸 #view-data 的 ID 选择器，
@@ -42,11 +42,13 @@ ok('A2 六项规则齐备（数据grid/ lining/字距/勋章柔光/淡入/token�
   /\.badges \.badge:hover/.test(code) &&
   /@keyframes view-fade/.test(code) &&
   /--t-1:/.test(code) && /--ease:/.test(code));
-ok('A3 冻结值未动：panel padding18 / head margin14 / 6.73em / 卡片列宽 / 860断点=3',
+// 第175轮：卡片列权重由 1.2/1/1/0.85/1 改为 1.5/1/1/0.9/1 —— 统计区升级为 C 版，累计时长
+// 升为主卡（更宽）、游戏库收窄；其余四项冻结值不变，故只改这一条判据。
+ok('A3 冻结值未动：panel padding18 / head margin14 / 6.73em / 卡片列宽(第175轮 C 版 1.5/1/1/0.9/1) / 860断点=3',
   /padding: 18px 20px; margin-bottom: 20px;/.test(code) &&
   /margin-bottom: 14px/.test(code) &&
   /width: 6\.73em/.test(code) &&
-  /grid-template-columns: 1\.2fr 1fr 1fr 0\.85fr 1fr/.test(code) &&
+  /grid-template-columns: 1\.5fr 1fr 1fr 0\.9fr 1fr/.test(code) &&
   (code.match(/@media \(max-width: 860px\)/g) || []).length === 3);
 ok('A4 cinema 金银铜提亮、cream 原值保留',
   /--medal-1: #f5c45e; --medal-2: #d3cfe0; --medal-3: #e0a273/.test(code) &&
@@ -130,10 +132,12 @@ ok('B6 面板淡入动画用 view-fade + token 曲线，--t-1/--ease 已声明',
 // 冻结值几何：panel padding-top 18、head margin-bottom 14（运行时实测）
 const frozen = await page.evaluate(() => {
   const p = document.querySelector('#view-data .panel');
-  const h = p.querySelector('.panel-head');
+  // 第173轮删掉「导出」标题后，#panel-export 已无 .panel-head；取第一个真存在的 head，
+  // 判据（padding-top 18 / margin-bottom 14）原样不动。
+  const h = p.querySelector('.panel-head') || document.querySelector('#view-data .panel-head');
   return { padTop: getComputedStyle(p).paddingTop, headMb: getComputedStyle(h).marginBottom };
 });
-ok('B7 冻结值运行时仍是 padding-top18 / head margin14',
+ok('B7 冻结值运行时仍是 padding-top18 / head margin14（head 定位改到存在的那一个，值未改）',
   parseFloat(frozen.padTop) === 18 && parseFloat(frozen.headMb) === 14, frozen);
 
 // reduced-motion：淡入关闭

@@ -2,7 +2,11 @@
 
 **新对话只研究 index 站时，只跑这个目录。** watch 站在 `tests/watch/`，与这里无关。
 
-## 16 个活跃套件（370 条断言，0 FAIL）
+## 40 个活跃套件（以磁盘上的 `verify*.mjs` 为准，`for f in tests/index/verify*.mjs` 动态枚举更稳）
+
+> 下表是早期 16 个套件的手写说明，后来每轮新增的（`verify118`~`verify175`）没逐个补进来 ——
+> 新增套件的契约写在各文件头部注释和 `tests/README.md` 的「补记」里。**别再照这张表当清单用**，
+> 第 170 轮的教训就是手写清单滞后（16 vs 37），漏跑了 21 个套件。
 
 | 套件 | 守住什么 |
 |---|---|
@@ -22,15 +26,15 @@
 | `verify115` | 下钻整条线已删除（榜单行、徽章、深链、CSS/JS 三层） |
 | `verify116` | 统计口径：范围内缺数据按 0 分钟补，范围外仍 lna |
 | `verify117` | 首屏榜单整行（`fitRankRows` / 行距 6px / 多尺寸不切半行 / CLS 0） |
+| `verify175` | 统计区 C 版：主卡大数字 + 四张副行（本周 / 环比 / 成就环 / 已玩条 / 数据截止）、副行常占位防 CLS、卡区 ≤145px 且 1440×860 仍 8 整行、快照连副行一起存 |
 
 ## 跑法
 
 ```bash
-NODE="C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe"
-for s in verify6 verify54 verify82_index verify83_index verify91 verify92 \
-         verify103 verify104 verify105 verify106 verify108 verify111 \
-         verify113 verify115 verify116 verify117; do
-  echo "== $s =="; "$NODE" tests/index/$s.mjs 2>&1 | tail -2
+NODE="C:/Users/33329/.workbuddy/binaries/node/versions/22.23.4-6/node.exe"
+# 动态枚举，别手写清单（第 170 轮踩过）
+for f in tests/index/verify*.mjs; do
+  out=$("$NODE" "$f" 2>&1) || echo "FAIL $f: $(echo "$out" | grep '^FAIL' | head -1)"
 done
 ```
 
