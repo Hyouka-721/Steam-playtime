@@ -484,11 +484,21 @@ a { color: var(--accent); }
   box-shadow: 0 0 0 1px var(--ring), var(--card-shine), var(--card-shadow);
 }
 .card-hero {
+  /* 第 180 轮（用户「继承 v2c-hero 的字体和光照关系」）：卡底叠一层暖橙径向光晕，
+     数字像被背后暖光照亮 —— 光晕用多层背景的第一层实现（最上层），不引入伪元素、零布局风险；
+     cream 主题淡、cinema 主题浓（见下方 data-theme 覆盖）。 */
   background:
+    radial-gradient(140% 170% at 26% 100%, rgba(217, 118, 47, 0.10), transparent 55%),
     linear-gradient(150deg, var(--tint-2), transparent 55%),
     var(--card-bg);
   border-color: var(--border-hi);
   /* 第 179 轮：右侧 30 天走势条已删，主卡回默认纵向布局（.card 的 flex column） */
+}
+[data-theme="cinema"] .card-hero {
+  background:
+    radial-gradient(150% 190% at 26% 105%, rgba(232, 150, 60, 0.20), transparent 58%),
+    linear-gradient(150deg, var(--tint-2), transparent 55%),
+    var(--card-bg);
 }
 /* 主卡数字用容器查询单位：字号跟着**这一列**的宽度走，
    否则 1081 宽时「1473 h 34 min」@27px 会比列宽多出 ~48px（五列下主卡只有 269px）。 */
@@ -496,15 +506,16 @@ a { color: var(--accent); }
 .card-label { font-size: 13px; line-height: 1.15; color: var(--text-dim); letter-spacing: .8px; }
 .card-value { font-size: clamp(19px, 1.6vw, 25px); font-weight: 700; color: var(--text-strong); margin-top: 6px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-hero .card-value {
-  /* 第 179 轮：主卡改「小时大 / 分钟小 / 无逗号」三层排版（参考 v2c-hero），
-     字号仍随列宽（cqw）收缩；渐变字色只作用于小时数字（.lv-h 继承 transparent），
-     分钟数字给 accent 提亮、单位给弱色，层次和参考图一致。 */
+  /* 第 180 轮：参考 v2c-hero 的字体与光照 —— 数字超粗（900）紧凑（负字距），
+     颜色不再是金色渐变：cream 下深墨（可读），cinema 下暖象牙白（被卡底暖光晕衬亮，
+     正是参考图「1,464」从暗背景里亮起的关系）。分钟数字琥珀橙（--accent），单位弱色大字距。 */
   font-size: clamp(24px, 17cqw, 44px); line-height: 1.05;
-  background: linear-gradient(90deg, var(--accent-2), var(--accent));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-weight: 900; letter-spacing: -0.02em;
+  color: var(--text-strong);
 }
-.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 700; color: var(--accent); margin-left: 2px; }
-.card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 600; color: var(--text-dim); margin-left: 3px; letter-spacing: .5px; }
+.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 800; color: var(--accent); margin-left: 2px; letter-spacing: 0; }
+.card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 500; color: var(--text-dim); margin-left: 4px; letter-spacing: .14em; }
+[data-theme="cinema"] .card-hero .card-value { color: #f2ecdd; }
 
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
    会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
