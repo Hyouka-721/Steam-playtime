@@ -1669,7 +1669,6 @@ html.liquid-vt *::after {
 .hx-c:focus-visible { outline: 2px solid var(--accent); outline-offset: 1.5px; }
 
 .hx-foot { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 14px; margin-top: 12px; }
-.hx-hint { font-size: 12px; color: var(--text-faint); }
 .hx-legend { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-faint); }
 .hx-legend .hx-c { width: 11px; height: 11px; border-radius: 3px; }
 
@@ -1729,7 +1728,6 @@ html.liquid-vt *::after {
   .hx-row .rank-capsule-wrap { transform: scale(.72); transform-origin: left center; margin-right: -34px; }
   .hx-bar { display: none; }
   .hx-foot { flex-wrap: wrap; gap: 8px; }
-  .hx-hint { display: none; }
 }
 
 /* ==========================================================================

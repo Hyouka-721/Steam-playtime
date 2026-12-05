@@ -740,6 +740,8 @@ tests/
 
 **周目标删除 + 周环比环（用户第四次反馈）**：删掉 `goalHours()`、`#week-goal` 输入与 change 监听、`weekGoalH` 持久化；文案改为两行「本周 X」「比上周少 Y%」。左侧环从「对目标完成度」改为 **本周/上周比值**：`ratio = cur/prev`，`radii=[26,18,10]` 逐圈画，超过 1 倍时内圈继续（`pr-fill-2/3` 换色）；`prev=0` 时中心显示「—」。`verify83 B10/B11` 改判（原「周目标可改并持久化」与产品相反），`verify173 B8` 用 Playwright 时钟拨到 2026-11-20（1380 vs 1115）实测出 2 圈、中心 124%。
 
+**删两处提示文案（用户第十三次反馈）**：删掉热力图底部 `.hx-hint`「悬停查看当天时长 · 点击展开当天游戏」（图例仍在右下）与游戏库时间轴 `#tl-hint`「按周汇总…」（整个 `panel-head` 一起删，`renderTimeline` 里的 `hint` 引用同步删）。`verify111` 新增 **B1b** 守无 `.hx-hint`；`verify83 B4` 改判无 `#tl-hint`。bump **app148 / style169**。
+
 **概要上移与年份平齐（用户第十二次反馈）**：`#hx-sum` 从面板头部下方移进 `.hx-head`，左侧概要 + 右侧年份选择器同一行（`justify-content:space-between`，`#lt-detail .hx-head .hx-sum{margin:0}`）；`verify111` 新增 **B8b** 断言两者垂直中心差 ≤3px（实测同为中心 377）。`style.css` 167→**168**。
 
 **删日期范围 + 热力图标题（用户第十一次反馈）**：删掉导出面板右上角 `#report-range`（`2026-10-13 → 2026-12-04`）及 `renderReport` 里的赋值、`.export-meta` 样式；删掉「最近游玩」的 `<h2 class="hx-title">游玩热力图</h2>`，`.hx-head` 改为 `justify-content:flex-end`，只留年份选择器。`verify173 A2` 守无 `report-range`/`export-meta`；`verify83 B10` 改判无 `#report-range`；`verify111 B10` 改判气泡不超出面板；`verify115 B4`/`online115 B4` 改判标题为空。bump **app147 / style167**。

@@ -141,11 +141,11 @@ await page.waitForTimeout(700);
 const tlView = await page.evaluate(() => ({
   active: document.getElementById('view-timeline').classList.contains('active'),
   items: document.querySelectorAll('#timeline .tl-item').length,
-  hint: (document.getElementById('tl-hint').textContent || '').trim(),
+  hintGone: !document.getElementById('tl-hint'),
   ltOff: !document.getElementById('view-lifetime').classList.contains('active'),
 }));
-ok('B4 点「游戏库」进入独立时间轴视图（有周条目、hint 有文案、游戏时长视图已退出）',
-  tlView.active && tlView.items > 0 && tlView.hint !== '—' && tlView.ltOff, JSON.stringify(tlView));
+ok('B4 点「游戏库」进入独立时间轴视图（有周条目、汇总说明已删、游戏时长视图已退出）',
+  tlView.active && tlView.items > 0 && tlView.hintGone && tlView.ltOff, JSON.stringify(tlView));
 
 await page.click('#card-lifetime');
 await page.waitForTimeout(600);

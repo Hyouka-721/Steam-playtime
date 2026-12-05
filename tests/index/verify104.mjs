@@ -48,7 +48,7 @@ const a = await page.evaluate(() => ({
   detailParent: document.getElementById('lt-detail')?.parentElement?.id,
   rows: document.querySelectorAll('#lt-list .rank-item').length,
 }));
-ok('A1 版本参数 CSS 168 / APP 147', a.cssV === '168' && a.appV === '147', { css: a.cssV, app: a.appV });
+ok('A1 版本参数 CSS 169 / APP 148', a.cssV === '169' && a.appV === '148', { css: a.cssV, app: a.appV });
 ok('A2 五张导航卡名称未变', JSON.stringify(a.cards) === JSON.stringify(['游戏时长', '最近游玩', '成就', '游戏库', '数据']), a.cards);
 ok('A3 五个视图 id 未变', JSON.stringify(a.views) === JSON.stringify(['view-lifetime', 'view-recent', 'view-ach', 'view-timeline', 'view-data']), a.views);
 ok('A4 热力图仍仅一份且归属「最近游玩」', a.detailCount === 1 && a.detailParent === 'view-recent', a);

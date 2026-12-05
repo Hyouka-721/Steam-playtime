@@ -1305,9 +1305,7 @@
 
   function renderTimeline() {
     const box = $('timeline');
-    const hint = $('tl-hint');
     if (!state.allDates.length) {
-      hint.textContent = '—';
       box.innerHTML = '<p class="empty">每日数据还在积累中。首次快照采集完成后即可看到时间轴。</p>';
       return;
     }
@@ -1361,9 +1359,6 @@
         w.milestones.push(m * STEP);
       }
     }
-
-    const totalWeeks = asc.length;
-    hint.textContent = `按周汇总（周一至周日）· 共 ${totalWeeks} 周 · 图标大小与该周游玩时长成正比`;
 
     const cap = (g, cls) => {
       const icon = ICON(g.appid, (state.meta.games_lifetime ?? {})[g.appid]?.img_icon_url);
