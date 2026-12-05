@@ -762,7 +762,7 @@ tests/
 
 **踩坑**：图例最初写了 `title="${name}"`，`verify82` 守「全站零 title 属性」直接判红；改为纯 CSS 省略号，不加 title。视图切换用 `display` 而非 `hidden` 属性，`verify173 B1` 相应读 computed display。
 
-**上线**：✅ 最终版推送 `a0c340a`，Pages 第 5 次轮询 READY（约 68s）；线上实测 `v=167/147`、无 `#report-range`/`.export-meta`、无 `.hx-title`（年份选择器仍在、365 格）、环 116px 与饼图实际外径一致、健康度 6 列、关于数据整行、无 `#panel-report`、零异常。
+**上线**：✅ 最终版推送 `f73ec69`，Pages 第 3 次轮询 READY（约 50s）；线上实测 `v=167/147`、无 `#report-range`/`.export-meta`、无 `.hx-title`（年份选择器仍在、365 格）、环 116px 与饼图实际外径一致、健康度 6 列、关于数据整行、无 `#panel-report`、零异常。
 
 **验收**：新增 `verify173` **14/0**（终身累计口径：第一名杀戮尖塔、top5+Others 与 meta.json 现算一致、百分比、扇区数、中心无文字、图例无时长、合计 100%、390 零溢出、零异常）；`npm test` **76/0**；index **39/39**、watch **54/54**；浅色 + 深色实拍均为环形、高区分色、图例清爽对齐。
 
