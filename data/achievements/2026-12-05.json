@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-05",
-  "captured_at": "2026-12-05T19:01:03.228Z",
-  "captured_at_local": "06/12/2026 03:01:03",
+  "captured_at": "2026-12-05T22:01:03.669Z",
+  "captured_at_local": "06/12/2026 06:01:03",
   "game_count": 33,
   "games": {
     "730": {
@@ -2766,7 +2766,7 @@
           "name": "我要写个惨字",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/b3db962f5d72d6c4eab9a0b0a754462509ea5e87.jpg",
-          "percent": 21.8,
+          "percent": 21.7,
           "ts": 1743740048
         },
         {
@@ -2798,7 +2798,7 @@
           "name": "碾压",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/812814d2ce0e6bcca5114c37e7a0e73a8f56e1fb.jpg",
-          "percent": 20,
+          "percent": 19.9,
           "ts": 1743245589
         },
         {
