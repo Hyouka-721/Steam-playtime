@@ -573,16 +573,26 @@
     return { minutes, start, end };
   }
 
+  /* 第 183 轮（用户）：四张小卡统一「金色大数字 + 白色小字」结构化排版。 */
+  const cvBig = (big, small) => `<b class="cv-big">${big}</b><span class="cv-small">${small}</span>`;
+  function cvHM(m) { // 小卡时长：大的是小时数，小字是 h{分钟}min（无逗号无空格）
+    const n = Math.round(Number(m) || 0);
+    if (n <= 0) return cvBig('0', 'min');
+    if (n < 60) return cvBig(n, 'min');
+    const h = Math.floor(n / 60);
+    const r = n % 60;
+    return r === 0 ? cvBig(h, 'h') : cvBig(h, `h${r}min`);
+  }
   /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
-     按北京时间（UTC+8）转成「月-日 时:分」。用 UTC 取件后再 +8h，避免依赖
-     浏览器 locale / toLocaleString 的输出差异；时区固定，跨浏览器一致。 */
-  function fmtDataStamp(iso) {
+     按北京时间（UTC+8）转成。第 183 轮（用户）：时间与日期调换位置 ——
+     「18:01（金色大字）12-05（白色小字）」，时间在前。 */
+  function fmtDataStampHTML(iso) {
     if (!iso) return '等待采集';
     const t = Date.parse(iso);
     if (!Number.isFinite(t)) return '等待采集';
     const d = new Date(t + 8 * 3600 * 1000);
     const p = (n) => String(n).padStart(2, '0');
-    return `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+    return cvBig(`${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`, `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`);
   }
 
   /* 第 179 轮：主卡的 30 天走势已按用户要求删除（连同 spark SVG / 快照字段），
@@ -591,7 +601,6 @@
   function renderCards() {
     const s = state.meta.stats ?? {};
     const asOf = state.meta.last_snapshot_date;
-    const dataStamp = fmtDataStamp(state.meta.generated_at);
     clearCardSkeleton(); // 有值了就把占位块撤掉（HTML 里预置的 sk-value 类）
 
     // 第 83 轮：四张卡（原「游戏库」并入游戏时长视图），数字从 0 滚上来
@@ -599,18 +608,19 @@
     countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true);
     // 最近游玩卡：近两周总时长。口径固定，不随日历浮层里选了哪一天而变化
     const l14 = lastNDaysTotal(14);
-    countUp($('c-recent'), l14.minutes, (v) => hm(v));
+    // 第 183 轮：四张小卡统一「金色大数字 + 白色小字」（asHTML）
+    countUp($('c-recent'), l14.minutes, cvHM, true);
     // 游戏库卡：玩过 / 拥有（第 85 轮随五张卡一起恢复）
-    $('c-games').textContent = `${s.lifetime_played_games ?? 0} / ${s.owned_games ?? 0}`;
+    $('c-games').innerHTML = cvBig(s.lifetime_played_games ?? 0, ` / ${s.owned_games ?? 0}`);
 
     if (state.ach?.stats) {
-      countUp($('c-ach'), state.ach.stats.pct, (v) => `${Number(v).toFixed(1)}%`);
+      countUp($('c-ach'), state.ach.stats.pct, (v) => cvBig(Number(v).toFixed(1), '%'), true);
     } else {
       $('c-ach').textContent = '—';
     }
 
-    // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月-日 时:分」
-    $('c-data').textContent = dataStamp;
+    // 数据卡（第 172/183 轮）：时间在前（金色大字），日期在后（白色小字）
+    $('c-data').innerHTML = fmtDataStampHTML(state.meta.generated_at);
 
     const dr = $('data-range');
     if (dr) {
@@ -631,14 +641,14 @@
       const s = state.meta?.stats ?? {};
       const cards = [
         hmHero(s.lifetime_minutes ?? 0), // 第 179 轮：主卡是结构化 HTML，恢复时走 innerHTML
-        hm(lastNDaysTotal(14).minutes),
-        state.ach?.stats ? `${Number(state.ach.stats.pct).toFixed(1)}%` : '—',
-        `${s.lifetime_played_games ?? 0} / ${s.owned_games ?? 0}`,
-        fmtDataStamp(state.meta?.generated_at),
+        cvHM(lastNDaysTotal(14).minutes), // 第 183 轮：小卡全部结构化 HTML（恢复走 innerHTML）
+        state.ach?.stats ? cvBig(Number(state.ach.stats.pct).toFixed(1), '%') : '—',
+        cvBig(s.lifetime_played_games ?? 0, ` / ${s.owned_games ?? 0}`),
+        fmtDataStampHTML(state.meta?.generated_at),
       ];
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
-      /* 第 179 轮：走势已删，快照只剩五卡 + 榜单 HTML */
+      /* 第 183 轮：五张卡全部是结构化 HTML，恢复统一走 innerHTML */
       sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, list: list.innerHTML }));
     } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
   }
