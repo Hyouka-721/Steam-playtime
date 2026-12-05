@@ -573,15 +573,19 @@
     return { minutes, start, end };
   }
 
-  /* 第 183 轮（用户）：四张小卡统一「金色大数字 + 白色小字」结构化排版。 */
+  /* 第 183 轮（用户）：四张小卡统一「金色大数字 + 白色小字」结构化排版。
+     第 186 轮（用户）：次级数字（58、55）拆出 .cv-mid 中号档，与主卡分钟数字同大小；
+     min/h/%/ 日期等单位保持 .cv-small 小字不变。 */
   const cvBig = (big, small) => `<b class="cv-big">${big}</b><span class="cv-small">${small}</span>`;
-  function cvHM(m) { // 小卡时长：大的是小时数，小字是「h 58 min」带空格（第 185 轮用户指定格式）
+  const cvMid = (big, pre, mid, post) =>
+    `<b class="cv-big">${big}</b><span class="cv-small">${pre}</span><b class="cv-mid">${mid}</b><span class="cv-small">${post}</span>`;
+  function cvHM(m) { // 小卡时长：27（大）+「 h 」（小，27 与 h 之间留空格）+ 58（中）+「 min」（小）
     const n = Math.round(Number(m) || 0);
-    if (n <= 0) return cvBig('0', 'min');
-    if (n < 60) return cvBig(n, 'min');
+    if (n <= 0) return cvBig('0', ' min');
+    if (n < 60) return cvBig(n, ' min');
     const h = Math.floor(n / 60);
     const r = n % 60;
-    return r === 0 ? cvBig(h, 'h') : cvBig(h, `h ${r} min`);
+    return r === 0 ? cvBig(h, ' h') : cvMid(h, ' h ', r, ' min');
   }
   /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
      按北京时间（UTC+8）转成。第 183 轮（用户）：时间与日期调换位置 ——
@@ -610,8 +614,8 @@
     const l14 = lastNDaysTotal(14);
     // 第 183 轮：四张小卡统一「金色大数字 + 白色小字」（asHTML）
     countUp($('c-recent'), l14.minutes, cvHM, true);
-    // 游戏库卡：玩过 / 拥有（第 85 轮随五张卡一起恢复）
-    $('c-games').innerHTML = cvBig(s.lifetime_played_games ?? 0, ` / ${s.owned_games ?? 0}`);
+    // 游戏库卡：玩过 / 拥有（第 85 轮随五张卡一起恢复）；第 186 轮：拥有数 55 也是次级数字（中号）
+    $('c-games').innerHTML = cvMid(s.lifetime_played_games ?? 0, ' / ', s.owned_games ?? 0, '');
 
     if (state.ach?.stats) {
       countUp($('c-ach'), state.ach.stats.pct, (v) => cvBig(Number(v).toFixed(1), '%'), true);
@@ -643,7 +647,7 @@
         hmHero(s.lifetime_minutes ?? 0), // 第 179 轮：主卡是结构化 HTML，恢复时走 innerHTML
         cvHM(lastNDaysTotal(14).minutes), // 第 183 轮：小卡全部结构化 HTML（恢复走 innerHTML）
         state.ach?.stats ? cvBig(Number(state.ach.stats.pct).toFixed(1), '%') : '—',
-        cvBig(s.lifetime_played_games ?? 0, ` / ${s.owned_games ?? 0}`),
+        cvMid(s.lifetime_played_games ?? 0, ' / ', s.owned_games ?? 0, ''),
         fmtDataStampHTML(state.meta?.generated_at),
       ];
       const list = $('lt-list');

@@ -525,8 +525,11 @@ a { color: var(--accent); }
    颜色全部白色（cinema）/深墨（cream，同一语义变量）；小字也是白色，弱化只靠字号。
    🔴 字号用视口单位不用 cqw：小卡没有 container-type（cqw 会退化成视口宽的 1%，爆字号）。
    等高网格里主卡（label+44px 数字）仍是最高的卡，卡区高度预算不受影响。 */
-.card-value .cv-big { font-size: clamp(24px, 3vw, 44px); font-weight: 500; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.05; }
+.card-value .cv-big { font-size: clamp(24px, 3.1vw, 44px); font-weight: 500; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.05; }
 .card-value .cv-small { font-size: clamp(12.5px, 1.1vw, 15px); font-weight: 500; color: var(--text-strong); margin-left: 2px; }
+/* 第 186 轮（用户）：次级数字（58、55）与主卡分钟数字（.lv-m clamp 13~22px）同大小；
+   小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.5vw。 */
+.card-value .cv-mid { font-size: clamp(13px, 1.53vw, 22px); font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
    会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
