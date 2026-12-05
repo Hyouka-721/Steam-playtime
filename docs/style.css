@@ -488,8 +488,7 @@ a { color: var(--accent); }
     linear-gradient(150deg, var(--tint-2), transparent 55%),
     var(--card-bg);
   border-color: var(--border-hi);
-  /* 主卡横排：左边数字与副行，右边一小条 30 天走势 */
-  flex-direction: row; align-items: center; gap: 12px;
+  /* 第 179 轮：右侧 30 天走势条已删，主卡回默认纵向布局（.card 的 flex column） */
 }
 /* 主卡数字用容器查询单位：字号跟着**这一列**的宽度走，
    否则 1081 宽时「1473 h 34 min」@27px 会比列宽多出 ~48px（五列下主卡只有 269px）。 */
@@ -497,27 +496,22 @@ a { color: var(--accent); }
 .card-label { font-size: 13px; line-height: 1.15; color: var(--text-dim); letter-spacing: .8px; }
 .card-value { font-size: clamp(19px, 1.6vw, 25px); font-weight: 700; color: var(--text-strong); margin-top: 6px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-hero .card-value {
-  /* 第 98 轮：hero 与普通卡统一到 27px。原来 hero 30 / 其余 27，同一语义两个字号、
-     只差 3px，反而让五张卡的数字基线不齐；焦点感交给渐变字色与 1.35fr 宽列。
-     ⚠️ 第 175 轮：主卡终于有了「大数字」这一层 —— 桌面 1.5fr 约有 347px 内容区，
-     36px 的「1473 h 34 min」约 258px，留得下右侧 96px 的走势条；
-     721~1080 段列宽只剩 271px，所以下限压到 20px，靠 clamp 自动收缩。 */
-  font-size: clamp(19px, 14cqw, 34px); line-height: 1.15;
+  /* 第 179 轮：主卡改「小时大 / 分钟小 / 无逗号」三层排版（参考 v2c-hero），
+     字号仍随列宽（cqw）收缩；渐变字色只作用于小时数字（.lv-h 继承 transparent），
+     分钟数字给 accent 提亮、单位给弱色，层次和参考图一致。 */
+  font-size: clamp(24px, 17cqw, 44px); line-height: 1.05;
   background: linear-gradient(90deg, var(--accent-2), var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* 30 天走势条：横向排在主卡右侧，只画趋势，不给刻度 */
-.card-spark { flex: 0 0 96px; width: 96px; height: 40px; color: var(--accent); opacity: .85; }
-.card-spark .spark-line { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.card-spark .spark-area { fill: currentColor; stroke: none; opacity: .14; }
+.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 700; color: var(--accent); margin-left: 2px; }
+.card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 600; color: var(--text-dim); margin-left: 3px; letter-spacing: .5px; }
 
-/* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上会自己咬自己；
-   走势条吃掉剩余的横向空间，否则宽卡上会「数字在左、线在右、中间一大段空白」。
-   ⚠️ 必须写在这里（.card-spark 之后），否则被上面的 flex:0 0 96px 按顺序压掉。 */
+/* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
+   会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
 @media (max-width: 1080px) {
-  /* 走势条按卡宽的百分比定宽（不是 grow）：grow 会让它把主卡文字挤成竖排 */
-  .card-spark { flex: 0 0 38%; min-width: 96px; max-width: 380px; }
-  .card-hero .card-value { font-size: clamp(22px, 3vw, 34px); }
+  .card-hero .card-value { font-size: clamp(26px, 4vw, 46px); }
+  .card-hero .card-value .lv-m { font-size: clamp(14px, 2vw, 23px); }
+  .card-hero .card-value .lv-u { font-size: clamp(11px, 1.4vw, 15px); }
 }
 
 .view { display: none; padding: 28px 28px 10px; }

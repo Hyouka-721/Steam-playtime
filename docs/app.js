@@ -91,6 +91,18 @@
     const r = n % 60;
     return r === 0 ? `${h} h` : `${h} h ${r} min`;
   }
+  /* 第 179 轮（用户）：主卡数字改大字号排版 —— 小时数字大、分钟数字小、无区隔逗号
+     （参考 v2c-hero：「1464h 21min」，不是「1,464 h 21 min」）。返回 HTML 结构
+     （.lv-h / .lv-m / .lv-u），由 countUp 的 asHTML 模式写入；榜单行的 hm 不变。 */
+  function hmHero(m) {
+    const n = Math.round(Number(m) || 0);
+    if (n <= 0) return '<b class="lv-h">0</b><span class="lv-u">min</span>';
+    if (n < 60) return `<b class="lv-h">${n}</b><span class="lv-u">min</span>`;
+    const h = Math.floor(n / 60);
+    const r = n % 60;
+    return `<b class="lv-h">${h}</b><span class="lv-u">h</span>` +
+      (r > 0 ? `<b class="lv-m">${r}</b><span class="lv-u">min</span>` : '');
+  }
   const ymd = (d) => (d instanceof Date ? d : new Date(d)).toISOString().slice(0, 10);
   function addDaysStr(dateStr, n) {
     const d = new Date(`${dateStr}T12:00:00Z`);
@@ -573,32 +585,8 @@
     return `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
   }
 
-  /* 第 176 轮：统计区只留「标签 + 数字」，副行（本周 / 环比 / 已解锁数 / 已玩占比 / 数据截止）
-     已按用户要求全部删除。这里只剩主卡的 30 天走势 —— 它画的是真实每日时长，
-     取 7 日均线（日值直接连点像噪波），窗口尾对齐到数据最后一天。 */
-  function renderSpark(l14) {
-    const area = $('spark-area');
-    const line = $('spark-line');
-    if (!area || !line || !l14.end) return;
-    const WIN = 7, N = 30;
-    const raw = eachDate(addDaysStr(l14.end, -(N + WIN - 2)), l14.end)
-      .map((d) => state.days.get(d)?.total_minutes ?? 0);
-    const vals = [];
-    for (let i = 0; i < N && i < raw.length; i++) {
-      let sum = 0;
-      for (let k = 0; k < WIN; k++) sum += raw[i + k] ?? 0;
-      vals.push(sum / WIN);
-    }
-    const max = Math.max(1, ...vals);
-    const W = 96, H = 40, pad = 3;
-    const pts = vals.map((v, i) => [
-      Math.round((i / Math.max(1, vals.length - 1)) * W * 10) / 10,
-      Math.round((H - pad - (v / max) * (H - pad * 2)) * 10) / 10,
-    ]);
-    const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join('');
-    line.setAttribute('d', d);
-    area.setAttribute('d', `${d}L${W},${H}L0,${H}Z`);
-  }
+  /* 第 179 轮：主卡的 30 天走势已按用户要求删除（连同 spark SVG / 快照字段），
+     统计区只留「标签 + 数字」。 */
 
   function renderCards() {
     const s = state.meta.stats ?? {};
@@ -607,7 +595,8 @@
     clearCardSkeleton(); // 有值了就把占位块撤掉（HTML 里预置的 sk-value 类）
 
     // 第 83 轮：四张卡（原「游戏库」并入游戏时长视图），数字从 0 滚上来
-    countUp($('c-lifetime'), s.lifetime_minutes ?? 0, (v) => hm(v));
+    // 第 179 轮：主卡改 hmHero 结构化大数字（asHTML）
+    countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true);
     // 最近游玩卡：近两周总时长。口径固定，不随日历浮层里选了哪一天而变化
     const l14 = lastNDaysTotal(14);
     countUp($('c-recent'), l14.minutes, (v) => hm(v));
@@ -622,9 +611,6 @@
 
     // 数据卡（第 172 轮）：数据最后更新时间，北京时间「月-日 时:分」
     $('c-data').textContent = dataStamp;
-
-    // 第 176 轮：只画主卡的 30 天走势（副行已删）
-    renderSpark(l14);
 
     const dr = $('data-range');
     if (dr) {
@@ -644,17 +630,16 @@
     try {
       const s = state.meta?.stats ?? {};
       const cards = [
-        hm(s.lifetime_minutes ?? 0),
+        hmHero(s.lifetime_minutes ?? 0), // 第 179 轮：主卡是结构化 HTML，恢复时走 innerHTML
         hm(lastNDaysTotal(14).minutes),
         state.ach?.stats ? `${Number(state.ach.stats.pct).toFixed(1)}%` : '—',
         `${s.lifetime_played_games ?? 0} / ${s.owned_games ?? 0}`,
         fmtDataStamp(state.meta?.generated_at),
       ];
-      /* 第 176 轮：副行已删，快照只多存主卡走势的两条 path（折线不该等 app.js 才出现）。 */
-      const spark = [$('spark-area')?.getAttribute('d') ?? '', $('spark-line')?.getAttribute('d') ?? ''];
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
-      sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, spark, list: list.innerHTML }));
+      /* 第 179 轮：走势已删，快照只剩五卡 + 榜单 HTML */
+      sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, list: list.innerHTML }));
     } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
   }
 
@@ -1566,17 +1551,19 @@
      全部只用现有数据（meta / daily / achievements），不新增任何运行时接口。 */
 
   /** 数字滚动：从 0 滚到 to。尊重 prefers-reduced-motion；0 值直接落地。
-      fmt 收到的是浮点数，由调用方决定怎么格式化（整数 / 一位小数 / 时间串）。 */
-  function countUp(el, to, fmt) {
+      fmt 收到的是浮点数，由调用方决定怎么格式化（整数 / 一位小数 / 时间串）。
+      第 179 轮：asHTML=true 时走 innerHTML（主卡大数字排版是结构化 HTML）。 */
+  function countUp(el, to, fmt, asHTML) {
     if (!el) return;
+    const put = (v) => { if (asHTML) el.innerHTML = v; else el.textContent = v; };
     const target = Number(to) || 0;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || target === 0) { el.textContent = fmt(target); return; }
+    if (reduce || target === 0) { put(fmt(target)); return; }
     const t0 = performance.now();
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / 900);
       const e = 1 - Math.pow(1 - k, 3); // ease-out cubic
-      el.textContent = fmt(target * e);
+      put(fmt(target * e));
       if (k < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
