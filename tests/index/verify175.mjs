@@ -5,7 +5,7 @@
              （小时数字大 / 分钟数字小 / 无区隔逗号「1464h」）。
 
    仍然有效的骨架契约：
-     ① 版本 style.css?v=182 / app.js?v=158，本轮只动这两支；
+     ① 版本 style.css?v=183 / app.js?v=159，本轮只动这两支；
      ② 五张卡与标签顺序不变；spark 三层清零（HTML 无 SVG / CSS 无 .card-spark / JS 无 renderSpark）；
      ③ 桌面五列 / ≤1080 四列且主卡跨整行 / ≤720 两列；860 断点数量没增加；
      ④ 主卡大数字三层排版（.lv-h 大 / .lv-m 小 / .lv-u 单位）且不折行、字号跟列宽；
@@ -33,8 +33,8 @@ const meta = JSON.parse(fs.readFileSync(ROOT + 'docs/data/meta.json', 'utf8'));
 const s = meta.stats || {};
 
 /* ---------- A 静态契约 ---------- */
-ok('A1 版本 style.css?v=182 / app.js?v=158（本轮只动这两支资源）',
-  /style\.css\?v=182/.test(html) && /app\.js\?v=158/.test(html),
+ok('A1 版本 style.css?v=183 / app.js?v=159（本轮只动这两支资源）',
+  /style\.css\?v=183/.test(html) && /app\.js\?v=159/.test(html),
   '理由：第176轮删副行只改 index.html / style.css / app.js，按红线2只 bump 真改过的文件');
 
 const labels = [...html.matchAll(/<div class="card-label">([^<]+)<\/div>/g)].map((m) => m[1]);

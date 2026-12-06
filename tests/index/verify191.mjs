@@ -14,14 +14,14 @@ const { chromium } = require('playwright');
 const ROOT = new URL('../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const LOCAL = 'http://127.0.0.1:8895/index.html';
 const EXPECT = [
-  ['246420', '38.8h', '2026.11.27'],
-  ['105600', '102.6h', '2026.09.09'],
-  ['990630', '6.2h', '2026.04.07'],
-  ['557600', '3.9h', '2026.04.06'],
-  ['646570', '347.4h', '2026.04.05'],
-  ['431960', '57.6h', '2026.03.10'],
-  ['733070', '35.5h', '2025.12.04'],
-  ['3167020', '68.2h', '2025.11.27'],
+  ['246420', '38.8 h', '2026.11.27'],
+  ['105600', '102.6 h', '2026.09.09'],
+  ['990630', '6.2 h', '2026.04.07'],
+  ['557600', '3.9 h', '2026.04.06'],
+  ['646570', '347.4 h', '2026.04.05'],
+  ['431960', '57.6 h', '2026.03.10'],
+  ['733070', '35.5 h', '2025.12.04'],
+  ['3167020', '68.2 h', '2025.11.27'],
 ];
 let pass = 0, fail = 0;
 const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ? '' : '— ' + JSON.stringify(x))) : (fail++, console.log('FAIL ', n, '— ' + JSON.stringify(x))); };
@@ -30,13 +30,13 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本：style.css?v=182 / app.js?v=158→158（本轮只改这两个）',
-  /style\.css\?v=182/.test(html) && /app\.js\?v=158/.test(html),
+ok('A1 版本：style.css?v=183 / app.js?v=159（192 轮微调格式与间距）',
+  /style\.css\?v=183/.test(html) && /app\.js\?v=159/.test(html),
   (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 静态：PERFECT_AT 表含八款、无 .badge-name 规则、有 .badge-date',
   /const PERFECT_AT = \{[\s\S]*?\};/.test(js) && !/\.badge-name\s*\{/.test(css) && /\.badge-date\s*\{/.test(css),
-  '理由：勋章下方只留时长+日期两行，游戏名按用户要求删除');
+  '理由：勋章下方只留时长+日期两行（191 轮）；192 轮按用户要求时长数字与单位间加空格、日期负 margin 收紧间距');
 
 ok('A3 提示语含「仅供参考」且不再写「点一枚」',
   /款全部解锁 · 时长仅供参考/.test(js) && !/点一枚/.test(js),

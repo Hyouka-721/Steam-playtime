@@ -1636,7 +1636,7 @@
         const at = PERFECT_AT[String(appid)];
         return `<div class="badge" data-appid="${appid}">
           ${capsuleHtml(appid, { perfect: true, icon: ICON(appid, g.img_icon_url) })}
-          <span class="badge-min">${at ? `${at.hours.toFixed(1)}h` : hm(g.lifetime_minutes ?? 0)}</span>
+          <span class="badge-min">${at ? `${at.hours.toFixed(1)} h` : hm(g.lifetime_minutes ?? 0)}</span>
           ${at ? `<span class="badge-date">${escapeHtml(at.date)}</span>` : ''}
         </div>`;
       })
