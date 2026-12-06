@@ -2,6 +2,32 @@
   "year": "2026",
   "items": [
     {
+      "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
+      "title": "指环王：护戒使者",
+      "kind": "movie",
+      "watched_at": "2026-12-06",
+      "added_at": "2026-12-06T17:21:33+08:00",
+      "poster": "blob:https://hyouka-721.github.io/48784d61-f03c-4449-83c6-ebe0944dbdad",
+      "poster_w": 640,
+      "poster_h": 950,
+      "poster_320": "blob:https://hyouka-721.github.io/81447cf1-3677-43dd-b66e-ced574015f82",
+      "poster_480": "blob:https://hyouka-721.github.io/b20897d3-11bd-4c19-a628-7a2240c2b78f",
+      "title_en": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "新西兰"
+      ],
+      "tags": [
+        "奇幻"
+      ],
+      "note": "心灵的力量",
+      "__posterPath": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e.webp",
+      "__poster320Path": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e-320.webp",
+      "__poster480Path": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e-480.webp"
+    },
+    {
       "id": "2026-11-29-item",
       "title": "东京爱情故事",
       "kind": "series",
