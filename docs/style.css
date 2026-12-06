@@ -1327,8 +1327,9 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .btn:hover { border-color: var(--accent-2); color: var(--accent); }
 .btn-ghost { background: transparent; }
 
-/* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空 */
-.health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+/* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空。
+   第 190 轮：健康度并入「关于数据」面板（标题上方），margin-bottom 补与说明文字的间距。 */
+.health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
 
 .h-item { background: var(--sunken); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 .h-label { font-size: 12px; color: var(--text-dim); }
@@ -1616,7 +1617,6 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
   #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-export,
-  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-health,
   #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-about { grid-column: 1 / -1; }
 }
 /* 第 141 轮修闪：动画期间冻结底层所有颜色过渡。
@@ -1806,9 +1806,8 @@ html.liquid-vt *::after {
     display: grid; gap: 20px; align-content: start;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   }
-  /* 第 173 轮：阶段报告已并入导出，整块独占一行；健康度/关于数据也整行铺开 */
+  /* 第 173 轮：阶段报告已并入导出，整块独占一行；关于数据（190 轮起含健康度）也整行铺开 */
   .view.active#view-data > #panel-export,
-  .view.active#view-data > #panel-health,
   .view.active#view-data > #panel-about { grid-column: 1 / -1; }
 }
 

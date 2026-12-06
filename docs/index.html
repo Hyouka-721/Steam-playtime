@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=180">
+<link rel="stylesheet" href="style.css?v=181">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -301,11 +301,9 @@
       </div>
     </div>
   </div>
-  <div class="panel panel-lo" id="panel-health">
-    <div id="health" class="health"></div>
-  </div>
   <div class="panel panel-lo" id="panel-about">
     <div class="panel-head"><h2>关于数据</h2></div>
+    <div id="health" class="health"></div>
     <div class="about">
       <p class="day-summary" id="data-range">—</p>
       <p><strong>累计游戏时长</strong>来自 Steam 服务器的终身统计（playtime_forever），截至最新快照日，包含开始追踪之前的全部历史。</p>
