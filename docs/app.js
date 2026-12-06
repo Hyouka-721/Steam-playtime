@@ -589,14 +589,15 @@
   }
   /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
      按北京时间（UTC+8）转成。第 183 轮（用户）：时间与日期调换位置，时间在前。
-     第 187 轮（用户）：日期升 .cv-mid（与主卡分钟同大小 22px）。 */
+     第 187 轮（用户）：日期升 .cv-mid（与主卡分钟同大小 22px）。
+     第 188 轮（用户）：时间改「09 : 01」——冒号两侧各留一个空格（英文冒号）。 */
   function fmtDataStampHTML(iso) {
     if (!iso) return '等待采集';
     const t = Date.parse(iso);
     if (!Number.isFinite(t)) return '等待采集';
     const d = new Date(t + 8 * 3600 * 1000);
     const p = (n) => String(n).padStart(2, '0');
-    return cvMid(`${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`, ' ', `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`, '');
+    return cvMid(`${p(d.getUTCHours())} : ${p(d.getUTCMinutes())}`, ' ', `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`, '');
   }
 
   /* 第 179 轮：主卡的 30 天走势已按用户要求删除（连同 spark SVG / 快照字段），

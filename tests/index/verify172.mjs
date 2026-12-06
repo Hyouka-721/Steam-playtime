@@ -3,7 +3,7 @@
    格式 12-03 21:01 这种「月-日 时:分」（时区按用户选择 = Asia/Shanghai / UTC+8）。
 
    契约：
-     ① app.js?v=156；fmtDataStamp() 用 UTC 取件 +8h，不依赖浏览器 locale；
+     ① app.js?v=157；fmtDataStamp() 用 UTC 取件 +8h，不依赖浏览器 locale；
      ② #c-data 取 meta.generated_at，不再取 last_snapshot_date；
      ③ 首屏快照第 5 项同步新格式，刷新恢复时不会闪回旧日期；
      ④ 数据页「数据截至 …」口径不变。
@@ -13,7 +13,8 @@
    未跟上第 183 轮的 fmtDataStampHTML 结构化 HTML（时间在前）与 innerHTML 赋值，
    已按现契约改判据（红线 7：理由写入 ok 文案）。
    第 187 轮：用户要求日期「12-05」升 .cv-mid（与主卡分钟同 22px），B1 结构正则与
-   expected（时:分 与 月-日 之间带空格）同步更新。 */
+   expected（时:分 与 月-日 之间带空格）同步更新。
+   第 188 轮：时间改「时 : 分」（英文冒号两侧各一空格），B1 正则与 expected 同步。 */
 import { createRequire } from 'module';
 import fs from 'fs';
 
@@ -28,8 +29,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
-ok('A1 版本：app.js?v=156（本轮只改 app.js）',
-  /app\.js\?v=156/.test(idx) && /style\.css\?v=180/.test(idx),
+ok('A1 版本：app.js?v=157（本轮只改 app.js）',
+  /app\.js\?v=157/.test(idx) && /style\.css\?v=180/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 时间格式化：UTC ISO → +8h → 时:分 + 月-日，不依赖 locale（183 轮起时间在前）',
@@ -58,7 +59,7 @@ const r = await page.evaluate(() => {
   const t = Date.parse(iso);
   const d = new Date(t + 8 * 3600 * 1000);
   const p = (n) => String(n).padStart(2, '0');
-  const expected = Number.isFinite(t) ? `${p(d.getUTCHours())}:${p(d.getUTCMinutes())} ${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}` : null;
+  const expected = Number.isFinite(t) ? `${p(d.getUTCHours())} : ${p(d.getUTCMinutes())} ${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}` : null;
   const snap = JSON.parse(sessionStorage.getItem('index.paint.v1') || 'null');
   return {
     iso, expected,
@@ -70,9 +71,9 @@ const r = await page.evaluate(() => {
   };
 });
 
-ok('B1 数据卡显示北京时间「时:分 + 月-日」（时间在前、日期中号同主卡分钟），与 generated_at 现算一致',
-  /^\d{2}:\d{2} \d{2}-\d{2}$/.test(r.card) && r.card === r.expected && r.card !== r.asOf &&
-  /<b class="cv-big">\d{2}:\d{2}<\/b><span class="cv-small"> <\/span><b class="cv-mid">\d{2}-\d{2}<\/b>/.test(r.cardHTML), r);
+ok('B1 数据卡显示北京时间「时 : 分 + 月-日」（188 轮冒号两侧带空格、日期中号同主卡分钟），与 generated_at 现算一致',
+  /^\d{2} : \d{2} \d{2}-\d{2}$/.test(r.card) && r.card === r.expected && r.card !== r.asOf &&
+  /<b class="cv-big">\d{2} : \d{2}<\/b><span class="cv-small"> <\/span><b class="cv-mid">\d{2}-\d{2}<\/b>/.test(r.cardHTML), r);
 
 ok('B2 首屏快照第 5 项与新卡片 HTML 一致（刷新不闪回旧日期）',
   r.snapCard === r.cardHTML, { snapCard: r.snapCard, cardHTML: r.cardHTML });
