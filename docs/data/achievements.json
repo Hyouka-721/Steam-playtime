@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-05T13:01:07.083Z",
+  "generated_at": "2026-12-06T01:01:11.302Z",
   "snapshot_date": "2026-12-05",
   "stats": {
     "unlocked": 890,
@@ -84,7 +84,7 @@
           "name": "It’s Shaling Outside",
           "desc": "Survive the dreaded rain of boulders.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/07ee1d2989607c794babd086d660ada8810314fe.jpg",
-          "percent": 0.6,
+          "percent": 0.7,
           "ts": 1788928468
         },
         {
@@ -172,7 +172,7 @@
           "name": "Sea You Later",
           "desc": "Craft the final upgrade to the Cell Phone.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/48d887d78e3360c3291684a75d5f3beb40ec5ddf.jpg",
-          "percent": 2.3,
+          "percent": 2.4,
           "ts": 1788857685
         },
         {
@@ -244,7 +244,7 @@
           "name": "Fast and Fishious",
           "desc": "Complete your 50th quest for the angler.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/d165c8707e2896057eff47fbb9042dc88acc4ca7.jpg",
-          "percent": 6.9,
+          "percent": 7,
           "ts": 1788755593
         },
         {
@@ -484,7 +484,7 @@
           "name": "Torch God",
           "desc": "Invoked the wrath of the God of Torches, and survived long enough to earn its blessing.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a3ec24fea5772694e7b994a5435736c48a310e50.jpg",
-          "percent": 10.5,
+          "percent": 10.6,
           "ts": 1788327525
         },
         {
@@ -508,7 +508,7 @@
           "name": "Hero of Etheria",
           "desc": "Repel the strongest forces the Old One's Army can muster.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/2c1f94b506fc34b6f3cb805c08b1b19484e4c5aa.jpg",
-          "percent": 12.2,
+          "percent": 12.3,
           "ts": 1788184667
         },
         {
@@ -532,7 +532,7 @@
           "name": "Leading Landlord",
           "desc": "Meet with a tenant who's as happy as they possibly can be!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/16ad9b0660dbb63a04c9866f5e09f6337dd194af.jpg",
-          "percent": 19.2,
+          "percent": 19.3,
           "ts": 1788080382
         },
         {
@@ -548,7 +548,7 @@
           "name": "Interdimensional Recycling",
           "desc": "Give the Dryad a can of Joja Cola.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/c1ac7ace184cd9e9bc13fd463e8449eea9b227c0.jpg",
-          "percent": 1.4,
+          "percent": 1.5,
           "ts": 1788069445
         },
         {
@@ -564,7 +564,7 @@
           "name": "An Eye For An Eye",
           "desc": "Defeat Deerclops, the chilly one-eyed monstrosity from a foreign land.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/8bbfcf168e0034054d479a72d30e2fe36354f2cc.jpg",
-          "percent": 16,
+          "percent": 16.1,
           "ts": 1788055201
         },
         {
@@ -612,7 +612,7 @@
           "name": "Going Oldschool",
           "desc": "Bring back the original title screen.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/04998850ce652bde23901e5a4a5838d03d88c725.jpg",
-          "percent": 11.2,
+          "percent": 11.3,
           "ts": 1787912064
         },
         {
@@ -876,7 +876,7 @@
           "name": "Into Orbit",
           "desc": "You can only go down from here!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/db6d01c34f6ad734293be8ce9d587e9d0b5faf51.jpg",
-          "percent": 41.8,
+          "percent": 41.9,
           "ts": 1787140512
         },
         {
@@ -892,7 +892,7 @@
           "name": "Heliophobia",
           "desc": "Trick a gnome into turning into stone!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/0d7088cea84ce1cdbb400285318dd138ffac3a21.jpg",
-          "percent": 28.3,
+          "percent": 28.4,
           "ts": 1787114669
         },
         {
@@ -932,7 +932,7 @@
           "name": "Feeling Petty",
           "desc": "Deliver headpats to the town pet.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/89ae5fc62de83ed0c5b472dba2434a2f91940bd1.jpg",
-          "percent": 32.7,
+          "percent": 32.8,
           "ts": 1786965943
         },
         {
@@ -980,7 +980,7 @@
           "name": "It's Getting Hot in Here",
           "desc": "Spelunk deep enough to reach the molten underworld.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/58efa6a9a0ae6a955c6a82874961b08c8e4def60.jpg",
-          "percent": 49.6,
+          "percent": 49.7,
           "ts": 1786863723
         },
         {
