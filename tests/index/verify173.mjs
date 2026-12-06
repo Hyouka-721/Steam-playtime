@@ -4,7 +4,7 @@
  *       取前 5，剩余合并为 Others。用户明确要求「所有游戏时长」，不是最近每日记录。
  *
  * 契约：
- *   ① app.js?v=157 / style.css?v=181，view-data 有 #game-share 面板；
+ *   ① app.js?v=158 / style.css?v=182，view-data 有 #game-share 面板；
  *   ② 图例条数 = min(游戏数,5) + (有剩余 ? 1 : 0)，顺序按分钟降序，末项 Others；
  *   ③ 每条百分比与本地数据现算一致，合计约 100%；SVG 扇区数与图例一致；
  *   ④ 点数据卡才显示，390 窄屏零横向溢出，全程零 JS 异常。
@@ -24,8 +24,8 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 
-ok('A1 版本：app.js?v=157 / style.css?v=181',
-  /app\.js\?v=157/.test(idx) && /style\.css\?v=181/.test(idx),
+ok('A1 版本：app.js?v=158 / style.css?v=182',
+  /app\.js\?v=158/.test(idx) && /style\.css\?v=182/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',

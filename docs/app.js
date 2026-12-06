@@ -16,6 +16,19 @@
      榜单封面显示 130×60，所以 1x 拿 320、2x 拿原图刚好。 */
   const CAPSULE_SET = (appid) => `img/covers/${appid}-320.webp 1x, img/covers/${appid}.webp 2x`;
 
+  /* 第 191 轮（用户）：全成就勋章墙的时长改为「获得全成就时」的大约时长（仅精确到 0.1h，仅供参考），
+     并加全成就日期、按日期由近及远排列。游戏名已按用户要求从勋章下方移除。 */
+  const PERFECT_AT = {
+    '246420': { hours: 38.8, date: '2026.11.27' },   // 王国保卫战
+    '105600': { hours: 102.6, date: '2026.09.09' },  // 泰拉瑞亚
+    '990630': { hours: 6.2, date: '2026.04.07' },    // 最后的篝火
+    '557600': { hours: 3.9, date: '2026.04.06' },    // 画中世界
+    '646570': { hours: 347.4, date: '2026.04.05' },  // 杀戮尖塔
+    '431960': { hours: 57.6, date: '2026.03.10' },   // Wallpaper Engine
+    '733070': { hours: 35.5, date: '2025.12.04' },   // 数独宇宙
+    '3167020': { hours: 68.2, date: '2025.11.27' },  // 逃离鸭科夫
+  };
+
   /* 1x1 透明 GIF 占位（35 字节）：
      胶囊图在真正需要时才赋 src（见 observeCapsules）。用 data URI 而不是
      留空 src —— 空 src 会被解析成「当前页面 URL」，触发二次文档请求。 */
@@ -1614,14 +1627,17 @@
     if (!perfect.length) { panel.hidden = true; return; }
     const gl = state.meta.games_lifetime ?? {};
     panel.hidden = false;
-    if ($('badge-hint')) $('badge-hint').textContent = `${perfect.length} 款全部解锁`;
+    if ($('badge-hint')) $('badge-hint').textContent = `${perfect.length} 款全部解锁 · 时长仅供参考`;
     box.innerHTML = perfect
+      .slice()
+      .sort((a, b) => (PERFECT_AT[String(b)]?.date ?? '').localeCompare(PERFECT_AT[String(a)]?.date ?? ''))
       .map((appid) => {
         const g = gl[appid] ?? {};
+        const at = PERFECT_AT[String(appid)];
         return `<div class="badge" data-appid="${appid}">
           ${capsuleHtml(appid, { perfect: true, icon: ICON(appid, g.img_icon_url) })}
-          <span class="badge-name">${escapeHtml(g.name ?? 'App ' + appid)}</span>
-          <span class="badge-min">${hm(g.lifetime_minutes ?? 0)}</span>
+          <span class="badge-min">${at ? `${at.hours.toFixed(1)}h` : hm(g.lifetime_minutes ?? 0)}</span>
+          ${at ? `<span class="badge-date">${escapeHtml(at.date)}</span>` : ''}
         </div>`;
       })
       .join('');
