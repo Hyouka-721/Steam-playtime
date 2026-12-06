@@ -30,17 +30,17 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本：style.css?v=183 / app.js?v=159（192 轮微调格式与间距）',
-  /style\.css\?v=183/.test(html) && /app\.js\?v=159/.test(html),
+ok('A1 版本：style.css?v=184 / app.js?v=160（193 轮再收间距、删提示语后缀）',
+  /style\.css\?v=184/.test(html) && /app\.js\?v=160/.test(html),
   (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 静态：PERFECT_AT 表含八款、无 .badge-name 规则、有 .badge-date',
   /const PERFECT_AT = \{[\s\S]*?\};/.test(js) && !/\.badge-name\s*\{/.test(css) && /\.badge-date\s*\{/.test(css),
   '理由：勋章下方只留时长+日期两行（191 轮）；192 轮按用户要求时长数字与单位间加空格、日期负 margin 收紧间距');
 
-ok('A3 提示语含「仅供参考」且不再写「点一枚」',
-  /款全部解锁 · 时长仅供参考/.test(js) && !/点一枚/.test(js),
-  '理由：时长没有精准分钟，用户要求标注仅供参考');
+ok('A3 提示语只留「N 款全部解锁」（193 轮按用户要求删「· 时长仅供参考」）、不再写「点一枚」',
+  /款全部解锁`/.test(js) && !/时长仅供参考/.test(js) && !/点一枚/.test(js),
+  '理由：用户要求删掉提示语后缀，勋章墙只显示解锁数量');
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
@@ -79,7 +79,7 @@ ok('B3 按日期由近及远排列（降序）',
   r.rows.map((x) => x.date).every((d, i, a) => i === 0 || a[i - 1] >= d),
   r.rows.map((x) => x.date));
 
-ok('B4 提示语在页面上生效', /仅供参考/.test(r.hint || ''), r.hint);
+ok('B4 提示语在页面上生效且无后缀', r.hint === '8 款全部解锁', r.hint);
 
 ok('C1 全程零 JS 异常', errs.length === 0, errs.slice(0, 3));
 console.log(`\n第 191 轮勋章墙：${pass} PASS / ${fail} FAIL`);

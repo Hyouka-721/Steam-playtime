@@ -1495,9 +1495,10 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   transition: transform .18s ease, border-color .2s ease;
 }
 /* 第 191 轮：勋章下方只留「全成就时时长 + 日期」两行（游戏名按用户要求删除）
-   第 192 轮：日期负 margin 收紧与时长行的间距（不动 .badge 的 6px 总间距） */
+   第 192 轮：日期负 margin 收紧与时长行的间距（6px→3px）
+   第 193 轮：再收紧一档（3px→1px）；不动 .badge 的 6px 总间距 */
 .badge-min { font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
-.badge-date { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; letter-spacing: .02em; margin-top: -3px; }
+.badge-date { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; letter-spacing: .02em; margin-top: -5px; }
 
 /* #15 阶段报告 */
 .report { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; }

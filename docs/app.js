@@ -1627,7 +1627,7 @@
     if (!perfect.length) { panel.hidden = true; return; }
     const gl = state.meta.games_lifetime ?? {};
     panel.hidden = false;
-    if ($('badge-hint')) $('badge-hint').textContent = `${perfect.length} 款全部解锁 · 时长仅供参考`;
+    if ($('badge-hint')) $('badge-hint').textContent = `${perfect.length} 款全部解锁`;
     box.innerHTML = perfect
       .slice()
       .sort((a, b) => (PERFECT_AT[String(b)]?.date ?? '').localeCompare(PERFECT_AT[String(a)]?.date ?? ''))
