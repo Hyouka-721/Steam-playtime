@@ -531,6 +531,12 @@ a { color: var(--accent); }
    小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.53vw（1.5 在 1440 下不触顶）。 */
 .card-value .cv-mid { font-size: clamp(13px, 1.53vw, 22px); font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 
+/* 第 194 轮（用户从六版实验中选定 G）：统计卡浅色主题专属层级 —— 数字粗大挑大梁，
+   单位/次级数字细淡退后。深色不动（深色原本白字层级就好，用户明确只说亮色不好）。 */
+[data-theme="cream"] .card-value .cv-big { font-size: clamp(26px, 3.1vw, 44px); font-weight: 600; }
+[data-theme="cream"] .card-value .cv-small,
+[data-theme="cream"] .card-value .cv-mid { font-weight: 400; color: var(--text-dim); }
+
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
    会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
 @media (max-width: 1080px) {
