@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-12-05T11:07:36+08:00",
+  "updated_at": "2026-12-06T17:21:33+08:00",
   "items": [
+    {
+      "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
+      "title": "指环王：护戒使者",
+      "kind": "movie",
+      "watched_at": "2026-12-06",
+      "added_at": "2026-12-06T17:21:33+08:00",
+      "poster": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e.webp",
+      "poster_w": 640,
+      "poster_h": 950,
+      "poster_320": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e-320.webp",
+      "poster_480": "img/watch/the-lord-of-the-rings-the-fellowship-of-the-ring-d58e5e7e-480.webp",
+      "title_en": "The Lord of the Rings: The Fellowship of the Ring",
+      "year": 2001,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "新西兰"
+      ],
+      "tags": [
+        "奇幻"
+      ],
+      "note": "心灵的力量"
+    },
     {
       "id": "2026-11-29-item",
       "title": "东京爱情故事",
