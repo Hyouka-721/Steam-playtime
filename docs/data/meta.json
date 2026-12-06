@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-06T04:01:16.809Z",
+  "generated_at": "2026-12-06T07:01:13.164Z",
   "generated_at_local": "2026-12-06",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-06",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 88910,
-    "lifetime_hours": 1481.8,
+    "lifetime_minutes": 88933,
+    "lifetime_hours": 1482.2,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 7186,
-    "total_hours": 119.8,
+    "total_minutes": 7209,
+    "total_hours": 120.2,
     "tracked_days": 54,
-    "active_days": 52,
-    "current_streak": 0,
-    "longest_streak": 45,
-    "week_minutes": 1207,
+    "active_days": 53,
+    "current_streak": 46,
+    "longest_streak": 46,
+    "week_minutes": 1230,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -51,9 +51,9 @@
       "appid": "105600",
       "name": "泰拉瑞亚",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
-      "total_minutes": 2308,
+      "total_minutes": 2331,
       "first_day": "2026-10-17",
-      "last_day": "2026-12-05"
+      "last_day": "2026-12-06"
     },
     "227300": {
       "appid": "227300",
@@ -123,8 +123,8 @@
       "appid": "105600",
       "name": "泰拉瑞亚",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
-      "lifetime_minutes": 12030,
-      "last_played": "2026-12-05"
+      "lifetime_minutes": 12053,
+      "last_played": "2026-12-06"
     },
     "227300": {
       "appid": "227300",

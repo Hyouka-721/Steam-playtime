@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-06",
   "data_date": "2026-12-06",
-  "captured_at": "2026-12-06T04:00:56.501Z",
-  "captured_at_local": "06/12/2026 12:00:56",
+  "captured_at": "2026-12-06T07:00:45.173Z",
+  "captured_at_local": "06/12/2026 15:00:45",
   "source": "github-actions",
-  "run_id": "47606057234",
+  "run_id": "47620692784",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -33,9 +33,9 @@
       "appid": "105600",
       "name": "Terraria",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
-      "playtime_forever": 12030,
-      "playtime_2weeks": 58,
-      "rtime_last_played": 1796459081,
+      "playtime_forever": 12053,
+      "playtime_2weeks": 72,
+      "rtime_last_played": 1796534247,
       "origin": "owned"
     },
     "227300": {
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 360,
+      "playtime_2weeks": 258,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -269,7 +269,7 @@
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "playtime_forever": 31468,
       "playtime_2weeks": 1273,
-      "rtime_last_played": 1796526709,
+      "rtime_last_played": 1796535119,
       "origin": "owned"
     },
     "683320": {
