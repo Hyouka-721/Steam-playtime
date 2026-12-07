@@ -1549,7 +1549,10 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pace-main { font-size: 17px; color: var(--text-strong); }
 .pace-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
 
-/* #11 视图切换过渡（View Transitions API，不支持的浏览器自动忽略） */
+/* 第 196 轮（B9 页内共享元素）：卡片→视图的 vt-shared 飞入展开。
+   名字由 app.js 在 switchView 时按源卡/目标 panel 临时挂、结束后清除，
+   静态 HTML 不写死，避免多元素同名冲突。 */
+::view-transition-group(vt-shared) { animation-duration: .42s; animation-timing-function: var(--ease); }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) { animation-duration: .18s; }
   ::view-transition-new(root) { animation-duration: .24s; }
