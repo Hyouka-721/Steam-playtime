@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-07T07:01:06.808Z",
+  "generated_at": "2026-12-07T13:01:14.523Z",
   "generated_at_local": "2026-12-07",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-07",
@@ -13,7 +13,7 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 890,
+    "unlocked": 891,
     "total": 2641,
     "pct": 33.7,
     "games": 33
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89037,
-    "lifetime_hours": 1484,
+    "lifetime_minutes": 89102,
+    "lifetime_hours": 1485,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 7313,
-    "total_hours": 121.9,
+    "total_minutes": 7378,
+    "total_hours": 123,
     "tracked_days": 55,
-    "active_days": 53,
-    "current_streak": 0,
-    "longest_streak": 46,
-    "week_minutes": 0,
+    "active_days": 54,
+    "current_streak": 47,
+    "longest_streak": 47,
+    "week_minutes": 65,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -83,25 +83,25 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 45,
+      "total_minutes": 56,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-05"
+      "last_day": "2026-12-07"
     },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 1780,
+      "total_minutes": 1831,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-06"
+      "last_day": "2026-12-07"
     },
     "3009140": {
       "appid": "3009140",
       "name": "Salt Player",
       "img_icon_url": "a2a0483be79a4082e0b50abccb3b67c979d3a457",
-      "total_minutes": 19,
+      "total_minutes": 22,
       "first_day": "2026-10-19",
-      "last_day": "2026-11-19"
+      "last_day": "2026-12-07"
     }
   },
   "games_lifetime": {
@@ -249,8 +249,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 45,
-      "last_played": "2026-12-05"
+      "lifetime_minutes": 56,
+      "last_played": "2026-12-07"
     },
     "489830": {
       "appid": "489830",
@@ -305,8 +305,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 31572,
-      "last_played": "2026-12-06"
+      "lifetime_minutes": 31623,
+      "last_played": "2026-12-07"
     },
     "683320": {
       "appid": "683320",
@@ -473,8 +473,8 @@
       "appid": "3009140",
       "name": "Salt Player",
       "img_icon_url": "a2a0483be79a4082e0b50abccb3b67c979d3a457",
-      "lifetime_minutes": 876,
-      "last_played": "2026-11-19"
+      "lifetime_minutes": 879,
+      "last_played": "2026-12-07"
     },
     "3167020": {
       "appid": "3167020",

@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-07T07:01:06.800Z",
+  "generated_at": "2026-12-07T13:01:14.515Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -132,12 +132,31 @@
       ]
     },
     "2026-12-07": {
-      "total_minutes": 0,
+      "total_minutes": 65,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
       "flags": [],
-      "games": []
+      "games": [
+        {
+          "appid": "646570",
+          "name": "杀戮尖塔",
+          "minutes": 51,
+          "is_new": false
+        },
+        {
+          "appid": "458710",
+          "name": "王国保卫战：前线",
+          "minutes": 11,
+          "is_new": false
+        },
+        {
+          "appid": "3009140",
+          "name": "Salt Player",
+          "minutes": 3,
+          "is_new": false
+        }
+      ]
     }
   }
 }

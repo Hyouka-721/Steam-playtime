@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-07",
   "data_date": "2026-12-07",
-  "captured_at": "2026-12-07T07:00:45.519Z",
-  "captured_at_local": "07/12/2026 15:00:45",
+  "captured_at": "2026-12-07T13:00:52.359Z",
+  "captured_at_local": "07/12/2026 21:00:52",
   "source": "github-actions",
-  "run_id": "47768346199",
+  "run_id": "47825912984",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 182,
+      "playtime_2weeks": 133,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -195,9 +195,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 45,
-      "playtime_2weeks": 45,
-      "rtime_last_played": 1796473300,
+      "playtime_forever": 56,
+      "playtime_2weeks": 56,
+      "rtime_last_played": 1796647958,
       "origin": "owned"
     },
     "489830": {
@@ -267,9 +267,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 31572,
-      "playtime_2weeks": 1377,
-      "rtime_last_played": 1796559259,
+      "playtime_forever": 31623,
+      "playtime_2weeks": 1428,
+      "rtime_last_played": 1796643589,
       "origin": "owned"
     },
     "683320": {
@@ -483,9 +483,9 @@
       "appid": "3009140",
       "name": "Salt Player for Windows",
       "img_icon_url": "a2a0483be79a4082e0b50abccb3b67c979d3a457",
-      "playtime_forever": 876,
-      "playtime_2weeks": null,
-      "rtime_last_played": 1795089442,
+      "playtime_forever": 879,
+      "playtime_2weeks": 2,
+      "rtime_last_played": 1796639942,
       "origin": "owned"
     },
     "3167020": {
