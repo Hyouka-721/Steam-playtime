@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-07T16:01:17.836Z",
+  "generated_at": "2026-12-07T19:01:20.978Z",
   "snapshot_date": "2026-12-07",
   "stats": {
     "unlocked": 891,
@@ -1188,7 +1188,7 @@
           "name": "我就是GPS",
           "desc": "探索至少2万公里的道路",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/227300/3b81f57d767be58c0749789096c7ef47c6b28929.jpg",
-          "percent": 13.5,
+          "percent": 13.6,
           "ts": 1776091467
         },
         {
@@ -2443,7 +2443,7 @@
           "name": "Death from Above",
           "desc": "Kill 100 enemies with meteor showers.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/99bf4db00dd219fecef9bc41ca66afc006d7b80c.jpg",
-          "percent": 77.4,
+          "percent": 77.5,
           "ts": 1796647937
         },
         {
@@ -2467,7 +2467,7 @@
           "name": "Armageddon",
           "desc": "Use Rain of Fire 5 times in a single stage.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/66261d43ae4d01ada0dfe72b7e1d0ca45b43c44a.jpg",
-          "percent": 85.2,
+          "percent": 85.3,
           "ts": 1796213370
         },
         {
@@ -2531,7 +2531,7 @@
           "name": "Impatient",
           "desc": "Call a wave within 3 seconds of the icon showing up.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/47f598844c35b329fe1348551d91e3f0cec0bb58.jpg",
-          "percent": 85.8,
+          "percent": 85.9,
           "ts": 1795949059
         }
       ]
