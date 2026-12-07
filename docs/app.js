@@ -1735,7 +1735,7 @@
     ensureHeroLayer();
     // 第 85 轮：游戏库卡恢复独立视图后，点击绑定也要回来（第 83 轮删卡时被一并移除）
     const gamesCard = $('card-games');
-    if (gamesCard) gamesCard.addEventListener('click', () => switchView('timeline', { fromCard: true }));
+    if (gamesCard) gamesCard.addEventListener('click', () => switchView('timeline'));
     const list = $('lt-list');
     if (list) {
       list.addEventListener('mouseover', (e) => {
@@ -1783,34 +1783,9 @@
       if (liquidAbort) liquidAbort();
       run(); return;
     }
-    /* 第 196 轮（B9 页内共享元素）：给被点的卡与目标视图首个 panel 挂同一
-       view-transition-name，让卡片「飞入展开」成视图，而不是整页淡入。
-       ⚠️ 只在用户点击卡片时挂（opts.fromCard）；深链 / hashchange 等无源卡片时
-       保持原 view-fade。VT 结束后立刻清掉名字，避免影响下次过渡。 */
-    const srcCard = opts.fromCard ? $(`card-${v}`) : null;
-    const dstView = $(`view-${v}`);
-    const dstPanel = dstView && dstView.querySelector('.panel');
-    const hasShared = !!(srcCard && dstPanel && document.startViewTransition && !reduce);
-    if (hasShared) {
-      /* old 快照：卡片持 vt-shared；new 快照：清掉卡片、改由目标 panel 持有。
-         两边各只有一个同名元素，VT 才能把它当成「同一元素从卡片飞到面板」。 */
-      srcCard.style.viewTransitionName = 'vt-shared';
-      srcCard.dataset.vtShared = '1';
-    }
-    const t = document.startViewTransition(() => {
-      if (hasShared) {
-        srcCard.style.viewTransitionName = '';
-        dstPanel.style.viewTransitionName = 'vt-shared';
-      }
-      run();
-    });
+    const t = document.startViewTransition(run);
     state.vt = t;
-    const cleanup = () => {
-      if (srcCard) { srcCard.style.viewTransitionName = ''; delete srcCard.dataset.vtShared; }
-      if (dstPanel) dstPanel.style.viewTransitionName = '';
-      state.vt = null;
-    };
-    Promise.resolve(t.finished).catch(() => {}).then(cleanup);
+    Promise.resolve(t.finished).catch(() => {}).then(() => { state.vt = null; });
   }
 
   function bind() {
@@ -1929,11 +1904,11 @@
     // 第 104 轮：热力图只归属「最近游玩」，只能由该卡进入；游戏时长卡只负责回到累计榜。
     // 第 115 轮：单游戏下钻整条线已删除，本卡更不需要任何跳转分支。
     $('card-lifetime').addEventListener('click', () => {
-      if (state.view !== 'lifetime') switchView('lifetime', { fromCard: true });
+      if (state.view !== 'lifetime') switchView('lifetime');
     });
-    $('card-recent').addEventListener('click', () => switchView('recent', { fromCard: true }));
-    $('card-ach').addEventListener('click', () => switchView('ach', { fromCard: true }));
-    $('card-data').addEventListener('click', () => switchView('data', { fromCard: true }));
+    $('card-recent').addEventListener('click', () => switchView('recent'));
+    $('card-ach').addEventListener('click', () => switchView('ach'));
+    $('card-data').addEventListener('click', () => switchView('data'));
 
     // 成就页：游戏筛选
     $('ach-game').addEventListener('change', (e) => {

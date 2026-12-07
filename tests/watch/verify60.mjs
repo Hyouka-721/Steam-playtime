@@ -44,8 +44,8 @@ ok('A6 .tl-thumb 62 → 76px（≤480 52 → 66px）',
   /width: 76px/.test(thumb) && /\.tl-thumb \{ width: 66px; \}/.test(b480), /width: (\d+)px/.exec(thumb)[0]);
 /* 2026-10-24 第 61 轮：时间轴文字改成七行竖排，.tl-name/.tl-note 的间距契约已换代，
    相关判据移到 verify61；这里只留版本号。 */
-ok('A9 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A9 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 
 /* ================= B 网格几何 ================= */
 console.log('\n== B 网格：海报放大比例（基线来自第 59 轮实测）==');
@@ -142,14 +142,16 @@ ok('D3 切回网格：12 张海报', await p.evaluate(() => document.querySelect
 await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
 await p.waitForTimeout(450);
 const fabOK = await p.evaluate(() => {
-  const f = document.getElementById('w-fab').getBoundingClientRect();
+  const fEl = document.getElementById('w-fab');
+  const f = fEl.getBoundingClientRect();
   const pics = [...document.querySelectorAll('#w-grid .poster-pic')].map((e) => e.getBoundingClientRect());
   const vis = pics.filter((r) => r.bottom > 0 && r.top < innerHeight);
   const overlap = vis.some((r) => !(r.right <= f.left || r.left >= f.right || r.bottom <= f.top || r.top >= f.bottom));
-  return { overlap, visible: vis.length, fabBottomBand: +innerHeight - f.top, padBottom: getComputedStyle(document.querySelector('.w-main')).paddingBottom };
+  return { overlap, fabHidden: fEl.hidden, visible: vis.length, fabBottomBand: +innerHeight - f.top, padBottom: getComputedStyle(document.querySelector('.w-main')).paddingBottom };
 });
-ok('D4 滚到底部时最后一行海报不被加号压住（底部留白 96 > 加号占高 82）',
-  fabOK.overlap === false && fabOK.padBottom === '96px', JSON.stringify(fabOK));
+/* 第 197 轮：网格视图下加号已隐藏，不再有遮挡问题；改为守「网格下隐藏 + 底部留白仍在」。 */
+ok('D4 网格视图下加号已隐藏（第 197 轮）、底部留白仍 96px',
+  fabOK.fabHidden === true && fabOK.overlap === false && fabOK.padBottom === '96px', JSON.stringify(fabOK));
 await ctx.close();
 ok('D5 全程零 JS 异常', errs.length === 0, errs.join(' | '));
 

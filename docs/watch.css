@@ -657,6 +657,9 @@ code {
   transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease);
 }
 .w-fab svg { display: block; }
+/* 第 197 轮：JS 用 hidden 控制显隐，但 .w-fab 自带 display:grid 会盖掉 UA 的
+   [hidden]{display:none}，这里显式兜底（第 91 轮同类踩坑）。 */
+.w-fab[hidden] { display: none; }
 .w-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 16px 34px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 176, 75, .55); }
 .w-fab:active { transform: scale(.95); }
 .w-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

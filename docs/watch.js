@@ -682,6 +682,11 @@
     gridEl.hidden = !(!statsOn && layout === 'grid' && total > 0);
     tlEl.hidden = !(!statsOn && layout === 'timeline' && total > 0);
     if (statsEl) statsEl.hidden = !statsOn;
+    /* 第 197 轮（用户）：添加记录按钮只在时间轴视图显示 —— 网格下它会压在海报上，
+       挡住卡片内容。年报是同级的第三个视图，也一并隐藏。
+       ⚠️ 必须配 CSS `.w-fab[hidden]{display:none}` 兜底（.w-fab 自带 display 时
+       [hidden] 的 UA 样式会被盖掉，见第 91 轮踩坑）。 */
+    if (fabEl) fabEl.hidden = statsOn || layout !== 'timeline';
     if (statsBtnEl) {
       /* 第 93 轮：年报按钮只在**时间轴**出现，网格视图的右排只留两个排序按钮。
          ⚠️ 判据必须带 statsOn —— 年报表展开时用户仍可能点史蒂夫头像切回网格，

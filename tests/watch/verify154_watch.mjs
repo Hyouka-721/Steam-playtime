@@ -38,8 +38,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=55 / motion.js?v=5（本轮改了 css 与 motion，两个都 bump）',
-  /watch\.css\?v=55"/.test(html) && /motion\.js\?v=5"/.test(html) && /motion\.js\?v=5"/.test(indexHtml),
+ok('A1 版本：watch.css?v=56 / motion.js?v=5（本轮改了 css 与 motion，两个都 bump）',
+  /watch\.css\?v=56"/.test(html) && /motion\.js\?v=5"/.test(html) && /motion\.js\?v=5"/.test(indexHtml),
   `watch: ${(html.match(/(watch\.css|motion\.js)\?v=\d+/g)||[]).join(' ')} / index: ${(indexHtml.match(/motion\.js\?v=\d+/g)||[]).join(' ')}`);
 
 /* 第 155 轮摘除应用；第 171 轮连 @keyframes 一并删除，CSS 里应彻底无此符号。 */

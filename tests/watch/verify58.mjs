@@ -61,7 +61,7 @@ ok('A4 字体族与字重也与首页一致（Black Rose / normal）', (() => {
   const wt = (t) => (t.match(/font-weight:\s*([^;]+);/) || [])[1];
   return fam(w) === fam(s) && wt(w) === wt(s);
 })());
-ok('A5 版本号 bump：watch.css?v=55', /watch\.css\?v=55"/.test(html));
+ok('A5 版本号 bump：watch.css?v=56', /watch\.css\?v=56"/.test(html));
 
 /* ================= B 浏览器：十一档实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -118,18 +118,21 @@ const vis = await p2.evaluate(() => {
   const t = document.querySelector('.w-title');
   const r = t.getBoundingClientRect();
   const hdr = document.querySelector('.w-header').getBoundingClientRect();
-  const fab = document.getElementById('w-fab').getBoundingClientRect();
+  const fabEl = document.getElementById('w-fab');
+  const fab = fabEl.getBoundingClientRect();
   const av = document.getElementById('w-avatar').getBoundingClientRect();
   const home = document.querySelector('.w-home').getBoundingClientRect();
   const overlapHdr = !(r.bottom <= hdr.top || r.top >= hdr.bottom);
   const hitFab = !(r.right <= fab.left || r.left >= fab.right || r.bottom <= fab.top || r.top >= fab.bottom);
   const hitAv = !(r.right <= av.left || r.left >= av.right || r.bottom <= av.top || r.top >= av.bottom);
   const hitHome = !(r.right <= home.left || r.left >= home.right || r.bottom <= home.top || r.top >= home.bottom);
-  return { inHdr: overlapHdr, hitFab, hitAv, hitHome, fs: getComputedStyle(t).fontSize,
+  return { inHdr: overlapHdr, hitFab, hitAv, hitHome, fabHidden: fabEl.hidden, fs: getComputedStyle(t).fontSize,
     h: +r.height.toFixed(2), hdrH: +hdr.height.toFixed(2) };
 });
-ok('C1 标题 70px、完全落在页眉内、不压史蒂夫/小黄人/加号',
-  vis.fs === '70px' && vis.inHdr && !vis.hitFab && !vis.hitAv && !vis.hitHome, JSON.stringify(vis));
+/* 第 197 轮：网格视图下加号已按用户要求隐藏，不再需要「不压加号」这条；
+   改为守「网格下 fab 隐藏 + 标题不压头像/小黄人」。 */
+ok('C1 标题 70px、完全落在页眉内、不压史蒂夫/小黄人（第 197 轮：网格下加号已隐藏）',
+  vis.fs === '70px' && vis.inHdr && vis.fabHidden && !vis.hitAv && !vis.hitHome, JSON.stringify(vis));
 const lhRatio = await p2.evaluate(() => {
   const t = document.querySelector('.w-title');
   return +(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).fontSize)).toFixed(3);

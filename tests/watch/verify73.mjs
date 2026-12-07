@@ -8,6 +8,15 @@
    ⚠️ 条数相关断言全部从数据推导（用户会持续用网页加号加片），只对「必须是/必须不是番剧」的清单做强断言
    ⚠️ B1 的 rating 期望 7.5 = 用户在网页端改过的值（合并窗口期编辑，须保留用户改动，不回退 8） */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 import crypto from 'crypto';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -84,8 +93,8 @@ ok('A6 watch.js：编辑保存解析 anime', /kind = \(kind === 'series' \|\| ki
 ok('A7 watch.js：编辑回填 anime（select 预置）',
   /setField\('add-kind', \(it\.kind === 'series' \|\| it\.kind === 'anime'\) \? it\.kind : 'movie'\)/.test(js));
 ok('A8 scripts/watch/watch-add.mjs：--kind 接受 anime', /args\.kind === 'series' \|\| args\.kind === 'anime'/.test(addJs));
-ok('A9 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A9 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 
 /* ================= B 数据：海报 + 重分类 ================= */
 console.log('\n== B 数据 ==');
@@ -295,7 +304,7 @@ const MOCK_DATA = {
     JSON.stringify(opts) === JSON.stringify(['movie:电影', 'series:剧集', 'anime:番剧']), opts.join(' '));
 
   // D2 选「番剧」提交（mock GitHub）→ 写入 json 的 kind = anime
-  await p.click('#w-fab');
+  await ensureTimeline(p); await p.click('#w-fab');
   await p.waitForTimeout(200);
   await p.evaluate(() => { const b = document.getElementById('add-token-box'); if (b) b.open = true; });
   await p.waitForSelector('#add-token', { state: 'visible', timeout: 5000 });
@@ -304,7 +313,7 @@ const MOCK_DATA = {
   await p.waitForTimeout(200);
   await p.keyboard.press('Escape');   // 关对话框，再以「添加模式」重新打开
   await p.waitForTimeout(200);
-  await p.click('#w-fab'); await p.waitForTimeout(200);
+  await ensureTimeline(p); await p.click('#w-fab'); await p.waitForTimeout(200);
   await p.fill('#add-title', '测试新番');
   await p.fill('#add-watched', '2026-10-25');
   await p.selectOption('#add-kind', 'anime');

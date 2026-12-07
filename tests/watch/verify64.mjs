@@ -1,4 +1,13 @@
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
 const { chromium } = require('playwright');
@@ -31,8 +40,8 @@ ok('A8 .w-title 有 pointer 光标与 focus-visible 环',
 ok('A9 JS 绑定了标题的 click 与 Enter/空格，并尊重 reduced-motion',
   /getElementById\('w-title'\)/.test(js) && /prefers-reduced-motion/.test(js) &&
   /'Enter' \|\| e\.key === ' '/.test(js));
-ok('A10 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A10 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 
 /* ================= B 字号与布局实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -94,7 +103,7 @@ ok('C1 标题可识别为按钮（role/tabindex/label/cursor）',
   /* 第 72 轮：页眉文案由 Watch List 改回 My Watch List（<title> 站名仍 Watch List） */
   titleInfo.label === '回到页面顶部' && titleInfo.text === 'My Watch List', JSON.stringify(titleInfo));
 
-const openAdd = async () => { await p.click('#w-fab'); await p.waitForTimeout(250); };
+const openAdd = async () => { await ensureTimeline(p); await p.click('#w-fab'); await p.waitForTimeout(250); };
 const closeAdd = async () => { await p.keyboard.press('Escape'); await p.waitForTimeout(250); };
 
 /* 造出可滚动的页面：多插几条 mock 数据 */

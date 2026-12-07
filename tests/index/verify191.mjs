@@ -30,8 +30,8 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本：style.css?v=187 / app.js?v=162（193 轮再收间距、删提示语后缀）',
-  /style\.css\?v=187/.test(html) && /app\.js\?v=162/.test(html),
+ok('A1 版本：style.css?v=188 / app.js?v=163（193 轮再收间距、删提示语后缀）',
+  /style\.css\?v=188/.test(html) && /app\.js\?v=163/.test(html),
   (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 静态：PERFECT_AT 表含八款、无 .badge-name 规则、有 .badge-date',

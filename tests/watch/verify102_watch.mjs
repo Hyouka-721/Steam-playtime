@@ -19,6 +19,15 @@
  * ⚠️ 全程只读：不点保存、不录数据，不会产生任何 PUT。
  */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { expectStats } from '../tools/expect-stats.mjs';
@@ -45,8 +54,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态 ---------------- */
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html),
+ok('A1 版本 watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 103 轮改判（用户「删除最佳三栏，上线观影密度卡、峰值月份」）：7 卡 → 6 卡，
@@ -154,7 +163,7 @@ ok('B4 年报态：按钮文字仍「年度报告」、金底与时间轴态全�
   `text=${r.btnText} bg=${r.btnBg}`);
 
 /* 编辑（新增）弹窗：排序输入与年份等宽 */
-await page.click('#w-fab');
+await ensureTimeline(page); await page.click('#w-fab');
 await page.waitForFunction(() => {
   const c = document.getElementById('add-order');
   return c && c.getBoundingClientRect().width > 0;

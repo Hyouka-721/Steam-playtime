@@ -1,4 +1,13 @@
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
 const { chromium } = require('playwright');
@@ -23,8 +32,8 @@ ok('A2 表单字段齐全（片名/英文名/类型/年份/日期/评分/标签/
 ok('A3 使用原生 <dialog>（Esc / 焦点圈免费拿到）', /<dialog class="w-add" id="w-add"/.test(html));
 ok('A4 有 Token 折叠区与保存/清除按钮',
   /id="add-token-box"/.test(html) && /id="add-token-save"/.test(html) && /id="add-token-clear"/.test(html));
-ok('A5 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A5 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 ok('A6 watch.js 走 GitHub Contents API 且仓库/分支可核',
   /api\.github\.com/.test(js) && /owner: 'Hyouka-721'/.test(js) && /repo: 'Steam-playtime'/.test(js) && /branch: 'main'/.test(js));
 ok('A7 压图规则与 CLI 一致（宽 640 / WebP / 只缩不放 / 内容哈希命名）',
@@ -88,15 +97,18 @@ console.log('\n== B 交互实测（GitHub API 模拟）==');
 {
   const { ctx, page, calls, errs } = await newPage();
 
+  // 第 197 轮：fab 只在时间轴显示，量尺寸前先切过去
+  await ensureTimeline(page);
+
   const fab = await page.evaluate(() => {
     const b = document.getElementById('w-fab'), r = b.getBoundingClientRect(), cs = getComputedStyle(b);
     return { w: r.width, h: r.height, right: window.innerWidth - r.right, bottom: window.innerHeight - r.bottom,
       pos: cs.position, radius: cs.borderRadius, cursor: cs.cursor };
   });
-  ok('B1 加号在右下角、56×56 圆形、指针态', fab.w === 56 && fab.h === 56 && fab.pos === 'fixed' && fab.cursor === 'pointer' && /50%/.test(fab.radius),
+  ok('B1 时间轴视图下加号在右下角、56×56 圆形、指针态（第 197 轮起网格不再显示）', fab.w === 56 && fab.h === 56 && fab.pos === 'fixed' && fab.cursor === 'pointer' && /50%/.test(fab.radius),
     JSON.stringify(fab));
 
-  await page.click('#w-fab');
+  await ensureTimeline(page); await page.click('#w-fab');
   await page.waitForTimeout(260);
   const opened = await page.evaluate(() => {
     const d = document.getElementById('w-add');
@@ -111,7 +123,7 @@ console.log('\n== B 交互实测（GitHub API 模拟）==');
   ok('B3 Esc 可关闭', await page.evaluate(() => !document.getElementById('w-add').hasAttribute('open')));
 
   // 无 token 时提交：应拦下并提示
-  await page.click('#w-fab'); await page.waitForTimeout(200);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(200);
   await page.fill('#add-title', '奥本海默');
   await page.click('#w-add-submit');
   await page.waitForTimeout(300);
@@ -170,7 +182,7 @@ process.on('exit', () => { try { fs.unlinkSync(POSTER_PNG); } catch (e) {} });
 
 for (const mode of ['withPoster', 'noPoster']) {
   const { ctx, page, calls, errs } = await newPage();
-  await page.click('#w-fab'); await page.waitForTimeout(200);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(200);
   await page.fill('#add-title', mode === 'withPoster' ? '奥本海默' : '无海报测试');
   await page.fill('#add-en', mode === 'withPoster' ? 'Oppenheimer' : 'NoPoster');
   await page.selectOption('#add-kind', 'movie');
@@ -222,8 +234,16 @@ for (const mode of ['withPoster', 'noPoster']) {
     first: document.querySelector('#w-grid .poster .poster-name') && document.querySelector('#w-grid .poster .poster-name').textContent,
   }));
   ok(`B7[${mode}] 提交成功后自动关闭对话框并弹出提示`, !after.open && /已提交/.test(after.toast), JSON.stringify(after));
-  ok(`B7a[${mode}] 本机立即看到新条目（网格 2 张、最新在最前）`, after.posters === 2 && after.first === (mode === 'withPoster' ? '奥本海默' : '无海报测试'),
-    `posters=${after.posters} first=${after.first} sort=${after.sortOn}`);
+  /* 第 197 轮：点 fab 前被切到了时间轴（fab 只在时间轴显示），这里切回网格再验新条目。 */
+  await page.click('#w-avatar');
+  await page.waitForTimeout(500);
+  const gridAfter = await page.evaluate(() => ({
+    posters: document.querySelectorAll('#w-grid .poster').length,
+    first: document.querySelector('#w-grid .poster .poster-name') && document.querySelector('#w-grid .poster .poster-name').textContent,
+    sortOn: document.querySelector('.w-sort-btn.is-on').getAttribute('data-sort'),
+  }));
+  ok(`B7a[${mode}] 本机立即看到新条目（网格 2 张、最新在最前）`, gridAfter.posters === 2 && gridAfter.first === (mode === 'withPoster' ? '奥本海默' : '无海报测试'),
+    `posters=${gridAfter.posters} first=${gridAfter.first} sort=${gridAfter.sortOn}`);
   ok(`B8[${mode}] 零 JS 异常`, errs.length === 0, errs.join(' | '));
   await ctx.close();
 }
@@ -237,7 +257,7 @@ for (const mode of ['withPoster', 'noPoster']) {
     r.fulfill({ status: 401, contentType: 'application/json', body: JSON.stringify({ message: 'Bad credentials' }) }));
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForTimeout(300);
-  await page.click('#w-fab'); await page.waitForTimeout(200);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(200);
   await page.fill('#add-title', 'X');
   await expandToken(page);
   await page.fill('#add-token', 'github_pat_BAD');
@@ -262,7 +282,7 @@ for (const mode of ['withPoster', 'noPoster']) {
   await page.route('**/data/watch.json*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(MOCK_DATA) }));
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForTimeout(400);
-  await page.click('#w-fab'); await page.waitForTimeout(300);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(300);
   const narrow = await page.evaluate(() => {
     const d = document.getElementById('w-add');
     const r = d.getBoundingClientRect();
@@ -292,7 +312,7 @@ for (const mode of ['withPoster', 'noPoster']) {
   });
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForTimeout(400);
-  await page.click('#w-fab'); await page.waitForTimeout(250);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(250);
   await page.fill('#add-title', 'T');
   await expandToken(page);
   await page.fill('#add-token', 'github_pat_X');

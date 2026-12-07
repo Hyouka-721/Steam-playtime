@@ -11,10 +11,19 @@
    D 删除（7）：只在编辑模式出现、两段确认、无 Token 零请求、有 Token 一次 PUT 且数据真的少了、
       390px 页脚不把提示压成一字一行
    E 实体数据（2）：tags 字段全部保留、词表符合约定
-   ⚠️ 版本号：watch.css?v=55 / watch.js?v=46（第 81 轮 bump）
+   ⚠️ 版本号：watch.css?v=56 / watch.js?v=47（第 81 轮 bump）
    ⚠️ 所有 mock 上下文都带 serviceWorkers:'block' —— 第 80 轮起 SW 也拦 watch.json
       （网络优先），屏蔽 SW 才能保证 page.route 造数绝对生效。 */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
 const { chromium } = require('playwright');
@@ -36,8 +45,8 @@ const P = 'img/minion-0ef9a202.webp';
 
 /* ================= A 静态指纹 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A1 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 
 ok('A2 胶片颗粒：body::before 两层点阵 + pointer-events:none（不挡点击）',
   /body::before \{[\s\S]{0,420}pointer-events: none/.test(cssNC) &&
@@ -192,7 +201,7 @@ console.log('\n== 网页端删除（P6）==');
   const { ctx, page, calls } = await newPage();
   const putCount = () => calls.filter((c) => c.method === 'PUT').length;
 
-  await page.click('#w-fab');
+  await ensureTimeline(page); await page.click('#w-fab');
   await page.waitForTimeout(350);
   const inAdd = await page.evaluate(() => {
     const b = document.getElementById('w-add-delete');

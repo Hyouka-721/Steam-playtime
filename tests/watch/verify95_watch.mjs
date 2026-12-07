@@ -13,6 +13,15 @@
  *   · 「+」录入不预填，所以同 id 重录若没填国别，沿用已有值（别让重录把国别弄丢）
  */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -38,8 +47,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const cInput = (html.match(/<input[^>]*id="add-country"[^>]*>/) || [''])[0];
@@ -209,7 +218,7 @@ console.log('== B5 录入归一化 ==');
   });
   await p3.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await p3.waitForSelector('#w-grid .poster', { timeout: 15000 });
-  await p3.click('#w-fab');
+  await ensureTimeline(p3); await p3.click('#w-fab');
   await p3.fill('#add-title', '第95轮国别探针');
   await p3.fill('#add-watched', '2026-11-14');
   await p3.fill('#add-rating', '8');

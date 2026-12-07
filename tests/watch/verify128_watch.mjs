@@ -9,6 +9,15 @@
    歌单列数10/5/2、st-songs margin-top14+h3 font14、poster-note 12px、w-sort-btn.is-on 语义。
    用法：node tests/watch/verify128_watch.mjs（需先起 8895 服务） */
 import { createRequire } from 'node:module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'node:fs';
 
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -28,8 +37,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=55 / watch.js?v=46（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html) &&
+ok('A1 版本：watch.css?v=56 / watch.js?v=47（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
@@ -113,7 +122,7 @@ ok('B3 歌单年份分组之间有绝对定位金分隔（不占布局）',
   sep.skip || (sep.content !== 'none' && sep.position === 'absolute' && parseFloat(sep.height) === 1), sep);
 
 // ⑤ dialog 顶部高光条（打开录入弹窗）
-await page.click('.w-fab');
+await ensureTimeline(page); await page.click('.w-fab');
 await page.waitForTimeout(250);
 const dlg = await page.evaluate(() => {
   const d = document.querySelector('.w-add');

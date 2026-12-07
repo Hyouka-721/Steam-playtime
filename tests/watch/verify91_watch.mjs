@@ -8,6 +8,15 @@
  * ⚠️ page.route 按完整路径匹配，别用会同时罩住 watch.json 与 watch/*.json 的宽泛 glob。
  */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 import path from 'path';
 
@@ -44,8 +53,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -363,7 +372,7 @@ const MOCK3 = {
   });
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 12000 });
-  await page.click('#w-fab');
+  await ensureTimeline(page); await page.click('#w-fab');
   await page.fill('#add-title', '阿甘正传');
   await page.click('#w-add-submit');
   const r1 = await page.evaluate(() => ({
@@ -410,7 +419,7 @@ const MOCK3 = {
   });
   await page.goto(BASE + 'watch.html?syncshards=1', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 12000 });
-  await page.click('#w-fab');
+  await ensureTimeline(page); await page.click('#w-fab');
   await page.fill('#add-title', '第91轮分片同步探针');
   await page.fill('#add-watched', '2026-11-14');
   await page.fill('#add-rating', '8');

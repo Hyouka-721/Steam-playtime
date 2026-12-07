@@ -5,6 +5,15 @@
    ④ 玉子市场 / 玉子爱情故事同 id 互相覆盖事故修复：两部并存 + 录入 id 防撞车
    ⑤ 工作细胞换海报（item-4bb7a3f7.webp，命名 hash 自洽） */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 import crypto from 'crypto';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -67,8 +76,8 @@ ok('A1 页眉是 My Watch List、<title> 站名仍是 Watch List（两处分工�
 ok('A2 「共 N 部」计数条已删，换成 #w-sort 两按钮（默认观看时间）',
   !/w-count/.test(html) && /id="w-sort"/.test(html) &&
   /data-sort="time"[^>]*aria-pressed="true"/.test(html) && /data-sort="rating"[^>]*aria-pressed="false"/.test(html));
-ok('A3 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A3 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 ok('A4 玉子两部并存：id 不同、同日、按上传时间正序',
   (() => {
     const a = data.items.find((x) => x.title === '玉子爱情故事');
@@ -232,7 +241,7 @@ async function mockPage() {
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForTimeout(400);
   // <details id="add-token-box"> 在 <dialog> 里：必须先开对话框再展开，否则 input 不可见
-  await page.click('#w-fab');
+  await ensureTimeline(page); await page.click('#w-fab');
   await page.waitForTimeout(200);
   await expandToken(page);
   await page.fill('#add-token', 'github_pat_TESTTOKEN_1234567890');
@@ -252,7 +261,7 @@ const putJson = (calls) => {
 {
   const { ctx, page, calls } = await mockPage();
   // D1：同日、无英文名的新片 → 基 id 被「冰海战记」占用 → 必须追 -2，不能覆盖
-  await page.click('#w-fab'); await page.waitForTimeout(200);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(200);
   await page.fill('#add-title', '测试甲');
   await page.fill('#add-watched', '2021-08-02');
   await page.click('#w-add-submit');
@@ -265,7 +274,7 @@ const putJson = (calls) => {
     newItem && newItem.id);
 
   // D2：同 id 同片名重新录入 → 更新而非新增，added_at 沿用首次录入
-  await page.click('#w-fab'); await page.waitForTimeout(200);
+  await ensureTimeline(page); await page.click('#w-fab'); await page.waitForTimeout(200);
   await page.fill('#add-title', '冰海战记');
   await page.fill('#add-watched', '2021-08-02');
   await page.click('#w-add-submit');

@@ -16,6 +16,15 @@
  *    verify99 A6/B2/B4、online91 B7、online96 A4/A5/B5/D1、online99 A6/B2/B4），理由写在各自 ok 文案里。
  */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 
@@ -42,8 +51,8 @@ const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 36
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=55 / watch.js?v=46（三个 docs 文件都改了，两条缓存键各 bump）',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=56 / watch.js?v=47（三个 docs 文件都改了，两条缓存键各 bump）',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* ⚠️ 源码注释里写了「删除上映日期」这句话，静态判据必须先剥 HTML 注释再判界面标记；
@@ -168,7 +177,7 @@ ok('B3 年份显示在海报下方（9/9），不再有片名/评分占位',
   r.items.every((it) => it.yearBelow), r.items.filter((it) => it.yearBelow).length + '/9');
 
 /* 表单：打开弹窗量三字段是否同行、上映日期是否真的没了 */
-await page.click('#w-fab');
+await ensureTimeline(page); await page.click('#w-fab');
 await page.waitForFunction(() => {
   const c = document.getElementById('add-country');
   return c && c.getBoundingClientRect().width > 0;
@@ -210,7 +219,7 @@ p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 20000 });
 
-await p2.click('#w-fab');
+await ensureTimeline(p2); await p2.click('#w-fab');
 await p2.waitForFunction(() => {
   const c = document.getElementById('add-country');
   return c && c.getBoundingClientRect().width > 0;

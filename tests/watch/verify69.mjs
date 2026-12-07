@@ -4,6 +4,15 @@
    · 保存：PUT 到 contents API（**用 route 拦截，绝不碰真实仓库**），时间轴即时更新
    · id 跟随「观看日期 + slug」变化；未改字段（海报 / 未填的可选项）保持原样 */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
 const { chromium } = require('playwright');
@@ -41,8 +50,8 @@ ok('A6 条目可点光标 + hover 高亮片名 + 键盘焦点环',
   /\.tl-item:focus-visible \{[\s\S]*?outline: 2px solid var\(--accent\)/.test(cssNC));
 ok('A7 弹窗标题单行省略（长片名不挤走关闭按钮）',
   /\.w-add-title \{[\s\S]*?text-overflow: ellipsis/.test(cssNC));
-ok('A8 版本号 bump：watch.css?v=55 / watch.js?v=46',
-  /watch\.css\?v=55"/.test(html) && /watch\.js\?v=46"/.test(html));
+ok('A8 版本号 bump：watch.css?v=56 / watch.js?v=47',
+  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html));
 
 /* ================= B 运行时 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -208,7 +217,7 @@ console.log('\n== B5 键盘可达 ==');
 console.log('\n== B6 加号模式未被污染 ==');
 {
   const { c, p } = await openPage();
-  await p.click('#w-fab');
+  await ensureTimeline(p); await p.click('#w-fab');
   await p.waitForTimeout(300);
   const f = await fields(p);
   ok('B21 加号打开的是「添加观影记录」，字段为空、选图可用',
@@ -222,7 +231,7 @@ console.log('\n== B6 加号模式未被污染 ==');
   await p.waitForTimeout(250);
   await p.click('#w-add-cancel');
   await p.waitForTimeout(200);
-  await p.click('#w-fab');
+  await ensureTimeline(p); await p.click('#w-fab');
   await p.waitForTimeout(300);
   const f2 = await fields(p);
   ok('B23 先编辑再点加号，弹窗正确复位为添加模式', f2.heading === '添加观看记录' || f2.heading === '添加观影记录', f2.heading);

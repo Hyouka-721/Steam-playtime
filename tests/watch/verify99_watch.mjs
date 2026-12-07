@@ -14,6 +14,15 @@
  * ③ 表单：排序 label 去掉说明；国别/标签包进同一个 .w-row.w-row-2（≤480 自动回单列）。
  */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  await page.evaluate(() => {
+    const f = document.getElementById('w-fab');
+    if (f && f.hidden) document.getElementById('w-avatar').click();
+  });
+  await page.waitForTimeout(350);
+}
 import fs from 'fs';
 
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -45,8 +54,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=55 / watch.js?v=46（CSS 改跨度与年度影视样式、JS 改面板都 bump）',
-  /watch\.css\?v=55/.test(html) && /watch\.js\?v=46/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=56 / watch.js?v=47（CSS 改跨度与年度影视样式、JS 改面板都 bump）',
+  /watch\.css\?v=56/.test(html) && /watch\.js\?v=47/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 101 轮：源码里 months / years 为对齐多写了空格，spanOf 正则放宽为 \\s* 容忍无害空白 */
@@ -140,7 +149,7 @@ ok('B3 四卡一行：月度 / 评分区间 / 国别 / 逐年 top 全等',
   `${r.months.t}/${r.buckets.t}/${r.country.t}/${r.years.t}`);
 
 /* 表单：打开「添加」弹窗，量国别/标签是否同行、排序 label 是否干净 */
-await page.click('#w-fab');
+await ensureTimeline(page); await page.click('#w-fab');
 await page.waitForFunction(() => {
   const c = document.getElementById('add-country');
   return c && c.getBoundingClientRect().width > 0;
@@ -178,7 +187,7 @@ p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 20000 });
 
-await p2.click('#w-fab');
+await ensureTimeline(p2); await p2.click('#w-fab');
 await p2.waitForFunction(() => {
   const c = document.getElementById('add-country');
   return c && c.getBoundingClientRect().width > 0;
