@@ -208,11 +208,8 @@
       var dim = (it.poster_w ? ' width="' + esc(it.poster_w) + '"' : '') +
                 (it.poster_h ? ' height="' + esc(it.poster_h) + '"' : '');
       var srcset = posterSrcset(it);
-      /* 第 195 轮（A3）：给每张海报唯一 view-transition-name，让分类/排序切换时
-         浏览器按 appid 把旧卡片平滑移动到新位置（FLIP）。老浏览器忽略该内联样式。 */
-      var vtName = ' style="view-transition-name: poster-' + esc(it.id) + '"';
       return '' +
-        '<article class="poster"' + vtName + '>' +
+        '<article class="poster">' +
           '<div class="poster-pic">' +
             '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '"' +
               (srcset ? ' srcset="' + esc(srcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
@@ -749,12 +746,26 @@
     if (!silent) paint();
   }
 
-  /* 第 195 轮（A3）：分类/排序切换时给网格海报做 View Transition FLIP。
-     只在网格视图且无年报时用；老浏览器 / reduced-motion 直接 paint() 等价原行为。 */
+  /* 第 198 轮：分类/排序切换改为**轻量淡出→重排→淡入**。
+     原第 195 轮 A3 的 View Transition FLIP 在 137 张海报上会生成上百个命名图层
+     并整页快照 cross-fade —— 用户实测排序切换卡顿、深色底上还有白闪。
+     现在只对容器做一次 opacity 过渡（合成层、无重排），淡出到底时重排、再淡回，
+     既流畅又保留「淡一下」的观感；reduced-motion / 年报下直接重绘。 */
   function flipPaint() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!document.startViewTransition || reduce || statsOn || layout !== 'grid') { paint(); return; }
-    document.startViewTransition(function () { paint(); });
+    var box = statsOn ? null : (layout === 'grid' ? gridEl : tlEl);
+    if (reduce || !box) { paint(); return; }
+    /* 连点去抖：清掉上一轮，统一在最后一次点击后重排一次，避免抖动。 */
+    if (box.__fadeTimer) clearTimeout(box.__fadeTimer);
+    box.classList.add('is-resorting');
+    box.__fadeTimer = setTimeout(function () {
+      paint();
+      box.__fadeTimer = 0;
+      /* 双 rAF：等新 DOM 完成布局后再移除类，保证淡入过渡真正发生。 */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { box.classList.remove('is-resorting'); });
+      });
+    }, 160);   // 与 --t-1 (0.16s) 对齐
   }
 
   function setKind(next, silent) {

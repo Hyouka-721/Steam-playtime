@@ -37,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=56 / watch.js?v=47（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=56"/.test(html) && /watch\.js\?v=47"/.test(html),
+ok('A1 版本：watch.css?v=57 / watch.js?v=48（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=57"/.test(html) && /watch\.js\?v=48"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 注意：页面还有「类型」筛选的 <option>、文件导入的 change 监听，都不是年份下拉，

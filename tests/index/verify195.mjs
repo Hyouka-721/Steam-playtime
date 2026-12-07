@@ -41,12 +41,11 @@ ok('A2 countUp 带数据版本判断（WeakMap + 第五参 version）',
   (js.match(/countUp\(\$\('c-lifetime'\)[^\n]*state\.meta\.generated_at\)/g) || []).length === 1,
   '理由：同版本重复渲染直接落地，新快照才重播，避免首屏快照恢复时从 0 重滚');
 
-ok('A3 海报 FLIP：唯一 view-transition-name + flipPaint + CSS 伪元素 token',
-  /view-transition-name: poster-' \+ esc\(it\.id\)/.test(wjs) &&
-  /function flipPaint\(\)/.test(wjs) &&
-  /startViewTransition\(function \(\) \{ paint\(\); \}\)/.test(wjs) &&
-  /::view-transition-group\(\*\) \{ animation-duration: var\(--t-2\)/.test(wcss),
-  '理由：分类/排序切换时按 appid 做平滑移动，老浏览器/reduced-motion 回退直接 paint');
+ok('A3 海报切换过渡：第 198 轮已由 VT FLIP 改为容器淡出淡入（无 view-transition-name）',
+  !/view-transition-name/.test(wjs) && !/::view-transition-group/.test(wcss) &&
+  /function flipPaint\(\)/.test(wjs) && /is-resorting/.test(wjs) &&
+  /#w-grid\.is-resorting, #w-tl\.is-resorting \{ opacity: \.35; \}/.test(wcss),
+  '理由：137 张海报各建 VT 图层导致排序切换卡顿+白闪，改为容器 opacity 过渡（用户反馈）');
 
 ok('A4 全局 reduced-motion：两页都有时长归零兜底',
   /@media \(prefers-reduced-motion: reduce\)[\s\S]{0,160}transition-duration: \.01ms !important/.test(css) &&
@@ -72,9 +71,9 @@ await page.waitForTimeout(600);
 const r = await page.evaluate(() => {
   const cards = [...document.querySelectorAll('#w-grid .poster')];
   const names = cards.map((c) => c.style.viewTransitionName).filter(Boolean);
-  return { cards: cards.length, named: names.length, unique: new Set(names).size, hasVT: typeof document.startViewTransition === 'function' };
+  return { cards: cards.length, named: names.length };
 });
-ok('B1 每张海报都写入唯一 view-transition-name', r.cards > 10 && r.named === r.cards && r.unique === r.cards, r);
+ok('B1 海报不再带 view-transition-name（第 198 轮改用容器淡入淡出）', r.cards > 10 && r.named === 0, r);
 ok('B2 零 JS 异常', errs.length === 0, errs.slice(0, 3));
 
 console.log(`\n第 195 轮 UI/动效优化：${pass} PASS / ${fail} FAIL`);

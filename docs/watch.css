@@ -1240,7 +1240,8 @@ select.w-input { cursor: pointer; }
   .w-title { width: 6.64em; white-space: nowrap; }
 }
 
-/* 第 195 轮（A3）：海报墙分类/排序切换的 View Transition FLIP。
-   时长/曲线复用动效 token（animation-duration 不属于 verify86 A5 的 transition 三档检查）。
-   ⚠️ 放在文件末尾：不能靠前另起 @media（verify85/verify67 按「首个 @media / 首个 861 块」取规则）。 */
-::view-transition-group(*) { animation-duration: var(--t-2); animation-timing-function: var(--ease); }
+/* 第 198 轮：排序/筛选切换的轻量淡出淡入（替代第 195 轮的 View Transition FLIP）。
+   只过渡容器 opacity（走合成层，不触发子元素重排），避免 137 张海报各建图层造成卡顿/白闪。
+   ⚠️ 时长必须用 token（verify86 A5 只允许 --t-1/2/3）；放在文件末尾不动前面的契约值。 */
+#w-grid, #w-tl { transition: opacity var(--t-1) var(--ease); }
+#w-grid.is-resorting, #w-tl.is-resorting { opacity: .35; }
