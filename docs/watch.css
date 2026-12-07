@@ -1076,6 +1076,15 @@ select.w-input { cursor: pointer; }
 }
 .st-bar i.is-empty { min-height: 3px; background: var(--text-faint); opacity: .5; }  /* 美观 #3：没看也是信息 */
 @keyframes st-grow { from { transform: scaleY(.04); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+/* 第 195 轮（A5）：支持的浏览器改为滚动驱动 —— 柱随进入视口逐根长出，不再一次性全播。
+   用 @supports 包住且保留上面的 st-grow 作回退；reduced-motion 由文件末尾全局兜底归零。 */
+@supports (animation-timeline: view()) {
+  .st-bar i {
+    animation: st-grow linear both;
+    animation-timeline: view(block);
+    animation-range: entry 10% cover 32%;
+  }
+}
 .st-axis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .st-bar-lab { margin-top: 6px; font-size: 10px; color: var(--text-dim); white-space: nowrap; text-align: center; }
 .st-bar-lab.is-on { color: var(--accent); font-weight: 600; }
@@ -1227,3 +1236,8 @@ select.w-input { cursor: pointer; }
 @media (min-width: 861px) {
   .w-title { width: 6.64em; white-space: nowrap; }
 }
+
+/* 第 195 轮（A3）：海报墙分类/排序切换的 View Transition FLIP。
+   时长/曲线复用动效 token（animation-duration 不属于 verify86 A5 的 transition 三档检查）。
+   ⚠️ 放在文件末尾：不能靠前另起 @media（verify85/verify67 按「首个 @media / 首个 861 块」取规则）。 */
+::view-transition-group(*) { animation-duration: var(--t-2); animation-timing-function: var(--ease); }

@@ -208,8 +208,11 @@
       var dim = (it.poster_w ? ' width="' + esc(it.poster_w) + '"' : '') +
                 (it.poster_h ? ' height="' + esc(it.poster_h) + '"' : '');
       var srcset = posterSrcset(it);
+      /* 第 195 轮（A3）：给每张海报唯一 view-transition-name，让分类/排序切换时
+         浏览器按 appid 把旧卡片平滑移动到新位置（FLIP）。老浏览器忽略该内联样式。 */
+      var vtName = ' style="view-transition-name: poster-' + esc(it.id) + '"';
       return '' +
-        '<article class="poster">' +
+        '<article class="poster"' + vtName + '>' +
           '<div class="poster-pic">' +
             '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '"' +
               (srcset ? ' srcset="' + esc(srcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
@@ -741,6 +744,14 @@
     if (!silent) paint();
   }
 
+  /* 第 195 轮（A3）：分类/排序切换时给网格海报做 View Transition FLIP。
+     只在网格视图且无年报时用；老浏览器 / reduced-motion 直接 paint() 等价原行为。 */
+  function flipPaint() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce || statsOn || layout !== 'grid') { paint(); return; }
+    document.startViewTransition(function () { paint(); });
+  }
+
   function setKind(next, silent) {
     kind = (next === 'movie' || next === 'series' || next === 'anime') ? next : 'all';
     kindBtns.forEach(function (b) {
@@ -749,7 +760,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     try { localStorage.setItem(KIND_KEY, kind); } catch (e) {}
-    if (!silent) paint();
+    if (!silent) flipPaint();
   }
 
   // 第 72 轮：排序切换（time|rating）——第 75 轮起默认 rating 且不持久化
@@ -760,7 +771,7 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (!silent) paint();
+    if (!silent) flipPaint();
   }
 
   // 史蒂夫：点一下在网格 / 时间轴之间切换；键盘 Enter / 空格同样可用

@@ -623,16 +623,16 @@
 
     // 第 83 轮：四张卡（原「游戏库」并入游戏时长视图），数字从 0 滚上来
     // 第 179 轮：主卡改 hmHero 结构化大数字（asHTML）
-    countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true);
+    countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true, state.meta.generated_at);
     // 最近游玩卡：近两周总时长。口径固定，不随日历浮层里选了哪一天而变化
     const l14 = lastNDaysTotal(14);
     // 第 183 轮：四张小卡统一「金色大数字 + 白色小字」（asHTML）
-    countUp($('c-recent'), l14.minutes, cvHM, true);
+    countUp($('c-recent'), l14.minutes, cvHM, true, state.meta.generated_at);
     // 游戏库卡：玩过 / 拥有（第 85 轮随五张卡一起恢复）；第 186 轮：拥有数 55 也是次级数字（中号）
     $('c-games').innerHTML = cvMid(s.lifetime_played_games ?? 0, ' / ', s.owned_games ?? 0, '');
 
     if (state.ach?.stats) {
-      countUp($('c-ach'), state.ach.stats.pct, (v) => cvBig(Number(v).toFixed(1), '%'), true);
+      countUp($('c-ach'), state.ach.stats.pct, (v) => cvBig(Number(v).toFixed(1), '%'), true, state.meta.generated_at);
     } else {
       $('c-ach').textContent = '—';
     }
@@ -1580,13 +1580,19 @@
 
   /** 数字滚动：从 0 滚到 to。尊重 prefers-reduced-motion；0 值直接落地。
       fmt 收到的是浮点数，由调用方决定怎么格式化（整数 / 一位小数 / 时间串）。
-      第 179 轮：asHTML=true 时走 innerHTML（主卡大数字排版是结构化 HTML）。 */
-  function countUp(el, to, fmt, asHTML) {
+     第 179 轮：asHTML=true 时走 innerHTML（主卡大数字排版是结构化 HTML）。
+     第 195 轮（A2）：version = 数据版本（meta.generated_at）。同版本重复渲染直接落地
+     ——首屏快照恢复时数字已在位、不再从 0 重滚；只有新快照到达（版本变化）才重播。 */
+  const countVersions = new WeakMap();
+  function countUp(el, to, fmt, asHTML, version) {
     if (!el) return;
     const put = (v) => { if (asHTML) el.innerHTML = v; else el.textContent = v; };
     const target = Number(to) || 0;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || target === 0) { put(fmt(target)); return; }
+    const prev = countVersions.get(el);
+    const sameVersion = version != null && prev === version;
+    if (reduce || target === 0 || sameVersion) { put(fmt(target)); return; }
+    if (version != null) countVersions.set(el, version);
     const t0 = performance.now();
     const tick = (t) => {
       const k = Math.min(1, (t - t0) / 900);

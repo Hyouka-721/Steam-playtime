@@ -283,7 +283,7 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  transition: background-color .25s ease, color .25s ease;
+  transition: background-color var(--t-3) var(--ease), color var(--t-3) var(--ease);
 }
 /* 第 100 轮：窄屏关掉 background-attachment: fixed。
    手机屏窄，渐变本来就看不出多少变化，但 fixed 会让**每次滚动都重绘整屏背景** ——
@@ -314,7 +314,7 @@ a { color: var(--accent); }
      页眉就像浮在内容之上。 */
   border-bottom: 0;
   position: sticky; top: 0; z-index: 10;
-  transition: background-color .3s ease;
+  transition: background-color var(--t-3) var(--ease);
 }
 .site-header::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
@@ -341,7 +341,7 @@ a { color: var(--accent); }
   background: none;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-  transition: transform .18s ease;
+  transition: transform var(--t-2) var(--ease);
 }
 .logo img {
   width: 100%; height: auto; display: block;
@@ -374,7 +374,7 @@ a { color: var(--accent); }
      ⚠️ text-shadow / transition 只影响绘制，不参与布局，不会影响 .site-title 的
      6.73em 定宽与 CLS（见下方第 93 轮注释）。 */
   text-shadow: 0 0 26px rgba(232, 176, 75, 0.18);
-  transition: color 0.16s cubic-bezier(0.22, 0.68, 0.28, 1);
+  transition: color var(--t-1) cubic-bezier(0.22, 0.68, 0.28, 1);
 }
 /* 与 watch.css 的 `.w-title:hover { color: var(--accent) }` 同一行为：
    影院黑下白 → 金黄，奶油下深棕 → 橙。 */
@@ -415,6 +415,7 @@ a { color: var(--accent); }
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   justify-self: end;
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  /* 第 56 轮跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免） */
   transition: transform .18s ease;
 }
 .header-avatar:hover { transform: scale(1.05); }
@@ -466,7 +467,7 @@ a { color: var(--accent); }
      不收回内边距的话卡区会从 143px 长到 163px，1440×860 的首屏 8 款就退成 7 款。
      顺带把字号改成随列宽收缩：≤1080 时 1fr 列只有 147px，「32 h 59 min」@27px 会折行。 */
   box-shadow: var(--card-shine), var(--card-shadow);
-  transition: border-color .2s, transform .2s, box-shadow .2s, background-color .3s ease;
+  transition: border-color var(--t-2), transform var(--t-2), box-shadow var(--t-2), background-color var(--t-3) var(--ease);
   /* 网格把五张卡拉成同高，内容垂直居中避免高低不齐 */
   display: flex; flex-direction: column; justify-content: center;
   /* 成就环 / 已玩条绝对定位在卡片右侧正中，基准就是这张卡 */
@@ -474,7 +475,7 @@ a { color: var(--accent); }
 }
 .card:hover { border-color: var(--border-hi); transform: translateY(-2px); box-shadow: var(--card-shine), var(--card-hover-shadow); }
 .card-nav { cursor: pointer; }
-.card-nav .card-value { transition: color .15s; }
+.card-nav .card-value { transition: color var(--t-1); }
 .card-nav:hover { border-color: var(--tint-border); }
 .card-nav.active {
   border-color: var(--tint-border);
@@ -559,7 +560,7 @@ a { color: var(--accent); }
   box-shadow: var(--card-shadow);
   /* 第 97 轮：主题切换时面板底色跟着柔和过渡（原来只有 body 有过渡，
      面板是硬切，切到深色主题时内容区会「啪」一下跳色）。 */
-  transition: background-color .3s ease, border-color .3s ease;
+  transition: background-color var(--t-3) var(--ease), border-color var(--t-3) var(--ease);
 }
 /* 第 97 轮：面板分三档，靠**明度差**而不是边框来分主次 ——
    之前统计卡、榜单、说明卡全是同一种浅桃色 + 1px 边框，视觉重量一模一样，
@@ -584,7 +585,7 @@ select, .seg button {
   background: var(--sunken); color: var(--text);
   border: 1px solid var(--border); border-radius: 8px;
   padding: 6px 12px; font-size: 14px; cursor: pointer; font-family: inherit;
-  outline: none; transition: border-color .15s;
+  outline: none; transition: border-color var(--t-1);
 }
 select:hover, .seg button:hover { border-color: var(--border-hi); }
 /* 2026-10-18 首屏优化：删除从未被引用的历史控件样式
@@ -680,7 +681,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   padding: clamp(0px, calc((var(--rank-row-h, 76px) - 62px) / 2), 7px) 12px;
   border-radius: 9px; background: transparent; border: 1px solid transparent;
   position: relative;
-  transition: background .15s, border-color .15s;
+  transition: background var(--t-1), border-color var(--t-1);
 }
 /* 第 97 轮：hover 原来只有 0.06 alpha 的底色，几乎看不见。现在底色升到 tint-2、
    序号变强调色、左侧滑入一条 3px 竖条 —— 长列表里能明确「我在看哪一行」。 */
@@ -688,7 +689,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
   border-radius: 0 3px 3px 0; background: var(--accent);
   transform: scaleY(0); transform-origin: center;
-  transition: transform .16s ease;
+  transition: transform var(--t-1) var(--ease);
 }
 .rank-item:hover { background: var(--tint-2); border-color: var(--border); }
 .rank-item:hover::before { transform: scaleY(1); }
@@ -1157,13 +1158,13 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   margin: 10px 0 2px; padding: 8px 12px; border-radius: 9px;
   border: 1px dashed var(--border); background: var(--sunken);
   color: var(--text-dim); font-size: 13px; user-select: none;
-  transition: border-color .15s, color .15s, background .15s;
+  transition: border-color var(--t-1), color var(--t-1), background var(--t-1);
 }
 .idle-toggle:hover, .idle-toggle:focus-visible {
   border-color: var(--tint-border); color: var(--accent); outline: none;
 }
 .idle-toggle.open { border-style: solid; border-color: var(--border); background: var(--panel-2); }
-.idle-caret { display: inline-block; width: 12px; text-align: center; transition: transform .15s; }
+.idle-caret { display: inline-block; width: 12px; text-align: center; transition: transform var(--t-1); }
 #idle-list { padding-top: 4px; }
 
 /* ---- 二级趋势界面（游戏累计下钻） ---- */
@@ -1174,7 +1175,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .ach-item {
   display: grid; grid-template-columns: 44px 1fr minmax(158px, auto); gap: 14px; align-items: center;
   padding: 7px 12px; border-radius: 9px; border: 1px solid transparent;
-  transition: background .15s, border-color .15s;
+  transition: background var(--t-1), border-color var(--t-1);
 }
 .ach-item:hover { background: var(--tint-1); border-color: var(--border); }
 .ach-icon {
@@ -1261,7 +1262,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   position: relative; display: flex; align-items: center; justify-content: center;
   border-radius: 8px; overflow: hidden; background: var(--sunken);
   box-shadow: var(--card-shadow);
-  transition: transform .15s;
+  transition: transform var(--t-1);
 }
 .tl-game:hover { transform: translateY(-2px); }
 .tl-game img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1328,7 +1329,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px;
   font-family: inherit; text-decoration: none; display: inline-block;
-  transition: border-color .15s, color .15s;
+  transition: border-color var(--t-1), color var(--t-1);
 }
 .btn:hover { border-color: var(--accent-2); color: var(--accent); }
 .btn-ghost { background: transparent; }
@@ -1406,7 +1407,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 }
 .dot { opacity: .5; }
 /* 观影记录入口（页脚）。2026-10-24 起是全站唯一入口（header 里的三连挂图标已移除） */
-.footer-watch { color: var(--text-faint); text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+.footer-watch { color: var(--text-faint); text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--t-1), border-color var(--t-1); }
 .footer-watch:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
 .footer-watch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
 /* 第 136 轮：删掉 .fx-switch / .fx-label 家族（5 条规则）。
@@ -1489,7 +1490,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   position: fixed; inset: -60px; z-index: -1; pointer-events: none;
   opacity: 0; background-position: center; background-size: cover;
   filter: blur(48px) saturate(0.8) brightness(1.05);
-  transition: opacity .45s ease;
+  transition: opacity .45s var(--ease);
 }
 
 /* #12 全成就勋章墙 */
@@ -1498,7 +1499,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 10px 12px 9px; border-radius: 12px; font: inherit; color: var(--text);
   border: 1px solid var(--border); background: var(--sunken);
-  transition: transform .18s ease, border-color .2s ease;
+  transition: transform var(--t-2) var(--ease), border-color var(--t-2) var(--ease);
 }
 /* 第 191 轮：勋章下方只留「全成就时时长 + 日期」两行（游戏名按用户要求删除）
    第 192 轮：日期负 margin 收紧与时长行的间距（6px→3px）
@@ -1536,7 +1537,7 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .pace-ring { position: relative; width: 116px; height: 116px; flex: none; }
 .pace-ring svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
 .pr-track { fill: none; stroke: var(--track); stroke-width: 7; }
-.pr-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+.pr-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s var(--ease); }
 /* 第 173 轮：本周超过上周时，多出的圈用内圈继续画 */
 .pr-fill-2 { stroke: var(--accent-2); }
 .pr-fill-3 { stroke: var(--ok); }
@@ -1709,7 +1710,7 @@ html.liquid-vt *::after {
 .hx-c, .hx-pad { width: var(--hx); height: var(--hx); border-radius: calc(var(--hx) * 0.28); }
 /* 月份间隙列：7 个占满一整列，只负责撑开间距 */
 .hx-mgap { display: block; width: var(--hx-mgap); height: var(--hx); }
-.hx-c { display: block; background: var(--hx-l0); transition: outline-color .12s; }
+.hx-c { display: block; background: var(--hx-l0); transition: outline-color var(--t-1); }
 .hx-c.l0 { background: var(--hx-l0); }
 .hx-c.l1 { background: var(--hx-l1); }
 .hx-c.l2 { background: var(--hx-l2); }
@@ -1859,5 +1860,16 @@ html.liquid-vt *::after {
   }
   #lt-list .sk-cap {
     height: min(60px, calc(var(--rank-row-h, 76px) - 2px));
+  }
+}
+
+/* 第 195 轮（A4）：全局 reduced-motion 兜底 —— 与 watch.css 第 171 轮同款。
+   原有 1846 行仅关 .view.active>.panel 的 fade；这里补齐所有动画/过渡时长归零，
+   骨架 shimmer 也停住（verify6 只要求 sk-block 的规则存在，不冲突）。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }

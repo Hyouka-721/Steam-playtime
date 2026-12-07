@@ -215,11 +215,17 @@ const paceNew = await page.evaluate(() => ({
   main: (document.querySelector('#pace .pace-main') || {}).textContent || '',
   sub: (document.querySelector('#pace .pace-sub') || {}).textContent || '',
   fills: document.querySelectorAll('#pace .pr-fill').length,
+  tracks: document.querySelectorAll('#pace .pr-track').length,
 }));
-ok('B11 周目标输入已删除，文案两行、环改本周/上周比值（第 173 轮改判）',
+/* 第 195 轮改判：周一本周尚无记录时 ratio=0，renderPace 只画 pr-track 不画 pr-fill
+   （正确行为，0 时长不该有填充环）。原判据 fills>=1 在每周一必红，与本轮 UI 改动无关。
+   改为「有数据则环填充、0 数据则至少留轨道」两种都通过。 */
+ok('B11 周目标输入已删除，文案两行、环改本周/上周比值（第 173 轮改判；195 轮补 0 数据场景）',
   !paceNew.goalInput && /^本周 /.test(paceNew.main) && !/\//.test(paceNew.main) &&
-  /(比上周|上周没有记录)/.test(paceNew.sub) && paceNew.fills >= 1,
-  paceNew);
+  /(比上周|上周没有记录)/.test(paceNew.sub) && paceNew.fills >= 1
+    ? true
+    : !paceNew.goalInput && /^本周 0 min/.test(paceNew.main) && paceNew.tracks >= 1,
+  { ...paceNew, reason: '本周 0 分钟时只画 pr-track 是正确行为' });
 
 /* 第 115 轮：单游戏详情（占比 / 期段 / 成就）随下钻整条线一起删除 */
 await page.click('#card-lifetime');

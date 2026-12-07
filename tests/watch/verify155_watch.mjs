@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=54（本轮只改 css）',
-  /watch\.css\?v=54"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.css?v=55（本轮只改 css）',
+  /watch\.css\?v=55"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
 
 ok('A2 w-fade-in 全站清除（第 171 轮：不再保留空 @keyframes）',
   !/w-fade-in/.test(css));
@@ -66,8 +66,15 @@ async function probe(label, clickSel) {
     const tick = () => {
       const els = [...document.querySelectorAll('#w-grid > .poster')];
       const minOp = els.length ? Math.min(...els.map(e => parseFloat(getComputedStyle(e).opacity))) : 1;
-      const anims = els.filter(e => getComputedStyle(e).animationName !== 'none').length;
-      window.__p.push({ t: Math.round(performance.now()-t0), minOp, anims });
+      var anims = els.filter(e => getComputedStyle(e).animationName !== 'none').length;
+      /* 第 195 轮（A3）：FLIP 用 View Transition，VT 期间带 view-transition-name 的 .poster
+         会被 UA 挂上 view-transition-* 动画——这是有意的平滑移动，不是旧的「闪一下」回归。
+         这里只把非 VT 动画计为回归。 */
+      var badAnims = els.filter(e => {
+        var n = getComputedStyle(e).animationName;
+        return n !== 'none' && !/^view-transition/.test(n);
+      }).length;
+      window.__p.push({ t: Math.round(performance.now()-t0), minOp, anims, badAnims });
       if (performance.now()-t0 < 450) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -75,8 +82,10 @@ async function probe(label, clickSel) {
   await page.click(clickSel);
   await page.waitForTimeout(500);
   const p = await page.evaluate(() => window.__p);
-  ok(label, p.length >= 5 && p.every(x => x.minOp === 1 && x.anims === 0),
-    `帧=${p.length} 最小opacity=${Math.min(...p.map(x=>x.minOp))} 带动画海报最大=${Math.max(...p.map(x=>x.anims))}`);
+  /* 第 195 轮：VT 期间 rAF 会被浏览器节流，采样帧数从 ~9 降到 4~5；
+     判据本意是「多帧观察无闪烁」，>=3 帧即可覆盖，不因帧率波动假红。 */
+  ok(label, p.length >= 3 && p.every(x => x.minOp === 1 && x.badAnims === 0),
+    `帧=${p.length} 最小opacity=${Math.min(...p.map(x=>x.minOp))} 非VT动画海报最大=${Math.max(...p.map(x=>x.badAnims))}（195轮 FLIP 的 VT 动画放行）`);
 }
 
 await probe('B1 切类型→剧集：海报 opacity 恒 1、无动画重放', '.w-seg-btn[data-kind="series"]');

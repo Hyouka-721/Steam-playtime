@@ -18,7 +18,7 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=185（app 仍 160）', /style\.css\?v=185/.test(html) && /app\.js\?v=160/.test(html));
+ok('A1 版本 style.css?v=186（app 仍 160）', /style\.css\?v=186/.test(html) && /app\.js\?v=161/.test(html));
 ok('A2 静态规则带 [data-theme="cream"] 前缀、cinema 零影响',
   /\[data-theme="cream"\] \.card-value \.cv-big/.test(css) &&
   /\[data-theme="cream"\] \.card-value \.cv-small/.test(css) &&
