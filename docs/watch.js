@@ -746,26 +746,22 @@
     if (!silent) paint();
   }
 
-  /* 第 198 轮：分类/排序切换改为**轻量淡出→重排→淡入**。
-     原第 195 轮 A3 的 View Transition FLIP 在 137 张海报上会生成上百个命名图层
-     并整页快照 cross-fade —— 用户实测排序切换卡顿、深色底上还有白闪。
-     现在只对容器做一次 opacity 过渡（合成层、无重排），淡出到底时重排、再淡回，
-     既流畅又保留「淡一下」的观感；reduced-motion / 年报下直接重绘。 */
+  /* 第 199 轮：排序/筛选切换改为**瞬切 + 新海报轻微上浮落定**。
+     第 198 轮的「容器 opacity 淡到 .35」被用户否掉——整体压暗观感不好。
+     现在完全不碰透明度/亮度：立即重排，新卡片从下方 12px、0.985 倍缓缓落定，
+     前 15 张按行错峰 0/35/70ms；纯 transform，走合成层，不变暗也不白闪。
+     reduced-motion / 年报下直接重绘，无动画。 */
   function flipPaint() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var box = statsOn ? null : (layout === 'grid' ? gridEl : tlEl);
     if (reduce || !box) { paint(); return; }
-    /* 连点去抖：清掉上一轮，统一在最后一次点击后重排一次，避免抖动。 */
+    box.classList.add('is-refreshing');
+    paint();   /* 立即重排：新 DOM 一挂上就带入场动画，中间没有压暗过渡 */
     if (box.__fadeTimer) clearTimeout(box.__fadeTimer);
-    box.classList.add('is-resorting');
     box.__fadeTimer = setTimeout(function () {
-      paint();
+      box.classList.remove('is-refreshing');
       box.__fadeTimer = 0;
-      /* 双 rAF：等新 DOM 完成布局后再移除类，保证淡入过渡真正发生。 */
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { box.classList.remove('is-resorting'); });
-      });
-    }, 160);   // 与 --t-1 (0.16s) 对齐
+    }, 420);   /* 覆盖 70ms 最大延迟 + 240ms 动画 */
   }
 
   function setKind(next, silent) {

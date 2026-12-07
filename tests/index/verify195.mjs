@@ -41,11 +41,11 @@ ok('A2 countUp 带数据版本判断（WeakMap + 第五参 version）',
   (js.match(/countUp\(\$\('c-lifetime'\)[^\n]*state\.meta\.generated_at\)/g) || []).length === 1,
   '理由：同版本重复渲染直接落地，新快照才重播，避免首屏快照恢复时从 0 重滚');
 
-ok('A3 海报切换过渡：第 198 轮已由 VT FLIP 改为容器淡出淡入（无 view-transition-name）',
+ok('A3 海报切换过渡：第 198 轮去 VT FLIP、第 199 轮改上浮入场（不再压暗）',
   !/view-transition-name/.test(wjs) && !/::view-transition-group/.test(wcss) &&
-  /function flipPaint\(\)/.test(wjs) && /is-resorting/.test(wjs) &&
-  /#w-grid\.is-resorting, #w-tl\.is-resorting \{ opacity: \.35; \}/.test(wcss),
-  '理由：137 张海报各建 VT 图层导致排序切换卡顿+白闪，改为容器 opacity 过渡（用户反馈）');
+  /function flipPaint\(\)/.test(wjs) && /is-refreshing/.test(wjs) &&
+  /@keyframes poster-rise/.test(wcss) && !/is-resorting/.test(wcss),
+  '理由：137 张海报各建 VT 图层导致卡顿+白闪；容器压暗被用户否掉，改为 pure-transform 上浮入场');
 
 ok('A4 全局 reduced-motion：两页都有时长归零兜底',
   /@media \(prefers-reduced-motion: reduce\)[\s\S]{0,160}transition-duration: \.01ms !important/.test(css) &&

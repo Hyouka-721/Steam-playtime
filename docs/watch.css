@@ -1240,8 +1240,18 @@ select.w-input { cursor: pointer; }
   .w-title { width: 6.64em; white-space: nowrap; }
 }
 
-/* 第 198 轮：排序/筛选切换的轻量淡出淡入（替代第 195 轮的 View Transition FLIP）。
-   只过渡容器 opacity（走合成层，不触发子元素重排），避免 137 张海报各建图层造成卡顿/白闪。
-   ⚠️ 时长必须用 token（verify86 A5 只允许 --t-1/2/3）；放在文件末尾不动前面的契约值。 */
-#w-grid, #w-tl { transition: opacity var(--t-1) var(--ease); }
-#w-grid.is-resorting, #w-tl.is-resorting { opacity: .35; }
+/* 第 199 轮：排序/筛选切换的入场动效（替代第 198 轮的「容器压暗」）。
+   用户明确不喜欢切换时整体变黑，故完全不碰透明度/亮度：
+   新海报从下方 12px、0.985 倍缓缓落定，前 15 张按行错峰 0/35/70ms。
+   只动 transform（合成层），零重排、不变暗、无白闪。
+   ⚠️ 类名 is-refreshing 由 watch.js 在 flipPaint 里加/移除，420ms 后清掉。 */
+#w-grid.is-refreshing > .poster,
+#w-tl.is-refreshing > .tl-item { animation: poster-rise 240ms var(--ease) both; }
+#w-grid.is-refreshing > .poster:nth-child(n+6):nth-child(-n+10),
+#w-tl.is-refreshing > .tl-item:nth-child(n+6):nth-child(-n+10) { animation-delay: 35ms; }
+#w-grid.is-refreshing > .poster:nth-child(n+11):nth-child(-n+15),
+#w-tl.is-refreshing > .tl-item:nth-child(n+11):nth-child(-n+15) { animation-delay: 70ms; }
+@keyframes poster-rise {
+  from { transform: translateY(12px) scale(.985); }
+  to { transform: none; }
+}

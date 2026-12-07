@@ -1,12 +1,14 @@
-/* verify198.mjs — 第 198 轮：排序/筛选切换改轻量淡出淡入
-   背景：第 195 轮 A3 用 View Transition FLIP 给 137 张海报各建图层，
-   用户实测排序切换卡顿、深色底有白闪。
-   契约：
-     ① watch.js 不再用 startViewTransition / view-transition-name；
-     ② flipPaint 走容器 is-resorting 类 + 160ms 定时重排 + 双 rAF 淡回；
-     ③ CSS 只过渡容器 opacity（token 时长），无 VT 伪元素规则；
-     ④ 运行时：排序确实换序、切换期间容器 opacity 平滑降到约 .35 再回升、零异常；
-     ⑤ 连续快速点击不崩、最终顺序正确。
+/* verify198.mjs — 第 198 轮：排序切换去 VT FLIP；第 199 轮：改「不压暗」的上浮入场
+   背景：① 第 195 轮 VT FLIP 让 137 张海报各建图层 → 卡顿+白闪；
+         ② 第 198 轮改容器 opacity 淡到 .35 → 用户不喜欢「画面变黑」。
+   现契约：
+     ① watch.js 不用 startViewTransition / view-transition-name；
+     ② flipPaint：加 is-refreshing + 立即重排 + 420ms 后清类；
+     ③ CSS：新海报 poster-rise（translateY 12px + scale .985，纯 transform），
+        前 15 张 0/35/70ms 错峰；不得有任何 opacity 压暗规则；
+     ④ 运行时：排序换序、容器 opacity 全程 1（不变暗）、
+        首屏海报带 poster-rise 动画、零 VT 伪元素、零异常；
+     ⑤ 连点 3 次不崩、最终顺序正确、类已清除。
    用法：node tests/index/verify198.mjs */
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -23,20 +25,23 @@ const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const wcss = fs.readFileSync(ROOT + 'docs/watch.css', 'utf8');
 const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
-ok('A1 版本 watch.css?v=57 / watch.js?v=48',
-  /watch\.css\?v=57/.test(whtml) && /watch\.js\?v=48/.test(whtml));
-ok('A2 代码层彻底移除 View Transition FLIP',
-  !/startViewTransition/.test(wjs) && !/view-transition-name/.test(wjs) &&
-  !/view-transition/.test(wcss),
+ok('A1 版本 watch.css?v=58 / watch.js?v=49',
+  /watch\.css\?v=58/.test(whtml) && /watch\.js\?v=49/.test(whtml));
+ok('A2 代码层无 View Transition FLIP',
+  !/startViewTransition/.test(wjs) && !/view-transition-name/.test(wjs) && !/view-transition/.test(wcss),
   '理由：137 个命名图层 + 整页快照 cross-fade 是卡顿与白闪的根因');
-ok('A3 flipPaint 用 is-resorting + 160ms 定时 + 双 rAF 淡回（对齐 --t-1）',
-  /classList\.add\('is-resorting'\)/.test(wjs) &&
-  /\}, 160\);/.test(wjs) &&
-  /requestAnimationFrame\(function \(\) \{\s*requestAnimationFrame/.test(wjs),
-  '理由：淡出到底时重排、再淡回，容器级合成动画零重排');
-ok('A4 CSS 只过渡容器 opacity 且用 token 时长',
-  /#w-grid, #w-tl \{ transition: opacity var\(--t-1\) var\(--ease\); \}/.test(wcss) &&
-  /#w-grid\.is-resorting, #w-tl\.is-resorting \{ opacity: \.35; \}/.test(wcss));
+ok('A3 flipPaint：is-refreshing + 立即重排 + 420ms 清类',
+  /classList\.add\('is-refreshing'\)/.test(wjs) &&
+  /box\.classList\.add\('is-refreshing'\);\s*\n\s*paint\(\);/.test(wjs) &&
+  /\}, 420\);/.test(wjs),
+  '理由：瞬切后新卡片自带入场动画，中间没有压暗过渡');
+const refreshingBlocks = (wcss.match(/#w-(?:grid|tl)\.is-refreshing[^{]*\{[^}]*\}/g) || []).join('');
+ok('A4 CSS 用 poster-rise 上浮入场，且 is-refreshing 规则内无 opacity 压暗',
+  /@keyframes poster-rise \{[\s\S]{0,120}translateY\(12px\) scale\(\.985\)/.test(wcss) &&
+  /#w-grid\.is-refreshing > \.poster/.test(wcss) &&
+  refreshingBlocks.length > 0 && !/opacity/.test(refreshingBlocks) &&
+  !/is-resorting/.test(wcss),
+  '理由：用户明确不喜欢切换时画面变黑（st-grow 的 opacity:.35 是年报柱，不参与本判据）');
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
@@ -52,16 +57,17 @@ const before = await page.evaluate(() => ({
   sortOn: document.querySelector('.w-sort-btn.is-on')?.dataset.sort,
 }));
 
-// 挂采样器：记录 #w-grid 的 opacity 序列 + 是否出现过 is-resorting
+// 采样：容器 opacity（应恒 1）+ 是否出现 is-refreshing + 动画名
 await page.evaluate(() => {
-  window.__op = [];
-  window.__sawClass = false;
+  window.__op = []; window.__sawClass = false; window.__anims = new Set();
   const box = document.getElementById('w-grid');
-  const mo = new MutationObserver(() => { if (box.classList.contains('is-resorting')) window.__sawClass = true; });
-  mo.observe(box, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (box.classList.contains('is-refreshing')) window.__sawClass = true; })
+    .observe(box, { attributes: true, attributeFilter: ['class'] });
   const t0 = performance.now();
   const tick = () => {
     window.__op.push(+getComputedStyle(box).opacity);
+    const a = getComputedStyle(box.querySelector('.poster') || box).animationName;
+    if (a && a !== 'none') window.__anims.add(a);
     if (performance.now() - t0 < 700) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -77,18 +83,22 @@ const after = await page.evaluate(() => ({
   minOp: Math.min(...window.__op),
   maxOp: Math.max(...window.__op),
   frames: window.__op.length,
+  anims: [...window.__anims],
   vtAnims: document.getAnimations().filter((a) => /view-transition/.test(a.effect?.pseudoElement || '')).length,
 }));
 
-ok('B1 排序确实切到观看时间且首张海报改变',
+ok('B1 排序切到观看时间且首张海报改变',
   after.sortOn === 'time' && after.first !== before.first,
   { before: before.first, after: after.first });
-ok('B2 切换期间容器进入 is-resorting 且 opacity 平滑降到约 .35',
-  after.sawClass === true && after.minOp <= 0.45 && after.maxOp === 1,
+ok('B2 全程容器 opacity 恒 1（画面不变暗）',
+  after.minOp === 1 && after.maxOp === 1,
   { minOp: after.minOp, maxOp: after.maxOp, frames: after.frames });
-ok('B3 零 View Transition 伪元素动画（白闪根因已消除）', after.vtAnims === 0, { vtAnims: after.vtAnims });
+ok('B3 切换时海报播放 poster-rise 上浮入场',
+  after.sawClass === true && after.anims.includes('poster-rise'),
+  { sawClass: after.sawClass, anims: after.anims });
+ok('B4 零 View Transition 伪元素（白闪根因已消除）', after.vtAnims === 0, { vtAnims: after.vtAnims });
 
-// 连续快速点击 3 次：不崩、最终顺序正确
+// 连点 3 次
 await page.evaluate(() => {
   const b1 = document.querySelector('.w-sort-btn[data-sort="rating"]');
   const b2 = document.querySelector('.w-sort-btn[data-sort="time"]');
@@ -99,12 +109,12 @@ const rapid = await page.evaluate(() => ({
   sortOn: document.querySelector('.w-sort-btn.is-on')?.dataset.sort,
   posters: document.querySelectorAll('#w-grid .poster').length,
   op: getComputedStyle(document.getElementById('w-grid')).opacity,
-  stillClass: document.getElementById('w-grid').classList.contains('is-resorting'),
+  stillClass: document.getElementById('w-grid').classList.contains('is-refreshing'),
 }));
-ok('B4 连点 3 次不崩、最终停在评分序、透明度回到 1',
+ok('B5 连点 3 次不崩、停在评分序、透明度 1、类已清除',
   rapid.sortOn === 'rating' && rapid.posters > 10 && rapid.op === '1' && rapid.stillClass === false, rapid);
-ok('B5 零 JS 异常', errs.length === 0, errs.slice(0, 3));
+ok('B6 零 JS 异常', errs.length === 0, errs.slice(0, 3));
 
-console.log(`\n第 198 轮 排序切换轻量化：${pass} PASS / ${fail} FAIL`);
+console.log(`\n第 198/199 轮 排序切换：${pass} PASS / ${fail} FAIL`);
 await browser.close();
 process.exit(fail ? 1 : 0);

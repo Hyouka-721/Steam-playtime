@@ -48,8 +48,8 @@ ok('A8 .w-title 有 pointer 光标与 focus-visible 环',
 ok('A9 JS 绑定了标题的 click 与 Enter/空格，并尊重 reduced-motion',
   /getElementById\('w-title'\)/.test(js) && /prefers-reduced-motion/.test(js) &&
   /'Enter' \|\| e\.key === ' '/.test(js));
-ok('A10 版本号 bump：watch.css?v=57 / watch.js?v=48',
-  /watch\.css\?v=57"/.test(html) && /watch\.js\?v=48"/.test(html));
+ok('A10 版本号 bump：watch.css?v=58 / watch.js?v=49',
+  /watch\.css\?v=58"/.test(html) && /watch\.js\?v=49"/.test(html));
 
 /* ================= B 字号与布局实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

@@ -45,8 +45,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=57 / watch.js?v=48（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=57/.test(html) && /watch\.js\?v=48/.test(html) &&
+ok('A1 版本：watch.css?v=58 / watch.js?v=49（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=58/.test(html) && /watch\.js\?v=49/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
