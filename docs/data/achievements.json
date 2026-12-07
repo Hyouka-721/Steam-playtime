@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-06T10:01:02.915Z",
-  "snapshot_date": "2026-12-06",
+  "generated_at": "2026-12-07T07:01:06.804Z",
+  "snapshot_date": "2026-12-07",
   "stats": {
     "unlocked": 890,
     "total": 2641,
@@ -84,7 +84,7 @@
           "name": "It’s Shaling Outside",
           "desc": "Survive the dreaded rain of boulders.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/07ee1d2989607c794babd086d660ada8810314fe.jpg",
-          "percent": 0.7,
+          "percent": 0.6,
           "ts": 1788928468
         },
         {
@@ -172,7 +172,7 @@
           "name": "Sea You Later",
           "desc": "Craft the final upgrade to the Cell Phone.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/48d887d78e3360c3291684a75d5f3beb40ec5ddf.jpg",
-          "percent": 2.4,
+          "percent": 2.3,
           "ts": 1788857685
         },
         {
@@ -244,7 +244,7 @@
           "name": "Fast and Fishious",
           "desc": "Complete your 50th quest for the angler.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/d165c8707e2896057eff47fbb9042dc88acc4ca7.jpg",
-          "percent": 7,
+          "percent": 6.9,
           "ts": 1788755593
         },
         {
@@ -484,7 +484,7 @@
           "name": "Torch God",
           "desc": "Invoked the wrath of the God of Torches, and survived long enough to earn its blessing.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a3ec24fea5772694e7b994a5435736c48a310e50.jpg",
-          "percent": 10.6,
+          "percent": 10.5,
           "ts": 1788327525
         },
         {
@@ -684,7 +684,7 @@
           "name": "A Shimmer In The Dark",
           "desc": "Shimmer an item into another item. What other transmutations can you find?",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/2e8221bd7bc11ac180bf2949a1a57bb5649b8cce.jpg",
-          "percent": 20.4,
+          "percent": 20.3,
           "ts": 1787790783
         },
         {
@@ -892,7 +892,7 @@
           "name": "Heliophobia",
           "desc": "Trick a gnome into turning into stone!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/0d7088cea84ce1cdbb400285318dd138ffac3a21.jpg",
-          "percent": 28.4,
+          "percent": 28.3,
           "ts": 1787114669
         },
         {
@@ -1588,7 +1588,7 @@
           "name": "Orcs must die",
           "desc": "Defeat Gul'Thak and its minions.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/58bb1f3abc9fe72511af6c50748d2a4f3f583656.jpg",
-          "percent": 37.8,
+          "percent": 37.7,
           "ts": 1793798427
         },
         {
@@ -1668,7 +1668,7 @@
           "name": "Great Defender",
           "desc": "Complete the campaign.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/891b60bda9108ded465713a61ac900fc3c0cd3f6.jpg",
-          "percent": 52.4,
+          "percent": 52.3,
           "ts": 1792289838
         },
         {
@@ -1684,7 +1684,7 @@
           "name": "We dine in hell!",
           "desc": "Have your soldiers survive the explosion of 300 demons.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/923051d3767523798418b2e3798557d25d738e2a.jpg",
-          "percent": 52.4,
+          "percent": 52.3,
           "ts": 1792211292
         },
         {
@@ -2403,7 +2403,7 @@
           "name": "我全都要",
           "desc": "使用50张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/09f51531c6243518225293fcdc81c8894ba7def6.jpg",
-          "percent": 54.7,
+          "percent": 54.8,
           "ts": 1642597954
         },
         {
@@ -2427,7 +2427,7 @@
           "name": "小试牛刀",
           "desc": "使用10张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/1c2250cab3953159e542b9ff4bd5be9ec75c9f61.jpg",
-          "percent": 83.8,
+          "percent": 83.9,
           "ts": 1641276879
         }
       ]
@@ -2523,7 +2523,7 @@
           "name": "Impatient",
           "desc": "Call a wave within 3 seconds of the icon showing up.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/47f598844c35b329fe1348551d91e3f0cec0bb58.jpg",
-          "percent": 85.9,
+          "percent": 85.8,
           "ts": 1795949059
         }
       ]
@@ -3075,7 +3075,7 @@
           "name": "滴答滴答",
           "desc": "初次到达钟楼。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/924ed48b8167e81c61f033cfd0dce49593baa849.jpg",
-          "percent": 61.2,
+          "percent": 61.1,
           "ts": 1742566333
         },
         {
@@ -3099,7 +3099,7 @@
           "name": "挫骨扬灰",
           "desc": "初次到达藏骨堂。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/467a17f28c8b630c619c8d4047104966e4d9bc63.jpg",
-          "percent": 52.4,
+          "percent": 52.3,
           "ts": 1742554704
         },
         {
@@ -3123,7 +3123,7 @@
           "name": "摩擦摩擦",
           "desc": "吸收传送符文。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d83a5abc11563ffdf1c637ba17db372720d4a497.jpg",
-          "percent": 64.4,
+          "percent": 64.3,
           "ts": 1742530462
         },
         {
@@ -3171,7 +3171,7 @@
           "name": "极目远眺！",
           "desc": "初次到达壁垒。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/48c9eb32a1611aa466d6d3b5c2c6ed5566b815de.jpg",
-          "percent": 81.6,
+          "percent": 81.5,
           "ts": 1742462210
         },
         {
@@ -3451,7 +3451,7 @@
           "name": "来打我啊",
           "desc": "不出攻击牌赢得一场战斗。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/950f9fbce0b382bd310b0820cce777426e8ea473.jpg",
-          "percent": 53.9,
+          "percent": 54,
           "ts": 1744612883
         },
         {
@@ -3595,7 +3595,7 @@
           "name": "否认",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/683320/f188808f73bd056384ba384c50c04467481eaec8.jpg",
-          "percent": 8,
+          "percent": 8.1,
           "ts": 1769869426
         },
         {
@@ -3707,7 +3707,7 @@
           "name": "Ю",
           "desc": "Ю",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9206397de235a876506339aeff0dcf7d1c16a17e.jpg",
-          "percent": 13.8,
+          "percent": 13.7,
           "ts": 1761043601
         },
         {
@@ -3763,7 +3763,7 @@
           "name": "Ч",
           "desc": "Ч",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/8adde6536a8fb793b7c8059c4c595ecf784c5105.jpg",
-          "percent": 15.2,
+          "percent": 15.1,
           "ts": 1760884754
         },
         {
@@ -4155,7 +4155,7 @@
           "name": "D",
           "desc": "D",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9724ef306baf3ddf303183de977c81337e529b28.jpg",
-          "percent": 42.6,
+          "percent": 42.5,
           "ts": 1759241537
         },
         {
@@ -4691,7 +4691,7 @@
           "name": "蚱蜢",
           "desc": "在9个不同的新手地图上获胜",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/a547c102e6bec33312a9a5fa34f1332ba66e09f1.jpg",
-          "percent": 56.8,
+          "percent": 56.7,
           "ts": 1751453567
         },
         {
@@ -4811,7 +4811,7 @@
           "name": "一段旅程告终",
           "desc": "找到回家的路……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5477a59da8090acb0ecf85035c0a6d250297ec37.jpg",
-          "percent": 26.5,
+          "percent": 26.4,
           "ts": 1775538011
         },
         {
@@ -5138,7 +5138,7 @@
           "name": "爱子的选择",
           "desc": "完成全部任务。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/e689b352099abddf7492acf99a2b18f3a635c062.jpg",
-          "percent": 48.5,
+          "percent": 48.6,
           "ts": 1776509320
         },
         {
@@ -6138,7 +6138,7 @@
           "name": "吸血鬼 - 碰撞区域",
           "desc": "使用吸血鬼在碰撞区域赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/30757a36eabd34b43a6e60c9db9f766c7d68c51f.jpg",
-          "percent": 8.1,
+          "percent": 8.2,
           "ts": 1769406685
         },
         {
@@ -6826,7 +6826,7 @@
           "name": "采集者3",
           "desc": "搜集5000材料",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 80.3,
+          "percent": 80.4,
           "ts": 1758959421
         },
         {
@@ -6874,7 +6874,7 @@
           "name": "采集者2",
           "desc": "搜集2000材料",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 87.7,
+          "percent": 87.8,
           "ts": 1758947098
         },
         {
