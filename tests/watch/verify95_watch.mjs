@@ -16,11 +16,19 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'fs';
 
@@ -94,7 +102,7 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await page.click('#w-avatar');
+await ensureTimeline(page);
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await page.click('#w-stats-btn');
 await page.waitForTimeout(600);
@@ -168,7 +176,7 @@ console.log('== B2 造数：国别构成 ==');
   }));
   await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await p2.waitForSelector('#w-grid .poster', { timeout: 15000 });
-  await p2.click('#w-avatar');
+  await ensureTimeline(p2);
   await p2.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
   await p2.click('#w-stats-btn');
   await p2.waitForTimeout(600);
@@ -285,7 +293,7 @@ console.log('== B7 编辑预填与清空 ==');
   });
   await p4.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await p4.waitForSelector('#w-grid .poster', { timeout: 15000 });
-  await p4.click('#w-avatar');
+  await ensureTimeline(p4);
   await p4.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
   await p4.click('#w-tl .tl-item');
   await p4.waitForTimeout(400);
@@ -327,7 +335,7 @@ const merrs = [];
 mp.on('pageerror', (e) => merrs.push(String(e)));
 await mp.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await mp.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await mp.click('#w-avatar');
+await ensureTimeline(mp);
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await mp.click('#w-stats-btn');
 await mp.waitForTimeout(700);

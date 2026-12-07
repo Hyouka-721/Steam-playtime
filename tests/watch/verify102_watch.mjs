@@ -22,11 +22,19 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -106,7 +114,7 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(BASE + 'watch.html', { waitUntil: 'load', timeout: 20000 });
 await page.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await page.click('#w-avatar');
+await ensureTimeline(page);
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
 
 /* 时间轴态：按钮文字 + 金底 */
@@ -190,7 +198,7 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load', timeout: 20000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await p2.click('#w-avatar');
+await ensureTimeline(p2);
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
 await p2.click('#w-stats-btn');
 await p2.waitForSelector('.st-card', { timeout: 10000 });

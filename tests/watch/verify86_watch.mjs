@@ -6,6 +6,22 @@
    ③ 390 运行时：file 行不溢出、海报说明文字行数收敛
    ④ 守护：时间轴 21/18.5/19（第 64 轮）与无半像素字号（第 85 轮） */
 import { createRequire } from 'module';
+
+/* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
+async function ensureTimeline(page) {
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
+}
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
 const { chromium } = require('playwright');
@@ -191,7 +207,7 @@ console.log('\n== B 1440 桌面 ==');
     /\bfilter\b/.test(d.btnProps), d.btnProps);
 
   /* 表单 */
-  await p.click('.w-fab', { force: true });
+  await ensureTimeline(p); await p.click('.w-fab', { force: true });
   await p.waitForSelector('#add-title', { timeout: 15000 });
   await p.waitForTimeout(400);
   const f = await p.evaluate(() => {
@@ -229,7 +245,7 @@ console.log('\n== B 1440 桌面 ==');
 console.log('\n== C 390 窄屏 ==');
 {
   const { ctx, p, errs } = await openAt(390, 844);
-  await p.click('.w-fab', { force: true });
+  await ensureTimeline(p); await p.click('.w-fab', { force: true });
   await p.waitForSelector('#add-title', { timeout: 15000 });
   await p.waitForTimeout(400);
   const d = await p.evaluate(() => {

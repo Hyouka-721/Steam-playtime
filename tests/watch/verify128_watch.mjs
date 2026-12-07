@@ -12,11 +12,19 @@ import { createRequire } from 'node:module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'node:fs';
 
@@ -94,7 +102,7 @@ ok('B5 海报入场动画已摘除（第 155 轮修筛选闪；原来是 w-fade-
   anim === null || anim === 'w-fade-in' || anim === 'none', { anim });
 
 // 年报按钮只在时间轴视图出现（第 93 轮契约）→ 先切时间轴再展开年报
-await page.click('#w-avatar');
+await ensureTimeline(page);
 await page.waitForFunction(() => {
   const b = document.getElementById('w-stats-btn');
   return b && !b.hidden;

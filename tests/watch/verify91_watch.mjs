@@ -11,11 +11,19 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'fs';
 import path from 'path';
@@ -250,7 +258,7 @@ const MOCK3 = {
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 12000 });
   /* 第 93 轮：年报按钮只在时间轴出现，进年报前必须先点头像切视图 */
-  await page.click('#w-avatar');
+  await ensureTimeline(page);
   await page.waitForSelector('#w-tl .tl-item', { timeout: 12000 });
   await page.click('#w-stats-btn');
   const r = await page.evaluate(() => ({
@@ -312,7 +320,7 @@ const MOCK3 = {
     back.pressed === 'false' && back.statsBtnShown,
     `grid=${back.gridHidden} tl=${back.tlHidden} n=${back.n}`);
 
-  await page.click('#w-avatar');
+  await ensureTimeline(page);
   await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 12000 });
   const back2 = await page.evaluate(() => ({
     n: document.querySelectorAll('#w-grid .poster').length,
@@ -344,7 +352,7 @@ const MOCK3 = {
   });
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 12000 });
-  await page.click('#w-avatar');                       // 切到时间轴
+  await ensureTimeline(page);                       // 切到时间轴
   await page.waitForSelector('#w-tl .tl-item', { timeout: 8000 });
   const yearText = await page.evaluate(() =>
     ((document.querySelector('#w-tl .tl-year') || {}).textContent || '').trim());
@@ -451,7 +459,7 @@ console.log('== D 390 窄屏 ==');
   const gridOverflow = await page.evaluate(() =>
     document.documentElement.scrollWidth - window.innerWidth);
   /* 第 93 轮：390 网格下年报按钮不可见，先切时间轴 */
-  await page.click('#w-avatar');
+  await ensureTimeline(page);
   await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 12000 });
   await page.click('#w-stats-btn');
   const r = await page.evaluate(() => ({

@@ -2,11 +2,19 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -53,7 +61,7 @@ const geo = async (W) => {
   await p.goto(BASE, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(550);
-  await p.click('#w-avatar');
+  await ensureTimeline(p);
   await p.waitForTimeout(700);
   const r = await p.evaluate(() => {
     const item = document.querySelector('#w-tl .tl-item');
@@ -152,7 +160,7 @@ await p2.keyboard.press(' ');
 ok('C5 键盘空格也能回顶', await waitTop(p2), `scrollY=${await scrollY(p2)}`);
 
 /* 时间轴视图下同样可用 */
-await p2.click('#w-avatar');
+await ensureTimeline(p2);
 await p2.waitForTimeout(600);
 bottom = await scrollToBottom(p2);
 await p2.click('#w-title');

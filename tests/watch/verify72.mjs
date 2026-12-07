@@ -8,11 +8,19 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  await page.evaluate(() => {
-    const f = document.getElementById('w-fab');
-    if (f && f.hidden) document.getElementById('w-avatar').click();
-  });
-  await page.waitForTimeout(350);
+  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  for (let i = 0; i < 3; i++) {
+    const done = await page.evaluate(() => {
+      const f = document.getElementById('w-fab');
+      if (!f || !f.hidden) return true;
+      const av = document.getElementById('w-avatar');
+      if (av) av.click();
+      return false;
+    });
+    if (done) break;
+    await page.waitForTimeout(400);
+  }
+  await page.waitForTimeout(150);
 }
 import fs from 'fs';
 import crypto from 'crypto';
@@ -178,7 +186,7 @@ console.log('\n== C 时间轴 ==');
   await p.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 25000 });
   await p.click('.w-sort-btn[data-sort="rating"]');   // 先切成评分序
   await p.waitForTimeout(200);
-  await p.click('#w-avatar');                          // 再切时间轴
+  await ensureTimeline(p);                          // 再切时间轴
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 25000 });
   await p.waitForTimeout(500);
   const r = await p.evaluate(() => ({
@@ -291,7 +299,7 @@ const putJson = (calls) => {
 {
   const { ctx, page, calls } = await mockPage();
   // D3：时间轴点条目编辑 → 保存后 id / added_at 原样，只改表单字段
-  await page.click('#w-avatar');
+  await ensureTimeline(page);
   await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 15000 });
   await page.waitForTimeout(400);
   await page.click('#w-tl .tl-item:has-text("冰海战记")');
