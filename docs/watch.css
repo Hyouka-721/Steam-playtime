@@ -1241,17 +1241,14 @@ select.w-input { cursor: pointer; }
 }
 
 /* 第 199 轮：排序/筛选切换的入场动效（替代第 198 轮的「容器压暗」）。
-   用户明确不喜欢切换时整体变黑，故完全不碰透明度/亮度：
-   新海报从下方 12px、0.985 倍缓缓落定，前 15 张按行错峰 0/35/70ms。
-   只动 transform（合成层），零重排、不变暗、无白闪。
-   ⚠️ 类名 is-refreshing 由 watch.js 在 flipPaint 里加/移除，420ms 后清掉。 */
-#w-grid.is-refreshing > .poster,
-#w-tl.is-refreshing > .tl-item { animation: poster-rise 240ms var(--ease) both; }
-#w-grid.is-refreshing > .poster:nth-child(n+6):nth-child(-n+10),
-#w-tl.is-refreshing > .tl-item:nth-child(n+6):nth-child(-n+10) { animation-delay: 35ms; }
-#w-grid.is-refreshing > .poster:nth-child(n+11):nth-child(-n+15),
-#w-tl.is-refreshing > .tl-item:nth-child(n+11):nth-child(-n+15) { animation-delay: 70ms; }
+   用户明确不喜欢切换时整体变黑，故完全不碰透明度/亮度。
+   🔴 第 199 轮修订：初版给前 15 张做了 0/35/70ms 错峰 + scale(.985)，
+      导致同一行卡片不同步到位、还有呼吸感，用户反馈「切换后海报抖动一下」。
+      现改为：**全部同时、只 8px 上浮、无缩放、200ms**，整屏一起柔和落定，无错位。
+   ⚠️ 不作用于 .tl-item：它在时间轴会被 motion.js 挂 .rv（opacity+translateY 0.42s），
+      两套 transform/opacity 叠加必抖；时间轴切换直接瞬切即可。 */
+#w-grid.is-refreshing > .poster { animation: poster-rise 200ms var(--ease) both; }
 @keyframes poster-rise {
-  from { transform: translateY(12px) scale(.985); }
+  from { transform: translateY(8px); }
   to { transform: none; }
 }

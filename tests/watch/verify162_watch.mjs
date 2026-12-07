@@ -30,8 +30,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=49',
-  /watch\.js\?v=49"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=50',
+  /watch\.js\?v=50"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 内联标记块存在且唯一（幂等包裹）',
   (html.match(/<!-- WATCH_BOOT_START -->/g)||[]).length === 1 &&

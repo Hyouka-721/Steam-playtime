@@ -746,22 +746,22 @@
     if (!silent) paint();
   }
 
-  /* 第 199 轮：排序/筛选切换改为**瞬切 + 新海报轻微上浮落定**。
-     第 198 轮的「容器 opacity 淡到 .35」被用户否掉——整体压暗观感不好。
-     现在完全不碰透明度/亮度：立即重排，新卡片从下方 12px、0.985 倍缓缓落定，
-     前 15 张按行错峰 0/35/70ms；纯 transform，走合成层，不变暗也不白闪。
-     reduced-motion / 年报下直接重绘，无动画。 */
+  /* 第 199 轮：排序/筛选切换改为**瞬切 + 整屏同步轻微上浮**。
+     用户先否掉了第 198 轮的容器压暗（画面变黑），又反馈初版错峰+缩放会「抖一下」——
+     现已改为全部同时、只 8px 上浮、无缩放（200ms），整屏一起柔和落定。 */
   function flipPaint() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var box = statsOn ? null : (layout === 'grid' ? gridEl : tlEl);
     if (reduce || !box) { paint(); return; }
-    box.classList.add('is-refreshing');
-    paint();   /* 立即重排：新 DOM 一挂上就带入场动画，中间没有压暗过渡 */
+    /* 时间轴条目不加入场：motion.js 会给 .tl-item 挂 .rv（opacity+translateY），
+       叠加必抖。时间轴切换保持瞬切。 */
+    if (layout === 'grid') box.classList.add('is-refreshing');
+    paint();
     if (box.__fadeTimer) clearTimeout(box.__fadeTimer);
     box.__fadeTimer = setTimeout(function () {
       box.classList.remove('is-refreshing');
       box.__fadeTimer = 0;
-    }, 420);   /* 覆盖 70ms 最大延迟 + 240ms 动画 */
+    }, 300);   /* 覆盖 200ms 动画 + 余量 */
   }
 
   function setKind(next, silent) {

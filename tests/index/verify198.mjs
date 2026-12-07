@@ -25,23 +25,25 @@ const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const wcss = fs.readFileSync(ROOT + 'docs/watch.css', 'utf8');
 const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
-ok('A1 版本 watch.css?v=58 / watch.js?v=49',
-  /watch\.css\?v=58/.test(whtml) && /watch\.js\?v=49/.test(whtml));
+ok('A1 版本 watch.css?v=59 / watch.js?v=50',
+  /watch\.css\?v=59/.test(whtml) && /watch\.js\?v=50/.test(whtml));
 ok('A2 代码层无 View Transition FLIP',
   !/startViewTransition/.test(wjs) && !/view-transition-name/.test(wjs) && !/view-transition/.test(wcss),
   '理由：137 个命名图层 + 整页快照 cross-fade 是卡顿与白闪的根因');
-ok('A3 flipPaint：is-refreshing + 立即重排 + 420ms 清类',
+ok('A3 flipPaint：is-refreshing（仅网格）+ 立即重排 + 300ms 清类',
   /classList\.add\('is-refreshing'\)/.test(wjs) &&
+  /if \(layout === 'grid'\) box\.classList\.add\('is-refreshing'\);/.test(wjs) &&
   /box\.classList\.add\('is-refreshing'\);\s*\n\s*paint\(\);/.test(wjs) &&
-  /\}, 420\);/.test(wjs),
-  '理由：瞬切后新卡片自带入场动画，中间没有压暗过渡');
+  /\}, 300\);/.test(wjs),
+  '理由：瞬切后新卡片自带入场动画，中间没有压暗过渡；时间轴不加入场（避开 motion.js 的 .rv）');
 const refreshingBlocks = (wcss.match(/#w-(?:grid|tl)\.is-refreshing[^{]*\{[^}]*\}/g) || []).join('');
-ok('A4 CSS 用 poster-rise 上浮入场，且 is-refreshing 规则内无 opacity 压暗',
-  /@keyframes poster-rise \{[\s\S]{0,120}translateY\(12px\) scale\(\.985\)/.test(wcss) &&
-  /#w-grid\.is-refreshing > \.poster/.test(wcss) &&
+ok('A4 CSS 用 poster-rise 上浮入场：全部同步、无缩放、无错峰、无 opacity',
+  /@keyframes poster-rise \{\s*from \{ transform: translateY\(8px\); \}\s*to \{ transform: none; \}/.test(wcss) &&
+  /#w-grid\.is-refreshing > \.poster \{ animation: poster-rise 200ms var\(--ease\) both; \}/.test(wcss) &&
+  !/animation-delay/.test((wcss.match(/#w-grid\.is-refreshing[^@]*/g) || []).join('')) &&
   refreshingBlocks.length > 0 && !/opacity/.test(refreshingBlocks) &&
   !/is-resorting/.test(wcss),
-  '理由：用户明确不喜欢切换时画面变黑（st-grow 的 opacity:.35 是年报柱，不参与本判据）');
+  '理由：初版错峰+scale 让同一行卡片不同步、用户反馈「抖一下」；现改为整屏同步 8px 上浮');
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });

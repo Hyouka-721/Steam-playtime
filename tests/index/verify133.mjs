@@ -25,10 +25,10 @@ const idxHtml = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const watHtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
 // ---- A 静态 ----
-ok('A1 双 bump：style?v=169 / watch?v=49；app135/fx19/watch.js35 未动',
+ok('A1 双 bump：style?v=169 / watch?v=50；app135/fx19/watch.js35 未动',
   /style\.css\?v=188/.test(idxHtml) && /app\.js\?v=163/.test(idxHtml) && /fx\.js\?v=19/.test(idxHtml) &&
   // watch 的两支在第174轮已 bump 到 54/45，旧钉 53/44 属遗留假红，同步为现值（判据意图不变：watch 资源当时被 bump 过）
-  /watch\.css\?v=58/.test(watHtml) && /watch\.js\?v=49/.test(watHtml));
+  /watch\.css\?v=59/.test(watHtml) && /watch\.js\?v=50/.test(watHtml));
 ok('A2 .w-title 固定宽度 6.64em + nowrap（≥861px）｜第133轮',
   /@media \(min-width: 861px\) \{\s*\.w-title \{ width: 6\.64em; white-space: nowrap; \}/.test(watchCode));
 ok('A3 .rank-bar > span 已无 width 过渡｜第133轮去残影',
