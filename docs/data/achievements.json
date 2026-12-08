@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-08T13:01:10.492Z",
+  "generated_at": "2026-12-08T16:01:09.618Z",
   "snapshot_date": "2026-12-08",
   "stats": {
     "unlocked": 891,
@@ -308,7 +308,7 @@
           "name": "Sick Throw",
           "desc": "Obtain the Terrarian.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/7cf7f0f0a17e1bfdb864857698458a548454f944.jpg",
-          "percent": 21,
+          "percent": 21.1,
           "ts": 1788605095
         },
         {
@@ -484,7 +484,7 @@
           "name": "Torch God",
           "desc": "Invoked the wrath of the God of Torches, and survived long enough to earn its blessing.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a3ec24fea5772694e7b994a5435736c48a310e50.jpg",
-          "percent": 10.5,
+          "percent": 10.6,
           "ts": 1788327525
         },
         {
@@ -516,7 +516,7 @@
           "name": "New Digs",
           "desc": "Give any villager a new look.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd103cb3f0c7a67c6a7cb658832b350d459a4e52.jpg",
-          "percent": 3.9,
+          "percent": 4,
           "ts": 1788181639
         },
         {
@@ -628,7 +628,7 @@
           "name": "Temple Raider",
           "desc": "Breach the impenetrable walls of the jungle temple.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd11c08ea1a436e8156e1d3ebeccd1c9ba5cb22f.jpg",
-          "percent": 26.6,
+          "percent": 26.7,
           "ts": 1787893060
         },
         {
@@ -684,7 +684,7 @@
           "name": "A Shimmer In The Dark",
           "desc": "Shimmer an item into another item. What other transmutations can you find?",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/2e8221bd7bc11ac180bf2949a1a57bb5649b8cce.jpg",
-          "percent": 20.3,
+          "percent": 20.4,
           "ts": 1787790783
         },
         {
@@ -892,7 +892,7 @@
           "name": "Heliophobia",
           "desc": "Trick a gnome into turning into stone!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/0d7088cea84ce1cdbb400285318dd138ffac3a21.jpg",
-          "percent": 28.3,
+          "percent": 28.4,
           "ts": 1787114669
         },
         {
@@ -916,7 +916,7 @@
           "name": "Dungeon Heist",
           "desc": "Steal a key from the dungeon's undead denizens, and unlock one of their precious golden chests.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/ba1daa2f08355bf11e2494b01db49f47fa4f43c7.jpg",
-          "percent": 40.6,
+          "percent": 40.7,
           "ts": 1786968713
         },
         {
@@ -980,7 +980,7 @@
           "name": "It's Getting Hot in Here",
           "desc": "Spelunk deep enough to reach the molten underworld.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/58efa6a9a0ae6a955c6a82874961b08c8e4def60.jpg",
-          "percent": 49.6,
+          "percent": 49.7,
           "ts": 1786863723
         },
         {
@@ -1468,7 +1468,7 @@
           "name": "Game of Crowns",
           "desc": "Defeat Lord Blackburn to avoid war between kingdoms.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/98655485053c18b59082c5e7114d29d82e684f0b.jpg",
-          "percent": 23.4,
+          "percent": 23.3,
           "ts": 1795231187
         },
         {
@@ -1476,7 +1476,7 @@
           "name": "Medic!",
           "desc": "Have your Paladins heal a total of 7.000 life.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/587e9ffcdd080925c9f997fcb6fc36cbfbe60879.jpg",
-          "percent": 39.4,
+          "percent": 39.3,
           "ts": 1795092866
         },
         {
@@ -1492,7 +1492,7 @@
           "name": "Ratatouille",
           "desc": "Kill 15 Wererats before they sicken any soldier.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/830884cf1f56e23ffd5d56f623a63b4d7bfcd856.jpg",
-          "percent": 32.4,
+          "percent": 32.3,
           "ts": 1794916669
         },
         {
@@ -1580,7 +1580,7 @@
           "name": "Scrat's Meal",
           "desc": "Find the elusive acorn.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/28104ba1c7252b9f113c148b2926436c4e5425d5.jpg",
-          "percent": 24.5,
+          "percent": 24.4,
           "ts": 1793975340
         },
         {
@@ -1596,7 +1596,7 @@
           "name": "I'am the law",
           "desc": "Do not let The Kingpin escape.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/ab6a955d722f4469dd078015e3e1f436077edd18.jpg",
-          "percent": 31.7,
+          "percent": 31.6,
           "ts": 1793707517
         },
         {
@@ -1604,7 +1604,7 @@
           "name": "Entangled",
           "desc": "Hold 500 or more enemies with Wrath of the Forest.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/b991d77c006dacf30ce428935ae078a613e3314b.jpg",
-          "percent": 44.9,
+          "percent": 44.8,
           "ts": 1793355173
         },
         {
@@ -1796,7 +1796,7 @@
           "name": "Home Improvement",
           "desc": "Upgrade all basic tower types to level3.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/0201c64923bb76d87293a39f355906cf82913311.jpg",
-          "percent": 71.5,
+          "percent": 71.4,
           "ts": 1791717618
         },
         {
@@ -1812,7 +1812,7 @@
           "name": "Engineer",
           "desc": "Build 100 towers.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/88d6fd7ef3e73add4215a01cee0db983dae3d274.jpg",
-          "percent": 72.6,
+          "percent": 72.5,
           "ts": 1791716403
         },
         {
@@ -2731,7 +2731,7 @@
           "name": "我要写个惨字",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/b3db962f5d72d6c4eab9a0b0a754462509ea5e87.jpg",
-          "percent": 21.8,
+          "percent": 21.7,
           "ts": 1743740048
         },
         {
@@ -2827,7 +2827,7 @@
           "name": "碾压",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/812814d2ce0e6bcca5114c37e7a0e73a8f56e1fb.jpg",
-          "percent": 20,
+          "percent": 19.9,
           "ts": 1743245589
         },
         {
@@ -2931,7 +2931,7 @@
           "name": "外出郊游！",
           "desc": "第一次到达植物园。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d58c580c15b9aa8aa9f02c18c76e408bef46dea1.jpg",
-          "percent": 33.9,
+          "percent": 33.8,
           "ts": 1742997668
         },
         {
@@ -3083,7 +3083,7 @@
           "name": "滴答滴答",
           "desc": "初次到达钟楼。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/924ed48b8167e81c61f033cfd0dce49593baa849.jpg",
-          "percent": 61.2,
+          "percent": 61.1,
           "ts": 1742566333
         },
         {
@@ -3107,7 +3107,7 @@
           "name": "挫骨扬灰",
           "desc": "初次到达藏骨堂。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/467a17f28c8b630c619c8d4047104966e4d9bc63.jpg",
-          "percent": 52.4,
+          "percent": 52.3,
           "ts": 1742554704
         },
         {
@@ -3131,7 +3131,7 @@
           "name": "摩擦摩擦",
           "desc": "吸收传送符文。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d83a5abc11563ffdf1c637ba17db372720d4a497.jpg",
-          "percent": 64.4,
+          "percent": 64.3,
           "ts": 1742530462
         },
         {
@@ -3179,7 +3179,7 @@
           "name": "极目远眺！",
           "desc": "初次到达壁垒。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/48c9eb32a1611aa466d6d3b5c2c6ed5566b815de.jpg",
-          "percent": 81.6,
+          "percent": 81.5,
           "ts": 1742462210
         },
         {
@@ -3411,7 +3411,7 @@
           "name": "绿宝石+",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/42ed123a504db738ba5ee0a6e425895651e6aca0.jpg",
-          "percent": 17,
+          "percent": 16.9,
           "ts": 1745135939
         },
         {
@@ -3427,7 +3427,7 @@
           "name": "岿然不动",
           "desc": "在战斗中拥有99点或以上格挡。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/694e604130d436208873a3b7e6dee68ef31eef99.jpg",
-          "percent": 38.3,
+          "percent": 38.2,
           "ts": 1744896820
         },
         {
@@ -3443,7 +3443,7 @@
           "name": "时间吞噬者",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/92a08788e62ec08c84036cacb60524e16d56d9ed.jpg",
-          "percent": 49.4,
+          "percent": 49.3,
           "ts": 1744642112
         },
         {
@@ -3459,7 +3459,7 @@
           "name": "来打我啊",
           "desc": "不出攻击牌赢得一场战斗。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/950f9fbce0b382bd310b0820cce777426e8ea473.jpg",
-          "percent": 54,
+          "percent": 53.9,
           "ts": 1744612883
         },
         {
@@ -3467,7 +3467,7 @@
           "name": "契约",
           "desc": "在一场战斗中消耗20张牌。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/eb2c5e0a32336fc1a207d37bd9c604ddabda4071.jpg",
-          "percent": 61.8,
+          "percent": 61.7,
           "ts": 1744612883
         },
         {
@@ -3475,7 +3475,7 @@
           "name": "肾上腺素",
           "desc": "在一个回合中拥有9点能量。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/84a69a52e1a46585853fe59c45e3eb58462842f6.jpg",
-          "percent": 60.6,
+          "percent": 60.5,
           "ts": 1744612883
         },
         {
@@ -3483,7 +3483,7 @@
           "name": "强大",
           "desc": "在战斗中拥有10项或以上强化效果。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/12b2e276618623ca16f3fb7dd4f2d1b2687641c7.jpg",
-          "percent": 32.8,
+          "percent": 32.7,
           "ts": 1744612883
         },
         {
@@ -3507,7 +3507,7 @@
           "name": "亡魂",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/43e47f5815939abee564daca97df815e67b64b47.jpg",
-          "percent": 81.5,
+          "percent": 81.4,
           "ts": 1744612883
         },
         {
@@ -3523,7 +3523,7 @@
           "name": "机械人偶",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/05775d810fc3b0c51bd0b7b2f8c7e4de8a9895a3.jpg",
-          "percent": 65.8,
+          "percent": 65.7,
           "ts": 1744612883
         },
         {
@@ -3571,7 +3571,7 @@
           "name": "进阶0",
           "desc": "解锁进阶模式。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/a24229e0772b333e8e374c22cffd8619998bb19b.jpg",
-          "percent": 66.4,
+          "percent": 66.3,
           "ts": 1744612883
         },
         {
@@ -3715,7 +3715,7 @@
           "name": "Ю",
           "desc": "Ю",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9206397de235a876506339aeff0dcf7d1c16a17e.jpg",
-          "percent": 13.8,
+          "percent": 13.7,
           "ts": 1761043601
         },
         {
@@ -3771,7 +3771,7 @@
           "name": "Ч",
           "desc": "Ч",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/8adde6536a8fb793b7c8059c4c595ecf784c5105.jpg",
-          "percent": 15.2,
+          "percent": 15.1,
           "ts": 1760884754
         },
         {
@@ -4163,7 +4163,7 @@
           "name": "D",
           "desc": "D",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9724ef306baf3ddf303183de977c81337e529b28.jpg",
-          "percent": 42.6,
+          "percent": 42.5,
           "ts": 1759241537
         },
         {
@@ -4699,7 +4699,7 @@
           "name": "蚱蜢",
           "desc": "在9个不同的新手地图上获胜",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/a547c102e6bec33312a9a5fa34f1332ba66e09f1.jpg",
-          "percent": 56.8,
+          "percent": 56.7,
           "ts": 1751453567
         },
         {
@@ -4819,7 +4819,7 @@
           "name": "一段旅程告终",
           "desc": "找到回家的路……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5477a59da8090acb0ecf85035c0a6d250297ec37.jpg",
-          "percent": 26.5,
+          "percent": 26.4,
           "ts": 1775538011
         },
         {
@@ -5058,7 +5058,7 @@
           "name": "From The Beginning!",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/6a60cc4727984182dfa19edca3f72b2437c92bab.jpg",
-          "percent": 41.2,
+          "percent": 41.1,
           "ts": 1766383258
         },
         {
@@ -5082,7 +5082,7 @@
           "name": "Cheshire",
           "desc": "Find the Cheshire cat!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/c9c133d5403191dd07d5ac5d1fbf2600cdc2aac1.jpg",
-          "percent": 36.9,
+          "percent": 36.8,
           "ts": 1751285975
         },
         {
@@ -5146,7 +5146,7 @@
           "name": "爱子的选择",
           "desc": "完成全部任务。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/e689b352099abddf7492acf99a2b18f3a635c062.jpg",
-          "percent": 48.5,
+          "percent": 48.6,
           "ts": 1776509320
         },
         {
