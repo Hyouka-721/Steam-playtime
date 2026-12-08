@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-08T10:01:08.648Z",
+  "generated_at": "2026-12-08T13:01:10.497Z",
   "generated_at_local": "2026-12-08",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-08",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89102,
-    "lifetime_hours": 1485,
+    "lifetime_minutes": 89171,
+    "lifetime_hours": 1486.2,
     "owned_games": 55,
     "lifetime_played_games": 39,
-    "total_minutes": 7378,
-    "total_hours": 123,
+    "total_minutes": 7447,
+    "total_hours": 124.1,
     "tracked_days": 56,
-    "active_days": 54,
-    "current_streak": 0,
-    "longest_streak": 47,
-    "week_minutes": 65,
+    "active_days": 55,
+    "current_streak": 48,
+    "longest_streak": 48,
+    "week_minutes": 134,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -59,9 +59,9 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 1002,
+      "total_minutes": 1003,
       "first_day": "2026-10-13",
-      "last_day": "2026-12-02"
+      "last_day": "2026-12-08"
     },
     "246420": {
       "appid": "246420",
@@ -75,9 +75,9 @@
       "appid": "431960",
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
-      "total_minutes": 30,
+      "total_minutes": 31,
       "first_day": "2026-10-18",
-      "last_day": "2026-11-23"
+      "last_day": "2026-12-08"
     },
     "458710": {
       "appid": "458710",
@@ -91,9 +91,9 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 1831,
+      "total_minutes": 1898,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-07"
+      "last_day": "2026-12-08"
     },
     "3009140": {
       "appid": "3009140",
@@ -130,8 +130,8 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8799,
-      "last_played": "2026-12-02"
+      "lifetime_minutes": 8800,
+      "last_played": "2026-12-08"
     },
     "246420": {
       "appid": "246420",
@@ -242,8 +242,8 @@
       "appid": "431960",
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
-      "lifetime_minutes": 3583,
-      "last_played": "2026-11-23"
+      "lifetime_minutes": 3584,
+      "last_played": "2026-12-08"
     },
     "458710": {
       "appid": "458710",
@@ -305,8 +305,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 31623,
-      "last_played": "2026-12-07"
+      "lifetime_minutes": 31690,
+      "last_played": "2026-12-08"
     },
     "683320": {
       "appid": "683320",

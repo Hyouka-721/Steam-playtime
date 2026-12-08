@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-08",
   "data_date": "2026-12-08",
-  "captured_at": "2026-12-08T10:00:47.478Z",
-  "captured_at_local": "08/12/2026 18:00:47",
+  "captured_at": "2026-12-08T13:00:49.372Z",
+  "captured_at_local": "08/12/2026 21:00:49",
   "source": "github-actions",
-  "run_id": "48035215721",
+  "run_id": "48065516057",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -42,9 +42,9 @@
       "appid": "227300",
       "name": "Euro Truck Simulator 2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "playtime_forever": 8799,
+      "playtime_forever": 8800,
       "playtime_2weeks": 246,
-      "rtime_last_played": 1796220143,
+      "rtime_last_played": 1796734182,
       "origin": "owned"
     },
     "246420": {
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 132,
+      "playtime_2weeks": 103,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -186,9 +186,9 @@
       "appid": "431960",
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
-      "playtime_forever": 3583,
-      "playtime_2weeks": null,
-      "rtime_last_played": 1795439429,
+      "playtime_forever": 3584,
+      "playtime_2weeks": 1,
+      "rtime_last_played": 1796726832,
       "origin": "owned"
     },
     "458710": {
@@ -267,9 +267,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 31623,
-      "playtime_2weeks": 1428,
-      "rtime_last_played": 1796643589,
+      "playtime_forever": 31690,
+      "playtime_2weeks": 1495,
+      "rtime_last_played": 1796730913,
       "origin": "owned"
     },
     "683320": {

@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-08T10:01:08.639Z",
+  "generated_at": "2026-12-08T13:01:10.488Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -159,12 +159,31 @@
       ]
     },
     "2026-12-08": {
-      "total_minutes": 0,
+      "total_minutes": 69,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
       "flags": [],
-      "games": []
+      "games": [
+        {
+          "appid": "646570",
+          "name": "杀戮尖塔",
+          "minutes": 67,
+          "is_new": false
+        },
+        {
+          "appid": "227300",
+          "name": "欧洲卡车模拟2",
+          "minutes": 1,
+          "is_new": false
+        },
+        {
+          "appid": "431960",
+          "name": "Wallpaper Engine",
+          "minutes": 1,
+          "is_new": false
+        }
+      ]
     }
   }
 }
