@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-09T13:01:23.681Z",
+  "generated_at": "2026-12-09T16:01:11.233Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -186,7 +186,7 @@
       ]
     },
     "2026-12-09": {
-      "total_minutes": 90,
+      "total_minutes": 193,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -195,7 +195,7 @@
         {
           "appid": "646570",
           "name": "杀戮尖塔",
-          "minutes": 90,
+          "minutes": 193,
           "is_new": false
         }
       ]
