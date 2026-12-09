@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-09",
   "data_date": "2026-12-09",
-  "captured_at": "2026-12-09T10:00:47.792Z",
-  "captured_at_local": "09/12/2026 18:00:47",
+  "captured_at": "2026-12-09T13:01:02.772Z",
+  "captured_at_local": "09/12/2026 21:01:02",
   "source": "github-actions",
-  "run_id": "48276641591",
+  "run_id": "48307595926",
   "steamid_hash": "a8474caf",
   "game_count": 55,
   "played_game_count": 39,
@@ -34,7 +34,7 @@
       "name": "Terraria",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "playtime_forever": 12053,
-      "playtime_2weeks": 72,
+      "playtime_2weeks": 64,
       "rtime_last_played": 1796534247,
       "origin": "owned"
     },
@@ -43,7 +43,7 @@
       "name": "Euro Truck Simulator 2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
       "playtime_forever": 8839,
-      "playtime_2weeks": 219,
+      "playtime_2weeks": 162,
       "rtime_last_played": 1796736530,
       "origin": "owned"
     },
@@ -52,7 +52,7 @@
       "name": "Kingdom Rush",
       "img_icon_url": "2dccbb4dbb08987e38d7efe916fd303bea8dc39a",
       "playtime_forever": 2326,
-      "playtime_2weeks": 103,
+      "playtime_2weeks": 61,
       "rtime_last_played": 1795789368,
       "origin": "owned"
     },
@@ -267,9 +267,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 31690,
-      "playtime_2weeks": 1495,
-      "rtime_last_played": 1796730913,
+      "playtime_forever": 31780,
+      "playtime_2weeks": 1585,
+      "rtime_last_played": 1796819742,
       "origin": "owned"
     },
     "683320": {
