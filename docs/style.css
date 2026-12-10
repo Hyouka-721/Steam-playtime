@@ -1873,3 +1873,31 @@ html.liquid-vt *::after {
     transition-duration: .01ms !important;
   }
 }
+
+/* ============================================================
+   第 200 轮（2026-12-10）：卡片层次微调（方案 B 落地）
+   ------------------------------------------------------------
+   来源：experiments/skins/skin-b-depth.css 四选一验证，用户选定 B 并同意上线。
+   落地时按「主题变量化」重写，cinema 主题自动适配，不再写死暖色：
+
+   · 卡片圆角    var(--radius) → calc(var(--radius) + 4px)，即 10 → 14
+                 跟着变量走，两套主题共用（cinema 同样 10 → 14）
+   · 进度条      7 → 8px，圆角 4 → 5px（填充必须同步改，否则右端露出直角）
+   · 行首强调条  hover 时上下 8 → 12px、宽 3 → 2.5px
+                 它默认 scaleY(0)，只在悬停时可见，所以这条只影响悬停观感
+
+   ⚠️ 阴影刻意**不动**。验证版曾把阴影换成写死暖色的三层，但实测原
+      --card-shadow（0 1px 2px α.07 + 0 6px 18px α.10）与验证版
+      （α.06 + α.14/-6px）肉眼无法区分；而写死暖色会让 cinema 主题的
+      卡片带上橙色脏光。既然看不出，就不必为它破坏主题变量体系。
+
+   全部为绘制属性，不参与布局：--rank-row-h 由 app.js 的 fitRankRows()
+   按容器高度拟合，圆角与条厚不改变任何行高，首屏行数不变。
+   ============================================================ */
+
+.card { border-radius: calc(var(--radius) + 4px); }
+
+.rank-bar { height: 8px; border-radius: 5px; }
+.rank-bar > span { border-radius: 5px; }
+
+.rank-item::before { top: 12px; bottom: 12px; width: 2.5px; }
