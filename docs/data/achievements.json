@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-11T07:42:58.561Z",
+  "generated_at": "2026-12-11T10:01:09.722Z",
   "snapshot_date": "2026-12-11",
   "stats": {
     "unlocked": 892,
@@ -804,7 +804,7 @@
           "name": "Vehicular Manslaughter",
           "desc": "Defeat an enemy by running it over with a minecart.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a959913d98f2195136a4c8acd11b98281e2109e4.jpg",
-          "percent": 48.9,
+          "percent": 49,
           "ts": 1787373875
         },
         {
@@ -7010,7 +7010,7 @@
           "name": "幸存者",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/73e2d6bab78303292e528beacf51d4ed0c3eaf82.jpg",
-          "percent": 11,
+          "percent": 11.1,
           "ts": 1764243806
         },
         {
