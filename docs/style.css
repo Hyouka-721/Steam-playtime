@@ -2112,12 +2112,11 @@ body.gd-lock { overflow: hidden; }
      轨道再亮会跟色阶抢注意力（配合第 203 轮第一项）
    ============================================================ */
 
-/* 卡片像压在一层极薄玻璃上：backdrop 只开 2px，避免整页糊掉 */
-[data-theme="cinema"] .card,
-[data-theme="cinema"] .panel {
-  backdrop-filter: blur(2px);
-}
-
+/* 第 203 轮补修：这里原本给深色卡片加了 backdrop-filter: blur(2px) 当「玻璃层」，
+   已撤除 —— backdrop-filter 采样的是**元素背后**的画面，而主题切换走的是
+   「旧页克隆成揭示层 + 裁剪动画」：揭示层里的每张卡会隔着透明父层模糊到下面的
+   旧主题页面，于是裁剪扫过时出现一块块带旧主题底色的色块（用户反馈的「色块闪烁」）。
+   2px 的模糊本身几乎看不见，不值得拿它换这个风险。 */
 /* 深底上「左深右亮」的流光会冲淡色阶，把对比压到原来的 ~60% */
 [data-theme="cinema"] .rank-bar > span {
   background-image: linear-gradient(

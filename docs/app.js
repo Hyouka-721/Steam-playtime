@@ -328,6 +328,11 @@
       stripCloneIds(c);
       reveal.appendChild(c);
     });
+    /* 第 203 轮补修：揭示层是「旧页深克隆 + 目标主题容器」。
+       克隆会连行内样式一起复制，而第 203 轮起排行榜条色是**按主题算出来的行内色**——
+       不重算的话，克隆体里留着旧主题的条色，动画结束时真实页才切色，
+       视觉上就是「色块闪一下」。这里按目标主题 id 把克隆体里的条色重刷一遍。 */
+    try { paintRankColors(id, reveal); } catch (e) { /* 上色失败不影响揭示 */ }
     // select / checkbox 的当前值是 property，cloneNode 不会复制 —— 手动同步保留业务状态
     const realFields = src.querySelectorAll('input,select,textarea');
     const cloneFields = reveal.querySelectorAll('input,select,textarea');
@@ -711,9 +716,11 @@
     return Math.max(0, Math.min(1, t));
   }
 
-  /** 色阶取样：明度/饱和度随主题走 —— 深色底上要提亮降饱和，否则整排发闷 */
-  function rankColor(t) {
-    const dark = (document.documentElement.dataset.theme || 'cream') === 'cinema';
+  /** 色阶取样：明度/饱和度随主题走 —— 深色底上要提亮降饱和，否则整排发闷。
+   *  theme 显式传入是为了给「液体揭示层」上色：那层是旧页克隆 + 目标主题容器，
+   *  而克隆体里带的是旧主题算出的行内色，必须按目标主题重算一遍。 */
+  function rankColor(t, theme) {
+    const dark = (theme || document.documentElement.dataset.theme || 'cream') === 'cinema';
     const hue = 212 + t * 174;
     /* 深色档要提高明度、收一点饱和：实测 48%/20% 起在 #14141a 上发闷，
        提到 54%/24% 起才「亮而不荧光」。浅色档反向 —— 白底上要压明度才不刺眼。 */
@@ -724,9 +731,11 @@
 
   /** 按 data-t 重刷条色。渲染后与主题切换后都要调一次 —— 色阶是按主题算的，
    *  不重刷就会在深色底上留着浅色档的明度。 */
-  function paintRankColors() {
-    document.querySelectorAll('.rank-bar > span[data-t]').forEach((el) => {
-      el.style.backgroundColor = rankColor(Number(el.dataset.t) || 0);
+  function paintRankColors(theme, rootEl) {
+    const root = rootEl || document;
+    const id = theme || document.documentElement.dataset.theme;
+    root.querySelectorAll('.rank-bar > span[data-t]').forEach((el) => {
+      el.style.backgroundColor = rankColor(Number(el.dataset.t) || 0, id);
     });
   }
 

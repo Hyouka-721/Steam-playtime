@@ -20,7 +20,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=194 / app.js?v=167', /style\.css\?v=194/.test(html) && /app\.js\?v=167/.test(html));
+ok('A1 版本 style.css?v=195 / app.js?v=168', /style\.css\?v=195/.test(html) && /app\.js\?v=168/.test(html));
 ok('A2 B9 已回退：无 fromCard / vt-shared 残留',
   !/fromCard/.test(js) && !/vt-shared/.test(js) && !/vt-shared/.test(css),
   '理由：用户反馈第 196 轮共享元素效果不佳，第 197 轮整轮回退');
