@@ -2,12 +2,12 @@
   "schema": 1,
   "date": "2026-12-11",
   "data_date": "2026-12-11",
-  "captured_at": "2026-12-11T10:00:50.452Z",
-  "captured_at_local": "11/12/2026 18:00:50",
+  "captured_at": "2026-12-11T11:42:00.038Z",
+  "captured_at_local": "11/12/2026 19:42:00",
   "source": "github-actions",
-  "run_id": "48759509460",
+  "run_id": "48775475106",
   "steamid_hash": "a8474caf",
-  "game_count": 55,
+  "game_count": 56,
   "played_game_count": 39,
   "shared_game_count": 0,
   "games": {
@@ -36,6 +36,15 @@
       "playtime_forever": 12053,
       "playtime_2weeks": 64,
       "rtime_last_played": 1796534247,
+      "origin": "owned"
+    },
+    "204450": {
+      "appid": "204450",
+      "name": "Call of Juarez Gunslinger",
+      "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
+      "playtime_forever": 0,
+      "playtime_2weeks": null,
+      "rtime_last_played": 0,
       "origin": "owned"
     },
     "227300": {
@@ -188,7 +197,7 @@
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
       "playtime_forever": 3584,
       "playtime_2weeks": 1,
-      "rtime_last_played": 1796726832,
+      "rtime_last_played": 1796989205,
       "origin": "owned"
     },
     "458710": {
@@ -268,7 +277,7 @@
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "playtime_forever": 32005,
-      "playtime_2weeks": 1725,
+      "playtime_2weeks": 1694,
       "rtime_last_played": 1796908587,
       "origin": "owned"
     },

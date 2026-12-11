@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-11T10:01:09.727Z",
+  "generated_at": "2026-12-11T11:42:21.167Z",
   "generated_at_local": "2026-12-11",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-11",
@@ -31,7 +31,7 @@
   "stats": {
     "lifetime_minutes": 89548,
     "lifetime_hours": 1492.5,
-    "owned_games": 55,
+    "owned_games": 56,
     "lifetime_played_games": 39,
     "total_minutes": 7824,
     "total_hours": 130.4,
@@ -125,6 +125,13 @@
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "lifetime_minutes": 12053,
       "last_played": "2026-12-06"
+    },
+    "204450": {
+      "appid": "204450",
+      "name": "Call of Juarez Gunslinger",
+      "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
+      "lifetime_minutes": 0,
+      "last_played": null
     },
     "227300": {
       "appid": "227300",
@@ -243,7 +250,7 @@
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
       "lifetime_minutes": 3584,
-      "last_played": "2026-12-08"
+      "last_played": "2026-12-11"
     },
     "458710": {
       "appid": "458710",
