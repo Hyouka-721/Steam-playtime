@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-11T11:42:21.162Z",
+  "generated_at": "2026-12-11T13:01:16.044Z",
   "snapshot_date": "2026-12-11",
   "stats": {
     "unlocked": 892,
@@ -308,7 +308,7 @@
           "name": "Sick Throw",
           "desc": "Obtain the Terrarian.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/7cf7f0f0a17e1bfdb864857698458a548454f944.jpg",
-          "percent": 21.1,
+          "percent": 21,
           "ts": 1788605095
         },
         {
@@ -516,7 +516,7 @@
           "name": "New Digs",
           "desc": "Give any villager a new look.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd103cb3f0c7a67c6a7cb658832b350d459a4e52.jpg",
-          "percent": 4,
+          "percent": 3.9,
           "ts": 1788181639
         },
         {
@@ -628,7 +628,7 @@
           "name": "Temple Raider",
           "desc": "Breach the impenetrable walls of the jungle temple.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd11c08ea1a436e8156e1d3ebeccd1c9ba5cb22f.jpg",
-          "percent": 26.7,
+          "percent": 26.6,
           "ts": 1787893060
         },
         {
@@ -684,7 +684,7 @@
           "name": "A Shimmer In The Dark",
           "desc": "Shimmer an item into another item. What other transmutations can you find?",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/2e8221bd7bc11ac180bf2949a1a57bb5649b8cce.jpg",
-          "percent": 20.4,
+          "percent": 20.3,
           "ts": 1787790783
         },
         {
@@ -916,7 +916,7 @@
           "name": "Dungeon Heist",
           "desc": "Steal a key from the dungeon's undead denizens, and unlock one of their precious golden chests.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/ba1daa2f08355bf11e2494b01db49f47fa4f43c7.jpg",
-          "percent": 40.7,
+          "percent": 40.6,
           "ts": 1786968713
         },
         {
@@ -2315,7 +2315,7 @@
           "name": "视频作者",
           "desc": "在创意工坊中发布一张视频类壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/8dcf7978482f1f876e10df9eea85cc6065157118.jpg",
-          "percent": 2.1,
+          "percent": 2,
           "ts": 1773151869
         },
         {
@@ -2331,7 +2331,7 @@
           "name": "k0n4m1",
           "desc": "30条命秘籍",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg",
-          "percent": 5.3,
+          "percent": 5.4,
           "ts": 1766387568
         },
         {
@@ -2411,7 +2411,7 @@
           "name": "这么熟练",
           "desc": "使用25张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/4f48b4262e14e6b25f09d7df1e00392b8c65d0f2.jpg",
-          "percent": 68.9,
+          "percent": 68.8,
           "ts": 1641914486
         },
         {
@@ -3419,7 +3419,7 @@
           "name": "绿宝石+",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/42ed123a504db738ba5ee0a6e425895651e6aca0.jpg",
-          "percent": 16.9,
+          "percent": 17,
           "ts": 1745135939
         },
         {
@@ -3435,7 +3435,7 @@
           "name": "岿然不动",
           "desc": "在战斗中拥有99点或以上格挡。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/694e604130d436208873a3b7e6dee68ef31eef99.jpg",
-          "percent": 38.2,
+          "percent": 38.3,
           "ts": 1744896820
         },
         {
@@ -3467,7 +3467,7 @@
           "name": "来打我啊",
           "desc": "不出攻击牌赢得一场战斗。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/950f9fbce0b382bd310b0820cce777426e8ea473.jpg",
-          "percent": 53.9,
+          "percent": 54,
           "ts": 1744612883
         },
         {
@@ -3475,7 +3475,7 @@
           "name": "契约",
           "desc": "在一场战斗中消耗20张牌。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/eb2c5e0a32336fc1a207d37bd9c604ddabda4071.jpg",
-          "percent": 61.7,
+          "percent": 61.8,
           "ts": 1744612883
         },
         {
@@ -3483,7 +3483,7 @@
           "name": "肾上腺素",
           "desc": "在一个回合中拥有9点能量。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/84a69a52e1a46585853fe59c45e3eb58462842f6.jpg",
-          "percent": 60.5,
+          "percent": 60.6,
           "ts": 1744612883
         },
         {
@@ -3491,7 +3491,7 @@
           "name": "强大",
           "desc": "在战斗中拥有10项或以上强化效果。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/12b2e276618623ca16f3fb7dd4f2d1b2687641c7.jpg",
-          "percent": 32.7,
+          "percent": 32.8,
           "ts": 1744612883
         },
         {
@@ -3515,7 +3515,7 @@
           "name": "亡魂",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/43e47f5815939abee564daca97df815e67b64b47.jpg",
-          "percent": 81.4,
+          "percent": 81.5,
           "ts": 1744612883
         },
         {
@@ -3531,7 +3531,7 @@
           "name": "机械人偶",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/05775d810fc3b0c51bd0b7b2f8c7e4de8a9895a3.jpg",
-          "percent": 65.7,
+          "percent": 65.8,
           "ts": 1744612883
         },
         {
@@ -3579,7 +3579,7 @@
           "name": "进阶0",
           "desc": "解锁进阶模式。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/a24229e0772b333e8e374c22cffd8619998bb19b.jpg",
-          "percent": 66.3,
+          "percent": 66.4,
           "ts": 1744612883
         },
         {
@@ -3619,7 +3619,7 @@
           "name": "结尾",
           "desc": "结束游戏",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/683320/babd54e574ed82137bfbc80a76a51a9c0987be90.jpg",
-          "percent": 38,
+          "percent": 38.1,
           "ts": 1769868522
         },
         {
@@ -3699,7 +3699,7 @@
           "name": "Ё",
           "desc": "Ё",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/becad62109041a2eb52f7bb721204ee9d6c78314.jpg",
-          "percent": 13.3,
+          "percent": 13.2,
           "ts": 1761137000
         },
         {
@@ -3723,7 +3723,7 @@
           "name": "Ю",
           "desc": "Ю",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9206397de235a876506339aeff0dcf7d1c16a17e.jpg",
-          "percent": 13.8,
+          "percent": 13.7,
           "ts": 1761043601
         },
         {
@@ -3931,7 +3931,7 @@
           "name": "Г",
           "desc": "Г",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/310f6f5146e077d7550a26abd884f8e317735a19.jpg",
-          "percent": 22,
+          "percent": 21.9,
           "ts": 1759481614
         },
         {
@@ -4107,7 +4107,7 @@
           "name": "X",
           "desc": "X",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/e45a7a71e9f7d8659fd6580d0157cf2d250f69ec.jpg",
-          "percent": 35.5,
+          "percent": 35.4,
           "ts": 1759289302
         },
         {
@@ -5034,7 +5034,7 @@
           "name": "Aquaduct to Rome!",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/5ce7895927ecebf3005fd61be9c631e3adb059e4.jpg",
-          "percent": 31.4,
+          "percent": 31.3,
           "ts": 1766472772
         },
         {
@@ -5050,7 +5050,7 @@
           "name": "Hole In One!",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/7d453f3b39006a1091fa3cbdde2be261011b0002.jpg",
-          "percent": 33.7,
+          "percent": 33.6,
           "ts": 1766471548
         },
         {
@@ -5082,7 +5082,7 @@
           "name": "All Done!",
           "desc": "Unlock every normal level in Sizeable!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/44d039cfe925a222421da1a5e66673f6175a9c78.jpg",
-          "percent": 44.9,
+          "percent": 44.8,
           "ts": 1751288801
         },
         {
@@ -5378,7 +5378,7 @@
           "name": "帕鲁工作研究实习生",
           "desc": "完成10种帕鲁工作研究",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/2c4f240cfc43182301fbfdb8e55da274f9d70ac1.jpg",
-          "percent": 23.5,
+          "percent": 23.4,
           "ts": 1774879850
         }
       ]
@@ -5394,7 +5394,7 @@
           "name": "我竟然有爱慕者？",
           "desc": "爱慕者数量达到50个。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1669980/3e9789382a32fc226ff8d558fe916d27678efe24.jpg",
-          "percent": 67,
+          "percent": 67.1,
           "ts": 1779280284
         },
         {
@@ -5594,7 +5594,7 @@
           "name": "学徒 - 深渊",
           "desc": "使用学徒在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg",
-          "percent": 13.3,
+          "percent": 13.4,
           "ts": 1776511058
         },
         {
@@ -5986,7 +5986,7 @@
           "name": "浪漫之人 - 碰撞区域",
           "desc": "使用浪漫之人在碰撞区域赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/82eff09ea36640623c5d69d08d24c06a37378cc2.jpg",
-          "percent": 15.8,
+          "percent": 15.7,
           "ts": 1774073321
         },
         {
@@ -6434,7 +6434,7 @@
           "name": "囤积者",
           "desc": "持有3000材料",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/88df9ce2be65c04bd4fb8b0df103f921e03e7429.jpg",
-          "percent": 36.5,
+          "percent": 36.4,
           "ts": 1767156273
         },
         {
@@ -6538,7 +6538,7 @@
           "name": "草药师",
           "desc": "到第20波袭击结束时收集250个消耗品",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f2a182cab2f75225386f8b03a2f7a7aca40d9fd2.jpg",
-          "percent": 60.7,
+          "percent": 60.6,
           "ts": 1766415006
         },
         {
@@ -6594,7 +6594,7 @@
           "name": "魔法与机械",
           "desc": "达到10元素伤害的同时获得3个构筑物",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/885d493e3ce09f35b0c647f5ab66f0eda2ad1b11.jpg",
-          "percent": 40.2,
+          "percent": 40.1,
           "ts": 1766154665
         },
         {
@@ -6698,7 +6698,7 @@
           "name": "濒死",
           "desc": "达到-5生命再生",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7fa5e6afe61c1a0e79c978c16b09e7f0672e8ad8.jpg",
-          "percent": 55.5,
+          "percent": 55.4,
           "ts": 1765874649
         },
         {
@@ -6722,7 +6722,7 @@
           "name": "农业",
           "desc": "达到200收获",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/403d49a26b6e3469983070f96a8a2daace96799c.jpg",
-          "percent": 46.4,
+          "percent": 46.3,
           "ts": 1765509097
         },
         {
@@ -6738,7 +6738,7 @@
           "name": "危险4",
           "desc": "在危险4中赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/07c13d9a69b3bc4befd2d8a3443d6d222813f354.jpg",
-          "percent": 42.4,
+          "percent": 42.3,
           "ts": 1761393870
         },
         {
@@ -6754,7 +6754,7 @@
           "name": "危险2",
           "desc": "在危险2中赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f1402a4648bcb88755b5f205bab44f6e2bde02ad.jpg",
-          "percent": 54.7,
+          "percent": 54.6,
           "ts": 1759037149
         },
         {
@@ -6842,7 +6842,7 @@
           "name": "采集者3",
           "desc": "搜集5000材料",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 80.4,
+          "percent": 80.3,
           "ts": 1758959421
         },
         {
@@ -6954,7 +6954,7 @@
           "name": "新手",
           "desc": "首次阵亡",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/ac20c0c1ebd29ab81976921ff53506e044db2944.jpg",
-          "percent": 92.8,
+          "percent": 92.7,
           "ts": 1758946019
         }
       ]
@@ -7010,7 +7010,7 @@
           "name": "幸存者",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/73e2d6bab78303292e528beacf51d4ed0c3eaf82.jpg",
-          "percent": 11,
+          "percent": 11.1,
           "ts": 1764243806
         },
         {

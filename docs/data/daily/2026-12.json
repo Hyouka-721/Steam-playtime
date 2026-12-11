@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-11T11:42:21.158Z",
+  "generated_at": "2026-12-11T13:01:16.041Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -222,14 +222,27 @@
       ]
     },
     "2026-12-11": {
-      "total_minutes": 0,
+      "total_minutes": 51,
       "span_days": 1,
       "confidence": "medium",
       "source": "auto",
       "flags": [
         "new_game"
       ],
-      "games": []
+      "games": [
+        {
+          "appid": "646570",
+          "name": "杀戮尖塔",
+          "minutes": 39,
+          "is_new": false
+        },
+        {
+          "appid": "431960",
+          "name": "Wallpaper Engine",
+          "minutes": 12,
+          "is_new": false
+        }
+      ]
     }
   }
 }
