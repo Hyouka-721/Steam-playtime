@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=193">
+<link rel="stylesheet" href="style.css?v=194">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -346,7 +346,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=166" onerror="__appFail()"></script>
+<script src="app.js?v=167" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。
@@ -382,5 +382,31 @@ if ('serviceWorker' in navigator) {
     </div>
   </div>
 </aside>
+
+<!-- 第 203 轮：移动端底部导航（≤860 才显示；桌面端 display:none）。
+     五个按钮对应现有五个视图，和顶部卡片走同一套 switchView，
+     桌面端完全不受影响 —— 卡片仍是桌面的一级导航。 -->
+<nav class="mtabs" id="mtabs" aria-label="栏目切换">
+  <button type="button" data-view="lifetime" class="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg>
+    <span>时长</span>
+  </button>
+  <button type="button" data-view="recent">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+    <span>最近</span>
+  </button>
+  <button type="button" data-view="ach">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4.5v2.5A3.5 3.5 0 0 0 8 11M17 5h2.5v2.5A3.5 3.5 0 0 1 16 11"/><path d="M12 14.5V18M8.5 20.5h7"/></svg>
+    <span>成就</span>
+  </button>
+  <button type="button" data-view="timeline">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+    <span>游戏库</span>
+  </button>
+  <button type="button" data-view="data">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+    <span>数据</span>
+  </button>
+</nav>
 </body>
 </html>

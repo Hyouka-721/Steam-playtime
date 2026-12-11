@@ -166,7 +166,7 @@
    ③ 所有新增规则一律带 [data-theme="cinema"] 前缀，另一套主题零影响。 */
 [data-theme="cinema"] {
   color-scheme: dark;
-  --bg: #0b0b0e;
+  --bg: #0a0b10;
   --bg-layers:
     radial-gradient(620px 190px at 50% -40px, rgba(232, 176, 75, 0.40), transparent 76%),
     radial-gradient(1200px 560px at 50% -12%, rgba(232, 176, 75, 0.15), transparent 64%),
@@ -175,21 +175,21 @@
     linear-gradient(165deg, transparent 0 34%, rgba(232, 176, 75, 0.055) 50%, transparent 66%),
     radial-gradient(1100px 640px at 50% 116%, rgba(232, 176, 75, 0.06), transparent 68%),
     linear-gradient(180deg, rgba(232, 176, 75, 0.05), transparent 260px);
-  --panel: #14141a;
-  --panel-2: #1b1b23;
-  --panel-hi: #1e1e27;
+  --panel: #13151b;
+  --panel-2: #191c23;
+  --panel-hi: #1e222b;
   --panel-lo: rgba(20, 20, 26, 0.55);
   --card-shine: inset 0 1px 0 rgba(255, 255, 255, 0.055);
   --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --sunken: #0f0f14;
-  --border: #1e1e26;
-  --border-hi: #33333f;
-  --text: #c9c9d2;
-  --text-dim: #9696a6;
-  --text-faint: #6a6a77;
-  --text-strong: #f5f5f8;
-  --accent: #e8b04b;
-  --accent-2: #c08a2e;
+  --sunken: #0d0f14;
+  --border: #22252e;
+  --border-hi: #3a3f4c;
+  --text: #c6cad6;
+  --text-dim: #949aa8;
+  --text-faint: #666c7b;
+  --text-strong: #f4f6fa;
+  --accent: #e3b45d;
+  --accent-2: #bd8b38;
   --warn: #e0a24a;
   --ok: #5ad6a0;
   /* 第 173 轮饼图专用色板（暗色下提高明度与饱和） */
@@ -199,24 +199,24 @@
   --tint-2: rgba(232, 176, 75, 0.16);
   --tint-border: rgba(232, 176, 75, 0.45);
   --ring: rgba(232, 176, 75, 0.26);
-  --radius: 10px;
-  --card-bg: linear-gradient(170deg, #17171e, #101015);
-  --card-border: #23232d;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 26px rgba(0, 0, 0, 0.45);
-  --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), 0 0 0 1px var(--ring);
-  --header-bg: rgba(10, 10, 13, 0.82);
+  --radius: 12px;
+  --card-bg: linear-gradient(168deg, #191d25, #101219);
+  --card-border: #262b35;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.55), 0 14px 32px -12px rgba(0, 0, 0, 0.80);
+  --card-hover-shadow: 0 0 0 1px rgba(227, 180, 92, 0.20), 0 22px 44px -14px rgba(0, 0, 0, 0.85);
+  --header-bg: rgba(9, 10, 15, 0.86);
   /* 第 127 轮：金银铜提亮一档，影院黑底上奖牌色更鲜明（cream 主题不动） */
   --medal-1: #f5c45e; --medal-2: #d3cfe0; --medal-3: #e0a273;
   --medal-shadow-1: none; --medal-shadow-2: none; --medal-shadow-3: none;
   --gold: var(--medal-1);
   --gold-glow: rgba(232, 176, 75, 0.30);
-  --ring-backdrop: #0b0b0e;
-  --track: rgba(255, 255, 255, 0.10);
+  --ring-backdrop: #0a0b10;
+  --track: rgba(255, 255, 255, 0.08);
   --bar-grad: linear-gradient(90deg, #c08a2e, #e8b04b);
   --badge-bg: rgba(20, 20, 26, 0.92); --badge-text: #f5f5f8;
   --tl-line: linear-gradient(180deg, rgba(232, 176, 75, 0.5), transparent);
   --scroll-thumb: #2c2c37;
-  --scroll-track: #0b0b0e;
+  --scroll-track: #0a0b10;
   --chart-axis: #9696a6; --chart-split: rgba(255, 255, 255, 0.12); --chart-title: #9696a6;
   --chart-tip-bg: #17171e; --chart-tip-border: #33333f; --chart-tip-text: #f5f5f8;
   --chart-legend-off: #5a5a67;
@@ -2030,3 +2030,106 @@ body.gd-lock { overflow: hidden; }
   .gd-cap { width: 108px; height: 50px; }
 }
 
+/* 第 203 轮：名称与「在玩」标签分开成两个盒 —— 原来两者同在一个 ellipsis 容器里，
+   长名会把标签连同省略号一起切掉（「欧洲卡车模拟2…」后面那枚只剩半个「在」）。
+   现在只有名字会截断，标签永远完整；桌面端同样受益。 */
+.rank-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rank-name-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-name .tag.playing { flex: none; }
+
+/* ============================================================
+   第 203 轮（2026-12-11）：移动端独立布局（用户：第四项）
+   ------------------------------------------------------------
+   之前 ≤860 只是「把桌面压小」：五张卡变成 2×2、字号缩一档，
+   导航仍然靠顶部卡片 —— 那在手机上要滚到顶部才能切栏目，
+   而卡片本身又占掉近 200px 的首屏高度。
+
+   现在手机上换一套骨架：
+   · 底部固定 tab 栏（5 个视图），拇指可达，带 safe-area 内边距
+   · 顶部五张卡只保留「累计时长」主卡，其余四张隐藏 —— 它们的功能
+     就是导航，已被 tab 栏完整替代，留着只是重复
+   · body 底部留出 tab 栏高度，避免内容被盖住
+   · 桌面端完全不受影响（.mtabs 默认 display:none）
+   ============================================================ */
+
+.mtabs { display: none; }
+
+@media (max-width: 860px) {
+  .mtabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -1px 0 var(--border-hi), 0 -8px 24px rgba(0, 0, 0, 0.10);
+  }
+  .mtabs button {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 5px 2px; border: 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: 10.5px; letter-spacing: .02em;
+    color: var(--text-dim); border-radius: 10px;
+    transition: color .16s, background .16s;
+  }
+  .mtabs button svg {
+    width: 21px; height: 21px; fill: none;
+    stroke: currentColor; stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .mtabs button.on { color: var(--accent); }
+  .mtabs button.on svg { stroke-width: 2; }
+  .mtabs button:active { background: var(--tint-2); }
+
+  /* 内容别被 tab 栏压住 */
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+
+  /* 卡片区：只留主卡（累计时长），其余是导航的重复表达 */
+  .cards { grid-template-columns: 1fr !important; padding: 18px 16px 6px; }
+  .cards .card-nav:not(#card-lifetime) { display: none; }
+  #card-lifetime { grid-column: auto !important; }
+
+  /* 档案抽屉要压在 tab 栏之上（z 121 > 60，但宽度 100vw 会盖住，需让出底边） */
+  .gd { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+  /* 手机上进度条已落到第二行（见既有 .rank-bar 分行规则），
+     名称右侧那 22px「给单行条让位」的留白不再需要 —— 留着会把名字和「在玩」标签一起挤成省略号 */
+  .rank-name { padding-right: 0; }
+}
+
+/* ============================================================
+   第 203 轮（2026-12-11）：深色主题重做为独立设计（用户：第五项）
+   ------------------------------------------------------------
+   之前 cinema 只是把 cream 的变量逐个换成暗色值 —— 结构一致、气质相同，
+   等于「同一套设计调了亮度」。这次把它当成另一套语言来做：
+
+   · 底色从**中性黑**转**冷灰蓝**（#0a0b10 起，面板带一点蓝），
+     中性黑会让金色压在灰底上显得脏；冷底能把暖金衬出来
+   · 金色收敛一档：#e8b04b → #e3b45d，降饱和，去掉「荧光金」的廉价感
+   · 圆角 10 → 12：深色下边缘更吃光，稍大一点才显得柔
+   · 卡片层次改为「玻璃 + 极淡金边」：内高光 + 近距投影 + 远距柔影三层，
+     悬停时用 1px 暖金描边代替纯黑投影
+   · 进度条轨道压淡（.10 → .08），因为色阶本身已经是彩色的，
+     轨道再亮会跟色阶抢注意力（配合第 203 轮第一项）
+   ============================================================ */
+
+/* 卡片像压在一层极薄玻璃上：backdrop 只开 2px，避免整页糊掉 */
+[data-theme="cinema"] .card,
+[data-theme="cinema"] .panel {
+  backdrop-filter: blur(2px);
+}
+
+/* 深底上「左深右亮」的流光会冲淡色阶，把对比压到原来的 ~60% */
+[data-theme="cinema"] .rank-bar > span {
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.06) 55%,
+    rgba(255, 255, 255, 0.26) 96%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+}
+
+/* 徽章 / 胶囊图外环在深色下本来就亮，给一层极淡金雾让它们「浮」起来 */
+[data-theme="cinema"] .rank-capsule-wrap.is-perfect {
+  filter: drop-shadow(0 0 6px rgba(227, 180, 92, 0.22));
+}

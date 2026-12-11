@@ -244,6 +244,8 @@
   function applyTheme(id, { announce = false } = {}) {
     if (!THEMES.some((t) => t.id === id)) id = 'cream';
     document.documentElement.dataset.theme = id;
+    // 第 203 轮：色阶的明度/饱和度按主题算，换主题必须重刷，否则深色底上留浅色档
+    paintRankColors();
     // 持久化：刷新 / 重新进入页面时沿用（2026-10-18 起取代刷新随机换主题）；
     // <head> 内联脚本首屏前读同一 key，隐私模式下静默失败不影响当前会话
     try { localStorage.setItem('theme', id); } catch (e) { /* 隐私模式下忽略 */ }
@@ -686,17 +688,52 @@
     return map;
   }
 
-  /* 第 178 轮（用户）：色板换「适度鲜艳」方向 —— 饱和度整体拉高一档但不到霓虹级，
-     cinema 深底上够亮、cream 浅底上仍可读；顺序与旧板一一对应（橙蓝绿金紫…）。 */
-  const topPalette = [
-    '#ff9243', '#33a1ff', '#31d07e', '#ffc230', '#c874ea',
-    '#927dff', '#4fc4ff', '#ff6d5f', '#28d8c5', '#b0e032',
-  ];
-  /* 三处榜单行共用的序号类名 / 进度条样式。
-   🔴 第 178 轮：background 简写改为 background-color —— inline 简写会重置 CSS 里的
-   background-image（流光渐变），导致渐变永远画不出来；拆开两者才能叠加。 */
+  /* 第 203 轮（用户：「只做第三项的色阶切换」）：颜色不再按名次发固定色，
+     改为编码「近 14 天活跃度」—— 条长说累计，颜色说最近，两个维度不再冗余。
+
+     旧实现 topPalette 按名次取色（#ff9243 / #33a1ff / …），颜色纯属装饰，
+     而且第 11 名之后干脆没有颜色，等于前十名随机挂了十个色块。
+
+     现在改为连续色阶 t ∈ [0,1]：0 = 近两周没碰，1 = 近两周最活跃。
+
+     色相刻意走「蓝紫 → 品红 → 橙」绕远的那半圈（212° → 386°），避开发绿的那一段：
+     绿色在这套暖色系里最扎眼，且「活跃 = 绿」也不合直觉。
+     色温方向统一成「越活跃越暖」，与面板的暖阳底同向。 */
+  const RANK_WINDOW = 14;
+
+  /** 归一：距上次游玩的**天数**，对数压缩。
+   *  实测 39 款已玩游戏的分布是「≤7 天 6 款 / 8-30 天 1 款 / 91-365 天 25 款 / >365 天 7 款」，
+   *  线性映射会把那 25 款压成同一个点；对数能把半年到两年这一段撑开。
+   *  last_played 缺失（从未记录）→ 0，落在最冷端。 */
+  function rankT(daysAgo, maxDays) {
+    if (daysAgo == null || !maxDays) return 0;
+    const t = 1 - Math.log1p(Math.max(0, daysAgo)) / Math.log1p(maxDays);
+    return Math.max(0, Math.min(1, t));
+  }
+
+  /** 色阶取样：明度/饱和度随主题走 —— 深色底上要提亮降饱和，否则整排发闷 */
+  function rankColor(t) {
+    const dark = (document.documentElement.dataset.theme || 'cream') === 'cinema';
+    const hue = 212 + t * 174;
+    /* 深色档要提高明度、收一点饱和：实测 48%/20% 起在 #14141a 上发闷，
+       提到 54%/24% 起才「亮而不荧光」。浅色档反向 —— 白底上要压明度才不刺眼。 */
+    const sat = dark ? 24 + t * 44 : 14 + t * 58;
+    const lit = dark ? 54 + t * 13 : 66 - t * 15;
+    return `hsl(${hue.toFixed(0)} ${sat.toFixed(0)}% ${lit.toFixed(0)}%)`;
+  }
+
+  /** 按 data-t 重刷条色。渲染后与主题切换后都要调一次 —— 色阶是按主题算的，
+   *  不重刷就会在深色底上留着浅色档的明度。 */
+  function paintRankColors() {
+    document.querySelectorAll('.rank-bar > span[data-t]').forEach((el) => {
+      el.style.backgroundColor = rankColor(Number(el.dataset.t) || 0);
+    });
+  }
+
+  const barStyle = (pct) => `width:${pct}%`;
+  /* 榜单行序号的头三枚奖牌类名（第 203 轮把 noCls 从旧调色板块里挪出来，
+     它和配色无关，只是给 .rank-no 加 r1/r2/r3） */
   const noCls = (i) => (i < 3 ? ` r${i + 1}` : '');
-  const barStyle = (pct, i) => `width:${pct}%` + (topPalette[i] ? `;background-color:${topPalette[i]}` : '');
 
   /* 「最近游玩」首行日期上方的「游玩日历」入口图标 —— **第 87 轮已删除**：
      它负责的「点日期看当天玩了哪些游戏、各多久」已并入「游戏时长」下钻里的
@@ -719,6 +756,16 @@
 
     const max = Math.max(...played.map((g) => g.lifetime_minutes), 1);
     const totalShown = played.reduce((a, g) => a + g.lifetime_minutes, 0);
+    /* 色阶的归一基准：已玩游戏里「距上次游玩最久」的天数。
+       注意 getTime 用 UTC 零点对齐，避免时区把 1 天算成 0 天。 */
+    const snapMs = Date.parse(`${state.meta?.last_snapshot_date}T00:00:00Z`);
+    const daysAgoOf = (g) => {
+      if (!g.last_played) return null;
+      const ms = Date.parse(`${g.last_played}T00:00:00Z`);
+      if (!Number.isFinite(ms) || !Number.isFinite(snapMs)) return null;
+      return Math.max(0, Math.round((snapMs - ms) / 86400000));
+    };
+    const maxDays = Math.max(1, ...played.map((g) => daysAgoOf(g) ?? 0));
     // 全成就解锁集合只算一次，供所有行复用（不在每行里重建 Set）
     const perfect = perfectGameSet();
 
@@ -750,11 +797,15 @@
          只给有游玩记录的行加 role/tabindex —— 未启动的 0 游戏不开抽屉，
          否则 55 行里会混进一批点了只显示 0 的空壳，且键盘要 Tab 过更多行。 */
       const clickable = g.lifetime_minutes > 0;
+      /* 第 203 轮：条色不再是按名次的固定色，改为「近 14 天活跃度」色阶。
+         data-t 存归一值，渲染后由 paintRankColors() 按当前主题上色。 */
+      const daysAgo = daysAgoOf(g);
+      const t = rankT(daysAgo, maxDays);
       return `<div class="rank-item${g.lifetime_minutes === 0 ? ' zero' : ''}" data-appid="${g.appid}"${clickable ? ' role="button" tabindex="0"' : ''}>
           <span class="rank-no${noCls(i)}">${i + 1}</span>
           ${capsuleHtml(g.appid, { perfect: isPerfect, eager, icon })}
-          <span class="rank-name">${escapeHtml(g.name)}${playing ? '<span class="tag playing">在玩</span>' : ''}</span>
-          <span class="rank-bar"><span style="${barStyle(pct, i)}"></span></span>
+          <span class="rank-name"><span class="rank-name-t">${escapeHtml(g.name)}</span>${playing ? '<span class="tag playing">在玩</span>' : ''}</span>
+          <span class="rank-bar"><span data-t="${t.toFixed(3)}" title="${daysAgo == null ? '无游玩记录' : `上次 ${g.last_played} · ${daysAgo} 天前`}" style="${barStyle(pct)}"></span></span>
           <span class="rank-min">${hm(g.lifetime_minutes)}</span>
           ${lastHtml}
         </div>`;
@@ -771,10 +822,12 @@
     }
     html +=
       `<p class="list-foot">共 ${played.length} 款已游玩游戏 · 合计 ${hm(totalShown)}` +
+      `　<span class="list-foot-dim">条长 = 累计时长 · 颜色 = 距上次游玩越久越冷</span>` +
       (idle.length ? `　<span class="list-foot-dim">另有 ${idle.length} 款从未启动</span>` : '') +
       `</p>`;
 
     box.innerHTML = html;
+    paintRankColors();   // 第 203 轮：按当前主题给色阶上色（必须在 innerHTML 之后）
     observeCapsules(box); // 登记新渲染出的胶囊图（视口临近才真正下载）
     if (idle.length) bindIdleToggle(idle.length);
     fitRankRows();
@@ -1769,6 +1822,15 @@
         openGameDrawer(row.dataset.appid);
       });
     }
+    /* 第 203 轮：移动端底部 tab —— 只调已有的 switchView，不新开一套路由 */
+    const mtabs = $('mtabs');
+    if (mtabs) {
+      mtabs.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-view]');
+        if (!b) return;
+        switchView(b.dataset.view);
+      });
+    }
     const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
     if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
     if (gdClose) gdClose.addEventListener('click', closeGameDrawer);
@@ -1937,6 +1999,8 @@
       state.view = v;
       document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
+      /* 第 203 轮：移动端底部 tab 与顶部卡片共用同一状态，切哪个都要同步 */
+      document.querySelectorAll('#mtabs button[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
       if (v === 'recent') renderDrill();
       if (v === 'ach') {
         // 成就**明细**（285KB）按需加载：首屏只带 stats 摘要，这里才去取 games。

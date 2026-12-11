@@ -29,7 +29,7 @@ const ok = (name, cond, extra) => {
 /* ---------- A 源码契约 ---------- */
 const cssV = (html.match(/style\.css\?v=(\d+)/) || [])[1];
 const appV = (html.match(/app\.js\?v=(\d+)/) || [])[1];
-ok('A1 版本参数 CSS 193 / APP 166', cssV === '193' && appV === '166', { css: cssV, app: appV });
+ok('A1 版本参数 CSS 194 / APP 167', cssV === '194' && appV === '167', { css: cssV, app: appV });
 
 const themesBlock = (js.match(/const THEMES = \[([\s\S]*?)\];/) || [])[1] || '';
 const themeIds = [...themesBlock.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -41,8 +41,11 @@ const idsLine = (html.match(/var ids = \[([^\]]+)\]/) || [])[1] || '';
 ok('A4 首屏白名单同步加入 cinema（否则刷新丢主题）', /'cinema'/.test(idsLine), idsLine.trim());
 
 const cineBlock = (css.match(/\[data-theme="cinema"\]\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
-ok('A5 cinema 变量块存在且配色取自 watch', cineBlock.includes('--bg: #0b0b0e') &&
-  cineBlock.includes('--accent: #e8b04b') && cineBlock.includes('color-scheme: dark'));
+/* 第 203 轮：深色主题重做（用户第五项）—— 底色由中性黑转冷灰蓝、金色收敛一档。
+   这条断言原来钉的是重做前的 #0b0b0e / #e8b04b，本轮有意更新为新配色。 */
+ok('A5 cinema 变量块存在且配色为第 203 轮冷灰蓝 + 收敛金',
+  cineBlock.includes('--bg: #0a0b10') && cineBlock.includes('--accent: #e3b45d') &&
+  cineBlock.includes('color-scheme: dark'));
 const a6 = {
   len: cineBlock.length,
   radial: (cineBlock.match(/radial-gradient\(/g) || []).length,
@@ -102,7 +105,8 @@ const b = await page.evaluate(() => {
   };
 });
 ok('B1 刷新后仍是影院黑（白名单持久化生效）', b.theme === 'cinema', b.theme);
-ok('B2 --bg / --accent 已生效', b.bg === '#0b0b0e' && b.accent === '#e8b04b', { bg: b.bg, accent: b.accent });
+ok('B2 --bg / --accent 已生效（第 203 轮新值）', b.bg === '#0a0b10' && b.accent === '#e3b45d',
+  { bg: b.bg, accent: b.accent });
 ok('B3 body 背景有 ≥4 层径向打光', (b.bodyBg.match(/radial-gradient\(/g) || []).length >= 4,
   (b.bodyBg.match(/radial-gradient\(/g) || []).length);
 ok('B4 页眉也有暖光', /radial-gradient\(/.test(b.headerBg));

@@ -27,7 +27,7 @@ const ok = (name, cond, extra) => {
 /* ---------- A 源码契约 ---------- */
 const cssV = (html.match(/style\.css\?v=(\d+)/) || [])[1];
 const appV = (html.match(/app\.js\?v=(\d+)/) || [])[1];
-ok('A1 版本参数 CSS 193 / APP 166', cssV === '193' && appV === '166', { css: cssV, app: appV });
+ok('A1 版本参数 CSS 194 / APP 167', cssV === '194' && appV === '167', { css: cssV, app: appV });
 
 const themesBlock = (js.match(/const THEMES = \[([\s\S]*?)\];/) || [])[1] || '';
 const themeIds = [...themesBlock.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
@@ -113,7 +113,9 @@ const vis = await page.evaluate(() => {
     rows: document.querySelectorAll('#lt-list .rank-item').length,
   };
 });
-ok('B6 影院黑配色 / 打光 / 颗粒仍生效', vis.bg === '#0b0b0e' && vis.accent === '#e8b04b' &&
+/* 第 203 轮：深色主题重做 —— 底色 #0b0b0e → #0a0b10（冷灰蓝），金 #e8b04b → #e3b45d（收敛一档）。
+   打光层数与颗粒纹理不变，这条继续守着「重做后仍是影院黑那套光」。 */
+ok('B6 影院黑配色 / 打光 / 颗粒仍生效（第 203 轮新值）', vis.bg === '#0a0b10' && vis.accent === '#e3b45d' &&
   vis.radial >= 4 && /radial-gradient\(/.test(vis.grainBg), vis);
 ok('B7 无横向溢出且累计榜有数据', vis.overflow === 0 && vis.rows > 0, vis);
 const cream = await page.evaluate(() => {

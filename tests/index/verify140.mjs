@@ -23,7 +23,7 @@ const cssPlain = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // ── A 静态契约 ──
 ok('A1 版本 style.css v=169 / app.js v=141',
-  /style\.css\?v=193/.test(html) && /app\.js\?v=166/.test(html),
+  /style\.css\?v=194/.test(html) && /app\.js\?v=167/.test(html),
   '理由：第142轮改了 css/js 两文件与 HTML 内联首帧脚本，按红线2各 bump 一次');
 
 ok('A2 SVG clipPath 定义就位（userSpaceOnUse + path id）',
