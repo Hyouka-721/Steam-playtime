@@ -39,7 +39,7 @@ const a = await page.evaluate(() => ({
   cards: [...document.querySelectorAll('.card-label')].map((e) => e.textContent.trim()),
   views: [...document.querySelectorAll('.view')].map((e) => e.id),
 }));
-ok('A1 版本参数 CSS 170 / APP 149', a.cssV === '188' && a.appV === '163', { css: a.cssV, app: a.appV });
+ok('A1 版本参数 CSS 193 / APP 166', a.cssV === '193' && a.appV === '166', { css: a.cssV, app: a.appV });
 ok('A2 显示名改为 Wallpaper Engine', a.bootName === 'Wallpaper Engine', a.bootName);
 ok('A3 页面无「壁纸引擎」残留', a.hasChinese === false);
 ok('A4 榜单里确有一行 Wallpaper Engine', a.pageNames.some((n) => n.startsWith('Wallpaper Engine')), a.pageNames.filter((n) => /Wallpaper/i.test(n)));
@@ -120,12 +120,21 @@ const d = await page.evaluate(() => ({
   backBtn: !!document.getElementById('btn-drill-back'),
   cursor: getComputedStyle(document.querySelector('#lt-list .rank-item')).cursor,
   hash: location.hash,
+  drawer: !!document.getElementById('gd')?.classList.contains('is-open'),
+  gdName: document.getElementById('gd-name')?.textContent ?? '',
+  gdKpis: document.querySelectorAll('.gd-kpi').length,
 }));
-/* 第 115 轮（用户：「从累计榜点进某款游戏时没反应，不可点击」）：整行不再可点 */
-ok('D4 点累计榜行毫无反应（不切视图 / 不改 hash / 非 pointer 光标）',
-  d.active === dBefore.view && d.hash === dBefore.hash && d.cursor !== 'pointer',
+/* 第 202 轮（用户批准）：榜单行**重新可点**，但走的是右侧档案抽屉，
+   不是第 115 轮删掉的旧「单游戏详情卡」。旧断言（点行毫无反应 / 非 pointer）
+   编码的是第 115 轮的约定，本轮有意反转，故改为守新行为。 */
+ok('D4 点累计榜行打开档案抽屉（不切视图 / 不改 hash / pointer 光标）',
+  d.drawer === true && d.gdName.length > 0 && d.gdKpis === 4 &&
+  d.active === dBefore.view && d.hash === dBefore.hash && d.cursor === 'pointer',
   { before: dBefore, ...d });
-ok('D5 单游戏详情整条线已删除（无 #drill-more / 无返回按钮）', !d.drillMore && !d.backBtn, { more: d.drillMore, back: d.backBtn });
+ok('D5 旧下钻组件仍未回归（无 #drill-more / 无返回按钮）', !d.drillMore && !d.backBtn, { more: d.drillMore, back: d.backBtn });
+/* 抽屉的 scrim 铺满全屏，不收起来会挡住后续卡片点击 */
+await page.keyboard.press('Escape');
+await page.waitForTimeout(400);
 
 for (const [card, view] of [['#card-ach', 'view-ach'], ['#card-games', 'view-timeline'], ['#card-data', 'view-data'], ['#card-lifetime', 'view-lifetime']]) {
   await page.click(card);

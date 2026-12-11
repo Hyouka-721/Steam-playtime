@@ -55,7 +55,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=192">
+<link rel="stylesheet" href="style.css?v=193">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -346,7 +346,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=165" onerror="__appFail()"></script>
+<script src="app.js?v=166" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。
@@ -357,5 +357,30 @@ if ('serviceWorker' in navigator) {
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏榜单骨架屏晚渲染 -->
 <script src="rain.js?v=7" async fetchpriority="low"></script>
 <script src="ambience.js?v=2" defer fetchpriority="low"></script>
+
+<!-- 第 202 轮：单游戏档案抽屉。常驻 DOM、关闭时 visibility:hidden 不占位也不拦截点击；
+     内容全部由 app.js 用已有数据填充，不新增任何网络请求（成就明细复用 ensureAchDetail）。 -->
+<div class="gd-scrim" id="gd-scrim"></div>
+<aside class="gd" id="gd" role="dialog" aria-modal="true" aria-labelledby="gd-name">
+  <button class="gd-close" id="gd-close" type="button" aria-label="关闭档案">×</button>
+  <div class="gd-scroll">
+    <div class="gd-head">
+      <img class="gd-cap" id="gd-cap" alt="" width="130" height="60">
+      <div class="gd-title">
+        <h3 class="gd-name" id="gd-name">—</h3>
+        <div class="gd-sub" id="gd-sub"></div>
+      </div>
+    </div>
+    <div class="gd-kpis" id="gd-kpis"></div>
+    <div class="gd-sec">
+      <div class="gd-sec-t">近 12 周<span id="gd-week-note"></span></div>
+      <div class="gd-bars" id="gd-bars"></div>
+    </div>
+    <div class="gd-sec">
+      <div class="gd-sec-t">成就<span id="gd-ach-note"></span></div>
+      <div class="gd-ach" id="gd-ach"></div>
+    </div>
+  </div>
+</aside>
 </body>
 </html>

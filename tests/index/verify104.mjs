@@ -48,7 +48,7 @@ const a = await page.evaluate(() => ({
   detailParent: document.getElementById('lt-detail')?.parentElement?.id,
   rows: document.querySelectorAll('#lt-list .rank-item').length,
 }));
-ok('A1 版本参数 CSS 170 / APP 149', a.cssV === '188' && a.appV === '163', { css: a.cssV, app: a.appV });
+ok('A1 版本参数 CSS 193 / APP 166', a.cssV === '193' && a.appV === '166', { css: a.cssV, app: a.appV });
 ok('A2 五张导航卡名称未变', JSON.stringify(a.cards) === JSON.stringify(['游戏时长', '最近游玩', '成就', '游戏库', '数据']), a.cards);
 ok('A3 五个视图 id 未变', JSON.stringify(a.views) === JSON.stringify(['view-lifetime', 'view-recent', 'view-ach', 'view-timeline', 'view-data']), a.views);
 ok('A4 热力图仍仅一份且归属「最近游玩」', a.detailCount === 1 && a.detailParent === 'view-recent', a);
@@ -95,20 +95,32 @@ await page.waitForTimeout(500);
 const e = await snap();
 ok('E1 回到累计榜且不在热力图', e.active === 'view-lifetime' && !e.detailVisible && e.hash === '#/lifetime', e);
 
-/* ---------- F 榜单行不可点（第 115 轮：单游戏详情整条线删除） ---------- */
+/* ---------- F 榜单行打开档案抽屉（第 202 轮；第 115 轮的「整行不可点」已反转） ---------- */
 await page.click('#lt-list .rank-item');
 await page.waitForTimeout(900);
 const f = await snap();
-ok('F1 点累计榜行毫无反应（停在累计榜、hash 不变）', f.active === 'view-lifetime' && f.hash === '#/lifetime', f);
-ok('F2 页面上没有单游戏详情卡，也没有返回按钮',
+const fDrawer = await page.evaluate(() => !!document.getElementById('gd')?.classList.contains('is-open'));
+ok('F1 点累计榜行打开档案抽屉，仍停在累计榜、hash 不变',
+  fDrawer && f.active === 'view-lifetime' && f.hash === '#/lifetime', { ...f, drawer: fDrawer });
+ok('F2 页面有档案抽屉本体，仍无旧「单游戏详情卡」与返回按钮',
+  (await page.evaluate(() => !!document.getElementById('gd'))) &&
   !(await page.evaluate(() => !!document.getElementById('drill-more'))) &&
   !(await page.evaluate(() => !!document.getElementById('btn-drill-back'))), null);
 
-/* ---------- G 连点不同行也无变化 ---------- */
+/* ---------- G 换个游戏打开的是另一个档案（内容随行切换）；先关抽屉再验证 ---------- */
+await page.keyboard.press('Escape');
+await page.waitForTimeout(400);
 await page.evaluate(() => document.querySelectorAll('#lt-list .rank-item')[1]?.click());
-await page.waitForTimeout(500);
+await page.waitForTimeout(900);
 const g = await snap();
-ok('G1 连点另一行仍停在累计榜', g.active === 'view-lifetime' && g.hash === '#/lifetime', g);
+const gName = await page.evaluate(
+  () => (document.getElementById('gd')?.classList.contains('is-open')
+    ? document.getElementById('gd-name')?.textContent ?? ''
+    : ''));
+ok('G1 点另一行打开另一款档案（抽屉开着、名字非空、仍停在累计榜）',
+  gName.length > 0 && g.active === 'view-lifetime' && g.hash === '#/lifetime', { ...g, gName });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(300);
 
 /* ---------- H 旧深链 g/<appid> 只按视图处理 ---------- */
 await page.goto(LOCAL + '?t=' + Date.now() + '#/recent/g/431960', { waitUntil: 'domcontentloaded' });

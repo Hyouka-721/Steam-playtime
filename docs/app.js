@@ -746,7 +746,11 @@
       // （见 style.css .rank-capsule-wrap / .ring-*）。img 自身不加任何类，
       // 宽高与 object-fit 保持原样，网格列宽、行高、序号位置全不受影响。
       const isPerfect = perfect.has(String(g.appid));
-      return `<div class="rank-item${g.lifetime_minutes === 0 ? ' zero' : ''}" data-appid="${g.appid}">
+      /* 第 202 轮：已游玩的行成为「档案抽屉」的入口。
+         只给有游玩记录的行加 role/tabindex —— 未启动的 0 游戏不开抽屉，
+         否则 55 行里会混进一批点了只显示 0 的空壳，且键盘要 Tab 过更多行。 */
+      const clickable = g.lifetime_minutes > 0;
+      return `<div class="rank-item${g.lifetime_minutes === 0 ? ' zero' : ''}" data-appid="${g.appid}"${clickable ? ' role="button" tabindex="0"' : ''}>
           <span class="rank-no${noCls(i)}">${i + 1}</span>
           ${capsuleHtml(g.appid, { perfect: isPerfect, eager, icon })}
           <span class="rank-name">${escapeHtml(g.name)}${playing ? '<span class="tag playing">在玩</span>' : ''}</span>
@@ -1747,12 +1751,189 @@
     /* 第 115 轮：勋章墙与「临门一脚」里的 [data-appid] 徽章原本点击会下钻到单游戏详情，
        下钻删除后它们只是展示用的标记（悬停底纹仍按 data-appid 走 setHero）。 */
     window.addEventListener('hashchange', () => { applyHash(); });
+
+    /* 第 202 轮：档案抽屉的入口与关闭路径。
+       入口挂在 #lt-list 上做事件委托 —— 榜单是整块重渲的（renderLifetime 会覆盖 innerHTML），
+       逐行绑定会随每次重渲失效，委托则一直有效。 */
+    if (list) {
+      list.addEventListener('click', (e) => {
+        const row = e.target.closest('.rank-item[role="button"]');
+        if (!row || !row.dataset.appid) return;
+        openGameDrawer(row.dataset.appid);
+      });
+      list.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const row = e.target.closest('.rank-item[role="button"]');
+        if (!row) return;
+        e.preventDefault();
+        openGameDrawer(row.dataset.appid);
+      });
+    }
+    const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
+    if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
+    if (gdClose) gdClose.addEventListener('click', closeGameDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGameDrawer();
+    });
+  }
+
+  /* ---------- ①e 单游戏档案抽屉（第 202 轮） ----------
+     历史背景：第 115 轮曾删掉过「单游戏下钻」，但原因不是功能没价值，而是旧版坏了 ——
+     用户当时的原话是「从累计拐点进某款游戏时没反应、不可点击」，旧入口是个隐形热区。
+     本版从榜单整行进入，行本身有 pointer 光标、focus-visible 描边，不再有看不见的热区。
+
+     数据全部来自已加载的 state，不新增网络请求（成就明细复用 ensureAchDetail）：
+       state.days            每日分游戏分钟数（快照窗口内）
+       meta.games_lifetime   累计时长 / 末次游玩
+       state.ach.games       成就明细，未加载时按需拉一次 */
+
+  let gdAppid = null;
+  let gdReturnFocus = null;
+
+  /** 该游戏在快照窗口内的逐日分钟数：[['2026-12-01', 71], …]，只含有记录的日子 */
+  function gdDaily(appid) {
+    const out = [];
+    for (const d of state.allDates) {
+      const day = state.days.get(d);
+      if (!day) continue;
+      const g = (day.games ?? []).find((x) => String(x.appid) === String(appid));
+      if (g && g.minutes > 0) out.push([d, g.minutes]);
+    }
+    return out;
+  }
+
+  /** 以快照最后一天所在周为右端，回推 n 周；每项 {start, minutes} */
+  function gdWeeks(appid, n) {
+    const map = new Map(gdDaily(appid));
+    const last = state.allDates[state.allDates.length - 1];
+    if (!last) return [];
+    const starts = [];
+    let ws = weekStart(last);
+    for (let i = 0; i < n; i++) { starts.unshift(ws); ws = addDaysStr(ws, -7); }
+    return starts.map((s) => {
+      let sum = 0;
+      for (let k = 0; k < 7; k++) sum += map.get(addDaysStr(s, k)) || 0;
+      return { start: s, minutes: sum };
+    });
+  }
+
+  function openGameDrawer(appid) {
+    const meta = state.meta?.games_lifetime?.[appid];
+    const box = $('gd');
+    if (!meta || !box) return;
+    gdAppid = String(appid);
+    gdReturnFocus = document.activeElement;
+
+    const daily = gdDaily(appid);
+    const tracked = daily.reduce((a, [, m]) => a + m, 0);
+    const peak = daily.slice().sort((a, b) => b[1] - a[1])[0];
+
+    $('gd-name').textContent = meta.name;
+    $('gd-sub').textContent = daily.length
+      ? `${daily.length} 天有记录 · 记录内 ${hm(tracked)}`
+      : '快照窗口内没有游玩记录';
+
+    /* 封面：先取站内 480/320 webp，失败退 Steam CDN，再失败留空底 */
+    const cap = $('gd-cap');
+    cap.removeAttribute('srcset');
+    cap.onerror = () => {
+      if (!cap.dataset.fb) { cap.dataset.fb = '1'; cap.src = CAPSULE_CDN(appid); }
+      else { cap.onerror = null; cap.removeAttribute('src'); }
+    };
+    cap.src = CAPSULE(appid);
+
+    const kpi = (k, v, x) =>
+      `<div class="gd-kpi"><div class="gd-kpi-k">${k}</div>` +
+      `<div class="gd-kpi-v">${v}</div>` +
+      (x ? `<div class="gd-kpi-x">${x}</div>` : '') + `</div>`;
+    $('gd-kpis').innerHTML =
+      kpi('累计时长', hm(meta.lifetime_minutes)) +
+      kpi('记录内', hm(tracked)) +
+      kpi('单日峰值', peak ? hm(peak[1]) : '—', peak ? peak[0] : '') +
+      kpi('末次游玩', meta.last_played || '—');
+
+    const weeks = gdWeeks(appid, 12);
+    const max = Math.max(1, ...weeks.map((w) => w.minutes));
+    $('gd-bars').innerHTML = weeks
+      .map((w, i) => {
+        const h = w.minutes ? Math.max(3, Math.round((w.minutes / max) * 100)) : 0;
+        const hot = max > 0 && w.minutes === max ? ' hot' : '';
+        const mon = w.start.slice(5).replace('-', '/');
+        const tip = w.minutes
+          ? `${w.start} 起那一周 · ${hm(w.minutes)}`
+          : `${w.start} 起那一周 · 无记录`;
+        /* 460px 宽下每列只有约 29px，「09/21」正好占满，12 个标签会连成一串。
+           改为隔一个标一次（从右往左数偶数位），末周永远显示 —— 6~7 个标签才读得开。 */
+        const showX = (weeks.length - 1 - i) % 2 === 0;
+        return (
+          `<div class="gd-bar-col${hot}" title="${tip}">` +
+          `<div class="gd-bar" style="height:${h}%"></div>` +
+          `<div class="gd-bar-x">${showX ? mon : ''}</div></div>`
+        );
+      })
+      .join('');
+    $('gd-week-note').textContent = weeks.length ? `合计 ${hm(tracked)}` : '';
+
+    const achBox = $('gd-ach'), achNote = $('gd-ach-note');
+    achBox.innerHTML = '<p class="gd-empty">读取中…</p>';
+    achNote.textContent = '';
+    ensureAchDetail().then(() => {
+      if (gdAppid !== String(appid)) return;   // 期间用户又点了别的游戏
+      const rec = state.ach?.games?.[appid];
+      const raw = rec?.achievements ?? [];
+      const list = raw.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      if (!list.length) {
+        achBox.innerHTML =
+          `<p class="gd-empty">${rec
+            ? `该游戏暂无可显示的成就（共 ${rec.total ?? 0} 项）`
+            : '成就明细尚未生成，随每日采集产出'}</p>`;
+        return;
+      }
+      achNote.textContent = `${rec.unlocked ?? list.length} / ${rec.total ?? list.length} 项`;
+      achBox.innerHTML = list.slice(0, 40)
+        .map((a) => {
+          const pct = achPctText(a.percent);
+          const d = achDate(a.ts);
+          const gold = isRareAch(a.percent) ? ' is-gold' : '';
+          return (
+            `<div class="gd-ach-row">` +
+            `<span class="gd-ach-name${gold}">${escapeHtml(a.name)}</span>` +
+            (pct ? `<span class="gd-ach-pct">${pct}</span>` : '') +
+            (d ? `<span class="gd-ach-date">${d}</span>` : '') +
+            `</div>`
+          );
+        })
+        .join('') +
+        (list.length > 40 ? '<p class="gd-empty">仅显示最近 40 项</p>' : '');
+    });
+
+    box.classList.add('is-open');
+    $('gd-scrim').classList.add('is-open');
+    document.body.classList.add('gd-lock');
+    const sc = box.querySelector('.gd-scroll');
+    if (sc) sc.scrollTop = 0;
+    $('gd-close').focus({ preventScroll: true });
+  }
+
+  function closeGameDrawer() {
+    const box = $('gd');
+    if (!box || !box.classList.contains('is-open')) return;
+    gdAppid = null;
+    box.classList.remove('is-open');
+    $('gd-scrim').classList.remove('is-open');
+    document.body.classList.remove('gd-lock');
+    if (gdReturnFocus && gdReturnFocus.isConnected && typeof gdReturnFocus.focus === 'function') {
+      try { gdReturnFocus.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }
+    }
+    gdReturnFocus = null;
   }
   // ---------- tabs / init ----------
   /** opts.instant：跳过 View Transition（深链直达时用 —— 过渡的回调是异步执行的，
    *  会把紧接着 applyHash 之后的状态改动覆盖掉）。 */
   function switchView(v, opts = {}) {
     const run = () => {
+      // 第 202 轮：切视图时收起档案抽屉，避免它停在另一个视图的上下文里
+      closeGameDrawer();
       state.view = v;
       document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
