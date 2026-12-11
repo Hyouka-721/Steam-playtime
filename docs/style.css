@@ -1901,3 +1901,43 @@ html.liquid-vt *::after {
 .rank-bar > span { border-radius: 5px; }
 
 .rank-item::before { top: 12px; bottom: 12px; width: 2.5px; }
+
+/* ============================================================
+   第 201 轮（2026-12-11）：成就明细行改三段式
+   ------------------------------------------------------------
+   问题（审计实测）：原 .ach-item 是「图标 / 名称+描述 / 百分比+日期」三列，
+   中列吃满 1fr，而成就名普遍很短 —— 1440 下名称右缘到「77%」之间空出约 500px。
+   百分比孤悬在最右，与它描述的对象之间没有任何视觉联系，眼睛要横跨整行才能对应。
+
+   改法：插一列进度条，把这段空白变成有意义的长度编码：
+
+       图标 │ 名称 + 描述 │ ▓▓▓▓▓░░░░░░ │ 百分比 · 日期
+
+   条长 = 全球完成率。稀有成就（< 10%，名称已标金）自然呈现为极短的一截，
+   「金名 + 短条」一眼可辨，不必再去读数字。
+
+   ⚠️ 列宽给名称 2fr、条 1.2fr：名称列不设上限会把条挤没，设太小又会截断长成就名，
+   2 : 1.2 是 1440 下两头都够用的比例（名称列 ≈ 420px，条 ≈ 250px）。
+   窄屏（≤860）沿用原三列并隐藏进度条 —— 那档本来就靠 .ach-meta 右对齐读数字，
+   再塞一条 88px 的条会把名称压到不可读。
+
+   行高与内边距一字未动，8 行仍占同样的高度。
+   ============================================================ */
+
+.ach-item {
+  grid-template-columns: 44px minmax(0, 2fr) minmax(88px, 1.2fr) minmax(158px, auto);
+}
+
+.ach-bar {
+  display: block; height: 4px; border-radius: 2px;
+  background: var(--track); overflow: hidden;
+}
+.ach-bar > i {
+  display: block; height: 100%; border-radius: 2px;
+  background: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .ach-item { grid-template-columns: 40px 1fr auto; }
+  .ach-bar { display: none; }
+}

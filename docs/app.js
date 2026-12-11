@@ -1321,6 +1321,9 @@
         // 稀有成就（全球完成率 < 10%）名称标金：仅加 class，不改结构与文案，
         // 布局零影响（.is-gold 只改颜色，不动字号字重）
         const rare = isRareAch(a.percent) ? ' is-gold' : '';
+        // 第 201 轮：进度条需要数值。p 为 null（无完成率数据）时不画填充，
+        // 只留一条空轨道，保证与其它行的列宽/基线完全对齐。
+        const pNum = p === null ? null : Math.min(100, Math.max(0, Number(a.percent)));
         return `<div class="ach-item">
           <img class="ach-icon" src="${a.icon ?? ''}" alt="" loading="lazy"
                onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-ph ach-icon-ph'}))">
@@ -1328,6 +1331,7 @@
             <div class="ach-name${rare}">${escapeHtml(a.name)}</div>
             <div class="ach-sub"><span class="ach-game">${escapeHtml(a.game)}</span>${a.desc ? ` · ${escapeHtml(a.desc)}` : ''}</div>
           </div>
+          <span class="ach-bar" aria-hidden="true">${pNum === null ? '' : `<i style="width:${pNum.toFixed(1)}%"></i>`}</span>
           <span class="ach-meta">
             ${p ? `<span class="ach-pct">${p}</span>` : ''}
             <span class="ach-date">${d ?? '已解锁'}</span>
