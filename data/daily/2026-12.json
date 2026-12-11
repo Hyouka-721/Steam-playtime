@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-11T01:01:13.318Z",
+  "generated_at": "2026-12-11T04:01:10.346Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -220,6 +220,14 @@
           "is_new": false
         }
       ]
+    },
+    "2026-12-11": {
+      "total_minutes": 0,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": []
     }
   }
 }
