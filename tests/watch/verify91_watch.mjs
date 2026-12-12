@@ -11,13 +11,14 @@ import { createRequire } from 'module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  /* 第 204 轮修订 I：布局切换改由「视图」按钮负责（头像改管年报）。
+     逻辑不变：最多点 3 次，fab 可见即视为已在时间轴。 */
   for (let i = 0; i < 3; i++) {
     const done = await page.evaluate(() => {
       const f = document.getElementById('w-fab');
       if (!f || !f.hidden) return true;
-      const av = document.getElementById('w-avatar');
-      if (av) av.click();
+      const vb = document.getElementById('w-view-btn');
+      if (vb) vb.click();
       return false;
     });
     if (done) break;
@@ -68,10 +69,11 @@ ok('A1 版本号 bump：watch.html 引用 watch.css?v=80 / watch.js?v=68',
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
    ⚠️ 源码注释里写了「删除上映日期」这句话，先剥 HTML 注释再判界面标记。 */
 const htmlNC = html.replace(/<!--[\s\S]*?-->/g, '');
-ok('A2 上映日期入口已删（表单无 #add-release、无「上映日期」字样）；A4 有 #w-stats / #w-stats-btn；A9 有片名 datalist',
+/* 第 204 轮修订 I：「年度报告」按钮已删（开关在史蒂夫头像上），A2 改守「不存在」 */
+ok('A2 上映日期入口已删（表单无 #add-release、无「上映日期」字样）；A4 有 #w-stats、无 #w-stats-btn；A9 有片名 datalist',
   !/id="add-release"/.test(htmlNC) && !/上映日期/.test(htmlNC) &&
   /id="w-stats"[^>]*hidden/.test(html) &&
-  /id="w-stats-btn"[^>]*aria-pressed="false"/.test(html) &&
+  !/id="w-stats-btn"/.test(html) &&
   /id="w-title-list"/.test(html) && /id="add-title"[^>]*list="w-title-list"/.test(html));
 
 /* 第 100 轮改判（功能删除）：上映日期录入整条线已删，改守「源码里已无读写残留」。
@@ -201,8 +203,11 @@ const MOCK3 = {
     /* 第 107 轮：页脚时间戳不再钉死某一天（用户随时会加片）→ 与本地 watch.json 的 updated_at 比日期 */
     r.n === N && !r.gridHidden && r.statsHidden && r.updated.indexOf(String(data.updated_at || '').slice(0, 10)) >= 0 &&
     r.total === '共 ' + N + ' 部影视剧', `卡片 ${r.n} / ${r.total} / ${r.updated}`);
-  ok('C2 A9 片名联想 datalist 填满且不重复',
-    r.opts === N, `${r.opts} 个 option`);
+  /* 第 204 轮修订 I：重看（同片不同日期）合法后，datelist 会按归一化片名去重 ——
+     《天行九歌》2019/2026 两条只出一个联想项，所以条数是「唯一片名数」而非总条数。 */
+  const uniqTitles = new Set(data.items.map((x) => String(x.title || '').trim())).size;
+  ok('C2 A9 片名联想 datalist 覆盖全部唯一片名（重看条目会归一去重）',
+    r.opts === uniqTitles, `${r.opts} 个 option / 唯一片名 ${uniqTitles}`);
 
   /* 第 162 轮改判：首屏改为内联数据秒渲染（内联即主文件 watch.json 的投影），
      后台 loadData 仍走分片对账，但 updated_at 一致时不重绘 —— 原「篡改分片注入探针
@@ -268,10 +273,14 @@ const MOCK3 = {
     /* 第 92 轮契约演进：年报按钮搬进 #w-sort，容器要留着（否则「返回列表」跟着消失），
        收起来的是两个排序按钮。容器可见性单列一项守着。 */
     sortWrapVisible: (() => { const b = document.getElementById('w-sort'); return !!b && !b.hidden && getComputedStyle(b).display !== 'none'; })(),
-    sortBtnsHidden: [...document.querySelectorAll('#w-sort .w-sort-btn')].every((b) => b.hidden && getComputedStyle(b).display === 'none'),
-    statsBtnVisible: getComputedStyle(document.getElementById('w-stats-btn')).display !== 'none',
-    pressed: document.getElementById('w-stats-btn').getAttribute('aria-pressed'),
-    btnText: document.getElementById('w-stats-btn').textContent.trim(),
+    /* 第 204 轮修订 I：「视图」按钮常驻（也带 .w-sort-btn 类），统计排除它 */
+    sortBtnsHidden: [...document.querySelectorAll('#w-sort .w-sort-btn')]
+      .filter((b) => !b.classList.contains('w-view-btn'))
+      .every((b) => b.hidden && getComputedStyle(b).display === 'none'),
+    /* 第 204 轮修订 I：按钮已删，改读头像（年报开关） */
+    statsBtnVisible: false,
+    pressed: document.getElementById('w-avatar').getAttribute('aria-pressed'),
+    btnText: document.getElementById('w-avatar').getAttribute('aria-label'),
     cards: document.querySelectorAll('.st-card').length,
     v0: (document.querySelector('.st-card .st-v') || {}).textContent || '',
     /* 第 94 轮：柱/行分属不同面板，改成按 data-panel 取数 —— 以后再加面板不用动这条 */
@@ -284,9 +293,9 @@ const MOCK3 = {
     years: document.querySelectorAll('#st-year option').length,
     title: (document.querySelector('.st-title') || {}).textContent || ''
   }));
-  ok('C6 A4 年报展开：三个容器状态正确、按钮 aria-pressed 与文案同步（第 102 轮起两态恒叫「年度报告」）',
+  ok('C6 A4 年报展开：三个容器状态正确、头像 aria-pressed=true（修订 I：开关在头像，label=「关闭年度报告」）',
     !r.statsHidden && r.gridHidden && r.tlHidden && r.sortWrapVisible && r.sortBtnsHidden &&
-    r.statsBtnVisible && r.pressed === 'true' && r.btnText === '年度报告');   /* 第 102 轮：两态恒「年度报告」 */
+    r.pressed === 'true' && r.btnText === '关闭年度报告', JSON.stringify(r).slice(0, 200));
   /* 第 94 轮契约演进：4 卡 → 6 卡（+评分中位数 +≥8 分占比）、新增「逐年趋势」面板，
      所以柱/行必须按面板分别计数，旧的「全库 12 柱 / 8 行」已不成立。
      第 102 轮改判：删「有评分 / 评分中位数」、加用户指定的三部「最佳」，6 卡 → 7 卡。
@@ -307,30 +316,27 @@ const MOCK3 = {
     gridHidden: document.getElementById('w-grid').hidden,
     tlHidden: document.getElementById('w-tl').hidden,
     n: document.querySelectorAll('#w-grid .poster').length,
-    pressed: document.getElementById('w-stats-btn').getAttribute('aria-pressed'),
-    statsBtnShown: (() => {
-      const b = document.getElementById('w-stats-btn');
-      return !!b && !b.hidden && getComputedStyle(b).display !== 'none';
-    })()
+    /* 第 204 轮修订 I：按钮已删，「返回列表」后的状态守在头像（aria-pressed 归 false） */
+    pressed: document.getElementById('w-avatar').getAttribute('aria-pressed'),
+    statsBtnShown: false
   }));
-  /* 第 93 轮契约演进：年报按钮只在时间轴出现，所以「从年报返回」的落点是时间轴而非网格。
-     判据随功能改判（不是调阈值抹红）：返回后应当在时间轴、年报按钮仍在。 */
-  ok('C9 A4 再点返回列表：回到进入年报前的视图（时间轴）、卡片数与 aria-pressed 都对',
+  /* 从年报关闭后，回到进入前的视图（时间轴）；头像 aria-pressed 归 false */
+  ok('C9 A4 再点头像关闭：回到进入年报前的视图（时间轴）、aria-pressed 归 false',
     back.statsHidden && back.gridHidden && !back.tlHidden && back.n === N &&
-    back.pressed === 'false' && back.statsBtnShown,
+    back.pressed === 'false',
     `grid=${back.gridHidden} tl=${back.tlHidden} n=${back.n}`);
 
   await ensureTimeline(page);
+  /* 关闭年报后落在时间轴，用「视图」按钮回网格（修订 I 的布局开关） */
+  await page.click('#w-view-btn');
   await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 12000 });
   const back2 = await page.evaluate(() => ({
     n: document.querySelectorAll('#w-grid .poster').length,
-    statsBtnShown: (() => {
-      const b = document.getElementById('w-stats-btn');
-      return !!b && !b.hidden && getComputedStyle(b).display !== 'none';
-    })()
+    /* 按钮已删：这里守「年报面板收起」 */
+    statsClosed: document.getElementById('w-stats').hidden
   }));
-  ok('C9b A4 回到网格：年报按钮重新收起、卡片一张不少',
-    back2.n === N && !back2.statsBtnShown, `n=${back2.n} 年报显示=${back2.statsBtnShown}`);
+  ok('C9b A4 回到网格：年报面板收起、卡片一张不少',
+    back2.n === N && back2.statsClosed, `n=${back2.n} 年报显示=${!back2.statsClosed}`);
   await ctx.close();
 }
 

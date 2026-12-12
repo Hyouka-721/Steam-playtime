@@ -112,14 +112,14 @@ ok('B3 六卡严格并列同一行：top 全等、left 依次递增',
   r.cards.every((c, i) => i === 0 || c.l > r.cards[i - 1].l),
   `top=${r.cards.map((c) => c.t).join('/')} left=${r.cards.map((c) => c.l).join('/')}`);
 
+/* 第 204 轮修订 I：「年度报告」按钮已删，年报开关在史蒂夫头像上 —— B4 改守头像契约 */
 const btnNow = await page.evaluate(() => {
-  const b = document.getElementById('w-stats-btn');
-  const cs = getComputedStyle(b);
-  return { text: b.textContent.trim(), bg: cs.backgroundColor, pressed: b.getAttribute('aria-pressed') };
+  const a = document.getElementById('w-avatar');
+  return { pressed: a.getAttribute('aria-pressed'), label: a.getAttribute('aria-label') };
 });
-ok('B4 年报态按钮：恒「年度报告」、金底 rgba(232,176,75,0.13)、aria-pressed=true（第 102 轮契约延续）',
-  btnNow.text === '年度报告' && btnNow.bg === 'rgba(232, 176, 75, 0.13)' && btnNow.pressed === 'true',
-  `text=${btnNow.text} bg=${btnNow.bg} pressed=${btnNow.pressed}`);
+ok('B4 年报态：头像 aria-pressed=true、标签「关闭年度报告」（原按钮契约已随删除作废）',
+  btnNow.pressed === 'true' && btnNow.label === '关闭年度报告',
+  `pressed=${btnNow.pressed} label=${btnNow.label}`);
 
 ok('B5 1920 无横向溢出 + 零 JS 异常', r.ov <= 0 && errs.length === 0, `ov=${r.ov} err=${errs.length}`);
 await ctx.close();

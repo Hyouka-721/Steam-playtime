@@ -157,15 +157,19 @@ test('B4 release_date 若存在必须是完整 YYYY-MM-DD（A3 只补录入能�
 });
 
 test('B5 无重复 id、无归一化重名片名（A9 没有历史债）', () => {
+  /* 第 204 轮修订 I 放宽：**重看**（同片、不同 watched_at）是合法数据 ——
+     2026-11-08 的《天行九歌》就是站内录入的重看（2019-11-08 看过一次）。
+     所以同名只在「观影日期也相同」时才算重复；id 仍然全库唯一。 */
   const d = readMaster(DATA_FILE);
-  const ids = new Set(), names = new Set(), dupI = [], dupT = [];
+  const ids = new Set(), names = new Map(), dupI = [], dupT = [];
   const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, '');
   d.items.forEach((x) => {
     if (ids.has(x.id)) dupI.push(x.id);
     ids.add(x.id);
-    const k = norm(x.title);
-    if (names.has(k)) dupT.push(x.title);
-    names.add(k);
+    const k = norm(x.title) + '@' + String(x.watched_at || '');
+    const seen = names.get(k);
+    if (seen) dupT.push(`${seen} 与 ${x.title}（${x.watched_at}）同日重名`);
+    names.set(k, x.title);
   });
   assert.deepEqual(dupI, []);
   assert.deepEqual(dupT, []);

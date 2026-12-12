@@ -76,11 +76,11 @@
       "kind": "series",
       "watched_at": "2026-11-08",
       "added_at": "2026-12-12T14:55:48+08:00",
-      "poster": "blob:https://hyouka-721.github.io/c6675ea2-aa0f-4a7f-9df0-e8237ecef3cd",
+      "poster": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0.webp",
       "poster_w": 640,
       "poster_h": 898,
-      "poster_320": "blob:https://hyouka-721.github.io/c93e5c61-0943-4fb3-a4c5-5c4cc827b664",
-      "poster_480": "blob:https://hyouka-721.github.io/564adcf4-9cdf-4784-8832-50ff8259b8e0",
+      "poster_320": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0-320.webp",
+      "poster_480": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0-480.webp",
       "title_en": "Nine Songs of the Moving Heavens",
       "year": 2016,
       "rating": 7.5,
@@ -91,10 +91,7 @@
       "tags": [
         "历史"
       ],
-      "note": "手中执剑，仍需天意成全",
-      "__posterPath": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0.webp",
-      "__poster320Path": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0-320.webp",
-      "__poster480Path": "img/watch/nine-songs-of-the-moving-heavens-09ed5ce0-480.webp"
+      "note": "手中执剑，仍需天意成全"
     },
     {
       "id": "2026-10-31-dear-you",

@@ -12,13 +12,14 @@ import { createRequire } from 'node:module';
 
 /* 第 197 轮：添加记录按钮只在时间轴视图显示；点 fab 前先确保切到时间轴。 */
 async function ensureTimeline(page) {
-  /* 最多点 3 次头像：年报视图第一次只退到网格、网格再点一次才到时间轴。 */
+  /* 第 204 轮修订 I：布局切换改由「视图」按钮负责（头像改管年报）。
+     逻辑不变：最多点 3 次，fab 可见即视为已在时间轴。 */
   for (let i = 0; i < 3; i++) {
     const done = await page.evaluate(() => {
       const f = document.getElementById('w-fab');
       if (!f || !f.hidden) return true;
-      const av = document.getElementById('w-avatar');
-      if (av) av.click();
+      const vb = document.getElementById('w-view-btn');
+      if (vb) vb.click();
       return false;
     });
     if (done) break;
@@ -63,8 +64,10 @@ ok('A3 冻结值未动：st-panel 跨度4/2/2/4、12栏、860复位、w-grid 234
   /minmax\(234px, 1fr\)/.test(code) && /gap: 34px 12px/.test(code) &&
   /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(code) &&
   /\.st-songs \{[^}]*margin-top: 14px/.test(code));
+/* 第 204 轮修订 I：年报按钮样式已随删除移除，is-on 语义守在 .w-sort-btn 上 */
+/* HTML 里 class 是空格分隔（w-sort-btn is-on），不能用 CSS 选择器的点号写法去匹配 */
 ok('A4 w-sort-btn.is-on 语义未动（追加规则不改它）',
-  /\.w-sort \.w-stats-btn\.is-on \{[^}]*var\(--accent-wash\)/.test(code) || /\.w-sort-btn\.is-on/.test(html));
+  /class="w-sort-btn is-on"/.test(html));
 // 只检查第 128 轮追加区块（从 --gold-soft 声明起）内无裸圆角数值
 const addedBlock = code.slice(code.indexOf('--gold-soft'));
 ok('A5 860 断点全文件仍只 1 个；新增规则无裸圆角数值',
@@ -101,12 +104,7 @@ const anim = await page.evaluate(() => {
 ok('B5 海报入场动画已摘除（第 155 轮修筛选闪；原来是 w-fade-in 纯 opacity），不位移',
   anim === null || anim === 'w-fade-in' || anim === 'none', { anim });
 
-// 年报按钮只在时间轴视图出现（第 93 轮契约）→ 先切时间轴再展开年报
-await ensureTimeline(page);
-await page.waitForFunction(() => {
-  const b = document.getElementById('w-stats-btn');
-  return b && !b.hidden;
-}, null, { timeout: 15000 });
+/* 第 204 轮修订 I：年报开关在史蒂夫头像上，任何布局都能开 —— 不再依赖时间轴 */
 await page.click('#w-avatar');
 await page.waitForFunction(() => !!document.querySelector('.st-panel h3'), null, { timeout: 15000 });
 await page.waitForTimeout(400);
