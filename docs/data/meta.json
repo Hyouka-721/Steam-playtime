@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-12T04:01:09.107Z",
+  "generated_at": "2026-12-12T07:01:09.082Z",
   "generated_at_local": "2026-12-12",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-12",
@@ -13,9 +13,9 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 897,
+    "unlocked": 900,
     "total": 2641,
-    "pct": 34,
+    "pct": 34.1,
     "games": 33
   },
   "ach_perfect": [
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89762,
-    "lifetime_hours": 1496,
+    "lifetime_minutes": 89792,
+    "lifetime_hours": 1496.5,
     "owned_games": 56,
     "lifetime_played_games": 39,
-    "total_minutes": 8038,
-    "total_hours": 134,
+    "total_minutes": 8068,
+    "total_hours": 134.5,
     "tracked_days": 60,
-    "active_days": 58,
-    "current_streak": 0,
-    "longest_streak": 51,
-    "week_minutes": 725,
+    "active_days": 59,
+    "current_streak": 52,
+    "longest_streak": 52,
+    "week_minutes": 755,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -83,9 +83,9 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 133,
+      "total_minutes": 163,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-11"
+      "last_day": "2026-12-12"
     },
     "646570": {
       "appid": "646570",
@@ -256,8 +256,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 133,
-      "last_played": "2026-12-11"
+      "lifetime_minutes": 163,
+      "last_played": "2026-12-12"
     },
     "489830": {
       "appid": "489830",
