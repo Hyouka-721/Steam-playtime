@@ -57,7 +57,7 @@ const ok = (n, c, extra = '') => {
 console.log('== A 静态 ==');
 
 ok('A1 版本号 v24（css）/ v16（js，本轮未动）',
-  /watch\.css\?v=70/.test(html) && /watch\.js\?v=61/.test(html),
+  /watch\.css\?v=71/.test(html) && /watch\.js\?v=62/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const NEED_TOKENS = ['--text-soft', '--text-faint', '--well', '--img-bg', '--on-accent', '--danger',

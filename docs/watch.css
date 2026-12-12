@@ -1281,70 +1281,6 @@ select.w-input { cursor: pointer; }
 .w-view-menu button[aria-checked="true"] { color: var(--accent); background: var(--accent-wash); }
 
 /* ── 那年今日 ── */
-/* ── 手札：读字，不读图 ── */
-.w-notes { max-width: 780px; margin: 0 auto; padding: 14px 22px 90px; }
-.w-note-row {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px;
-  padding: 19px 0; border-top: 1px solid var(--border);
-}
-.w-note-row:first-child { border-top: 0; }
-.w-note-side { display: flex; flex-direction: column; }
-.w-note-date {
-  font-size: 11.5px; color: var(--text-faint);
-  font-variant-numeric: tabular-nums; letter-spacing: .02em;
-  padding-top: 4px;   /* 与右侧片名首行基线对齐，不再上下错半行 */
-}
-.w-note-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
-.w-note-name { font-size: 16px; font-weight: 600; color: var(--text-strong); }
-.w-note-meta { font-size: 11.5px; color: var(--text-faint); }
-.w-note-text {
-  font-size: 14px; line-height: 1.9; color: var(--text-soft);
-  word-break: break-word;
-}
-
-/* ── 放映厅：一次一部 ── */
-.w-theater {
-  /* 第 204 轮：放映厅的高度由视口决定，而不是被内容撑开。
-     逐个微调海报/间距做不出稳定结果（海报一放大控件就出屏），
-     改为「整组占满可用高度、内部按比例分配」：
-     海报吃掉剩下的空间，短评在自己的区间里滚动，翻页控件永远在屏内。 */
-  /* 高度由 JS 按「容器实际顶部偏移」算（页眉 + 那年今日横幅高度会变，
-     写死 calc 必然错位，实测就顶出了屏）。这里只给个兜底值。 */
-  height: 70vh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 10px 22px 18px;
-  overflow: hidden;
-}
-.w-th-stage {
-  width: min(560px, 100%); height: 100%; text-align: center;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-height: 0;
-}
-.w-th-pic {
-  height: min(46%, 300px); width: auto; max-width: 62%; border-radius: var(--r-sm); display: block; margin: 0 auto 14px; flex: 0 1 auto; min-height: 0;
-  box-shadow: 0 26px 56px -22px #000, 0 0 0 1px var(--border-hi);
-}
-.w-th-name { font-size: 24px; font-weight: 600; color: var(--text-strong); letter-spacing: .01em; }
-.w-th-meta {
-  margin-top: 10px; font-size: 12px; color: var(--text-faint);
-  font-variant-numeric: tabular-nums;
-}
-.w-th-note {
-  margin: 16px auto 0; max-width: 460px;
-  font-size: 14.5px; line-height: 1.95; color: var(--text-soft); text-align: left;
-  /* 短评长短不一，长评会把翻页控件顶出首屏 —— 限高 + 内部滚动，
-     保证「上一部 / 下一部」永远在视口内 */
-  flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-}
-.w-th-ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 16px; flex: none; }
-.w-th-btn {
-  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--border-hi); background: transparent;
-  color: var(--text-soft); font-size: 16px; line-height: 1;
-}
-.w-th-btn:hover { border-color: var(--accent-edge); color: var(--accent); }
-.w-th-count { font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-
 /* ── 翻一部 ── */
 .w-flip { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .w-flip[hidden] { display: none; }
@@ -1385,9 +1321,6 @@ select.w-input { cursor: pointer; }
   .w-flip-card { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
   .w-flip-pic img { width: 150px; margin: 0 auto; }
   .w-flip-body { text-align: left; }
-  .w-note-row { grid-template-columns: 1fr; gap: 6px; }
-  .w-note-side { flex-direction: row; align-items: center; gap: 10px; }
-  .w-note-thumb { width: 30px; }
 }
 
 /* ── 年份卷轴的卷首（第 204 轮，接在时间轴每年开头）── */
@@ -1404,18 +1337,15 @@ select.w-input { cursor: pointer; }
 }
 
 /* ── 手札 / 翻一部 的补充 ── */
-.w-note-main { min-width: 0; }
-.w-note-empty { color: var(--text-faint); }
 .w-flip-btn { color: var(--accent); border-color: var(--accent-edge); }
 body.w-flip-lock { overflow: hidden; }
 
-/* 🔴 第 204 轮踩坑：.w-theater 自带 display:flex，会盖掉浏览器对 [hidden] 的默认隐藏
-   （UA 的 display:none 优先级低于作者样式）—— 结果切到时间轴时放映厅仍然叠在页面上。
-   本文件里凡自带 display 的新容器，都必须显式写 [hidden]。 */
-.w-notes[hidden], .w-theater[hidden] { display: none !important; }
+/* 🔴 第 204 轮踩坑：凡自带 display 的容器都会盖掉浏览器对 [hidden] 的默认隐藏
+   （UA 的 display:none 优先级低于作者样式），必须显式写 [hidden]。
+   现在只剩 .w-flip 需要，已在它自己的规则里写了。 */
 
-/* 标题带 UA 默认外边距：手札每行因此高出 60px、日期与片名错位半行。 */
-.w-note-name, .w-th-name, .w-flip-title { margin: 0; }
+/* 标题带 UA 默认外边距，会把卡片撑高、与相邻内容错半行。 */
+.w-flip-title { margin: 0; }
 
 /* ── 筛选行里那句短评（第 204 轮修订 D，占原「那年今日」的位置）──
    与类型胶囊同一水平线、同一基线；无背景、无边框、无内边距。

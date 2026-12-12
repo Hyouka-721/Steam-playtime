@@ -53,8 +53,6 @@
   var quoteEl = document.getElementById('w-quote');
   var quoteTextEl = document.getElementById('w-quote-t');   // 第 91 轮 A9：已有片名联想
   /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部 */
-  var notesEl = document.getElementById('w-notes');
-  var theaterEl = document.getElementById('w-theater');
   var viewBtnEl = document.getElementById('w-view-btn');
   var viewMenuEl = document.getElementById('w-view-menu');
   var flipEl = document.getElementById('w-flip');
@@ -67,11 +65,9 @@
   var flipReturnFocus = null;
 
   var ALL = [];             // 全量数据（已按观影时间倒序，同日按上传时间正序）
-  /* 第 204 轮：布局从两态扩到四态 grid | timeline | notes | theater。
-     头像仍只切 grid ⇄ timeline（旧套件守着 aria-pressed 的布尔契约），
-     另外两态走顶部的「视图」菜单。 */
+  /* 第 204 轮曾把布局扩到四态，用户随后要求删掉手札与放映厅，现回到两态
+     grid | timeline。头像的 grid ⇄ timeline 切换（含 aria-pressed 布尔契约）一直没变。 */
   var layout = 'grid';
-  var thIdx = 0;            // 放映厅当前序号
   var barQuote = '';        // 筛选行里那句短评（本次页面生命周期内固定，刷新才换）
   var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
@@ -336,76 +332,10 @@
   /* ---------- 第 204 轮：手札 / 放映厅 / 翻一部 / 那年今日 ---------- */
 
   /* 手札：短评当主角。海报退成指甲盖大小，只作识别用。 */
-  function renderNotes(list) {
-    notesEl.innerHTML = list.map(function (it) {
-      return '<article class="w-note-row">' +
-          '<div class="w-note-side">' +
-            '<span class="w-note-date">' + esc(it.watched_at || '—') + '</span>' +
-          '</div>' +
-          '<div class="w-note-main">' +
-            '<div class="w-note-head">' +
-              '<h3 class="w-note-name">' + esc(it.title) + '</h3>' +
-              '<span class="w-note-meta">' + kindLabel(it.kind) +
-                (it.year ? ' · ' + esc(String(it.year)) : '') + '</span>' +
-            '</div>' +
-            (it.note ? '<p class="w-note-text">' + esc(it.note) + '</p>'
-                     : '<p class="w-note-text w-note-empty">这一部没有留下短评。</p>') +
-          '</div>' +
-        '</article>';
-    }).join('');
-    wireImages(notesEl);
-  }
-
   /* 放映厅：一次只放一部。左右翻，键盘 ← → 也能翻。 */
-  function renderTheater(list) {
-    if (!list.length) {
-      theaterEl.innerHTML = '<p class="w-none">这个分类下还没有作品</p>';
-      return;
-    }
-    if (thIdx >= list.length) thIdx = 0;
-    if (thIdx < 0) thIdx = list.length - 1;
-    var it = list[thIdx];
-    var bits = [it.watched_at || '', kindLabel(it.kind)];
-    if (it.year) bits.push(it.year);
-    if (it.rating) bits.push('评分 ' + it.rating);
-    theaterEl.innerHTML =
-      '<div class="w-th-stage">' +
-        '<img class="w-th-pic" src="' + esc(it.poster_480 || it.poster) + '" alt="' + esc(it.title) + '" decoding="async">' +
-        '<h2 class="w-th-name">' + esc(it.title) + '</h2>' +
-        '<p class="w-th-meta">' + esc(bits.filter(Boolean).join(' · ')) + '</p>' +
-        (it.note
-          ? '<p class="w-th-note">' + esc(it.note) + '</p>'
-          : '<p class="w-th-note w-note-empty">这一部没有留下短评。</p>') +
-        '<div class="w-th-ctl">' +
-          '<button type="button" class="w-th-btn" data-th="prev" aria-label="上一部">‹</button>' +
-          '<span class="w-th-count">' + (thIdx + 1) + ' / ' + list.length + '</span>' +
-          '<button type="button" class="w-th-btn" data-th="next" aria-label="下一部">›</button>' +
-        '</div>' +
-      '</div>';
-    fitTheater();
-
-    /* 预取下一部 / 上一部的海报（用户：「修正此粗糙处」）。
-       放映厅一次只显示一张，翻页时那张要现下载 —— 线上首次翻会闪一帧空图。
-       这里提前把相邻两张拉进缓存；Image 对象不入 DOM。 */
-    [list[(thIdx + 1) % list.length], list[(thIdx - 1 + list.length) % list.length]]
-      .forEach(function (x) {
-        /* 必须预取**实际显示的那个变体**（480）—— 先前预取 320，翻页时还是要现下 480，
-           实测「翻页仍有新请求」，等于没修。 */
-        var src = x && (x.poster_480 || x.poster);
-        if (src) { var im = new Image(); im.src = src; }
-      });
-  }
-
   /** 放映厅按「离视口底部还有多少」定高。
    *  不能写死 calc(100vh - N)：页眉区高度会变（标题换行、窄屏折行、将来再加任何
    *  行内提示），写死的 N 会让翻页控件掉到屏外 —— 这是实测踩到过的。 */
-  function fitTheater() {
-    if (!theaterEl || theaterEl.hidden) return;
-    var top = theaterEl.getBoundingClientRect().top;
-    var h = Math.max(300, window.innerHeight - top - 16);
-    theaterEl.style.height = h + 'px';
-  }
-
   function flipTagList(it) {
     var out = [];
     var put = function (v) { if (v && out.indexOf(v) < 0) out.push(v); };
@@ -454,7 +384,7 @@
       b.setAttribute('aria-checked', b.getAttribute('data-layout') === layout ? 'true' : 'false');
     });
     if (viewBtnEl) {
-      var names = { grid: '网格', timeline: '时间轴', notes: '手札', theater: '放映厅' };
+      var names = { grid: '网格', timeline: '时间轴' };
       viewBtnEl.setAttribute('aria-label', '切换视图（当前：' + (names[layout] || layout) + '）');
     }
   }
@@ -868,9 +798,6 @@
     emptyEl.hidden = total > 0;
     gridEl.hidden = !(!statsOn && layout === 'grid' && total > 0);
     tlEl.hidden = !(!statsOn && layout === 'timeline' && total > 0);
-    /* 第 204 轮：手札 / 放映厅各占一个容器，同一套显隐规则 */
-    if (notesEl) notesEl.hidden = !(!statsOn && layout === 'notes' && total > 0);
-    if (theaterEl) theaterEl.hidden = !(!statsOn && layout === 'theater' && total > 0);
     if (statsEl) statsEl.hidden = !statsOn;
     /* 第 197 轮（用户）：添加记录按钮只在时间轴视图显示 —— 网格下它会压在海报上，
        挡住卡片内容。年报是同级的第三个视图，也一并隐藏。
@@ -898,15 +825,11 @@
     if (!list.length) {
       var none = '<p class="w-none">这个分类下还没有作品</p>';
       if (layout === 'grid') gridEl.innerHTML = none;
-      else if (layout === 'timeline') tlEl.innerHTML = none;
-      else if (layout === 'notes') notesEl.innerHTML = none;
-      else theaterEl.innerHTML = none;
+      else tlEl.innerHTML = none;
       return;
     }
     if (layout === 'grid') renderGrid(ordered(list));
-    else if (layout === 'timeline') renderTimeline(list.slice().sort(cmpTime));
-    else if (layout === 'notes') renderNotes(list.slice().sort(cmpTime));
-    else renderTheater(list.slice().sort(cmpTime));
+    else renderTimeline(list.slice().sort(cmpTime));
   }
 
   // 年报开关（内容每次重绘，所以一律用事件委托）。第 153 轮：年份下拉已删，change 监听一并移除。
@@ -940,9 +863,9 @@
     avatarEl.setAttribute('aria-label', timeline ? '切换到网格视图' : '切换到时间轴视图');
   }
 
-  /* 第 204 轮：从两态扩到四态（grid | timeline | notes | theater）。
-     ⚠️ 旧版会把非 timeline 的值一律压成 grid，四态进来会被静默吞掉 —— 这里改成白名单。
-     第二参数兼容两种写法：true = silent（旧调用），对象 = { silent, resetIdx }。 */
+  /* 白名单两态（grid | timeline）。四态版本已随「删手札/放映厅」撤掉，
+     但白名单保留 —— 旧版会把任何非 timeline 值静默压成 grid，白名单能挡住拼写错误。
+     第二参数兼容两种写法：true = silent（旧调用），对象 = { silent }。 */
   /* 筛选行那句短评：随机取一条，每次加载只抽一次。
      太短的（「？」「心灵的力量」）撑不起一句；太长的在筛选行会被截断 ——
      所以优先 ≤28 字，全是长句时才放宽。 */
@@ -964,10 +887,9 @@
   }
 
   function setLayout(next, opts) {
-    var allowed = { grid: 1, timeline: 1, notes: 1, theater: 1 };
+    var allowed = { grid: 1, timeline: 1 };
     layout = allowed[next] ? next : 'grid';
     var silent = opts === true || (opts && opts.silent);
-    if (opts && opts.resetIdx) thIdx = 0;
     syncAvatar();
     syncViewUi();
     // 第 75 轮：不再写 localStorage（默认每次加载都是网格，见文件头说明）
@@ -1934,21 +1856,6 @@
     if (fa) fa.addEventListener('click', function () { openFlip(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeFlip();
-    });
-  }
-
-  if (theaterEl) {
-    window.addEventListener('resize', function () { if (layout === 'theater') fitTheater(); });
-    theaterEl.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-th]') : null;
-      if (!b) return;
-      thIdx += b.getAttribute('data-th') === 'next' ? 1 : -1;
-      paint();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (layout !== 'theater' || statsOn) return;
-      if (e.key === 'ArrowRight') { thIdx += 1; paint(); }
-      else if (e.key === 'ArrowLeft') { thIdx -= 1; paint(); }
     });
   }
 
