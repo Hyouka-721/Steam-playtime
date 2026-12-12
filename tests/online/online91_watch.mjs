@@ -140,9 +140,9 @@ ok('B1 A8 线上首屏卡片数 = 本地条数，且确实走了分片（manifes
   `卡片 ${n0}/${N} 分片命中 ${shardHits.length} 个`);
 
 /* 第 93 轮：年报按钮只在时间轴出现，线上也要先点头像 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 const st = await page.evaluate(() => {
   const cards = [...document.querySelectorAll('.st-card')].map((c) => ({
     k: (c.querySelector('.st-k') || {}).textContent || '',
@@ -190,7 +190,7 @@ ok('B4 A4 面板齐备：12 月柱 / 逐年柱=年份数 / 区间 5 行 / 年度
   `月=${st.barsMonth} 年=${st.barsYear} 类型=${st.rowsKind} 区间=${st.rowsBucket} chips=${st.chips} top=${st.top} 年份选项=${st.years}`);
 
 /* 第 153 轮：B5「年份下拉切换」断言整条删除（功能已不存在）。 */
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 const back = await page.evaluate(() => ({
   hidden: document.getElementById('w-stats').hidden,
   gridHidden: document.getElementById('w-grid').hidden,
@@ -250,9 +250,9 @@ ok('C1 390 首张海报起点 ≤330（年报按钮没把排序条挤到第三�
   m0.firstTop > 0 && m0.firstTop <= 330 && m0.seg.l >= -1 && m0.seg.r <= m0.vw + 1 &&
   m0.sort.l >= -1 && m0.sort.r <= m0.vw + 1 && m0.sort.t >= m0.seg.b - 1 && m0.ov <= 0,
   `海报起点 ${m0.firstTop} ov=${m0.ov}`);
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 20000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 const m1 = await mp.evaluate(() => ({
   ov: document.documentElement.scrollWidth - window.innerWidth,
   cols: getComputedStyle(document.querySelector('.st-cards')).gridTemplateColumns.split(' ').length,

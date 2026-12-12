@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号：watch.css?v=77（css 本轮未动不 bump）/ watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html),
+ok('A1 版本号：watch.css?v=78（css 本轮未动不 bump）/ watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 cards 数组 6 项整块匹配（…观影密度…峰值月份），密度/峰值计算代码就位、BEST_PICKS 删净',
@@ -72,9 +72,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await page.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await page.click('#w-avatar');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-view-btn');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-card', { timeout: 25000 });
 await page.waitForTimeout(900);
 await page.mouse.move(1, 1);
@@ -132,9 +132,9 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-card', { timeout: 25000 });
 await p2.waitForTimeout(900);
 const m2 = await p2.evaluate(() => {

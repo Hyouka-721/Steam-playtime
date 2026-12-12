@@ -45,8 +45,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=77 / watch.js?v=66（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html) &&
+ok('A1 版本：watch.css?v=78 / watch.js?v=67（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
@@ -107,7 +107,7 @@ await page.waitForFunction(() => {
   const b = document.getElementById('w-stats-btn');
   return b && !b.hidden;
 }, null, { timeout: 15000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForFunction(() => !!document.querySelector('.st-panel h3'), null, { timeout: 15000 });
 await page.waitForTimeout(400);
 

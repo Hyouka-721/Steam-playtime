@@ -114,7 +114,7 @@ ok(`C1 切「电影」→ 卡片 ${afterKind.posters} 张，页脚仍是「共 $
 
 await p.click('.w-seg-btn[data-kind="all"]');
 await p.waitForTimeout(400);
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 50, null, { timeout: 30000 });
 await p.waitForTimeout(600);
 const tlTotal = await p.$eval('#w-total', (e) => e.textContent.trim());

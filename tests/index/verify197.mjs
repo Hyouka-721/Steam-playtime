@@ -25,7 +25,7 @@ const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
 ok('A1 版本 v188/v163 + watch v56/v47',
   /style\.css\?v=195/.test(html) && /app\.js\?v=169/.test(html) &&
-  /watch\.css\?v=77/.test(whtml) && /watch\.js\?v=66/.test(whtml));
+  /watch\.css\?v=78/.test(whtml) && /watch\.js\?v=67/.test(whtml));
 ok('A2 B9 已回退：无 fromCard / vt-shared',
   !/fromCard/.test(js) && !/vt-shared/.test(js) && !/vt-shared/.test(css) &&
   /Promise\.resolve\(t\.finished\)\.catch\(\(\) => \{\}\)\.then\(\(\) => \{ state\.vt = null; \}\);/.test(js),
@@ -56,7 +56,7 @@ ok('B1 网格视图下 fab 隐藏（hidden + display:none + 尺寸 0）',
   grid.hidden === true && grid.display === 'none' && grid.w === 0 && grid.h === 0, grid);
 
 // 点史蒂夫头像 → 时间轴
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(600);
 const tl = await page.evaluate(() => {
   const f = document.getElementById('w-fab');
@@ -75,7 +75,7 @@ await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 
 // 年报视图下也隐藏
-await page.click('#w-stats-btn').catch(() => {});
+await page.click('#w-avatar').catch(() => {});
 await page.waitForTimeout(800);
 const stats = await page.evaluate(() => {
   const f = document.getElementById('w-fab');

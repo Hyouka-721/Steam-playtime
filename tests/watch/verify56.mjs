@@ -21,8 +21,8 @@ ok('A1 watch.html 用史蒂夫取代文字按钮（#w-avatar 存在、无 .w-lay
 ok('A2 头像具备与原图标一致的交互属性（role/tabindex/aria-pressed/aria-label；第 83 轮起无 title 气泡）',
   /class="w-avatar" id="w-avatar" role="button" tabindex="0"\s*\n?\s*aria-pressed="false" aria-label="切换到时间轴视图"/.test(html) &&
   !/id="w-avatar"[^>]*\btitle=/.test(html));
-ok('A3 版本号 bump：watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A3 版本号 bump：watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 const wav = (cssNC.match(/\.w-avatar \{[^}]*\}/) || [''])[0];
 ok('A4 .w-avatar 132×132 + 同一素材 + 同一投影',
@@ -49,8 +49,11 @@ ok('A7 与首页 .header-avatar 的声明集完全相同', norm(hda) === norm(wa
 ok('A8 watch.css 已无 .w-layout 规则残留', !/\.w-layout/.test(cssNC));
 ok('A9 watch.js 不再引用 .w-layout-btn，改为 #w-avatar',
   !/querySelectorAll\('\.w-layout-btn'\)/.test(js) && /getElementById\('w-avatar'\)/.test(js));
+/* 第 204 轮修订 I：布局切换从史蒂夫头像搬到右排「视图」按钮；头像改成年报开关。
+   本套件此后的 C 段一律以「视图」按钮作为布局控件来测，语义不变。 */
 ok('A10 watch.js 绑定 click + Enter/Space（与首页 bindFlip 同写法）',
-  /avatarEl\.addEventListener\('click', toggleLayout\)/.test(js) &&
+  /viewBtnEl\.addEventListener\('click', toggleLayout\)/.test(js) &&
+  /avatarEl\.addEventListener\('click', toggleStats\)/.test(js) &&
   /e\.key === 'Enter' \|\| e\.key === ' '/.test(js) && /e\.preventDefault\(\)/.test(js));
 
 /* ================= B 位置与尺寸 ================= */
@@ -137,7 +140,8 @@ await page.waitForSelector('#w-grid .poster', { timeout: 8000 }).catch(() => {})
 await page.waitForTimeout(300);
 
 const state = () => page.evaluate(() => {
-  const av = document.getElementById('w-avatar');
+  /* 第 204 轮修订 I：布局状态的携带者已是「视图」按钮（头像改管年报） */
+  const av = document.getElementById('w-view-btn');
   const g = document.getElementById('w-grid'), t = document.getElementById('w-tl');
   return {
     pressed: av.getAttribute('aria-pressed'),
@@ -150,37 +154,38 @@ const state = () => page.evaluate(() => {
 });
 
 let s = await state();
-ok('C1 默认网格视图：grid 可见 / tl 隐藏 / aria-pressed=false / aria-label=切换到时间轴视图（第 83 轮起无 title 气泡）',
+ok('C1 默认网格视图：grid 可见 / tl 隐藏 / 视图按钮 aria-pressed=false / aria-label=切换到时间轴视图（第 83 轮起无 title 气泡）',
   s.gridHidden === false && s.tlHidden === true && s.pressed === 'false' && s.label === '切换到时间轴视图' && s.hasTitle === false,
   JSON.stringify(s));
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(250);
 s = await state();
-ok('C2 点史蒂夫 → 时间轴视图（tl 可见、grid 隐藏、aria-pressed=true、aria-label 变「切换到网格视图」，始终无 title）',
+ok('C2 点「视图」→ 时间轴视图（tl 可见、grid 隐藏、aria-pressed=true、aria-label 变「切换到网格视图」，始终无 title）',
   s.gridHidden === true && s.tlHidden === false && s.pressed === 'true' && s.label === '切换到网格视图' && s.hasTitle === false && s.tlItems === 3,
   JSON.stringify(s));
 // 第 75 轮契约变更：视图选择不再持久化（用户要求「默认展示网格」），localStorage 不再写
 ok('C3 视图选择不再持久化（watch-layout 不再写入，第 75 轮起）', s.stored === null, String(s.stored));
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(250);
 s = await state();
 ok('C4 再点一次 → 回到网格视图', s.gridHidden === false && s.tlHidden === true && s.pressed === 'false' && s.stored === null);
 
-/* 键盘：Enter / Space */
-await page.focus('#w-avatar');
+/* 键盘：Enter / Space —— 第 204 轮修订 I：焦点给「视图」按钮（头像改管年报） */
+await page.focus('#w-view-btn');
 await page.keyboard.press('Enter');
 await page.waitForTimeout(220);
 s = await state();
 ok('C5 键盘 Enter 可切换到时间轴', s.tlHidden === false && s.pressed === 'true');
+await page.focus('#w-view-btn');
 await page.keyboard.press(' ');
 await page.waitForTimeout(220);
 s = await state();
 ok('C6 键盘 空格 可切回网格', s.gridHidden === false && s.pressed === 'false');
 
 /* 刷新保持 → 第 75 轮起改为「刷新回到默认网格」 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(220);
 await page.reload({ waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 8000 }).catch(() => {});
@@ -203,23 +208,26 @@ ok('C8 量到的点击盒是 132×132', box0.w === 132 && box0.h === 132, JSON.s
 const pts = [['左上', box0.l + 4, box0.t + 4], ['右上', box0.r - 4, box0.t + 4],
   ['左下', box0.l + 4, box0.b - 4], ['右下', box0.r - 4, box0.b - 4],
   ['中心', box0.l + box0.w / 2, box0.t + box0.h / 2]];
+/* 第 204 轮修订 I：头像不再是布局开关，但「整块 132×132 都可点」这条契约仍要守 ——
+   现在它切换的是年度报告，于是观察量从布局 aria 改为 #w-stats 的可见性。 */
+const statsOpen = () => page.evaluate(() => !document.getElementById('w-stats').hidden);
 const results = [];
 for (const [name, x, y] of pts) {
-  const before = (await state()).pressed;
+  const before = await statsOpen();
   await page.mouse.click(x, y);
   await page.waitForTimeout(240);
-  const after = (await state()).pressed;
+  const after = await statsOpen();
   results.push(`${name}:${before}→${after}`);
   if (before === after) { ok(`C9a 点击区域-${name} 应切换`, false, `${before}→${after}`); }
 }
-ok('C9 点击区域覆盖整个 132×132（四角 + 中心 5 点真实点击均切换）',
+ok('C9 点击区域覆盖整个 132×132（四角 + 中心 5 点真实点击均切换年报开关）',
   results.every((s) => s.split(':')[1].split('→')[0] !== s.split(':')[1].split('→')[1]), results.join(' '));
 const stBefore = (await state()).pressed;
 await page.mouse.click(box0.r + 10, box0.t + box0.h / 2);
 await page.waitForTimeout(240);
 ok('C10 框外 10px 点击不触发切换', (await state()).pressed === stBefore, stBefore);
 /* 回到网格视图，便于后续 hover 断言 */
-if ((await state()).pressed === 'true') { await page.click('#w-avatar'); await page.waitForTimeout(200); }
+if ((await state()).pressed === 'true') { await page.click('#w-view-btn'); await page.waitForTimeout(200); }
 
 /* hover 反馈 */
 await page.hover('#w-avatar');

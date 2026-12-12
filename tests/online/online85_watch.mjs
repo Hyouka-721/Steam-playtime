@@ -171,7 +171,7 @@ console.log('\n== D 时间轴守护（第 64 轮字号契约） ==');
 {
   const { ctx, p, go } = await openAt(1440, 900);
   await go();
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(600);
   const fs_ = await p.evaluate(() => {

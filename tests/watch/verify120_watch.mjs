@@ -25,7 +25,7 @@ const ambienceJs = fs.readFileSync(ROOT + 'docs/ambience.js', 'utf8');
 /* 第 137 轮：雨丝提亮只改 rain.css（v=7→8），rain.js 未动仍是 v=7，判据随版本同步 */
 ok('A1 watch 以 v=8 引用 rain.css、v=7 引用 rain.js，且不动 css48 / js35',
   /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
-  /watch\.css\?v=77["']/.test(html) && /watch\.js\?v=66["']/.test(html));
+  /watch\.css\?v=78["']/.test(html) && /watch\.js\?v=67["']/.test(html));
 ok('A2 雨丝层在 body 首位、开关在 .w-foot（无 title 气泡）',
   /<body>\s*<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /id="ambience-seg"/.test(html) && /data-amb="rain"/.test(html));
@@ -95,12 +95,12 @@ await page.waitForFunction(() => window.__ambience && window.__ambience.mode() =
   window.__rain.enabled() === true, null, { timeout: 5000 });
 ok('B5 重新打开后刷新持久化｜第171轮改等实际启用态', await page.evaluate(() => window.__rain.enabled() === true && localStorage.getItem('ambience.mode') === 'rain'));
 
-await page.evaluate(() => { const b = document.getElementById('w-avatar'); if (b) b.click(); });
+await page.evaluate(() => { const b = document.getElementById('w-view-btn'); if (b) b.click(); });
 await page.waitForTimeout(350);
 const view = await page.evaluate(() => ({
   tlHidden: document.getElementById('w-tl').hidden,
   gridHidden: document.getElementById('w-grid').hidden,
-  pressed: document.getElementById('w-avatar').getAttribute('aria-pressed'),
+  pressed: document.getElementById('w-view-btn').getAttribute('aria-pressed'),
 }));
 ok('B6 雨丝层不拦点击：史蒂夫切到时间轴视图仍生效',
   view.tlHidden === false && view.gridHidden === true && view.pressed === 'true', view);

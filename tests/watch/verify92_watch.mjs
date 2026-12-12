@@ -40,8 +40,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 取出两个容器的内容片段，直接看归属 */
@@ -123,7 +123,7 @@ ok('B1 网格：左排 4 档不变，右排只剩两个排序按钮，年报按�
   !g.statsShown && g.statsText === '年度报告',
   `左 ${g.segBtns.join('/')}；右 排序 ${g.sortVisible.join('/')}；年报显示=${g.statsShown}`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await page.waitForTimeout(500);
 const t = await probe();
@@ -135,7 +135,7 @@ ok('B3 时间轴：右排容器还在、只剩「年度报告」按钮，胶囊�
   `容器 ${t.wrapW}px / 年报 ${t.statsW}px`);
 ok('B4 时间轴：网格仍在（124 张），切视图没把数据搞丢', t.grid === N, `${t.grid}/${N}`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(400);
 const s = await probe();
 ok('B5 年报展开：右排只剩「年度报告」按钮，容器与按钮都还在（能退出来）',
@@ -143,7 +143,7 @@ ok('B5 年报展开：右排只剩「年度报告」按钮，容器与按钮都�
   s.wrapW <= s.statsW + 12, `${s.statsText} 容器 ${s.wrapW}px`);
 ok('B6 年报视图无横向溢出', s.ov <= 0, `ov=${s.ov}`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(400);
 const back = await probe();
 ok('B7 再点按钮返回：回到打开年报前的那个视图（时间轴），三个按钮与排序态都不丢',
@@ -152,7 +152,7 @@ ok('B7 再点按钮返回：回到打开年报前的那个视图（时间轴）�
   `排序态=${back.sortOn} 时间轴=${back.tlShown}`);
 
 /* 排序功能本身不能被搬位置搬坏：切回网格点「评分」，首张应是全库最高分 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 8000 });
 await page.waitForTimeout(400);
 const topRating = Math.max(...data.items.map((x) => Number(x.rating) || 0));
@@ -190,7 +190,7 @@ ok('C1 390 仍是两行：.w-seg / .w-sort 各占满一行等宽，首张海报�
   m.first.t <= 330 && m.ov <= 0 && m.shown === 2,
   `首图 ${m.first.t} / seg ${m.seg.w} sort ${m.sort.w} ov=${m.ov}`);
 
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await mp.waitForTimeout(400);
 const mt = await mp.evaluate(() => {
@@ -206,7 +206,7 @@ ok('C2 390 时间轴：第二行只剩「年报」，等分不越界、无横向
   mt.sort.l >= -1 && mt.sort.r <= mt.vw + 1 && mt.ov <= 0,
   `第二行 ${mt.shown.join('/')} ov=${mt.ov}`);
 
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(400);
 const ms = await mp.evaluate(() => ({
   ov: document.documentElement.scrollWidth - window.innerWidth,

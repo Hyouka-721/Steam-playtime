@@ -68,8 +68,8 @@ function cmpRating(a, b) {
 
 /* ================= A 静态：代码与数据契约 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.js?v=66（静态资源版本已 bump）',
-  /<script src="watch\.js\?v=66"><\/script>/.test(html), (html.match(/watch\.js\?v=\d+/) || [''])[0]);
+ok('A1 watch.html 引用 watch.js?v=67（静态资源版本已 bump）',
+  /<script src="watch\.js\?v=67"><\/script>/.test(html), (html.match(/watch\.js\?v=\d+/) || [''])[0]);
 
 ok('A2 默认态常量：var layout = "grid" / var sort = "rating"',
   /var layout = 'grid';/.test(js) && /var sort = 'rating';/.test(js),
@@ -157,7 +157,7 @@ async function readGridState() {
       names: cards.map((c) => (c.querySelector('.poster-name') || {}).textContent || ''),
       ratingOn: (() => { const b = document.querySelector('.w-sort-btn[data-sort="rating"]'); return b ? (b.classList.contains('is-on') && b.getAttribute('aria-pressed') === 'true') : false; })(),
       timeOn: (() => { const b = document.querySelector('.w-sort-btn[data-sort="time"]'); return b ? (b.classList.contains('is-on') || b.getAttribute('aria-pressed') === 'true') : false; })(),
-      avatarPressed: (document.getElementById('w-avatar') || {}).getAttribute ? document.getElementById('w-avatar').getAttribute('aria-pressed') : null,
+      avatarPressed: (document.getElementById('w-avatar') || {}).getAttribute ? document.getElementById('w-view-btn').getAttribute('aria-pressed') : null,
       storedLayout: (() => { try { return localStorage.getItem('watch-layout'); } catch (e) { return 'err'; } })(),
       storedSort: (() => { try { return localStorage.getItem('watch-sort'); } catch (e) { return 'err'; } })(),
     };

@@ -37,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=77 / watch.js?v=66（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html),
+ok('A1 版本：watch.css?v=78 / watch.js?v=67（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 注意：页面还有「类型」筛选的 <option>、文件导入的 change 监听，都不是年份下拉，
@@ -68,9 +68,9 @@ page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(SITE + 'watch.html?cb=' + Date.now(), { waitUntil: 'load' });
 await page.waitForSelector('#w-avatar', { timeout: 20000 });
 await page.waitForTimeout(1200);
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('[data-panel="years"] .st-bar', { timeout: 15000 });
 await page.waitForTimeout(600);
 

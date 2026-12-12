@@ -141,7 +141,7 @@ const errs = [];
   await p.locator('.w-header').screenshot({ path: OUT + 'L2_线上_页眉_1440.png' });
 
   /* 时间轴：缩略图同图 + 列对齐未变 */
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 40000 });
   await p.waitForTimeout(800);
   const tl = await p.evaluate(() => {

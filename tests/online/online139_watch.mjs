@@ -19,9 +19,9 @@ p.on('pageerror', e => errs.push(String(e)));
 p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.goto(URL + '?cb=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await p.waitForSelector('#w-avatar', { timeout: 15000 });
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForTimeout(300);
-await p.click('#w-stats-btn');
+await p.click('#w-avatar');
 await p.waitForSelector('.st-songs .st-song-year', { timeout: 15000 });
 /* 封面图 loading="lazy"：滚到 2022 组，等关键封面（第2首）真正加载完再断言。
    waitForFunction 第三参才是 options（第二参是 arg），别传错。 */

@@ -95,7 +95,7 @@ ok('B1 网格：年报 hidden 且 computed display:none，右排只剩「观看�
   g.sortAll === 2 && g.grid === N && g.gridShown,
   `年报 hidden=${g.statsAttrHidden} 可见=${g.statsShown}；右排 ${g.sortVisible.join('/')}；卡片 ${g.grid}`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
 await page.waitForTimeout(500);
 const t = await probe();
@@ -105,7 +105,7 @@ ok('B2 时间轴：右排有且只有「年度报告」按钮，两个排序按�
 ok('B3 时间轴：右排胶囊收缩到年报本身（无残留空胶囊）',
   t.wrapShown && t.wrapW <= t.statsW + 12, `容器 ${t.wrapW}px / 年报 ${t.statsW}px`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(500);
 const s = await probe();
 ok('B4 年报展开：右排只剩「年度报告」按钮，容器与按钮都在（用户能退出来）',
@@ -114,7 +114,7 @@ ok('B4 年报展开：右排只剩「年度报告」按钮，容器与按钮都�
 
 /* ★ 第 157 轮改判：用户要求年报下点头像**直接回网格**（原来只切 layout、留在年报）。
    线上复验这条路径：一次点击后年报关闭、网格可见、右排恢复两个排序按钮。 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(500);
 const s2 = await probe();
 ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮新行为，原来只切 layout）',
@@ -123,13 +123,13 @@ ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮�
 
 /* 第 157 轮：B6 改为验证「网格→时间轴→年报→点头像」整条链路在线上也成立，
    与 B5 同构，避免依赖年报按钮在两态间切换的脆弱多步路径。 */
-await page.click('#w-avatar');            // 网格 → 时间轴
+await page.click('#w-view-btn');            // 网格 → 时间轴
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await page.waitForTimeout(300);
-await page.click('#w-stats-btn');         // 时间轴 → 年报
+await page.click('#w-avatar');         // 时间轴 → 年报
 await page.waitForSelector('#w-stats .st-top-item', { timeout: 15000 });
 await page.waitForTimeout(300);
-await page.click('#w-avatar');            // 年报 → 直接回网格
+await page.click('#w-view-btn');            // 年报 → 直接回网格
 await page.waitForTimeout(400);
 const back = await probe();
 ok('B6 二次循环：时间轴→年报→点头像仍直接回网格（第 157 轮）',
@@ -163,7 +163,7 @@ ok('C1 390 网格：第二行只剩「观看时间 / 评分」，年报不显示
   m.sort.t >= m.seg.t + 30 && m.first.t <= 330 && m.ov <= 0,
   `第二行 ${m.btns.join('/')} 首图 ${m.first.t} ov=${m.ov}`);
 
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
 await mp.waitForTimeout(400);
 const mt = await mp.evaluate(() => {

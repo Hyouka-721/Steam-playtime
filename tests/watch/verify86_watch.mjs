@@ -57,7 +57,7 @@ const ok = (n, c, extra = '') => {
 console.log('== A 静态 ==');
 
 ok('A1 版本号 v24（css）/ v16（js，本轮未动）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const NEED_TOKENS = ['--text-soft', '--text-faint', '--well', '--img-bg', '--on-accent', '--danger',
@@ -276,7 +276,7 @@ console.log('\n== C 390 窄屏 ==');
 console.log('\n== D 时间轴守护 ==');
 {
   const { ctx, p } = await openAt(1440, 900);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(600);
   const d = await p.evaluate(() => {

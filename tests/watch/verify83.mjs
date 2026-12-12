@@ -58,10 +58,13 @@ ok('A3 watch.js 里没有任何「写 DOM title」的代码（.title= / setAttri
   !/\.title\s*=(?!=)/.test(jsNC) && !/setAttribute\(\s*['"]title['"]/.test(jsNC) && !/\btitle="/.test(jsNC),
   (jsNC.match(/\.title\s*=(?!=)/g) || []).join(' '));
 
-ok('A4 syncAvatar() 仍同步 aria-label（只是不再写 title）',
-  /avatarEl\.setAttribute\('aria-label', timeline \? '切换到网格视图' : '切换到时间轴视图'\)/.test(jsNC));
+/* 第 204 轮修订 I：syncAvatar 已并入 syncViewUi；头像的 aria-label 现在表年报开/关，
+   布局语义那一路由上方的 syncViewUi 写给「视图」按钮。 */
+ok('A4 状态同步仍在：syncViewUi 负责「视图」按钮的 aria-label 与头像的年报 aria-label',
+  /viewBtnEl\.setAttribute\('aria-label', label\)/.test(jsNC) &&
+  /avatarEl\.setAttribute\('aria-label', statsOn \? '关闭年度报告' : '打开年度报告'\)/.test(jsNC));
 
-ok('A5 版本号：watch.css?v=77 / watch.js?v=66', /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A5 版本号：watch.css?v=78 / watch.js?v=67', /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 /* ================= mock ================= */
 const MOCK = {
@@ -100,7 +103,7 @@ const three = await page.evaluate(() => {
     av: g('#w-avatar').getAttribute('title') || g('#w-avatar').hasAttribute('title'),
     fab: g('#w-fab').getAttribute('title') || g('#w-fab').hasAttribute('title'),
     homeLabel: g('.w-home').getAttribute('aria-label'),
-    avLabel: g('#w-avatar').getAttribute('aria-label'),
+    avLabel: g('#w-view-btn').getAttribute('aria-label'),
     fabLabel: g('#w-fab').getAttribute('aria-label'),
   };
 });
@@ -108,8 +111,13 @@ ok('B2 小黄人 / 史蒂夫 / 加号三处都没有 title 属性',
   three.home === false && three.av === false && three.fab === false,
   `home=${three.home} av=${three.av} fab=${three.fab}`);
 
-/* 真悬停：悬停不应该让浏览器/脚本再补一个 title 出来 */
-for (const sel of ['.w-home', '#w-avatar', '#w-fab']) await page.hover(sel);
+/* 真悬停：悬停不应该让浏览器/脚本再补一个 title 出来。
+   第 197 轮起加号只在时间轴视图出现，网格态它是 hidden —— 先跳过不可见的，
+   否则 hover 会一直等到超时（本次实测踩到）。 */
+for (const sel of ['.w-home', '#w-avatar', '#w-fab']) {
+  const vis = await page.evaluate((q) => { const e = document.querySelector(q); return !!(e && e.offsetParent); }, sel);
+  if (vis) await page.hover(sel);
+}
 await page.waitForTimeout(300);
 ok('B3 依次悬停三个控件后，DOM 里仍无任何 title 元素',
   (await page.evaluate(() => document.querySelectorAll('[title]').length)) === 0);
@@ -121,14 +129,14 @@ const notes = await page.evaluate(() => ({
 ok('B4 网格短评不再带 title（截断时不再有原文气泡）', notes.grid === 0 && notes.gridTotal > 0,
   `${notes.grid}/${notes.gridTotal} 条带 title`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 15000 });
 await page.waitForTimeout(400);
 const tl = await page.evaluate(() => ({
   noteTitle: document.querySelectorAll('#w-tl .tl-note[title]').length,
   noteTotal: document.querySelectorAll('#w-tl .tl-note').length,
   avTitle: document.getElementById('w-avatar').hasAttribute('title'),
-  avLabel: document.getElementById('w-avatar').getAttribute('aria-label'),
+  avLabel: document.getElementById('w-view-btn').getAttribute('aria-label'),
   anyTitle: document.querySelectorAll('[title]').length,
 }));
 ok('B5 切到时间轴后：评语无 title、史蒂夫无 title 且 aria-label 已翻转、全页仍 0 个 title',

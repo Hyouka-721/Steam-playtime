@@ -163,7 +163,7 @@ const errs = [];
   // 时间轴：类别标签 + 倒序
   await p.click('.w-seg-btn[data-kind="all"]');
   await p.waitForTimeout(300);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 30000 });
   await p.waitForTimeout(600);
   const r3 = await p.evaluate(() => {

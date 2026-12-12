@@ -129,9 +129,9 @@ const gridSpec = await page.evaluate(() => {
   };
 });
 
-await page.click('#w-avatar');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-view-btn');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 25000 });
 await page.waitForTimeout(900);
 
@@ -261,9 +261,9 @@ ok('C1 390 三字段回单列（w-row-3 折叠成 1fr，排序 → 国别 → �
 
 await p2.click('#w-add-close');       /* 关掉弹窗，否则遮住后面的头像 */
 await p2.waitForTimeout(200);
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 25000 });
 await p2.waitForTimeout(900);
 const m2 = await p2.evaluate(() => {

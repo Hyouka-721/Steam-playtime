@@ -23,7 +23,7 @@ ok('A2 .tl-body 改为 align-items: center（原 baseline）',
   /align-items: center/.test(body) && !/align-items: baseline/.test(body), body.replace(/\s+/g, ' ').trim());
 const meta = (cssNC.match(/\.tl-meta \{([^}]*)\}/) || [, ''])[1];
 ok('A3 .tl-meta 也是 align-items: center', /align-items: center/.test(meta));
-ok('A4 版本号 bump：watch.css?v=77', /watch\.css\?v=77"/.test(html));
+ok('A4 版本号 bump：watch.css?v=78', /watch\.css\?v=78"/.test(html));
 
 /* ================= B 桌面实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -35,7 +35,7 @@ const geo = async (W) => {
   await p.goto(BASE, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(550);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForTimeout(700);
   const r = await p.evaluate(() => {
     const items = [...document.querySelectorAll('#w-tl .tl-item')];
@@ -118,7 +118,7 @@ await p.route('**/data/watch.json*', (r) => r.fulfill({ status: 200, contentType
   ] }) }));
 await p.goto(BASE, { waitUntil: 'load' });
 await p.waitForTimeout(500);
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForTimeout(700);
 const edge = await p.evaluate(() => {
   const items = [...document.querySelectorAll('#w-tl .tl-item')];

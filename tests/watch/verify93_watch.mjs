@@ -40,8 +40,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 判据是 !(statsOn || layout === \'timeline\') —— 带 statsOn 才不会被关在年报里',
@@ -93,7 +93,7 @@ ok('B1 网格：年报按钮 hidden=true 且 computed display:none（不是只�
   g.sortBtns.join('/') === 'time/rating' && g.wrapShown && g.gridShown,
   `年报 hidden=${g.statsAttrHidden} 可见=${g.statsShown} | 右排 ${g.sortBtns.join('/')}`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await page.waitForTimeout(500);
 const t = await probe();
@@ -104,7 +104,7 @@ ok('B2 时间轴：右排有且只有「年度报告」按钮，两个排序按�
 ok('B3 时间轴：右排胶囊收缩到年报本身（无残留空胶囊）',
   t.wrapW <= t.statsW + 12, `容器 ${t.wrapW}px / 年报 ${t.statsW}px`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(400);
 const s = await probe();
 ok('B4 年报展开：右排只剩「年度报告」按钮，两个排序按钮仍收起',
@@ -113,7 +113,7 @@ ok('B4 年报展开：右排只剩「年度报告」按钮，两个排序按钮�
 
 /* ★ 第 157 轮改判：用户要求年报下点头像**直接回网格**。
    原契约是「点头像只切 layout、仍留年报，再点年报按钮才退出」——现在改为一次点击到位。 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForTimeout(400);
 const s2 = await probe();
 ok('B5 年报展开中点头像：直接退出年报回到网格（第 157 轮新行为，原来只切 layout）',
@@ -125,13 +125,13 @@ ok('B6 退出年报后右排恢复网格态：两个排序按钮回来、年报�
 
 /* 第 157 轮：B7 改为验证「网格 → 点头像进时间轴 → 开年报 → 点头像再回网格」整条链路，
    与 B2/B5 同构，避免依赖年报按钮在两态间切换的脆弱多步路径。 */
-await page.click('#w-avatar');            // 网格 → 时间轴
+await page.click('#w-view-btn');            // 网格 → 时间轴
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await page.waitForTimeout(300);
-await page.click('#w-stats-btn');         // 时间轴 → 年报
+await page.click('#w-avatar');         // 时间轴 → 年报
 await page.waitForSelector('#w-stats .st-top-item', { timeout: 15000 });
 await page.waitForTimeout(300);
-await page.click('#w-avatar');            // 年报 → 直接回网格
+await page.click('#w-view-btn');            // 年报 → 直接回网格
 await page.waitForTimeout(400);
 const b = await probe();
 ok('B7 二次循环：时间轴→年报→点头像仍直接回网格（第 157 轮）',
@@ -180,7 +180,7 @@ ok('C1 390 网格：第二行只剩「观看时间 / 评分」，年报不显示
   m.sort.t >= m.seg.t + 30 && m.first.t <= 330 && m.ov <= 0,
   `第二行 ${m.btns.join('/')} 首图 ${m.first.t} ov=${m.ov}`);
 
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
 await mp.waitForTimeout(400);
 const mt = await mp.evaluate(() => {
@@ -197,7 +197,7 @@ ok('C2 390 时间轴：第二行只剩「年报」，等分不越界、无溢出
   mt.sort.l >= -1 && mt.sort.r <= mt.vw + 1 && mt.ov <= 0,
   `第二行 ${mt.btns.join('/')} ov=${mt.ov}`);
 
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(400);
 const ms = await mp.evaluate(() => {
   const vis = (e) => !!e && !e.hidden && getComputedStyle(e).display !== 'none';

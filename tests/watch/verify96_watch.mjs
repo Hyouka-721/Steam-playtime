@@ -58,8 +58,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（CSS 改限宽、JS 改国别规范名，两个都要 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（CSS 改限宽、JS 改国别规范名，两个都要 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const statsBlock = (/(^|\n)\.w-stats \{[^}]*\}/.exec(css) || [''])[0];
@@ -114,9 +114,9 @@ const browser = await chromium.launch();
   page.on('pageerror', (e) => errs.push(String(e)));
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 15000 });
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   await page.waitForTimeout(700);
 
   const r = await page.evaluate(() => {
@@ -229,7 +229,7 @@ console.log('== C 首屏「年报」按钮不闪 ==');
   ok('C2 数据回来、网格渲染完（' + afterGrid.count + ' 张）后依然不显示年报按钮',
     afterGrid.count > 20 && afterGrid.shown === false, `shown=${afterGrid.shown}`);
 
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
   await page.waitForTimeout(300);
   const inTl = await page.evaluate(() => {
@@ -239,7 +239,7 @@ console.log('== C 首屏「年报」按钮不闪 ==');
   ok('C3 切到时间轴后年报按钮正常出现（初始 hidden 没把功能压死）',
     inTl.shown === true && inTl.hidden === false, `hidden=${inTl.hidden}`);
 
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   await page.waitForTimeout(500);
   const inStats = await page.evaluate(() => !!document.querySelector('.w-stats') && !document.querySelector('.w-stats').hidden);
   ok('C4 年报仍能正常打开 + 该页零 JS 异常', inStats && errs.length === 0, `打开=${inStats} err=${errs.length}`);
@@ -255,9 +255,9 @@ console.log('== D 390 窄屏 ==');
   mp.on('pageerror', (e) => merrs.push(String(e)));
   await mp.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await mp.waitForSelector('#w-grid .poster', { timeout: 15000 });
-  await mp.click('#w-avatar');
+  await mp.click('#w-view-btn');
   await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-  await mp.click('#w-stats-btn');
+  await mp.click('#w-avatar');
   await mp.waitForTimeout(700);
   const m = await mp.evaluate(() => {
     const cols = (s) => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;

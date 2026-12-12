@@ -155,7 +155,7 @@ const errs = [];
       n: cards.length,
       names: cards.map((c) => (c.querySelector('.poster-name') || {}).textContent || ''),
       sortOn: (document.querySelector('.w-sort-btn.is-on') || {}).getAttribute ? document.querySelector('.w-sort-btn.is-on').getAttribute('data-sort') : null,
-      avatar: document.getElementById('w-avatar').getAttribute('aria-pressed'),
+      avatar: document.getElementById('w-view-btn').getAttribute('aria-pressed'),
       storedLayout: localStorage.getItem('watch-layout'),
       storedSort: localStorage.getItem('watch-sort'),
       src: im && im.getAttribute('src'),
@@ -179,7 +179,7 @@ const errs = [];
   await p.screenshot({ path: OUT + 'B1_线上默认网格_评分序.png' });
 
   /* 时间轴缩略图用 320 变体 */
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 30000 });
   await p.waitForTimeout(600);
   const tl = await p.evaluate(() => {

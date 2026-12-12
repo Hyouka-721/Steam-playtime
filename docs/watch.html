@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-watch-512-97e35b7b.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-watch-97e35b7b.png">
 <!-- 第 134 轮：花体字已 base64 内联进 watch.css，移除 preload（避免多下一次无用请求）。 -->
-<link rel="stylesheet" href="watch.css?v=77">
+<link rel="stylesheet" href="watch.css?v=78">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=1">
@@ -85,13 +85,11 @@
        - 年报展开：只剩「返回列表」（同一个按钮换文案，否则用户没法退出）
        所以右排容器本身**永不隐藏**，只隐藏里面的 .w-sort-btn。
 
-       第 91 轮 A4：年报是与网格、时间轴并列的第三个**独立开关**，不去动史蒂夫头像的
-       「网格 ⇄ 时间轴」两态（aria-pressed 的布尔契约有旧套件守着）；用独立的
-       .w-stats-btn，不进 kindBtns 的 .w-seg-btn、也不进 sortBtns 的 .w-sort-btn 选择器。
+       第 204 轮修订 I（用户）：原来的「年度报告」按钮已删除，开/关年报改由史蒂夫头像承担；
+       右排只留排序按钮与「视图」按钮（视图只管网格 ⇄ 时间轴，且不再带底色填充）。
        ⚠️ 别给这两排再套一层 .w-bar-right：≤480 既有契约要求 .w-seg / .w-sort 各自
        flex:1 1 100% 撑满两行，多包一层会让首屏多出一行、海报起点从 330 推到 360。 -->
   <div class="w-sort" id="w-sort" role="group" aria-label="视图与排序">
-    <button type="button" class="w-stats-btn" id="w-stats-btn" aria-pressed="false" aria-controls="w-stats" hidden>年度报告</button>
     <button type="button" class="w-sort-btn is-on" data-sort="time" aria-pressed="true">观看时间</button>
     <button type="button" class="w-sort-btn" data-sort="rating" aria-pressed="false">评分</button>
     <!-- 第 204 轮修订 F（用户）：菜单删掉，这枚按钮自己就是两态开关 ——
@@ -312,7 +310,7 @@
   </div>
 </div>
 
-<script src="watch.js?v=66"></script>
+<script src="watch.js?v=67"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
 <script src="fx.js?v=19" defer fetchpriority="low"></script>

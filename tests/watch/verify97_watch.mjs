@@ -120,8 +120,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（CSS 与 JS 都改了，两个都要 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（CSS 与 JS 都改了，两个都要 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 有 stPie + 两套色板；评分区间与国别都走它（stPie(buckets) / stPie(countries)）',
@@ -220,9 +220,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
 await page.waitForTimeout(700);
 
@@ -357,9 +357,9 @@ await p2.route('**/data/watch/manifest.json*', (r0) => r0.fulfill({ status: 404,
 await p2.route('**/data/watch.json*', (r0) => r0.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mock) }));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('[data-panel="buckets"] svg.st-pie-chart', { timeout: 8000 });
 await p2.waitForTimeout(500);
 const m = await p2.evaluate(() => {
@@ -411,9 +411,9 @@ const derrs = [];
 dp.on('pageerror', (e) => derrs.push(String(e)));
 await dp.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await dp.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await dp.click('#w-avatar');
+await dp.click('#w-view-btn');
 await dp.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await dp.click('#w-stats-btn');
+await dp.click('#w-avatar');
 await dp.waitForTimeout(700);
 const d = await dp.evaluate(() => {
   const b = (s) => document.querySelector(s).getBoundingClientRect();
@@ -439,9 +439,9 @@ const merrs = [];
 mp.on('pageerror', (e) => merrs.push(String(e)));
 await mp.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await mp.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(800);
 const mo = await mp.evaluate(() => {
   const b = (s) => document.querySelector(s).getBoundingClientRect();

@@ -114,9 +114,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 30000 });
-await page.click('#w-avatar');                      /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-view-btn');                      /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 30000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 15000 });
 await page.waitForTimeout(800);
 
@@ -185,9 +185,9 @@ await p2.route('**/data/watch/manifest.json*', (r0) => r0.fulfill({ status: 404,
 await p2.route('**/data/watch.json*', (r0) => r0.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mock) }));
 await p2.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 30000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 30000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('[data-panel="buckets"] svg.st-pie-chart', { timeout: 15000 });
 await p2.waitForTimeout(600);
 const m = await p2.evaluate(() => {
@@ -215,9 +215,9 @@ const merrs = [];
 mp.on('pageerror', (e) => merrs.push(String(e)));
 await mp.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
 await mp.waitForSelector('#w-grid .poster', { timeout: 30000 });
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 30000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(900);
 const mo = await mp.evaluate(() => {
   const b = (s) => document.querySelector(s).getBoundingClientRect();

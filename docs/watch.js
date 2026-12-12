@@ -47,7 +47,6 @@
   });
   // 第 91 轮 A4：年报视图（独立开关，不参与 layout 的 grid|timeline 两态）
   var statsEl = document.getElementById('w-stats');
-  var statsBtnEl = document.getElementById('w-stats-btn');
   var titleListEl = document.getElementById('w-title-list');
   /* 第 204 轮修订 D：筛选行里的那句短评 */
   var quoteEl = document.getElementById('w-quote');
@@ -400,8 +399,9 @@
       viewBtnEl.setAttribute('aria-label', label);
     }
     if (avatarEl) {
-      avatarEl.setAttribute('aria-pressed', timeline ? 'true' : 'false');
-      avatarEl.setAttribute('aria-label', label);
+      /* 头像现在是年报开关：aria-pressed 表年报是否展开 */
+      avatarEl.setAttribute('aria-pressed', statsOn ? 'true' : 'false');
+      avatarEl.setAttribute('aria-label', statsOn ? '关闭年度报告' : '打开年度报告');
     }
   }
 
@@ -820,15 +820,6 @@
        ⚠️ 必须配 CSS `.w-fab[hidden]{display:none}` 兜底（.w-fab 自带 display 时
        [hidden] 的 UA 样式会被盖掉，见第 91 轮踩坑）。 */
     if (fabEl) fabEl.hidden = statsOn || layout !== 'timeline';
-    if (statsBtnEl) {
-      /* 第 93 轮：年报按钮只在**时间轴**出现，网格视图的右排只留两个排序按钮。
-         ⚠️ 判据必须带 statsOn —— 年报表展开时用户仍可能点史蒂夫头像切回网格，
-            若只按 layout 判就会把「返回列表」一起藏掉，人被关在年报里出不来。 */
-      statsBtnEl.hidden = !(statsOn || layout === 'timeline');
-      statsBtnEl.setAttribute('aria-pressed', statsOn ? 'true' : 'false');
-      statsBtnEl.textContent = '年度报告';   /* 第 102 轮：两态统一叫「年度报告」，金底不再随态切换 */
-      statsBtnEl.classList.toggle('is-on', statsOn);
-    }
 
     /* 第 204 轮：视图菜单随绘制同步勾选态；年报展开时收起菜单，避免叠在报表上 */
     syncViewUi();
@@ -847,13 +838,7 @@
     else renderTimeline(list.slice().sort(cmpTime));
   }
 
-  // 年报开关（内容每次重绘，所以一律用事件委托）。第 153 轮：年份下拉已删，change 监听一并移除。
-  if (statsBtnEl) {
-    statsBtnEl.addEventListener('click', function () {
-      statsOn = !statsOn;
-      paint();
-    });
-  }
+  // 年报开关：第 204 轮修订 I 起由史蒂夫头像负责（见文件末尾的 toggleStats）。
 
   /* 第 104 轮：封面加载失败 → 隐藏破图、露出 .st-song-cover 的音符占位。
      image 的 error 不冒泡，必须捕获阶段监听；用委托，年报重绘后不用重新绑定。 */
@@ -965,14 +950,16 @@
   // 界面纹丝不动，用户得再点一次「年度报告」按钮才退得出来。
   /* 第 204 轮修订 F：视图切换现在有两个入口 —— 右排「视图」按钮（主）与史蒂夫头像（快捷）。
      两者共用同一套 toggle，含第 157 轮契约：年报展开时点一下直接退回报表、落到网格。 */
-  var toggleLayout = function () {
-    if (statsOn) { statsOn = false; setLayout('grid'); return; }
-    setLayout(layout === 'grid' ? 'timeline' : 'grid');
+  /* 第 204 轮修订 I（用户）：年度报告从工具栏搬到史蒂夫头像 —— 点它开 / 关年报。
+     右排「视图」按钮只管网格 ⇄ 时间轴（绑定在文件末尾）。 */
+  var toggleStats = function () {
+    statsOn = !statsOn;
+    paint();
   };
   if (avatarEl) {
-    avatarEl.addEventListener('click', toggleLayout);
+    avatarEl.addEventListener('click', toggleStats);
     avatarEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLayout(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStats(); }
     });
   }
   kindBtns.forEach(function (b) {
@@ -1836,6 +1823,10 @@
   }
 
   /* ---------- 第 204 轮修订 F：视图按钮 = 两态开关（菜单已删） ---------- */
+  var toggleLayout = function () {
+    if (statsOn) statsOn = false;        // 年报里点「视图」= 先退年报，再切布局
+    setLayout(layout === 'grid' ? 'timeline' : 'grid');
+  };
   if (viewBtnEl) viewBtnEl.addEventListener('click', toggleLayout);
 
   /* ---------- 第 204 轮修订 G：短评句 —— 单击换句 / 双击看片 ----------

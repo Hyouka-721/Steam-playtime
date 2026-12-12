@@ -53,8 +53,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（CSS 改跨度、JS 改顺序与别名表，都得 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（CSS 改跨度、JS 改顺序与别名表，都得 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 顺序：取每个面板标记在 JS 源码里第一次出现的位置，必须严格递增 */
@@ -118,9 +118,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
 await page.waitForTimeout(700);
 
@@ -194,9 +194,9 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForTimeout(700);
 const c = await p2.evaluate(() => {
   /* 第 101 轮：面板删到 4 个，历史几何取数 null-safe */
@@ -234,9 +234,9 @@ const e3 = [];
 p3.on('pageerror', (e) => e3.push(String(e)));
 await p3.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p3.waitForSelector('#w-grid .poster', { timeout: 20000 });
-await p3.click('#w-avatar');
+await p3.click('#w-view-btn');
 await p3.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await p3.click('#w-stats-btn');
+await p3.click('#w-avatar');
 await p3.waitForTimeout(800);
 const d = await p3.evaluate(() => {
   const names = ['months', 'buckets', 'country', 'years'];

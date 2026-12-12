@@ -82,7 +82,7 @@ const { c, p } = await (async () => {
   await pp.evaluate(() => { try { localStorage.removeItem('watch-layout'); } catch (e) {} });
   await pp.reload({ waitUntil: 'domcontentloaded' });
   await waitGrid(pp);
-  await pp.click('#w-avatar');
+  await pp.click('#w-view-btn');
   await waitTl(pp);
   await pp.evaluate(() => document.fonts.ready);
   await pp.waitForTimeout(700);

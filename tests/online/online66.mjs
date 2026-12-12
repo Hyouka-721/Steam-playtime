@@ -146,7 +146,7 @@ for (const W of [1440, 860, 390]) {
   ok(`B[${W}] 整页无横向溢出`, g.overflow === 0, `overflow=${g.overflow}`);
 
   /* ②⑤ 时间轴：太平年数据 + 三部剧集 */
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await waitTl(p);
   await p.waitForTimeout(500);
   const tl = await p.evaluate(() => {
@@ -214,7 +214,7 @@ async function shot(W, H, name, tlView) {
   const gi = await waitImgs(p, '#w-grid .poster img');
   console.log(`  ${name} 网格图 ${gi.done}/${gi.all}${gi.timeout ? '(超时)' : ''}`);
   if (tlView) {
-    await p.click('#w-avatar');
+    await p.click('#w-view-btn');
     await waitTl(p);
     await p.waitForTimeout(400);
     const ti = await waitImgs(p, '#w-tl .tl-thumb img', 150000);

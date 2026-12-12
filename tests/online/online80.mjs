@@ -162,7 +162,7 @@ ok('C2 第 81 轮：线上无 chip 行（DOM 计数 0），排序条→网格间
   `#w-tags=${gone.box}｜chip=${gone.chips}｜间距=${gone.d}px`);
 
 /* P6：编辑模式才有删除；第一下只举手，且绝不发请求 */
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 50, null, { timeout: 30000 });
 await p.waitForTimeout(500);
 const addModeHidden = await p.evaluate(() => document.getElementById('w-add-delete').hidden);

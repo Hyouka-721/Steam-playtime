@@ -91,9 +91,9 @@ const liveHasCountry = liveItems.length - liveNoCountry;
 
 /* ---------- ② 1440 运行时 ---------- */
 console.log('== ② 1440 运行时 ==');
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(700);
 
 const r = await page.evaluate(() => {
@@ -176,9 +176,9 @@ mp.on('pageerror', (e) => merrs.push(String(e)));
 await mp.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
 await mp.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 20, null, { timeout: 30000 }).catch(() => {});
 await mp.waitForTimeout(900);
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(700);
 const m = await mp.evaluate(() => {
   const cols = (s) => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;

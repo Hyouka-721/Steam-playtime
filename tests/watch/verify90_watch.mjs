@@ -45,8 +45,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------- A 静态契约 ---------- */
 console.log('== A 静态契约 ==');
-ok('A1 watch.html 引用 watch.css?v=77 / watch.js?v=66（同时改了样式与渲染，两条都 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 watch.html 引用 watch.css?v=78 / watch.js?v=67（同时改了样式与渲染，两条都 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const gStart = js.indexOf('function renderGrid(');
@@ -185,7 +185,7 @@ ok('B8 hover 点亮字色，但间距不变、仍零背景（不位移、不画�
 
 /* 时间轴隔离：切视图后 .tl-score 仍原样，且没被网格的 .poster-score 污染 */
 await p.mouse.move(1, 1);
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0 &&
   getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 15000 });
 const tl = await p.evaluate(() => {

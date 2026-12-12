@@ -120,7 +120,7 @@ ok('B1 编辑（新增）弹窗：排序输入与年份、观影日期等宽 ±2
 await page.click('#w-add-close');
 await page.waitForTimeout(300);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 const tlBtn = await page.evaluate(() => {
   const b = document.getElementById('w-stats-btn');
@@ -131,7 +131,7 @@ ok('B2 时间轴态：按钮恒「年度报告」、金底常驻、aria-pressed=
   tlBtn.text === '年度报告' && tlBtn.bg === 'rgba(232, 176, 75, 0.13)' &&
   tlBtn.pressed === 'false' && !tlBtn.hidden,
   `text=${tlBtn.text} bg=${tlBtn.bg} pressed=${tlBtn.pressed}`);
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-card', { timeout: 25000 });
 await page.waitForTimeout(900);
 await page.mouse.move(1, 1);
@@ -183,9 +183,9 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-card', { timeout: 25000 });
 await p2.waitForTimeout(900);
 const m2 = await p2.evaluate(() => {

@@ -176,9 +176,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load', timeout: 45000 });
 await page.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await page.click('#w-avatar');                          /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-view-btn');                          /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-card', { timeout: 25000 });
 await page.waitForSelector('[data-songs="annual"]', { timeout: 25000 });
 await page.waitForFunction((n) => {
@@ -303,9 +303,9 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-card', { timeout: 25000 });
 await p2.waitForFunction((n) => {
   const e = document.querySelector('[data-songs="annual"]');

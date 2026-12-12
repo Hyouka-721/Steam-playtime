@@ -49,8 +49,8 @@ ok('A7 评分格式改为 toFixed(1)（整数也带小数位）', /n\.toFixed\(1
 ok('A8 上映字段优先取 release_date，缺省回退 year',
   /function releaseText\(it\)/.test(js) && /it\.release_date/.test(js) && /releaseText\(it\)/.test(js));
 
-ok('A9 版本号 bump：watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A9 版本号 bump：watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 /* -- 数据 -- */
 const byTitle = (t) => data.items.filter((x) => x.title === t);
@@ -181,7 +181,7 @@ ok('B[1440] 评分样例：9 显示为 9.0、8.5 仍为 8.5',
 console.log('\n== C 时间轴视图：上映 / 评级 / 分类 ==');
 for (const W of [1440, 860, 390]) {
   const { c, p } = await open(W, 900);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0
     && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 15000 });
   await p.waitForTimeout(500);
@@ -295,15 +295,15 @@ console.log('\n== F 其他功能不受影响 ==');
 {
   const { c, p } = await open(1440, 900);
   const r1a = await p.evaluate(() => document.querySelectorAll('#w-grid .poster').length);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForTimeout(500);
   // paint() 一次只渲染一种视图 → 时间轴条目要在切过去之后才存在
   const r1b = await p.evaluate(() => document.querySelectorAll('#w-tl .tl-item').length);
   const r1 = { grid: r1a, tl: r1b };
-  const r2 = await p.evaluate(() => ({ gridHidden: document.getElementById('w-grid').hidden, tlHidden: document.getElementById('w-tl').hidden, pressed: document.getElementById('w-avatar').getAttribute('aria-pressed') }));
-  await p.click('#w-avatar');
+  const r2 = await p.evaluate(() => ({ gridHidden: document.getElementById('w-grid').hidden, tlHidden: document.getElementById('w-tl').hidden, pressed: document.getElementById('w-view-btn').getAttribute('aria-pressed') }));
+  await p.click('#w-view-btn');
   await p.waitForTimeout(500);
-  const r3 = await p.evaluate(() => ({ gridHidden: document.getElementById('w-grid').hidden, tlHidden: document.getElementById('w-tl').hidden, pressed: document.getElementById('w-avatar').getAttribute('aria-pressed') }));
+  const r3 = await p.evaluate(() => ({ gridHidden: document.getElementById('w-grid').hidden, tlHidden: document.getElementById('w-tl').hidden, pressed: document.getElementById('w-view-btn').getAttribute('aria-pressed') }));
   ok('F1 史蒂夫仍能切换网格 ⇄ 时间轴',
     r2.gridHidden === true && r2.tlHidden === false && r2.pressed === 'true' &&
     r3.gridHidden === false && r3.tlHidden === true && r3.pressed === 'false',
@@ -350,7 +350,7 @@ const shot = async (W, H, name, tl) => {
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(700);
   if (tl) {
-    await p.click('#w-avatar');
+    await p.click('#w-view-btn');
     await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0
       && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 15000 });
     await p.waitForTimeout(700);

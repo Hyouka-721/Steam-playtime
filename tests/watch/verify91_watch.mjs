@@ -61,8 +61,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -260,7 +260,7 @@ const MOCK3 = {
   /* 第 93 轮：年报按钮只在时间轴出现，进年报前必须先点头像切视图 */
   await ensureTimeline(page);
   await page.waitForSelector('#w-tl .tl-item', { timeout: 12000 });
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   const r = await page.evaluate(() => ({
     statsHidden: document.getElementById('w-stats').hidden,
     gridHidden: document.getElementById('w-grid').hidden,
@@ -301,7 +301,7 @@ const MOCK3 = {
     `cards=${r.cards} 月=${r.barsMonth} 年=${r.barsYear} 类型=${r.rowsKind} 区间=${r.rowsBucket} chips=${r.chips} 年份选项=${r.years} 总数=${r.v0}`);
 
   /* 第 153 轮：C8「年份下拉切换」断言整条删除（功能已不存在）。 */
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   const back = await page.evaluate(() => ({
     statsHidden: document.getElementById('w-stats').hidden,
     gridHidden: document.getElementById('w-grid').hidden,
@@ -461,7 +461,7 @@ console.log('== D 390 窄屏 ==');
   /* 第 93 轮：390 网格下年报按钮不可见，先切时间轴 */
   await ensureTimeline(page);
   await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 12000 });
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   const r = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - window.innerWidth,
     cols: getComputedStyle(document.querySelector('.st-cards')).gridTemplateColumns.split(' ').length,

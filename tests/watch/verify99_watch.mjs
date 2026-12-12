@@ -62,8 +62,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（CSS 改跨度与年度影视样式、JS 改面板都 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（CSS 改跨度与年度影视样式、JS 改面板都 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 101 轮：源码里 months / years 为对齐多写了空格，spanOf 正则放宽为 \\s* 容忍无害空白 */
@@ -113,7 +113,7 @@ await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 20000 });
 await ensureTimeline(page);
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
 await page.waitForTimeout(700);
 
@@ -212,7 +212,7 @@ await p2.click('#w-add-close');   /* 关掉弹窗，否则遮住后面的头像 
 await p2.waitForTimeout(200);
 await ensureTimeline(p2);
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForTimeout(800);
 const m2 = await p2.evaluate(() => ({
   topCount: document.querySelectorAll('.st-top-item').length,

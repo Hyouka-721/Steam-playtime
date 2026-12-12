@@ -83,9 +83,9 @@ LIVE.items.forEach((it) => { LKIND[it.kind] = (LKIND[it.kind] || 0) + 1; });
 
 /* ---------- ② 1920 运行时 ---------- */
 console.log('== ② 1920 运行时 ==');
-await p0.click('#w-avatar');
+await p0.click('#w-view-btn');
 await p0.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
-await p0.click('#w-stats-btn');
+await p0.click('#w-avatar');
 await p0.waitForTimeout(800);
 
 const r = await p0.evaluate(() => {
@@ -185,7 +185,7 @@ console.log('== ③ 首屏按钮不闪 ==');
   });
   ok('C2 数据回来后网格态仍不显示（' + grid.n + ' 张卡）', grid.n > 20 && grid.shown === false, `shown=${grid.shown}`);
 
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
   await page.waitForTimeout(300);
   const tl = await page.evaluate(() => {
@@ -206,9 +206,9 @@ console.log('== ④ 390 窄屏 ==');
   mp.on('pageerror', (e) => merrs.push(String(e)));
   await mp.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
   await mp.waitForSelector('#w-grid .poster', { timeout: 20000 });
-  await mp.click('#w-avatar');
+  await mp.click('#w-view-btn');
   await mp.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
-  await mp.click('#w-stats-btn');
+  await mp.click('#w-avatar');
   await mp.waitForTimeout(700);
   const m = await mp.evaluate(() => {
     const cols = (s) => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;

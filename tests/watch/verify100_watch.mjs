@@ -59,8 +59,8 @@ const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 36
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（三个 docs 文件都改了，两条缓存键各 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（三个 docs 文件都改了，两条缓存键各 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* ⚠️ 源码注释里写了「删除上映日期」这句话，静态判据必须先剥 HTML 注释再判界面标记；
@@ -127,7 +127,7 @@ const gridSpec = await page.evaluate(() => {
 
 await ensureTimeline(page);                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
 await page.waitForTimeout(800);
 
@@ -247,7 +247,7 @@ await p2.click('#w-add-close');       /* 关掉弹窗，否则遮住后面的头
 await p2.waitForTimeout(200);
 await ensureTimeline(p2);
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
 await p2.waitForTimeout(800);
 const m2 = await p2.evaluate(() => {

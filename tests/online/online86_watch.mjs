@@ -176,7 +176,7 @@ console.log('\n== D 守护（第 64 轮时间轴 + 第 56 轮跨页契约） =='
   ok('D1 跨页契约：.w-avatar 仍是 .18s ease（没被 P3 归一掉，与首页 .header-avatar 同值）',
     av.tr === '0.18s' && av.tf === 'ease', `${av.tr} / ${av.tf}`);
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 25000 }).catch(() => {});
   await p.waitForTimeout(600);
   const t = await p.evaluate(() => {

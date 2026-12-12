@@ -106,7 +106,7 @@ ok('B1 网格：左排 4 档、右排两个排序按钮、年报按钮隐藏（�
   g.statsText === '年度报告' && g.grid === N,
   `左 ${g.segBtns.join('/')}；年报可见=${g.statsShown} 排序@${g.sortFirstLeft}；卡片 ${g.grid}`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
 await page.waitForTimeout(500);
 const t = await probe();
@@ -116,21 +116,21 @@ ok('B3 时间轴：右排容器还在、只剩「年度报告」按钮、胶囊�
   t.wrapShown && t.statsShown && t.statsText === '年度报告' && t.wrapW <= t.statsW + 12,
   `容器 ${t.wrapW}px / 年报 ${t.statsW}px`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(500);
 const s = await probe();
 ok('B4 年报展开：右排只剩「年度报告」按钮，容器与按钮都在（用户能退出来）',
   s.wrapShown && s.statsShown && s.statsText === '年度报告' && s.sortVisible.length === 0,
   `${s.statsText} 容器 ${s.wrapW}px`);
 
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(500);
 const back = await probe();
 ok('B5 返回：回到时间轴，两个排序按钮仍隐藏（因为还在时间轴）',
   back.tlShown && !back.gridShown && back.sortVisible.length === 0 && back.statsText === '年度报告',
   `时间轴=${back.tlShown} 排序可见=${back.sortVisible.length}`);
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 8000 });
 await page.waitForTimeout(400);
 const g2 = await probe();
@@ -163,7 +163,7 @@ ok('C1 390 仍是两行：两排各占满一行、首张海报起点 ≤330、�
   m.first.t <= 330 && m.ov <= 0 && m.shown === 2,
   `首图 ${m.first.t} / ov=${m.ov}`);
 
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 15000 });
 await mp.waitForTimeout(400);
 const mt = await mp.evaluate(() => {

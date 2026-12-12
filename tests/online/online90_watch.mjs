@@ -142,7 +142,7 @@ ok('B7 hover 只换字色：间距不变、仍零背景（不位移、不画盘�
   `gap=${hov.gap} ${hov.color}`);
 
 await page.mouse.move(1, 1);
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0 &&
   getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 15000 });
 const tl = await page.evaluate(() => ({

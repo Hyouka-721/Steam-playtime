@@ -43,8 +43,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=77 / watch.js?v=66（两个 docs 文件都改了，两条缓存键各 bump）',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=78 / watch.js?v=67（两个 docs 文件都改了，两条缓存键各 bump）',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const pos = ORDER.map((k) => js.indexOf('data-panel="' + k + '"'));
@@ -100,9 +100,9 @@ const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 async function openStats(page) {
   await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
   await page.waitForSelector('#w-grid .poster', { timeout: 20000 });
-  await page.click('#w-avatar');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
+  await page.click('#w-view-btn');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
   await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
-  await page.click('#w-stats-btn');
+  await page.click('#w-avatar');
   await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 10000 });
   await page.waitForTimeout(700);
   await page.mouse.move(1, 1);

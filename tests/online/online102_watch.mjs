@@ -133,7 +133,7 @@ await page.click('#w-add-close');
 await page.waitForTimeout(300);
 
 /* 年报按钮只在时间轴出现（第 93 轮契约）：先切时间轴再点按钮。 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 const tlBtn = await page.evaluate(() => {
   const b = document.getElementById('w-stats-btn');
@@ -144,7 +144,7 @@ ok('B2 时间轴态：按钮恒「年度报告」（不再叫「年报」）、�
   tlBtn.text === '年度报告' && tlBtn.bg === 'rgba(232, 176, 75, 0.13)' &&
   tlBtn.pressed === 'false' && !tlBtn.hidden,
   `text=${tlBtn.text} bg=${tlBtn.bg} pressed=${tlBtn.pressed}`);
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 25000 });
 await page.waitForTimeout(900);
 await page.mouse.move(1, 1);
@@ -200,14 +200,14 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 const mBtn = await p2.evaluate(() => {
   const b = document.getElementById('w-stats-btn');
   const cs = getComputedStyle(b);
   return { text: b.textContent.trim(), bg: cs.backgroundColor, hidden: b.hidden };
 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 25000 });
 await p2.waitForTimeout(900);
 const m2 = await p2.evaluate(() => {

@@ -77,8 +77,8 @@ ok('A5 .tl-item 顶对齐写在**既有的** 860 块里，且全文件只有 1 �
 ok('A6 ≤480 块 .tl-note 带 text-wrap:pretty',
   /text-wrap:\s*pretty/.test(rule(b480, '.tl-note')));
 
-ok('A7 版本号 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html));
+ok('A7 版本号 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html));
 
 console.log('\n== B 运行时 390px ==');
 
@@ -138,7 +138,7 @@ const lastLineChars = (el) => {
     Math.abs(m.segTop - m.sortTop) > 20, `segTop=${m.segTop} sortTop=${m.sortTop}`);
   ok('B6 首屏首张海报起点 ≤ 330px（改前 379）', m.posterTop <= 330, m.posterTop + 'px');
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 40000 });
   await p.waitForTimeout(800);
 
@@ -198,7 +198,7 @@ console.log('\n== C 桌面守护（≥861 不许受影响）==');
     `hdr=${d.headerH} fs=${d.fs} lines=${d.lines}`);
   ok('C2 桌面筛选条仍在同一行、网格仍 5 列', d.sameRow && d.cols === 5, `sameRow=${d.sameRow} cols=${d.cols}`);
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 40000 });
   await p.waitForTimeout(700);
   const tl = await p.evaluate(() => {

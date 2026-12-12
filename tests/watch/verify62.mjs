@@ -38,8 +38,8 @@ const note = (cssNC.match(/\.tl-note \{([^}]*)\}/) || [, ''])[1];
 ok('A6 .tl-note 单行省略（超长 hover 看 title）', /white-space: nowrap/.test(note) && /text-overflow: ellipsis/.test(note));
 ok('A7 缩略图已撤掉第 61 轮的 align-self:flex-start（回到居中）',
   !/align-self: flex-start/.test(cssNC));
-ok('A8 版本号 bump：watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A8 版本号 bump：watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 /* ================= B 浏览器 ================= */
 const DATA = JSON.parse(rd('data/watch.json'));
@@ -56,7 +56,7 @@ const geo = async (W) => {
   p.on('pageerror', (e) => errs.push(`${W}:${e}`));
   await p.goto(BASE, { waitUntil: 'load' });
   await p.waitForTimeout(500);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForTimeout(700);
   const r = await p.evaluate(() => {
     const items = [...document.querySelectorAll('#w-tl .tl-item')];
@@ -163,7 +163,7 @@ await p.route('**/data/watch.json*', (r) => r.fulfill({ status: 200, contentType
   ] }) }));
 await p.goto(BASE, { waitUntil: 'load' });
 await p.waitForTimeout(500);
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForTimeout(700);
 const longs = await p.evaluate(() => {
   const items = [...document.querySelectorAll('#w-tl .tl-item')];

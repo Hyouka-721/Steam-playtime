@@ -79,7 +79,7 @@ for (const W of [1440, 1100, 860, 480, 390, 360]) {
   // 注意 paint() 一次只渲染一种视图，layout=grid 时不会有 .tl-item，切过去之后再等
   await p.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 40000 });
   await p.waitForTimeout(400);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0
     && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 30000 });
   await p.waitForTimeout(500);
@@ -148,11 +148,11 @@ await gotoRetry(p3, SITE + 'watch.html');
 await p3.evaluate(() => document.fonts.ready);
 await p3.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 40000 });
 await p3.waitForTimeout(600);
-await p3.click('#w-avatar');
+await p3.click('#w-view-btn');
 await p3.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0 && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 30000 });
 await p3.waitForTimeout(900);
 await p3.screenshot({ path: OUT + 'L1_线上_时间轴_1440.png' });
-await p3.click('#w-avatar');
+await p3.click('#w-view-btn');
 await p3.waitForTimeout(900);
 await p3.screenshot({ path: OUT + 'L2_线上_网格_1440.png' });
 await c3.close();
@@ -163,7 +163,7 @@ await gotoRetry(p4, SITE + 'watch.html');
 await p4.evaluate(() => document.fonts.ready);
 await p4.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 40000 });
 await p4.waitForTimeout(600);
-await p4.click('#w-avatar');
+await p4.click('#w-view-btn');
 await p4.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0 && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 30000 });
 await p4.waitForTimeout(900);
 await p4.screenshot({ path: OUT + 'L3_线上_时间轴_390.png' });

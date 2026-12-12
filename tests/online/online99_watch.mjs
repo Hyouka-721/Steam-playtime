@@ -97,9 +97,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(SITE + 'watch.html?t=' + TS, { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 30000 });
-await page.click('#w-avatar');                      /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-view-btn');                      /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 30000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('.st-panel[data-panel="buckets"] svg.st-pie-chart', { timeout: 15000 });
 await page.waitForTimeout(800);
 
@@ -197,9 +197,9 @@ ok('C1 390 国别/标签回单列（w-row-3 在 ≤480 折叠成 1fr，标签跑
 
 await p3.click('#w-add-close');   /* 关掉弹窗，否则遮住后面的头像 */
 await p3.waitForTimeout(200);
-await p3.click('#w-avatar');
+await p3.click('#w-view-btn');
 await p3.waitForSelector('#w-tl .tl-item', { timeout: 30000 });
-await p3.click('#w-stats-btn');
+await p3.click('#w-avatar');
 await p3.waitForTimeout(900);
 const m2 = await p3.evaluate(() => ({
   topCount: document.querySelectorAll('.st-top-item').length,

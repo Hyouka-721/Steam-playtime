@@ -55,8 +55,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const cInput = (html.match(/<input[^>]*id="add-country"[^>]*>/) || [''])[0];
@@ -104,7 +104,7 @@ await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 15000 });
 await ensureTimeline(page);
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(600);
 
 const r0 = await page.evaluate(() => {
@@ -178,7 +178,7 @@ console.log('== B2 造数：国别构成 ==');
   await p2.waitForSelector('#w-grid .poster', { timeout: 15000 });
   await ensureTimeline(p2);
   await p2.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-  await p2.click('#w-stats-btn');
+  await p2.click('#w-avatar');
   await p2.waitForTimeout(600);
   const r = await p2.evaluate(() => {
     const sec = document.querySelector('[data-panel="country"]');
@@ -337,7 +337,7 @@ await mp.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await mp.waitForSelector('#w-grid .poster', { timeout: 15000 });
 await ensureTimeline(mp);
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(700);
 const m = await mp.evaluate(() => {
   const cols = (s) => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;

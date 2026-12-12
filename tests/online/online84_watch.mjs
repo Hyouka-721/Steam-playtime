@@ -126,7 +126,7 @@ console.log('\n== B 390 移动端 ==');
   ok('B7 390 无横向溢出', grid.overflow === 0, `overflow ${grid.overflow}`);
 
   /* 切到时间轴，量缩略图与片名是否顶对齐 + 短评末行是否孤字 */
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(700);
 
@@ -211,7 +211,7 @@ console.log('\n== C 1440 桌面守护 ==');
     d.seg && d.sort && Math.abs(d.seg.t - d.sort.t) < 1 && d.firstRow === 5,
     `seg@${d.seg?.t} sort@${d.sort?.t} 首行 ${d.firstRow} 列`);
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 20000 }).catch(() => {});
   await p.waitForTimeout(600);
   const desk = await p.evaluate(() => {

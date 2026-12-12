@@ -138,7 +138,7 @@ const errs = [];
   await p.screenshot({ path: OUT + 'B3_评分序_1440.png' });
 
   // 时间轴：玉子两部同日并存、爱情故事在前；排序切换隐藏
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 30000 });
   await p.waitForTimeout(600);
   const r3 = await p.evaluate(() => {

@@ -54,8 +54,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77/.test(html) && /watch\.js\?v=66/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78/.test(html) && /watch\.js\?v=67/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 153 轮改判：用户要求删除年份筛选，连 select 与 aria-label 一并删掉，头部只剩标题。 */
@@ -113,9 +113,9 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await page.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await page.click('#w-stats-btn');
+await page.click('#w-avatar');
 await page.waitForTimeout(700);
 
 const probe = () => page.evaluate(() => {
@@ -251,9 +251,9 @@ await p2.route('**/data/watch.json*', (r) => r.fulfill({
 }));
 await p2.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await p2.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await p2.click('#w-avatar');
+await p2.click('#w-view-btn');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await p2.click('#w-stats-btn');
+await p2.click('#w-avatar');
 await p2.waitForTimeout(600);
 const m = await p2.evaluate(() => {
   const bars = [...document.querySelectorAll('[data-panel="months"] .st-bar')];
@@ -286,9 +286,9 @@ const merrs = [];
 mp.on('pageerror', (e) => merrs.push(String(e)));
 await mp.goto(BASE + 'watch.html', { waitUntil: 'load' });
 await mp.waitForSelector('#w-grid .poster', { timeout: 15000 });
-await mp.click('#w-avatar');
+await mp.click('#w-view-btn');
 await mp.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-await mp.click('#w-stats-btn');
+await mp.click('#w-avatar');
 await mp.waitForTimeout(700);
 const mm = await mp.evaluate(() => {
   const cols = (s) => getComputedStyle(document.querySelector(s)).gridTemplateColumns.split(' ').length;

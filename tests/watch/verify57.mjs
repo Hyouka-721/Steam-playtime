@@ -40,8 +40,8 @@ ok('A2 表单字段齐全（片名/英文名/类型/年份/日期/评分/标签/
 ok('A3 使用原生 <dialog>（Esc / 焦点圈免费拿到）', /<dialog class="w-add" id="w-add"/.test(html));
 ok('A4 有 Token 折叠区与保存/清除按钮',
   /id="add-token-box"/.test(html) && /id="add-token-save"/.test(html) && /id="add-token-clear"/.test(html));
-ok('A5 版本号 bump：watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A5 版本号 bump：watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 ok('A6 watch.js 走 GitHub Contents API 且仓库/分支可核',
   /api\.github\.com/.test(js) && /owner: 'Hyouka-721'/.test(js) && /repo: 'Steam-playtime'/.test(js) && /branch: 'main'/.test(js));
 ok('A7 压图规则与 CLI 一致（宽 640 / WebP / 只缩不放 / 内容哈希命名）',
@@ -243,7 +243,7 @@ for (const mode of ['withPoster', 'noPoster']) {
   }));
   ok(`B7[${mode}] 提交成功后自动关闭对话框并弹出提示`, !after.open && /已提交/.test(after.toast), JSON.stringify(after));
   /* 第 197 轮：点 fab 前被切到了时间轴（fab 只在时间轴显示），这里切回网格再验新条目。 */
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForTimeout(500);
   const gridAfter = await page.evaluate(() => ({
     posters: document.querySelectorAll('#w-grid .poster').length,

@@ -31,14 +31,17 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=66（本轮只改 js）',
-  /watch\.js\?v=66"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=67（本轮只改 js）',
+  /watch\.js\?v=67"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
-ok('A2 toggleLayout 里年报态直接 statsOn=false + setLayout(grid)，键盘复用同一函数',
-  /if \(statsOn\) \{ statsOn = false; setLayout\('grid'\); return; \}/.test(js) &&
-  /var toggleLayout = function \(\) \{/.test(js) &&
+/* 第 204 轮修订 I：年报开关搬到史蒂夫头像，判据随之改。
+   旧契约「年报下点头像直接回网格」已作废 —— 现在头像就是年报的开/关。 */
+ok('A2 年报开关在头像上：toggleStats 翻转 statsOn、键盘 Enter/Space 复用同一函数；视图按钮独立管布局',
+  /var toggleStats = function \(\) \{[\s\S]*?statsOn = !statsOn;/.test(js) &&
+  /avatarEl\.addEventListener\('click', toggleStats\)/.test(js) &&
   /e\.key === 'Enter' \|\| e\.key === ' '/.test(js) &&
-  /toggleLayout\(\);/.test(js));
+  /var toggleLayout = function/.test(js) &&
+  /if \(statsOn\) statsOn = false;/.test(js));
 
 /* ================= B 运行时 ================= */
 console.log('== B 运行时 ==');
@@ -55,66 +58,78 @@ const st = () => page.evaluate(() => ({
   grid: !document.getElementById('w-grid').hidden,
   tl: !document.getElementById('w-tl').hidden,
   stats: !document.getElementById('w-stats').hidden,
-  statsBtn: !document.getElementById('w-stats-btn').hidden,
-  pressed: document.getElementById('w-stats-btn').getAttribute('aria-pressed'),
-  avatar: document.getElementById('w-avatar').getAttribute('aria-label'),
+  /* 第 204 轮修订 I：年度报告按钮已删；下面是头像（年报开关）与视图按钮（布局开关）各读一处 */
+  statsPressed: document.getElementById('w-avatar').getAttribute('aria-pressed'),
+  statsLabel: document.getElementById('w-avatar').getAttribute('aria-label'),
+  viewLabel: document.getElementById('w-view-btn').getAttribute('aria-label'),
   sorts: [...document.querySelectorAll('.w-sort-btn')].filter(b => !b.hidden).length
 }));
+/* 第 204 轮修订 I 之后：年报由头像开关，不再依赖「先进时间轴」。
+   已经是打开的就不再点（否则会关掉）。 */
 const openStats = async () => {
-  await page.click('#w-avatar');                     // 网格 → 时间轴
-  await page.waitForSelector('#w-tl .tl-item', { timeout: 15000 });
-  await page.click('#w-stats-btn');                  // 时间轴 → 年报
+  if (await page.evaluate(() => !document.getElementById('w-stats').hidden)) return;
+  await page.click('#w-avatar');
   await page.waitForSelector('.st-top-item', { timeout: 15000 });
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(400);
 };
 
-ok('B0 初始为网格态、年报按钮隐藏',
-  (await st()).grid, '');
+ok('B0 初始为网格态、年报关闭（头像 aria-pressed=false）',
+  (await st()).grid && (await st()).statsPressed === 'false', '');
+
 await openStats();
 const s = await st();
-ok('B1 时间轴→年报：年报独占、按钮按下', s.stats && !s.grid && !s.tl && s.pressed === 'true');
+ok('B1 点头像开年报：年报独占、头像 aria-pressed=true、标签变「关闭年度报告」',
+  s.stats && !s.grid && !s.tl && s.statsPressed === 'true' && s.statsLabel === '关闭年度报告', JSON.stringify(s));
 
-// 核心：年报下点史蒂夫
+/* 第 204 轮修订 I 的核心：同一个头像再点一次就关掉年报，回到进入前的布局（时间轴） */
 await page.click('#w-avatar');
 await page.waitForTimeout(500);
 const a = await st();
-ok('B2 年报下点史蒂夫：一次点击直接退出年报、回到网格（第 157 轮新行为）',
-  a.grid && !a.tl && !a.stats && !a.statsBtn && a.pressed === 'false', JSON.stringify(a));
-/* 第 204 轮：右排加了「视图」工具按钮（同样带 .w-sort-btn 样式），网格态可见按钮 2 → 3；
-   「翻一部」入口在修订 H 已删除（改由双击短评句承担），所以是 3 而不是 4。
-   真正的排序按钮仍是 2 个。 */
-ok('B3 网格恢复：排序按钮回来（可见 3 = 2 排序 + 视图）、头像标签同步为「切换到时间轴」',
-  a.sorts === 3 && a.avatar === '切换到时间轴视图', ` sorts=${a.sorts} avatar=${a.avatar}`);
+/* 从网格进入年报 → 关掉后回网格（回到进入前的那一态，而不是被强行送到时间轴） */
+ok('B2 年报下再点头像：直接关掉年报、回到进入前的网格，头像 aria-pressed 归 false',
+  a.grid && !a.tl && !a.stats && a.statsPressed === 'false', JSON.stringify(a));
 
-// 键盘入口（Enter）
+/* 视图按钮在年报里点：先退年报再切布局（不能把人关在报表里出不来） */
 await openStats();
+await page.click('#w-view-btn');
+await page.waitForTimeout(600);
+const g = await st();
+ok('B3 年报下点「视图」：先退出年报再切布局，不会被关在报表里',
+  !g.stats && (g.grid || g.tl), JSON.stringify(g));
+
+/* 先把布局归到网格，再数可见按钮：2 个排序 + 「视图」= 3（年度报告按钮已删） */
+if (!(await st()).grid) { await page.click('#w-view-btn'); await page.waitForTimeout(500); }
+const g2 = await st();
+ok('B4 网格态右排可见 3 个按钮（2 排序 + 视图），视图标签表明当前在网格',
+  g2.sorts === 3 && g2.viewLabel === '切换到时间轴视图', ` sorts=${g2.sorts} view=${g2.viewLabel}`);
+
+/* 从网格直接点头像也能开年报（旧版必须先进时间轴才有按钮） */
+await page.click('#w-view-btn');              // 保证在网格
+await page.waitForTimeout(400);
+if (!(await st()).grid) { await page.click('#w-view-btn'); await page.waitForTimeout(400); }
+await page.click('#w-avatar');
+await page.waitForSelector('.st-top-item', { timeout: 15000 });
+await page.waitForTimeout(400);
+const bg = await st();
+ok('B5 网格态直接点头像：也能开年报（旧版按钮只在时间轴出现）',
+  bg.stats && bg.statsPressed === 'true', JSON.stringify(bg));
+
+/* 键盘入口：Enter / 空格 = 同一次点击 */
 await page.focus('#w-avatar');
 await page.keyboard.press('Enter');
 await page.waitForTimeout(500);
 const k = await st();
-ok('B4 键盘 Enter 同路径：年报下直接回网格',
-  k.grid && !k.stats && !k.tl, JSON.stringify(k));
+ok('B6 键盘 Enter 等价点击：关掉年报', !k.stats && k.statsPressed === 'false', JSON.stringify(k));
 
-// 空格键入口
-await openStats();
 await page.focus('#w-avatar');
 await page.keyboard.press('Space');
 await page.waitForTimeout(500);
 const sp = await st();
-ok('B5 键盘空格同路径：年报下直接回网格',
-  sp.grid && !sp.stats && !sp.tl, JSON.stringify(sp));
-
-// 原路径不回退：时间轴→年报→点年报按钮退出，仍落时间轴
-await openStats();
-await page.click('#w-stats-btn');
-await page.waitForTimeout(500);
-const back = await st();
-ok('B6 原路径不回退：点年报按钮退出后回到进入前的时间轴',
-  back.tl && !back.grid && !back.stats && back.pressed === 'false', JSON.stringify(back));
+ok('B6b 键盘空格等价点击：重新开年报', sp.stats && sp.statsPressed === 'true', JSON.stringify(sp));
 
 ok('B7 全程零 JS 异常', errs.length === 0, `err=${errs.length}`);
 
 await ctx.close();
 await browser.close();
-console.log(`\n第 157 轮 年报下点头像直接回网格：${pass} PASS / ${fail} FAIL`);
+console.log(`\n第 157 轮 年报开关在史蒂夫头像上：${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

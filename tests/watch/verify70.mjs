@@ -151,7 +151,7 @@ const errs = [];
   await p.locator('.w-header').screenshot({ path: OUT + 'H2_页眉_新站名.png' });
 
   /* 时间轴里也换了图 */
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 20000 });
   await p.waitForTimeout(700);
   /* 时间轴缩略图懒加载：先把目标条目滚进视口再等加载完（第 75 轮改造后同样需要） */

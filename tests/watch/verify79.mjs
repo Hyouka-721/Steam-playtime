@@ -5,7 +5,7 @@
    断言分组：
    A 静态（6 条）：模板与绑定范围 —— 网格卡片无可点击语义、委托只绑 tlEl
    B 运行时（8 条）：真实点击 / 键盘 / 布局切换后，网格点不开编辑、时间轴点得开
-   ⚠️ 版本号断言：watch.css?v=77 / watch.js?v=66（第 78 轮 bump，本轮未改码） */
+   ⚠️ 版本号断言：watch.css?v=78 / watch.js?v=67（第 78 轮 bump，本轮未改码） */
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -71,8 +71,8 @@ ok('A6 查找目标写死 .tl-item（closestItem 认不出网格卡片）',
     posterBlock.replace(/\s+/g, ' ').slice(0, 80));
 }
 
-ok('A8 版本号未被本轮改动（watch.css?v=77 / watch.js?v=66）',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A8 版本号未被本轮改动（watch.css?v=78 / watch.js?v=67）',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 /* ================= B 运行时 ================= */
 const MOCK = {
@@ -161,7 +161,7 @@ console.log('\n== B 运行时（真实点击 / 键盘）==');
     JSON.stringify(gridKb) + ` open=${afterKb.open}`);
 
   /* B5 切到时间轴：条目必须点得开（对照项，确认绑定没被整体删掉）*/
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 20000 });
   await page.waitForTimeout(350);
   const gridHidden = await page.evaluate(() => document.getElementById('w-grid').hidden);
@@ -195,7 +195,7 @@ console.log('\n== B 运行时（真实点击 / 键盘）==');
   await page.waitForTimeout(300);
 
   /* B7 布局来回切一轮后，绑定范围不能被"扩大"到网格 */
-  await page.click('#w-avatar');   // → grid
+  await page.click('#w-view-btn');   // → grid
   await page.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 20000 });
   await page.waitForTimeout(350);
   await page.evaluate(() => { document.querySelectorAll('#w-grid .poster').forEach((c) => c.click()); });

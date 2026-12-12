@@ -135,7 +135,7 @@ console.log('\n== B 排序字段与校验（只测拦截，不写线上数据）
   await page.waitForTimeout(300);
 
   /* 编辑线上真实条目：线上 119 条全部没有 order 字段 → 必须预填 3 */
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 60000 });
   await page.waitForTimeout(600);
   /* 编辑线上真实条目：排序预填值必须等于该条目数据里的归一化 order（无字段 → 3）。
@@ -205,7 +205,7 @@ ok('C1 线上网格（默认评分序）顺序 = 数据推算的期望（含 ord
   `${gridNames.length} 条；首个不同位置 ${gridNames.findIndex((v, i) => v !== expGrid[i])}`);
 await page.screenshot({ path: OUT + 'C_线上网格_评分序.png' });
 
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 60000 });
 await page.waitForTimeout(800);
 const tlNames = await page.$$eval('#w-tl .tl-item .tl-name', (els) => els.map((e) => e.textContent.trim()));
@@ -237,7 +237,7 @@ console.log('\n== D 交互契约（网格不可点 / 时间轴可点）==');
   ok('D2 线上网格卡片无可点击/可聚焦语义（tabIndex=-1、无 role、无 data-id）',
     sem.tabIndex === -1 && !sem.role && !sem.dataId, JSON.stringify(sem));
 
-  await page.click('#w-avatar');
+  await page.click('#w-view-btn');
   await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 60000 });
   await page.waitForTimeout(600);
   const tlClick = await page.evaluate(() => {

@@ -44,8 +44,8 @@ ok('A6 .tl-thumb 62 → 76px（≤480 52 → 66px）',
   /width: 76px/.test(thumb) && /\.tl-thumb \{ width: 66px; \}/.test(b480), /width: (\d+)px/.exec(thumb)[0]);
 /* 2026-10-24 第 61 轮：时间轴文字改成七行竖排，.tl-name/.tl-note 的间距契约已换代，
    相关判据移到 verify61；这里只留版本号。 */
-ok('A9 版本号 bump：watch.css?v=77 / watch.js?v=66',
-  /watch\.css\?v=77"/.test(html) && /watch\.js\?v=66"/.test(html));
+ok('A9 版本号 bump：watch.css?v=78 / watch.js?v=67',
+  /watch\.css\?v=78"/.test(html) && /watch\.js\?v=67"/.test(html));
 
 /* ================= B 网格几何 ================= */
 console.log('\n== B 网格：海报放大比例（基线来自第 59 轮实测）==');
@@ -95,7 +95,7 @@ console.log('\n== C 时间轴：不再拥挤 ==');
    条目高从第 61 轮的 199 回到 142。这里只留与行数无关的判据；横向布局由 verify62 负责。 */
 const tlGeo = async (W) => {
   const { ctx, p } = await open(W);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForTimeout(500);
   const t = await p.evaluate(() => {
     const it = [...document.querySelectorAll('#w-tl .tl-item')];
@@ -131,10 +131,10 @@ ok('C6 390px：内容不越界 + 无横向溢出', d390.inside && d390.overflow 
 console.log('\n== D 功能未受影响 ==');
 const { ctx, p } = await open(1440);
 ok('D1 网格默认可见、时间轴隐藏', await p.evaluate(() => !document.getElementById('w-grid').hidden && document.getElementById('w-tl').hidden));
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForTimeout(400);
 ok('D2 切到时间轴：条目数与数据条数一致（12）', await p.evaluate(() => document.querySelectorAll('#w-tl .tl-item').length === 12));
-await p.click('#w-avatar');
+await p.click('#w-view-btn');
 await p.waitForTimeout(400);
 ok('D3 切回网格：12 张海报', await p.evaluate(() => document.querySelectorAll('#w-grid .poster').length === 12));
 /* 加号是 fixed 浮层，滚动中途必然压住某些海报（第 57 轮起就是如此）；

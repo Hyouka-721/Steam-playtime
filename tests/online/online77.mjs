@@ -178,7 +178,7 @@ ok('B4 currentSrc 指向的文件线上字节与本地同档文件相同', curSa
 await page.screenshot({ path: OUT + 'B_情书卡片_新海报.png' });
 
 /* 时间轴缩略图 */
-await page.click('#w-avatar');
+await page.click('#w-view-btn');
 await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 30000 });
 await page.waitForTimeout(700);
 const tlHe = await page.evaluate(async () => {

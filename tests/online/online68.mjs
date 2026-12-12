@@ -115,7 +115,7 @@ for (const W of [1440, 1100, 860, 390]) {
   ok(`B[${W}] 网格卡片在内容左轨（${g.rail}）`, Math.abs(g.card - g.rail) < 0.6 && g.overflow === 0,
     `card=${g.card} rail=${g.rail} overflow=${g.overflow}`);
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await waitTl(p);
   await p.waitForTimeout(500);
   const t = await p.evaluate(() => {
@@ -151,7 +151,7 @@ console.log('\n== C 太平年 ==');
   p.on('pageerror', (e) => errs.push(`C:${e}`));
   await gotoRetry(p, SITE + 'watch.html');
   await waitGrid(p);
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await waitTl(p);
   await p.waitForTimeout(600);
   const r = await p.evaluate(() => {
@@ -181,7 +181,7 @@ console.log('\n== C 太平年 ==');
     six.title.hasTitle === false && six.title.label === '回到页面顶部', JSON.stringify(six.title));
   ok('C4 评级仍统一一位小数', six.scores.every((x) => /^★\d+\.\d$/.test(x)), six.scores.slice(0, 5).join(' '));
 
-  await p.click('#w-avatar');
+  await p.click('#w-view-btn');
   await p.waitForTimeout(800);
   const grid = await p.evaluate(() => {
     const cards = [...document.querySelectorAll('#w-grid .poster')];
@@ -232,7 +232,7 @@ async function shot(W, H, name, tlView) {
   const gi = await waitImgs(p, '#w-grid .poster img');
   console.log(`  ${name} 网格图 ${gi.done}/${gi.all}${gi.timeout ? '(超时)' : ''}`);
   if (tlView) {
-    await p.click('#w-avatar');
+    await p.click('#w-view-btn');
     await waitTl(p);
     await p.waitForTimeout(400);
     const ti = await waitImgs(p, '#w-tl .tl-thumb img', 150000);
