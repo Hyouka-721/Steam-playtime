@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-12",
-  "captured_at": "2026-12-12T19:01:05.062Z",
-  "captured_at_local": "13/12/2026 03:01:05",
+  "captured_at": "2026-12-12T22:01:07.655Z",
+  "captured_at_local": "13/12/2026 06:01:07",
   "game_count": 33,
   "games": {
     "730": {
@@ -303,7 +303,7 @@
           "name": "Obsessive Devotion",
           "desc": "Defeat the Ancient Cultist, fanatical leader of the dungeon coven.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg",
-          "percent": 26.5,
+          "percent": 26.6,
           "ts": 1788357156
         },
         {
@@ -903,7 +903,7 @@
           "name": "A Rare Realm",
           "desc": "Some very special seeds can lead to unique and rewarding experiences. Can you find one?",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/ee1bf7006604da48b973c5d793c9b13b68ea7b63.jpg",
-          "percent": 12.7,
+          "percent": 12.8,
           "ts": 1788859975
         },
         {
@@ -911,7 +911,7 @@
           "name": "The Great Slime Mitosis",
           "desc": "Find all of the Slime Pets and have them move in!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/e1c0a92f692a92243f7fd948781488c65aa07e21.jpg",
-          "percent": 6,
+          "percent": 6.1,
           "ts": 1788533185
         },
         {
@@ -967,7 +967,7 @@
           "name": "Rollin’ In Your Grave",
           "desc": "Take a ride in your final resting place.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd3425358bd2760cdf49ef15d0598fce9235f786.jpg",
-          "percent": 0.8,
+          "percent": 0.9,
           "ts": 1788573100
         },
         {
@@ -1367,7 +1367,7 @@
           "name": "Super Mario",
           "desc": "Earn 30 stars.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/72f1ca38b815bb34023c4f95f378b5f79db1107b.jpg",
-          "percent": 58.9,
+          "percent": 59,
           "ts": 1792148790
         },
         {
@@ -1583,7 +1583,7 @@
           "name": "AC/DC",
           "desc": "Kill 300 enemies with electricity.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/b0bab9eb1ab3810da225d9656ebbf08b19781852.jpg",
-          "percent": 48.3,
+          "percent": 48.4,
           "ts": 1791986453
         },
         {
@@ -1615,7 +1615,7 @@
           "name": "Toxicity",
           "desc": "Kill 50 enemies by poison damage.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/273cbb251b2e91ff6c3caebeef48a982fcdc33d7.jpg",
-          "percent": 42.8,
+          "percent": 42.9,
           "ts": 1794824456
         },
         {
@@ -1631,7 +1631,7 @@
           "name": "50 shots, 50 kills",
           "desc": "Snipe 50 enemies.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/c8f03faabb0bdd0f37540a2834d477a8fc8c0af7.jpg",
-          "percent": 31.6,
+          "percent": 31.7,
           "ts": 1795789196
         },
         {
@@ -1663,7 +1663,7 @@
           "name": "Beam me up, Scotty",
           "desc": "Teleport 250 or more enemies.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/a078b81edd190a43389fb6f2ff1161b11bdaafa7.jpg",
-          "percent": 35.3,
+          "percent": 35.4,
           "ts": 1793110079
         },
         {
@@ -1687,7 +1687,7 @@
           "name": "Heroic Defender",
           "desc": "Complete all heroic stages.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/d09fa35f19523ded10dd58f5c62bdabb76767b1f.jpg",
-          "percent": 11.9,
+          "percent": 12,
           "ts": 1794577210
         },
         {
@@ -1703,7 +1703,7 @@
           "name": "Arachnophobia",
           "desc": "Defeat Sarelgaz and its minions.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/c384b484ce229bb8e9e6d4ecfbc3634de47fe87c.jpg",
-          "percent": 33.2,
+          "percent": 33.3,
           "ts": 1793279110
         },
         {
@@ -1815,7 +1815,7 @@
           "name": "Super Mushroom",
           "desc": "Defeat Myconid, the Rotten Fungus.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/2c3a8556e689b5575d29c9679ea6c7112a12ab01.jpg",
-          "percent": 23.8,
+          "percent": 23.9,
           "ts": 1795270468
         },
         {
@@ -1855,7 +1855,7 @@
           "name": "Game of Crowns",
           "desc": "Defeat Lord Blackburn to avoid war between kingdoms.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/98655485053c18b59082c5e7114d29d82e684f0b.jpg",
-          "percent": 23.4,
+          "percent": 23.5,
           "ts": 1795231187
         },
         {
@@ -1863,7 +1863,7 @@
           "name": "Cowabunga",
           "desc": "Find the ninja master rat.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/bd925dcb598fda775acd8f3f42da23c86c847fd2.jpg",
-          "percent": 16.4,
+          "percent": 16.5,
           "ts": 1795520508
         },
         {
@@ -1871,7 +1871,7 @@
           "name": "Ratatouille",
           "desc": "Kill 15 Wererats before they sicken any soldier.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/830884cf1f56e23ffd5d56f623a63b4d7bfcd856.jpg",
-          "percent": 32.4,
+          "percent": 32.5,
           "ts": 1794916669
         },
         {
@@ -1887,7 +1887,7 @@
           "name": "Sunburner!",
           "desc": "Fire the Sunray 20 times.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/70778b5d47b27b570ce1f66b3b6bfd57993e021b.jpg",
-          "percent": 17.9,
+          "percent": 18,
           "ts": 1795787728
         }
       ]
@@ -2374,7 +2374,7 @@
           "name": "k0n4m1",
           "desc": "30条命秘籍",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg",
-          "percent": 5.4,
+          "percent": 5.3,
           "ts": 1766387568
         },
         {
@@ -2486,7 +2486,7 @@
           "name": "What's that?",
           "desc": "Open 5 information cards.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/fd6e15f3713b76b744190a4587c9897e6de12778.jpg",
-          "percent": 83,
+          "percent": 83.1,
           "ts": 1797000221
         },
         {
@@ -2582,7 +2582,7 @@
           "name": "Land Owner",
           "desc": "Build on all holders on any given campaign stage.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/118a533cdc0461f860014ffc17c0489f3e28d32f.jpg",
-          "percent": 82.9,
+          "percent": 83,
           "ts": 1795949225
         },
         {
@@ -3278,7 +3278,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.8,
+          "percent": 45.9,
           "ts": 1766481498
         }
       ]
@@ -3374,7 +3374,7 @@
           "name": "瘟疫",
           "desc": "在一场战斗中以中毒效果打败3名敌人。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/2897a4cac12fbd380098f6e9d379ddbd2f1c6d31.jpg",
-          "percent": 52.6,
+          "percent": 52.7,
           "ts": 1749018702
         },
         {
@@ -3446,7 +3446,7 @@
           "name": "收藏家",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/0f3729a5c031d2dc4914c09b7b3051e797483020.jpg",
-          "percent": 63.9,
+          "percent": 64,
           "ts": 1744612883
         },
         {
@@ -3462,7 +3462,7 @@
           "name": "乌鸦",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/9e913c9cd7b394a03740ae255e95b94b195f5993.jpg",
-          "percent": 54.7,
+          "percent": 54.8,
           "ts": 1744612883
         },
         {
@@ -3494,7 +3494,7 @@
           "name": "绿宝石",
           "desc": "用静默猎手打通游戏。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/7766ea775093fa2d9814c3f4ef5636bb18dfb97f.jpg",
-          "percent": 50.3,
+          "percent": 50.4,
           "ts": 1744612883
         },
         {
@@ -3886,7 +3886,7 @@
           "name": "X",
           "desc": "X",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/e45a7a71e9f7d8659fd6580d0157cf2d250f69ec.jpg",
-          "percent": 35.5,
+          "percent": 35.4,
           "ts": 1759289302
         },
         {
@@ -4062,7 +4062,7 @@
           "name": "Г",
           "desc": "Г",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/310f6f5146e077d7550a26abd884f8e317735a19.jpg",
-          "percent": 22,
+          "percent": 21.9,
           "ts": 1759481614
         },
         {
@@ -4286,7 +4286,7 @@
           "name": "Ё",
           "desc": "Ё",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/becad62109041a2eb52f7bb721204ee9d6c78314.jpg",
-          "percent": 13.3,
+          "percent": 13.2,
           "ts": 1761137000
         },
         {
@@ -4934,7 +4934,7 @@
           "name": "洞穴篝火",
           "desc": "黑暗中的一束不起眼的火焰…",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/0885ee91651a249e7bd77895157118b3fd7aaf64.jpg",
-          "percent": 25.3,
+          "percent": 25.4,
           "ts": 1775486292
         },
         {
@@ -4950,7 +4950,7 @@
           "name": "一段旅程告终",
           "desc": "找到回家的路……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5477a59da8090acb0ecf85035c0a6d250297ec37.jpg",
-          "percent": 26.4,
+          "percent": 26.5,
           "ts": 1775538011
         },
         {
@@ -4958,7 +4958,7 @@
           "name": "绝望者：一",
           "desc": "那些流连得太久的人……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/db1547e01931baef788d7a57869accc57c9b1669.jpg",
-          "percent": 87.2,
+          "percent": 87.1,
           "ts": 1774703815
         },
         {
@@ -5381,7 +5381,7 @@
           "name": "蛟龙入海",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/b0367c766e85e84f43856267d7795d5902a7c5cb.jpg",
-          "percent": 52.8,
+          "percent": 52.7,
           "ts": 1775884454
         },
         {
@@ -7125,7 +7125,7 @@
           "name": "实验室",
           "desc": "抵达实验室。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/6a0d1cde327db4d83eae97089cff25bc9ac16e57.jpg",
-          "percent": 33.4,
+          "percent": 33.5,
           "ts": 1763182077
         },
         {
