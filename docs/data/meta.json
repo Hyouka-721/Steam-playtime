@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-12T10:01:07.491Z",
+  "generated_at": "2026-12-12T11:56:11.702Z",
   "generated_at_local": "2026-12-12",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-12",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89832,
-    "lifetime_hours": 1497.2,
+    "lifetime_minutes": 89844,
+    "lifetime_hours": 1497.4,
     "owned_games": 56,
     "lifetime_played_games": 39,
-    "total_minutes": 8108,
-    "total_hours": 135.1,
+    "total_minutes": 8120,
+    "total_hours": 135.3,
     "tracked_days": 60,
     "active_days": 59,
     "current_streak": 52,
     "longest_streak": 52,
-    "week_minutes": 795,
+    "week_minutes": 807,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -83,7 +83,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 163,
+      "total_minutes": 174,
       "first_day": "2026-11-29",
       "last_day": "2026-12-12"
     },
@@ -91,9 +91,9 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 2361,
+      "total_minutes": 2362,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-11"
+      "last_day": "2026-12-12"
     },
     "3009140": {
       "appid": "3009140",
@@ -256,7 +256,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 163,
+      "lifetime_minutes": 174,
       "last_played": "2026-12-12"
     },
     "489830": {
@@ -312,8 +312,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 32153,
-      "last_played": "2026-12-11"
+      "lifetime_minutes": 32154,
+      "last_played": "2026-12-12"
     },
     "683320": {
       "appid": "683320",

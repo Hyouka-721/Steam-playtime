@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-12T10:01:07.391Z",
+  "generated_at": "2026-12-12T11:56:11.600Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -251,12 +251,18 @@
       ]
     },
     "2026-12-12": {
-      "total_minutes": 70,
+      "total_minutes": 82,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
       "flags": [],
       "games": [
+        {
+          "appid": "458710",
+          "name": "Kingdom Rush Frontiers",
+          "minutes": 41,
+          "is_new": false
+        },
         {
           "appid": "105600",
           "name": "Terraria",
@@ -264,9 +270,9 @@
           "is_new": false
         },
         {
-          "appid": "458710",
-          "name": "Kingdom Rush Frontiers",
-          "minutes": 30,
+          "appid": "646570",
+          "name": "Slay the Spire",
+          "minutes": 1,
           "is_new": false
         }
       ]
