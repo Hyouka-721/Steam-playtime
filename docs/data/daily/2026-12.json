@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-12T13:01:14.907Z",
+  "generated_at": "2026-12-12T16:01:16.522Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -251,7 +251,7 @@
       ]
     },
     "2026-12-12": {
-      "total_minutes": 144,
+      "total_minutes": 174,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -273,6 +273,12 @@
           "appid": "105600",
           "name": "泰拉瑞亚",
           "minutes": 40,
+          "is_new": false
+        },
+        {
+          "appid": "227300",
+          "name": "欧洲卡车模拟2",
+          "minutes": 30,
           "is_new": false
         }
       ]

@@ -2,8 +2,8 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-12T13:01:14.917Z",
-  "generated_at_local": "2026-12-12",
+  "generated_at": "2026-12-12T16:01:16.537Z",
+  "generated_at_local": "2026-12-13",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-12",
   "steamid_hash": "a8474caf",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89906,
-    "lifetime_hours": 1498.4,
+    "lifetime_minutes": 89936,
+    "lifetime_hours": 1498.9,
     "owned_games": 56,
     "lifetime_played_games": 39,
-    "total_minutes": 8182,
-    "total_hours": 136.4,
+    "total_minutes": 8212,
+    "total_hours": 136.9,
     "tracked_days": 60,
     "active_days": 59,
     "current_streak": 52,
     "longest_streak": 52,
-    "week_minutes": 869,
+    "week_minutes": 899,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -59,9 +59,9 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 1042,
+      "total_minutes": 1072,
       "first_day": "2026-10-13",
-      "last_day": "2026-12-08"
+      "last_day": "2026-12-12"
     },
     "246420": {
       "appid": "246420",
@@ -137,8 +137,8 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8839,
-      "last_played": "2026-12-08"
+      "lifetime_minutes": 8869,
+      "last_played": "2026-12-12"
     },
     "246420": {
       "appid": "246420",
