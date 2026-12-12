@@ -72,6 +72,7 @@
      另外两态走顶部的「视图」菜单。 */
   var layout = 'grid';
   var thIdx = 0;            // 放映厅当前序号
+  var yearLead = {};        // 年份卷轴每年抽中的那句短评（本次页面生命周期内固定）
   var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
   var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
@@ -277,10 +278,24 @@
     var leadOf = {}, metaOf = {};
     Object.keys(byYear).forEach(function (y) {
       var arr = byYear[y];
-      var longest = arr.slice().sort(function (a, b) {
-        return String(b.note || '').length - String(a.note || '').length;
-      })[0];
-      var lead = longest && longest.note ? String(longest.note) : '';
+      /* 第 204 轮修订 B（用户：「彻底删除那部分，替换成随机的短评」）：
+         原来固定取「当年最长的一条短评」—— 每次刷新都是同一句，一句话被钉成了装饰。
+         改为随机取一条。但必须**每年只抽一次并缓存**：paint() 会随类型筛选 / 排序反复执行，
+         每次重抽会让卷首的句子来回跳（实测算过，切一次类型就换一句）。
+         缓存只在本次页面生命周期内有效 —— 刷新才重新抽，「随机」发生在访问之间，不是渲染之间。
+         太短的短评（「？」「心灵的力量」）撑不起卷首，优先从 ≥8 字的里抽。 */
+      if (!yearLead[y]) {
+        var pool = arr.filter(function (it) {
+          return it.note && String(it.note).trim().length >= 8;
+        });
+        if (!pool.length) {
+          pool = arr.filter(function (it) { return it.note && String(it.note).trim(); });
+        }
+        yearLead[y] = pool.length
+          ? String(pool[Math.floor(Math.random() * pool.length)].note).trim()
+          : '';
+      }
+      var lead = yearLead[y];
       leadOf[y] = lead.length > 46 ? lead.slice(0, 46) + '…' : lead;
       var rated = arr.filter(function (x) { return typeof ratingVal(x) === 'number' && ratingVal(x) > 0; });
       var avg = rated.length
