@@ -1402,10 +1402,6 @@ select.w-input { cursor: pointer; }
   font-size: 21px; color: var(--text-strong); letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
-.tl-year-lead {
-  font-size: 13px; line-height: 1.8; color: var(--text-dim);
-  padding-left: 13px; border-left: 2px solid var(--accent-edge);
-}
 
 /* ── 手札 / 翻一部 的补充 ── */
 .w-note-main { min-width: 0; }
@@ -1420,3 +1416,26 @@ body.w-flip-lock { overflow: hidden; }
 
 /* 标题带 UA 默认外边距：手札每行因此高出 60px、日期与片名错位半行。 */
 .w-note-name, .w-th-name, .w-flip-title { margin: 0; }
+
+/* ── 筛选行里那句短评（第 204 轮修订 D，占原「那年今日」的位置）──
+   与类型胶囊同一水平线、同一基线；无背景、无边框、无内边距。
+   左侧那道 2px 竖线是原来卷首的标记，缩到筛选行高度（13px）后当引文符号用。 */
+.w-quote {
+  display: flex; align-items: center; gap: 9px;
+  margin-right: auto; min-width: 0;
+  font-size: 12.5px; color: var(--text-dim); line-height: 1;
+}
+.w-quote[hidden] { display: none; }
+.w-quote::before {
+  content: ''; flex: none;
+  width: 2px; height: 13px;
+  background: var(--accent-edge);
+}
+.w-quote-t {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 窄屏：筛选条折行时它单独占一行，样式同样轻 */
+@media (max-width: 720px) {
+  .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 12px; padding-left: 2px; }
+}

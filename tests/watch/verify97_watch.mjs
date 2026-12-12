@@ -120,8 +120,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=69 / watch.js?v=60（CSS 与 JS 都改了，两个都要 bump）',
-  /watch\.css\?v=69/.test(html) && /watch\.js\?v=60/.test(html),
+ok('A1 版本号：watch.html 引用 watch.css?v=70 / watch.js?v=61（CSS 与 JS 都改了，两个都要 bump）',
+  /watch\.css\?v=70/.test(html) && /watch\.js\?v=61/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 有 stPie + 两套色板；评分区间与国别都走它（stPie(buckets) / stPie(countries)）',

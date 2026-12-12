@@ -54,8 +54,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=69 / watch.js?v=60',
-  /watch\.css\?v=69/.test(html) && /watch\.js\?v=60/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=70 / watch.js?v=61',
+  /watch\.css\?v=70/.test(html) && /watch\.js\?v=61/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 153 轮改判：用户要求删除年份筛选，连 select 与 aria-label 一并删掉，头部只剩标题。 */

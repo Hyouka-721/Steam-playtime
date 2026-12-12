@@ -48,7 +48,10 @@
   // 第 91 轮 A4：年报视图（独立开关，不参与 layout 的 grid|timeline 两态）
   var statsEl = document.getElementById('w-stats');
   var statsBtnEl = document.getElementById('w-stats-btn');
-  var titleListEl = document.getElementById('w-title-list');   // 第 91 轮 A9：已有片名联想
+  var titleListEl = document.getElementById('w-title-list');
+  /* 第 204 轮修订 D：筛选行里的那句短评 */
+  var quoteEl = document.getElementById('w-quote');
+  var quoteTextEl = document.getElementById('w-quote-t');   // 第 91 轮 A9：已有片名联想
   /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部 */
   var notesEl = document.getElementById('w-notes');
   var theaterEl = document.getElementById('w-theater');
@@ -69,7 +72,7 @@
      另外两态走顶部的「视图」菜单。 */
   var layout = 'grid';
   var thIdx = 0;            // 放映厅当前序号
-  var yearLead = {};        // 年份卷轴每年抽中的那句短评（本次页面生命周期内固定）
+  var barQuote = '';        // 筛选行里那句短评（本次页面生命周期内固定，刷新才换）
   var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
   var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
@@ -272,29 +275,14 @@
       if (!y) return;
       (byYear[y] = byYear[y] || []).push(it);
     });
-    var leadOf = {}, metaOf = {};
+    /* 第 204 轮修订 D：原来这里每年抽一句短的当卷首，现已移到顶部筛选行，
+       时间轴只剩元信息。 */
+    var metaOf = {};
     Object.keys(byYear).forEach(function (y) {
       var arr = byYear[y];
-      /* 第 204 轮修订 B（用户：「彻底删除那部分，替换成随机的短评」）：
-         原来固定取「当年最长的一条短评」—— 每次刷新都是同一句，一句话被钉成了装饰。
-         改为随机取一条。但必须**每年只抽一次并缓存**：paint() 会随类型筛选 / 排序反复执行，
-         每次重抽会让卷首的句子来回跳（实测算过，切一次类型就换一句）。
-         缓存只在本次页面生命周期内有效 —— 刷新才重新抽，「随机」发生在访问之间，不是渲染之间。
-         太短的短评（「？」「心灵的力量」）撑不起卷首，优先从 ≥8 字的里抽。 */
-      if (!yearLead[y]) {
-        var pool = arr.filter(function (it) {
-          return it.note && String(it.note).trim().length >= 8;
-        });
-        if (!pool.length) {
-          pool = arr.filter(function (it) { return it.note && String(it.note).trim(); });
-        }
-        yearLead[y] = pool.length
-          ? String(pool[Math.floor(Math.random() * pool.length)].note).trim()
-          : '';
-      }
-      var lead = yearLead[y];
-      leadOf[y] = lead.length > 46 ? lead.slice(0, 46) + '…' : lead;
-      var rated = arr.filter(function (x) { return typeof ratingVal(x) === 'number' && ratingVal(x) > 0; });
+      var rated = arr.filter(function (x) {
+        return typeof ratingVal(x) === 'number' && ratingVal(x) > 0;
+      });
       var avg = rated.length
         ? (rated.reduce(function (a, x) { return a + ratingVal(x); }, 0) / rated.length).toFixed(1)
         : '—';
@@ -307,9 +295,10 @@
       var head = '';
       if (y && y !== lastYear) {
         lastYear = y;
+        /* 第 204 轮修订 D：卷首那句短评已挪到顶部筛选行（user 指定），
+           这里只留「年 · 部数 · 均分」这一行元信息。 */
         head = '<div class="tl-year-head">' +
                  '<div class="tl-year-meta">' + esc(metaOf[y] || y) + '</div>' +
-                 (leadOf[y] ? '<p class="tl-year-lead">' + esc(leadOf[y]) + '</p>' : '') +
                '</div>';
       }
       var rows = map[k].map(function (it) {
@@ -850,6 +839,9 @@
     } finally {
       savePaintSnapshot();   // 所有 early return 分支都会存（含年报态 / 空态）
     }
+    /* 第 204 轮修订 D：筛选行那句短评跟着绘制刷新（幂等，只在首次抽签）。
+       必须放在 try/finally 之后 —— verify164 A3 校验 paintInner 与 savePaintSnapshot 之间无插入。 */
+    renderQuote();
   }
 
   function paintInner() {
@@ -951,6 +943,26 @@
   /* 第 204 轮：从两态扩到四态（grid | timeline | notes | theater）。
      ⚠️ 旧版会把非 timeline 的值一律压成 grid，四态进来会被静默吞掉 —— 这里改成白名单。
      第二参数兼容两种写法：true = silent（旧调用），对象 = { silent, resetIdx }。 */
+  /* 筛选行那句短评：随机取一条，每次加载只抽一次。
+     太短的（「？」「心灵的力量」）撑不起一句；太长的在筛选行会被截断 ——
+     所以优先 ≤28 字，全是长句时才放宽。 */
+  function renderQuote() {
+    if (!quoteEl || !quoteTextEl) return;
+    if (!barQuote) {
+      var pool = ALL.filter(function (it) {
+        return it && it.note && String(it.note).trim().length >= 8;
+      });
+      if (!pool.length) { quoteEl.hidden = true; return; }
+      var shortish = pool.filter(function (it) {
+        return String(it.note).trim().length <= 28;
+      });
+      var src = shortish.length ? shortish : pool;
+      barQuote = String(src[Math.floor(Math.random() * src.length)].note).trim();
+    }
+    quoteTextEl.textContent = barQuote;
+    quoteEl.hidden = false;
+  }
+
   function setLayout(next, opts) {
     var allowed = { grid: 1, timeline: 1, notes: 1, theater: 1 };
     layout = allowed[next] ? next : 'grid';
