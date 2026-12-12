@@ -1281,22 +1281,34 @@ select.w-input { cursor: pointer; }
 .w-view-menu button[aria-checked="true"] { color: var(--accent); background: var(--accent-wash); }
 
 /* ── 那年今日 ── */
+/* 第 204 轮修订（用户）：原来是一条带底色/描边的独立横幅，存在感过强。
+   现在并进筛选行，与「全部/电影/剧集/番剧」同一高度、同一基线：
+   无背景、无边框、无内边距，只有一行文字 + 一枚文字按钮。
+   margin-right:auto 把它按在类型胶囊右侧，排序/工具组仍靠右。 */
 .w-anno {
-  display: flex; align-items: center; gap: 14px;
-  max-width: 1040px; margin: 12px auto 0; padding: 11px 16px;
-  border: 1px solid var(--accent-edge); border-radius: var(--r-md);
-  background: var(--accent-wash);
-  font-size: 13px; color: var(--text-soft);
+  display: flex; align-items: center; gap: 10px;
+  margin-right: auto;
+  min-width: 0;
+  font-size: 12.5px; color: var(--text-dim); line-height: 1;
 }
 .w-anno[hidden] { display: none; }
-.w-anno-t { flex: 1; min-width: 0; }
+.w-anno-t {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .w-anno-t b { color: var(--accent); font-weight: 600; }
 .w-anno-go {
-  flex: none; font: inherit; font-size: 12px;
-  padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer;
-  border: 1px solid var(--accent-edge); background: transparent; color: var(--accent);
+  flex: none; font: inherit; font-size: 12.5px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--accent); text-underline-offset: 3px;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-edge);
 }
-.w-anno-go:hover { background: var(--accent-edge); color: #17170f; }
+.w-anno-go:hover { text-decoration-color: var(--accent); }
+
+/* 窄屏：筛选条会折行，这条跟类型胶囊共处一行放不下 —— 单独占一行但保持同样轻 */
+@media (max-width: 720px) {
+  .w-anno { flex: 1 1 100%; margin-right: 0; font-size: 12px; padding-left: 2px; }
+}
 
 /* ── 手札：读字，不读图 ── */
 .w-notes { max-width: 780px; margin: 0 auto; padding: 14px 22px 90px; }

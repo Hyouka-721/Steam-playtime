@@ -382,6 +382,17 @@
         '</div>' +
       '</div>';
     fitTheater();
+
+    /* 预取下一部 / 上一部的海报（用户：「修正此粗糙处」）。
+       放映厅一次只显示一张，翻页时那张要现下载 —— 线上首次翻会闪一帧空图。
+       这里提前把相邻两张拉进缓存；Image 对象不入 DOM。 */
+    [list[(thIdx + 1) % list.length], list[(thIdx - 1 + list.length) % list.length]]
+      .forEach(function (x) {
+        /* 必须预取**实际显示的那个变体**（480）—— 先前预取 320，翻页时还是要现下 480，
+           实测「翻页仍有新请求」，等于没修。 */
+        var src = x && (x.poster_480 || x.poster);
+        if (src) { var im = new Image(); im.src = src; }
+      });
   }
 
   /** 放映厅按「离视口底部还有多少」定高。
