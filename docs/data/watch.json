@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T14:48:26+08:00",
+  "updated_at": "2026-12-12T14:50:29+08:00",
   "items": [
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
@@ -716,6 +716,7 @@
       "kind": "movie",
       "watched_at": "2024-11-09",
       "poster": "img/watch/item-782b5b7f.webp",
+      "added_at": "2026-10-24T23:34:14+08:00",
       "poster_w": 640,
       "poster_h": 903,
       "poster_320": "img/watch/item-782b5b7f-320.webp",
@@ -723,15 +724,15 @@
       "title_en": "すずめの戸締まり",
       "year": 2022,
       "rating": 6.5,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "奇幻"
       ],
-      "note": "旅途和废墟",
-      "added_at": "2026-10-24T23:34:14+08:00",
-      "countries": [
-        "日本"
-      ]
+      "note": "星辰 众生故乡 人生 水中镜花"
     },
     {
       "id": "2024-03-25-the-pig-the-snake-and-the-pigeon",
