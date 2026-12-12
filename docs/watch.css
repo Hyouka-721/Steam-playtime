@@ -1352,7 +1352,8 @@ body.w-flip-lock { overflow: hidden; }
 .w-quote {
   display: flex; align-items: center; gap: 9px;
   margin-right: auto; min-width: 0;
-  font-size: 12.5px; color: var(--text-dim); line-height: 1;
+  font-size: 14px; color: var(--text-dim); line-height: 1;
+  /* 第 204 轮修订 J（用户「放大短评的字体」）：12.5 → 14，与类型胶囊同排时更清楚 */
   /* 第 204 轮修订 G：现在可点（单击换句、双击看片），给一点可点的反馈 */
   cursor: pointer;
   transition: color .16s;
@@ -1367,7 +1368,7 @@ body.w-flip-lock { overflow: hidden; }
 .w-quote[hidden] { display: none; }
 .w-quote::before {
   content: ''; flex: none;
-  width: 2px; height: 13px;
+  width: 2px; height: 15px;
   background: var(--accent-edge);
 }
 .w-quote-t {
@@ -1376,5 +1377,5 @@ body.w-flip-lock { overflow: hidden; }
 
 /* 窄屏：筛选条折行时它单独占一行，样式同样轻 */
 @media (max-width: 720px) {
-  .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 12px; padding-left: 2px; }
+  .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 13px; padding-left: 2px; }
 }

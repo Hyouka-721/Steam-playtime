@@ -25,7 +25,7 @@ const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
 ok('A1 版本 v188/v163 + watch v56/v47',
   /style\.css\?v=195/.test(html) && /app\.js\?v=169/.test(html) &&
-  /watch\.css\?v=78/.test(whtml) && /watch\.js\?v=67/.test(whtml));
+  /watch\.css\?v=79/.test(whtml) && /watch\.js\?v=68/.test(whtml));
 ok('A2 B9 已回退：无 fromCard / vt-shared',
   !/fromCard/.test(js) && !/vt-shared/.test(js) && !/vt-shared/.test(css) &&
   /Promise\.resolve\(t\.finished\)\.catch\(\(\) => \{\}\)\.then\(\(\) => \{ state\.vt = null; \}\);/.test(js),

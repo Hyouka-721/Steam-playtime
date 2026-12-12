@@ -374,15 +374,28 @@
       return '<span>' + esc(t) + '</span>';
     }).join('');
     flipEl.hidden = false;
-    document.body.classList.add('w-flip-lock');
+    lockScroll();
     var x = document.getElementById('w-flip-x');
     if (x) x.focus();
+  }
+
+  /* 第 204 轮修订 J（用户）：开合浮层时后面的页面会横向「跳一下」——
+     根因是锁定滚动（overflow:hidden）把 10px 滚动条收掉，整页向右撑开。
+     这里量出滚动条实际占宽，用 padding-right 补回去，关闭时再撤掉。 */
+  function lockScroll() {
+    var gap = window.innerWidth - document.documentElement.clientWidth;
+    if (gap > 0) document.body.style.paddingRight = gap + 'px';
+    document.body.classList.add('w-flip-lock');
+  }
+  function unlockScroll() {
+    document.body.classList.remove('w-flip-lock');
+    document.body.style.paddingRight = '';
   }
 
   function closeFlip() {
     if (!flipEl || flipEl.hidden) return;
     flipEl.hidden = true;
-    document.body.classList.remove('w-flip-lock');
+    unlockScroll();
     if (flipReturnFocus && flipReturnFocus.focus) {
       try { flipReturnFocus.focus({ preventScroll: true }); } catch (e) {}
     }

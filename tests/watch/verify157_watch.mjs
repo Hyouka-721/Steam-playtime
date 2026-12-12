@@ -31,8 +31,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=67（本轮只改 js）',
-  /watch\.js\?v=67"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=68（本轮只改 js）',
+  /watch\.js\?v=68"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 /* 第 204 轮修订 I：年报开关搬到史蒂夫头像，判据随之改。
    旧契约「年报下点头像直接回网格」已作废 —— 现在头像就是年报的开/关。 */
