@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T14:27:55+08:00",
+  "updated_at": "2026-12-12T14:41:23+08:00",
   "items": [
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
@@ -1385,14 +1385,15 @@
       "title_en": "ヴィンランド・サガ",
       "year": 2019,
       "rating": 6,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "历史"
       ],
-      "note": "找寻自我",
-      "countries": [
-        "日本"
-      ]
+      "note": "真正的战士，不需要剑"
     },
     {
       "id": "2021-07-29-item",
