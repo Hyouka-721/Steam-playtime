@@ -190,11 +190,11 @@
     },
     {
       "id": "2019-09-22-the-black-troop",
-      "title": "雄兵连2诸天降临",
+      "title": "雄兵连之诸天降临",
       "kind": "series",
       "watched_at": "2019-09-22",
-      "added_at": "2026-10-26T18:29:55+08:00",
       "poster": "img/watch/the-black-troop-497dce30.webp",
+      "added_at": "2026-10-26T18:29:55+08:00",
       "poster_w": 500,
       "poster_h": 889,
       "poster_320": "img/watch/the-black-troop-497dce30-320.webp",
@@ -202,14 +202,15 @@
       "title_en": "The Black Troop",
       "year": 2019,
       "rating": 7,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
       "tags": [
         "动画",
         "科幻"
       ],
-      "note": "诸天降临",
-      "countries": [
-        "中国"
-      ]
+      "note": "诸天降临"
     },
     {
       "id": "2019-09-21-5",
