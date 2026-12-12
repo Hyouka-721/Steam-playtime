@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B9 · 页内共享元素过渡原型</title>
+<style>
+:root { --bg:#f7f1e6; --panel:#fff8ee; --text:#241c15; --dim:#7d6e5f; --accent:#d9762f; --border:#eee5d9; --ease:cubic-bezier(.22,.68,.28,1); }
+[data-theme="cinema"] { --bg:#0b0b0e; --panel:#14141a; --text:#f5f5f8; --dim:#9696a6; --accent:#e8b04b; --border:#23232d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif; padding:32px 24px 60px; transition:background .3s,color .3s; }
+h1 { font-size:24px; margin:0 0 4px; }
+.sub { color:var(--dim); font-size:13px; margin-bottom:24px; }
+.back { display:inline-block; color:var(--dim); text-decoration:none; font-size:13px; margin-bottom:14px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; max-width:1080px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px; cursor:pointer; transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease); }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 12px 28px rgba(180,90,40,.15); }
+.card .lab { font-size:12px; color:var(--dim); letter-spacing:.8px; }
+.card .val { font-size:34px; font-weight:600; color:var(--accent); line-height:1.2; margin-top:8px; font-variant-numeric:tabular-nums; }
+.card .unit { font-size:15px; color:var(--dim); margin-left:4px; }
+.detail { display:none; max-width:760px; margin:0 auto; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:28px 32px; }
+.detail.show { display:block; }
+.detail h2 { margin:0 0 18px; font-size:26px; color:var(--accent); }
+.detail .big { font-size:52px; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums; }
+.detail .rows { margin-top:18px; display:grid; gap:8px; }
+.detail .row { display:flex; justify-content:space-between; padding:10px 14px; background:var(--bg); border-radius:8px; }
+.close { margin-top:22px; background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 22px; font-size:14px; cursor:pointer; }
+/* 关键：同一 view-transition-name 让卡片与详情标题互为共享元素 */
+#c-lifetime { view-transition-name:vt-lifetime; }
+#c-recent   { view-transition-name:vt-recent; }
+#c-ach      { view-transition-name:vt-ach; }
+#c-games    { view-transition-name:vt-games; }
+#c-data     { view-transition-name:vt-data; }
+.detail h2 { view-transition-name:vt-detail-title; }
+::view-transition-group(vt-detail-title) { animation-duration:.42s; animation-timing-function:var(--ease); }
+.tip { max-width:1080px; margin-top:26px; padding:14px 18px; border-left:3px solid var(--accent); background:var(--panel); border-radius:0 8px 8px 0; font-size:13px; color:var(--dim); }
+</style></head><body>
+<a class="back" href="index.html">← 返回原型导航</a>
+<h1>B9 · 页内共享元素过渡</h1>
+<div class="sub">点击任意统计卡 → 卡片平滑展开为详情视图；返回时收回原位。基于 View Transitions API + view-transition-name。</div>
+
+<div class="cards" id="cards">
+  <div class="card" id="c-lifetime" data-t="累计时长"><div class="lab">累计时长</div><div class="val">1482<span class="unit">h</span></div></div>
+  <div class="card" id="c-recent" data-t="最近游玩"><div class="lab">最近游玩</div><div class="val">30<span class="unit">h</span></div></div>
+  <div class="card" id="c-ach" data-t="成就完成"><div class="lab">成就完成</div><div class="val">33.7<span class="unit">%</span></div></div>
+  <div class="card" id="c-games" data-t="游戏库"><div class="lab">游戏库</div><div class="val">39<span class="unit">/ 55</span></div></div>
+  <div class="card" id="c-data" data-t="数据更新"><div class="lab">数据更新</div><div class="val">15:01</div></div>
+</div>
+
+<div class="detail" id="detail">
+  <h2 id="detail-title">累计时长</h2>
+  <div class="big" id="detail-big">1482 h</div>
+  <div class="rows" id="detail-rows"></div>
+  <button class="close" id="close">返回卡片视图</button>
+</div>
+
+<div class="tip">💡 观察点：点击卡片时，标题从卡片位置「飞」到详情页顶部并放大，而不是整页淡入。这是 B9 与当前 view-fade 的本质区别。浏览器不支持 View Transition 时直接切换，无动画。</div>
+
+<script>
+const DATA = {
+  '累计时长': { big:'1482 h 37 min', rows:[['杀戮尖塔','526 h'],['泰拉瑞亚','201 h'],['王国保卫战','39 h'],['追踪起始','2026-10-13']] },
+  '最近游玩': { big:'30 h 22 min', rows:[['近 14 天','30 h 22 min'],['活跃游戏','7 款'],['最长单次','杀戮尖塔 4 h']] },
+  '成就完成': { big:'33.7%', rows:[['已解锁','285 / 846'],['全成就游戏','8 款'],['稀有成就','12 项']] },
+  '游戏库':   { big:'39 / 55', rows:[['已玩过','39 款'],['拥有','55 款'],['未启动','16 款']] },
+  '数据更新': { big:'15:01', rows:[['快照日期','2026-12-07'],['来源','GitHub Actions'],['连续采集','56 天']] },
+};
+let open = false;
+function show(t) {
+  const d = DATA[t];
+  const run = () => {
+    document.getElementById('cards').style.display = 'none';
+    const det = document.getElementById('detail');
+    det.classList.add('show');
+    document.getElementById('detail-title').textContent = t;
+    document.getElementById('detail-big').textContent = d.big;
+    document.getElementById('detail-rows').innerHTML = d.rows.map(([a,b]) => `<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
+    open = true;
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(run);
+  else run();
+}
+document.getElementById('cards').addEventListener('click', (e) => {
+  const c = e.target.closest('.card'); if (c) show(c.dataset.t);
+});
+document.getElementById('close').addEventListener('click', () => {
+  const run = () => {
+    document.getElementById('detail').classList.remove('show');
+    document.getElementById('cards').style.display = '';
+    open = false;
+  };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(run);
+  else run();
+});
+</script></body></html>

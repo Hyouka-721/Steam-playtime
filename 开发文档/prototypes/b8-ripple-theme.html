@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cream"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B8 · 取色点扩散原型</title>
+<style>
+:root { --bg:#f7f1e6; --panel:#fff8ee; --text:#241c15; --dim:#7d6e5f; --accent:#d9762f; --border:#eee5d9; --shadow:0 12px 28px rgba(180,90,40,.14); }
+[data-theme="cinema"] { --bg:#0b0b0e; --panel:#14141a; --text:#f5f5f8; --dim:#9696a6; --accent:#e8b04b; --border:#23232d; --shadow:0 12px 28px rgba(0,0,0,.4); }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif; padding:32px 24px 60px; }
+h1 { font-size:24px; margin:0 0 4px; }
+.sub { color:var(--dim); font-size:13px; margin-bottom:22px; }
+.back { color:var(--dim); text-decoration:none; font-size:13px; display:inline-block; margin-bottom:14px; }
+.wrap { max-width:900px; margin:0 auto; }
+.theme-btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:11px 24px; font-size:14px; cursor:pointer; margin-bottom:24px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 20px; box-shadow:var(--shadow); }
+.card .lab { font-size:12px; color:var(--dim); letter-spacing:.8px; }
+.card .val { font-size:34px; font-weight:600; color:var(--accent); line-height:1.2; margin-top:8px; font-variant-numeric:tabular-nums; }
+.tip { margin-top:26px; padding:14px 18px; border-left:3px solid var(--accent); background:var(--panel); border-radius:0 8px 8px 0; font-size:13px; color:var(--dim); }
+/* 扩散层：绝对定位覆盖全屏，clip-path 从点击点展开 */
+.reveal { position:fixed; inset:0; z-index:99; pointer-events:none; }
+</style></head><body>
+<a class="back" href="index.html">← 返回原型导航</a>
+<div class="wrap">
+<h1>B8 · 取色点扩散主题切换</h1>
+<div class="sub">点击「切换主题」按钮——新主题从**点击位置**像墨滴入水一样圆形扩散开，而不是整页同时变色。支持从任意位置触发（试试点不同卡片下方的按钮）。</div>
+<button class="theme-btn" id="theme-btn">🌙 切换到影院黑</button>
+<div class="cards">
+  <div class="card"><div class="lab">累计时长</div><div class="val">1482<span style="font-size:15px;color:var(--dim)"> h</span></div></div>
+  <div class="card"><div class="lab">最近游玩</div><div class="val">30<span style="font-size:15px;color:var(--dim)"> h</span></div></div>
+  <div class="card"><div class="lab">成就完成</div><div class="val">33.7<span style="font-size:15px;color:var(--dim)"> %</span></div></div>
+  <div class="card"><div class="lab">游戏库</div><div class="val">39<span style="font-size:15px;color:var(--dim)"> / 55</span></div></div>
+</div>
+<div class="tip">💡 观察点：扩散圆心 = 你的点击坐标（不是固定的底部/右侧）。这是与现有「液流从底部升起」最直观的区别。老浏览器无 View Transition 时退化为瞬时切换。</div>
+</div>
+<script>
+const btn = document.getElementById('theme-btn');
+btn.addEventListener('click', (e) => {
+  const rect = btn.getBoundingClientRect();
+  const x = e.clientX || rect.left + rect.width/2;
+  const y = e.clientY || rect.top + rect.height/2;
+  const next = document.documentElement.dataset.theme === 'cream' ? 'cinema' : 'cream';
+  const apply = () => { document.documentElement.dataset.theme = next; btn.textContent = next === 'cream' ? '🌙 切换到影院黑' : '☀️ 切换到奶油色'; };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+  const R = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y)) * 1.05;
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: 'cubic-bezier(.22,.68,.28,1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  });
+});
+</script></body></html>

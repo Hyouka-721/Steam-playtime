@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B7 · 数据叙事滚动原型</title>
+<style>
+:root { --bg:#f7f1e6; --panel:#fff8ee; --text:#241c15; --dim:#7d6e5f; --accent:#d9762f; --border:#eee5d9; }
+[data-theme="cinema"] { --bg:#0b0b0e; --panel:#14141a; --text:#f5f5f8; --dim:#9696a6; --accent:#e8b04b; --border:#23232d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif; }
+header { padding:32px 24px 20px; }
+h1 { font-size:24px; margin:0 0 4px; }
+.sub { color:var(--dim); font-size:13px; }
+.back { color:var(--dim); text-decoration:none; font-size:13px; display:inline-block; margin-bottom:14px; }
+.layout { display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:1180px; margin:0 auto; padding:0 24px 100px; }
+.story { padding-top:20vh; }
+.chapter { min-height:78vh; display:flex; flex-direction:column; justify-content:center; opacity:.28; transition:opacity .5s ease; }
+.chapter.on { opacity:1; }
+.chapter .no { font-size:12px; color:var(--accent); letter-spacing:2px; font-weight:600; }
+.chapter h2 { font-size:30px; margin:10px 0 14px; line-height:1.35; }
+.chapter p { color:var(--dim); font-size:15px; margin:0; }
+.chapter .num { color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
+.chart-wrap { position:sticky; top:12vh; align-self:start; height:76vh; background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:26px; display:flex; flex-direction:column; justify-content:center; }
+.chart-wrap h3 { margin:0 0 20px; font-size:16px; }
+.chart { display:flex; align-items:flex-end; gap:8px; height:260px; border-bottom:1px solid var(--border); padding-bottom:0; }
+.col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px; }
+.col .fill { width:100%; max-width:42px; background:linear-gradient(180deg,rgba(217,118,47,.5),var(--accent)); border-radius:6px 6px 0 0; transition:height .6s ease,opacity .4s,filter .4s; }
+.col .lab { font-size:10px; color:var(--dim); white-space:nowrap; }
+.col.dim .fill { opacity:.3; filter:grayscale(.6); }
+.col.hi .fill { opacity:1; box-shadow:0 0 0 2px var(--accent),0 8px 20px rgba(217,118,47,.3); }
+.col.hi .lab { color:var(--accent); font-weight:700; }
+.focus { margin-top:20px; padding:14px 16px; border-radius:10px; background:var(--bg); font-size:13px; color:var(--dim); min-height:60px; }
+.focus b { color:var(--accent); font-size:18px; display:block; margin-bottom:4px; }
+@media (max-width:860px) { .layout { grid-template-columns:1fr; } .chart-wrap { position:relative; top:0; height:auto; order:-1; } }
+</style></head><body>
+<header>
+<a class="back" href="index.html">← 返回原型导航</a>
+<h1>B7 · 数据叙事滚动</h1>
+<div class="sub">向下滚动，文字逐章点亮，右侧图表同步高亮对应月份——把 dashboard 变成有开头结尾的故事。基于真实快照数据。</div>
+</header>
+<div class="layout">
+  <div class="story">
+    <section class="chapter" data-ch="0"><div class="no">CHAPTER 01 · 起点</div><h2>一切从 <span class="num">10 月 13 日</span> 开始</h2><p>那天我们记录了第一批快照，累计 <span class="num">8.2 万分钟</span>，覆盖 40 多款游戏。滚动右边图表，橙色柱就是这一天。</p></section>
+    <section class="chapter" data-ch="1"><div class="no">CHAPTER 02 · 积累</div><h2>一个月后，多了 <span class="num">4000 分钟</span></h2><p>11 月中旬迎来第一个小高峰。杀戮尖塔开始占据榜首，单月贡献超过三分之一。</p></section>
+    <section class="chapter" data-ch="2"><div class="no">CHAPTER 03 · 爆发</div><h2>12 月 6 日，单日 <span class="num">496 分钟</span></h2><p>杀戮尖塔一口气玩了 449 分钟——这是整个记录期里最密集的一天，把累计时长推上新台阶。</p></section>
+    <section class="chapter" data-ch="3"><div class="no">CHAPTER 04 · 现在</div><h2>56 天，<span class="num">+7300 分钟</span></h2><p>从 81724 到 89037 分钟，相当于多玩了 121 小时。时间机器能让你回到其中任何一天。</p></section>
+  </div>
+  <div class="chart-wrap">
+    <h3>累计时长走势 · 每月抽样</h3>
+    <div class="chart" id="chart"></div>
+    <div class="focus" id="focus"><b>—</b>滚动左侧章节查看数据</div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.PROTO_DATA;
+// 每月取 4 个采样点，共 8 根柱
+const picks = [0, 5, 10, 15, 20, 25, 30, D.length-1];
+const labels = picks.map(i => D[i].d.slice(5));
+const vals = picks.map(i => D[i].t);
+const min = Math.min(...vals), max = Math.max(...vals);
+document.getElementById('chart').innerHTML = picks.map((idx,k) =>
+  `<div class="col" data-k="${k}"><div class="fill" style="height:${((vals[k]-min)/(max-min)*80+18).toFixed(0)}%"></div><div class="lab">${labels[k]}</div></div>`
+).join('');
+const chapters = [...document.querySelectorAll('.chapter')];
+const cols = [...document.querySelectorAll('.col')];
+const info = [
+  ['81,724 分钟', '2026-10-13 · 第一批快照，累计 8.2 万分钟'],
+  ['+1,240 分钟', '11 月上旬 · 稳定积累期'],
+  ['+2,180 分钟', '11 月中旬 · 杀戮尖塔登顶'],
+  ['+2,960 分钟', '11 月下旬 · 平稳增长'],
+  ['+3,640 分钟', '12 月上旬 · 节奏加快'],
+  ['+4,210 分钟', '12 月 6 日 · 单日 496 分钟峰值'],
+  ['+6,820 分钟', '12 月中旬 · 持续攀升'],
+  ['89,037 分钟', '2026-12-07 · 当前累计']
+];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const k = +e.target.dataset.ch;
+    chapters.forEach(c => c.classList.toggle('on', c === e.target));
+    const colK = Math.min(7, Math.round(k * 7 / 3));
+    cols.forEach((c, i) => { c.classList.toggle('hi', i === colK); c.classList.toggle('dim', i !== colK); });
+    document.getElementById('focus').innerHTML = `<b>${info[colK][0]}</b>${info[colK][1]}`;
+  });
+}, { rootMargin:'-35% 0px -45% 0px' });
+chapters.forEach(c => io.observe(c));
+</script></body></html>

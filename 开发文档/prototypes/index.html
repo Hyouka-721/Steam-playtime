@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI/动效 B 项 · 原型导航</title>
+<style>
+:root { --bg:#f7f1e6; --panel:#fff8ee; --text:#241c15; --dim:#7d6e5f; --accent:#d9762f; --border:#eee5d9; }
+[data-theme="cinema"] { --bg:#0b0b0e; --panel:#14141a; --text:#f5f5f8; --dim:#9696a6; --accent:#e8b04b; --border:#23232d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif; padding:48px 24px 60px; }
+.wrap { max-width:880px; margin:0 auto; }
+h1 { font-size:28px; margin:0 0 8px; }
+.sub { color:var(--dim); margin-bottom:32px; }
+.item { display:flex; gap:18px; align-items:flex-start; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:16px; text-decoration:none; color:inherit; transition:transform .18s,border-color .18s,box-shadow .18s; }
+.item:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 12px 28px rgba(180,90,40,.14); }
+.badge { flex:none; width:52px; height:52px; border-radius:14px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; }
+.item h2 { margin:0 0 6px; font-size:18px; }
+.item p { margin:0; color:var(--dim); font-size:13px; }
+.meta { margin-top:8px; font-size:12px; color:var(--accent); }
+.theme-btn { position:fixed; top:18px; right:18px; background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 14px; font-size:12px; cursor:pointer; }
+.note { margin-top:28px; font-size:12px; color:var(--dim); }
+</style></head><body>
+<button class="theme-btn" id="tb">切主题</button>
+<div class="wrap">
+<h1>UI/动效 B 项 · 四个原型</h1>
+<div class="sub">基于真实数据（56 天快照）的可交互原型，点卡片进入。全部为独立 HTML，不影响正式站点。</div>
+
+<a class="item" href="b9-shared-element.html">
+  <div class="badge">B9</div>
+  <div><h2>页内共享元素过渡 · 先尝鲜</h2><p>点击统计卡平滑展开成详情视图，标题从卡片位置飞到详情页——View Transitions + view-transition-name。</p><div class="meta">改动量小 · 风险低 · 1 轮可落地</div></div>
+</a>
+<a class="item" href="b6-time-machine.html">
+  <div class="badge">B6</div>
+  <div><h2>时间机器 · 核心工程</h2><p>拖动日期滑杆回放 56 天真实快照，统计卡/Top6 榜单/当日增量同步变化，支持自动播放。独有数据资产，别人抄不走。</p><div class="meta">改动量大 · 需按需 fetch + LRU 缓存 · 1~2 轮</div></div>
+</a>
+<a class="item" href="b7-scrollytelling.html">
+  <div class="badge">B7</div>
+  <div><h2>数据叙事滚动 · 等数据到位</h2><p>向下滚动，四章文字逐段点亮，右侧 sticky 图表同步高亮对应月份——把 dashboard 变成有开头结尾的故事。</p><div class="meta">改动量中 · 文案需 CI 随数据更新</div></div>
+</a>
+<a class="item" href="b8-ripple-theme.html">
+  <div class="badge">B8</div>
+  <div><h2>取色点扩散主题切换 · 有空再说</h2><p>点击主题按钮时，新主题从点击坐标像墨滴入水一样圆形扩散开，替代现有液流方案。</p><div class="meta">改动量小 · Safari 大半径 clip-path 需实测</div></div>
+</a>
+<div class="note">数据文件：<code>prototypes/data.js</code>（由 <code>experiments/gen-prototype-data.mjs</code> 从 56 份真实快照生成）</div>
+</div>
+<script>
+document.getElementById('tb').addEventListener('click', () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === 'cream' ? 'cinema' : 'cream';
+});
+</script></body></html>
