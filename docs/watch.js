@@ -1861,8 +1861,6 @@
   }
 
 
-  var flipBtnEl = document.getElementById('w-flip-btn');
-  if (flipBtnEl) flipBtnEl.addEventListener('click', function () { openFlip(); });
   if (flipEl) {
     var fx = document.getElementById('w-flip-x');
     var fs = document.getElementById('w-flip-scrim');

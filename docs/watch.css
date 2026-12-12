@@ -1270,46 +1270,96 @@ select.w-input { cursor: pointer; }
 }
 
 /* ── 那年今日 ── */
-/* ── 翻一部 ── */
-.w-flip { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
+/* ── 短评浮层（第 204 轮修订 H：海报为主，去掉大片空白）──
+   改前三列布局固定 820px 宽，右栏只有标题/一行短评/标签/按钮，
+   下方与右侧全是空 —— 内容撑不满固定宽度就会留白。
+   改法：卡片宽度**由内容决定**（poster 高度定宽），右栏用 space-between
+   把标签与按钮压到底部，与海报底边对齐，空白被结构性消掉。 */
+.w-flip { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .w-flip[hidden] { display: none; }
-.w-flip-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(3px); }
+.w-flip-scrim {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(3px);
+  animation: w-scrim-in .2s ease-out both;
+}
+@keyframes w-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+
 .w-flip-card {
-  position: relative; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 28px;
-  width: min(820px, 94vw); max-height: 86vh; overflow: auto;
-  padding: 28px; border-radius: var(--r-lg);
+  position: relative;
+  display: flex; align-items: stretch; gap: 30px;
+  width: min(620px, 94vw); max-height: 88vh;
+  padding: 24px 26px 24px 24px; border-radius: var(--r-lg);
   background: var(--panel); border: 1px solid var(--border-hi);
   box-shadow: 0 44px 90px -26px #000;
-  animation: w-flip-in .22s ease-out both;
+  /* 微弱的展开：淡入 + 8px 上浮 + 极轻的放大，260ms 收住 */
+  animation: w-flip-in .26s cubic-bezier(.22, .68, .28, 1) both;
 }
-@keyframes w-flip-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
-.w-flip-pic img { width: 100%; border-radius: var(--r-sm); display: block; box-shadow: 0 20px 40px -18px #000; }
+@keyframes w-flip-in {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 关闭按钮必须 absolute —— 卡片是 flex 容器，若丢掉这条规则它会变成一个
+   flex 子项被拉成整列高的浅灰竖条（重写样式时漏过这条，实测踩到）。 */
 .w-flip-x {
-  position: absolute; top: 12px; right: 12px;
-  width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--border-hi); background: transparent;
-  color: var(--text-dim); font-size: 17px; line-height: 1;
+  color: var(--text-dim); font-size: 16px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
 }
 .w-flip-x:hover { color: var(--text-strong); border-color: var(--accent-edge); }
-.w-flip-title { font-size: 22px; font-weight: 600; color: var(--text-strong); padding-right: 34px; }
-.w-flip-meta { margin-top: 8px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
-.w-flip-note { margin-top: 20px; font-size: 15px; line-height: 1.95; color: var(--text-soft); }
-.w-flip-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 海报：以高度定尺寸，方形/竖版都按原比例吃满，成为浮层的视觉主体 */
+.w-flip-pic {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  height: min(56vh, 430px);
+}
+.w-flip-pic img {
+  height: 100%; width: auto; max-width: 46vw;
+  border-radius: var(--r-sm); display: block;
+  box-shadow: 0 24px 48px -20px #000, 0 0 0 1px var(--border-hi);
+  animation: w-flip-pic-in .34s cubic-bezier(.22, .68, .28, 1) both;
+}
+@keyframes w-flip-pic-in { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
+
+/* 右栏：整体垂直居中。
+   改前用 space-between 把标签/按钮压到底，短评短的时候中间会空出一大块；
+   居中之后余量上下平分，看起来是留白而不是缺口。 */
+.w-flip-body {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2px 0;
+}
+.w-flip-title { font-size: 24px; font-weight: 600; color: var(--text-strong); padding-right: 30px; letter-spacing: .01em; }
+.w-flip-meta { margin-top: 9px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.w-flip-note {
+  margin-top: 18px; font-size: 15px; line-height: 1.9; color: var(--text-soft);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.w-flip-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
 .w-flip-tags span {
   font-size: 11px; padding: 3px 9px; border-radius: var(--r-pill);
   border: 1px solid var(--border-hi); color: var(--text-dim);
 }
 .w-flip-again {
-  margin-top: 24px; font: inherit; font-size: 13px;
-  padding: 9px 20px; border-radius: var(--r-pill); cursor: pointer;
+  align-self: flex-start; margin-top: 16px;
+  font: inherit; font-size: 13px;
+  padding: 8px 18px; border-radius: var(--r-pill); cursor: pointer;
   border: 1px solid var(--accent-edge); background: var(--accent-wash); color: var(--accent);
 }
 .w-flip-again:hover { background: var(--accent-edge); color: #17170f; }
 
 @media (max-width: 720px) {
-  .w-flip-card { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
-  .w-flip-pic img { width: 150px; margin: 0 auto; }
-  .w-flip-body { text-align: left; }
+  .w-flip-card { flex-direction: column; gap: 18px; padding: 18px; width: min(420px, 94vw); }
+  .w-flip-pic { height: min(42vh, 300px); }
+  .w-flip-pic img { max-width: 100%; }
+  .w-flip-title { font-size: 20px; }
+  .w-flip-tags { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-flip-card, .w-flip-pic img, .w-flip-scrim { animation: none; }
 }
 
 /* ── 年份卷轴的卷首（第 204 轮，接在时间轴每年开头）── */
@@ -1326,7 +1376,6 @@ select.w-input { cursor: pointer; }
 }
 
 /* ── 手札 / 翻一部 的补充 ── */
-.w-flip-btn { color: var(--accent); border-color: var(--accent-edge); }
 body.w-flip-lock { overflow: hidden; }
 
 /* 🔴 第 204 轮踩坑：凡自带 display 的容器都会盖掉浏览器对 [hidden] 的默认隐藏
