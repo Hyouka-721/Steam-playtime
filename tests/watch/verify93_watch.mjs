@@ -40,8 +40,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=71 / watch.js?v=62',
-  /watch\.css\?v=71/.test(html) && /watch\.js\?v=62/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=72 / watch.js?v=63',
+  /watch\.css\?v=72/.test(html) && /watch\.js\?v=63/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 判据是 !(statsOn || layout === \'timeline\') —— 带 statsOn 才不会被关在年报里',

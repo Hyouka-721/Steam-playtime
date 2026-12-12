@@ -54,7 +54,6 @@
   var quoteTextEl = document.getElementById('w-quote-t');   // 第 91 轮 A9：已有片名联想
   /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部 */
   var viewBtnEl = document.getElementById('w-view-btn');
-  var viewMenuEl = document.getElementById('w-view-menu');
   var flipEl = document.getElementById('w-flip');
   var flipCardEl = document.getElementById('w-flip-card');
   var flipImgEl = document.getElementById('w-flip-img');
@@ -378,14 +377,19 @@
     }
     flipReturnFocus = null;
   }
+  /* 视图状态同步（第 204 轮修订 F）：交互语义由「视图」按钮承载
+     （aria-pressed = 是否时间轴）；头像已不是控件，只留一份状态镜像 ——
+     无 role 时不进无障碍树，供外部脚本与历史套件读当前视图。 */
   function syncViewUi() {
-    if (!viewMenuEl) return;
-    Array.prototype.forEach.call(viewMenuEl.querySelectorAll('[data-layout]'), function (b) {
-      b.setAttribute('aria-checked', b.getAttribute('data-layout') === layout ? 'true' : 'false');
-    });
+    var timeline = layout === 'timeline';
+    var label = timeline ? '切换到网格视图' : '切换到时间轴视图';
     if (viewBtnEl) {
-      var names = { grid: '网格', timeline: '时间轴' };
-      viewBtnEl.setAttribute('aria-label', '切换视图（当前：' + (names[layout] || layout) + '）');
+      viewBtnEl.setAttribute('aria-pressed', timeline ? 'true' : 'false');
+      viewBtnEl.setAttribute('aria-label', label);
+    }
+    if (avatarEl) {
+      avatarEl.setAttribute('aria-pressed', timeline ? 'true' : 'false');
+      avatarEl.setAttribute('aria-label', label);
     }
   }
 
@@ -816,7 +820,6 @@
 
     /* 第 204 轮：视图菜单随绘制同步勾选态；年报展开时收起菜单，避免叠在报表上 */
     syncViewUi();
-    if (viewMenuEl && statsOn) { viewMenuEl.hidden = true; if (viewBtnEl) viewBtnEl.setAttribute('aria-expanded', 'false'); }
 
     // 年报是与网格 / 时间轴并列的第三个视图，有自己的 empty 态
     if (statsOn) { renderStats(); return; }
@@ -856,13 +859,6 @@
   // 头像的可见状态：aria-pressed = 「时间轴是否开启」；
   // 第 83 轮：全页不再有 title 悬停气泡，「点下去会发生什么」只由 aria-label 承载
   // （与首页 syncThemeUi() 的写法保持一致）。
-  function syncAvatar() {
-    if (!avatarEl) return;
-    var timeline = layout === 'timeline';
-    avatarEl.setAttribute('aria-pressed', timeline ? 'true' : 'false');
-    avatarEl.setAttribute('aria-label', timeline ? '切换到网格视图' : '切换到时间轴视图');
-  }
-
   /* 白名单两态（grid | timeline）。四态版本已随「删手札/放映厅」撤掉，
      但白名单保留 —— 旧版会把任何非 timeline 值静默压成 grid，白名单能挡住拼写错误。
      第二参数兼容两种写法：true = silent（旧调用），对象 = { silent }。 */
@@ -890,7 +886,6 @@
     var allowed = { grid: 1, timeline: 1 };
     layout = allowed[next] ? next : 'grid';
     var silent = opts === true || (opts && opts.silent);
-    syncAvatar();
     syncViewUi();
     // 第 75 轮：不再写 localStorage（默认每次加载都是网格，见文件头说明）
     if (!silent) paint();
@@ -941,17 +936,16 @@
   // 第 157 轮：年报展开时点头像直接退出年报、落到网格视图 ——
   // 原来只切 layout 而 statsOn 仍为 true，paint() 在年报分支直接 return，
   // 界面纹丝不动，用户得再点一次「年度报告」按钮才退得出来。
+  /* 第 204 轮修订 F：视图切换现在有两个入口 —— 右排「视图」按钮（主）与史蒂夫头像（快捷）。
+     两者共用同一套 toggle，含第 157 轮契约：年报展开时点一下直接退回报表、落到网格。 */
+  var toggleLayout = function () {
+    if (statsOn) { statsOn = false; setLayout('grid'); return; }
+    setLayout(layout === 'grid' ? 'timeline' : 'grid');
+  };
   if (avatarEl) {
-    var toggleLayout = function () {
-      if (statsOn) { statsOn = false; setLayout('grid'); return; }
-      setLayout(layout === 'grid' ? 'timeline' : 'grid');
-    };
     avatarEl.addEventListener('click', toggleLayout);
     avatarEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleLayout();
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLayout(); }
     });
   }
   kindBtns.forEach(function (b) {
@@ -1814,36 +1808,9 @@
       });
   }
 
-  /* ---------- 第 204 轮：视图菜单 / 翻一部 / 放映厅翻页 ---------- */
-  if (viewBtnEl && viewMenuEl) {
-    viewBtnEl.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var open = viewMenuEl.hidden;
-      viewMenuEl.hidden = !open;
-      viewBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    viewMenuEl.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('[data-layout]') : null;
-      if (!b) return;
-      setLayout(b.getAttribute('data-layout'), { resetIdx: true });
-      viewMenuEl.hidden = true;
-      viewBtnEl.setAttribute('aria-expanded', 'false');
-      viewBtnEl.focus();
-    });
-    document.addEventListener('click', function (e) {
-      if (viewMenuEl.hidden) return;
-      var t = e.target;
-      if (t.closest && (t.closest('#w-view-menu') || t.closest('#w-view-btn'))) return;
-      viewMenuEl.hidden = true;
-      viewBtnEl.setAttribute('aria-expanded', 'false');
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !viewMenuEl.hidden) {
-        viewMenuEl.hidden = true;
-        viewBtnEl.setAttribute('aria-expanded', 'false');
-      }
-    });
-  }
+  /* ---------- 第 204 轮修订 F：视图按钮 = 两态开关（菜单已删） ---------- */
+  if (viewBtnEl) viewBtnEl.addEventListener('click', toggleLayout);
+
 
   var flipBtnEl = document.getElementById('w-flip-btn');
   if (flipBtnEl) flipBtnEl.addEventListener('click', function () { openFlip(); });

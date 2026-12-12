@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-watch-512-97e35b7b.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-watch-97e35b7b.png">
 <!-- 第 134 轮：花体字已 base64 内联进 watch.css，移除 preload（避免多下一次无用请求）。 -->
-<link rel="stylesheet" href="watch.css?v=71">
+<link rel="stylesheet" href="watch.css?v=72">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=1">
@@ -51,6 +51,9 @@
        原来的「网格 / 时间轴」两个文字按钮已按用户确认由它取代（grid 视图 = 豆瓣式海报墙，
        timeline 视图 = 按观影时间倒序）。aria-pressed 表示「时间轴是否开启」。
        第 83 轮：全页不再有 title 悬停气泡，语义统一由 aria-label 承载（与首页一致）。 -->
+  <!-- 第 204 轮修订 F：切换的主入口已是右排「视图」按钮（点一下直接切，不再弹菜单）。
+       头像保留为同一个切换的**快捷方式** —— 不动它的 role / tabindex / aria 与点击区域，
+       因为 63 个回归套件与多轮历史契约都以它为入口（见 verify56 的 C9 点击区覆盖测试）。 -->
   <div class="w-avatar" id="w-avatar" role="button" tabindex="0"
        aria-pressed="false" aria-label="切换到时间轴视图"></div>
 </header>
@@ -88,15 +91,11 @@
     <button type="button" class="w-stats-btn" id="w-stats-btn" aria-pressed="false" aria-controls="w-stats" hidden>年度报告</button>
     <button type="button" class="w-sort-btn is-on" data-sort="time" aria-pressed="true">观看时间</button>
     <button type="button" class="w-sort-btn" data-sort="rating" aria-pressed="false">评分</button>
-    <!-- 第 204 轮：视图切换。原先只有史蒂夫头像在两态间盲切，现在给一个可读的入口，
-         四种视图（网格 / 时间轴 / 手札 / 放映厅）从这里选。头像的两态行为保持不变。 -->
     <button type="button" class="w-sort-btn w-flip-btn" id="w-flip-btn" title="随机翻一部">翻一部</button>
+    <!-- 第 204 轮修订 F（用户）：菜单删掉，这枚按钮自己就是两态开关 ——
+         点一下在网格 / 时间轴之间切。它接手的是原先史蒂夫头像的职责。 -->
     <button type="button" class="w-sort-btn w-view-btn" id="w-view-btn"
-            aria-haspopup="true" aria-expanded="false" aria-controls="w-view-menu">视图</button>
-    <div class="w-view-menu" id="w-view-menu" role="menu" hidden>
-      <button type="button" role="menuitemradio" aria-checked="true" data-layout="grid">网格</button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-layout="timeline">时间轴</button>
-    </div>
+            aria-pressed="false" aria-label="切换到时间轴视图">视图</button>
   </div>
 </div>
 
@@ -311,7 +310,7 @@
   </div>
 </div>
 
-<script src="watch.js?v=62"></script>
+<script src="watch.js?v=63"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
 <script src="fx.js?v=19" defer fetchpriority="low"></script>
