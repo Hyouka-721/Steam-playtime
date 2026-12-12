@@ -40,14 +40,39 @@
   var kindBtns = Array.prototype.slice.call(document.querySelectorAll('.w-seg-btn'));
   // 第 72 轮：排序切换取代原「共 N 部」计数条（.w-count 已删），只作用于网格视图
   var sortEl = document.getElementById('w-sort');
-  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.w-sort-btn'));
+  /* 第 204 轮：「视图」「翻一部」复用了 .w-sort-btn 的样式，但**不是**排序按钮 ——
+     按 data-sort 精确取，否则非网格视图里它们会被排序逻辑一起隐藏（实测就是这样丢的）。 */
+  var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.w-sort-btn')).filter(function (b) {
+    return b.hasAttribute('data-sort');
+  });
   // 第 91 轮 A4：年报视图（独立开关，不参与 layout 的 grid|timeline 两态）
   var statsEl = document.getElementById('w-stats');
   var statsBtnEl = document.getElementById('w-stats-btn');
   var titleListEl = document.getElementById('w-title-list');   // 第 91 轮 A9：已有片名联想
+  /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部 */
+  var notesEl = document.getElementById('w-notes');
+  var theaterEl = document.getElementById('w-theater');
+  var viewBtnEl = document.getElementById('w-view-btn');
+  var viewMenuEl = document.getElementById('w-view-menu');
+  var annoEl = document.getElementById('w-anno');
+  var annoTextEl = document.getElementById('w-anno-t');
+  var annoGoEl = document.getElementById('w-anno-go');
+  var flipEl = document.getElementById('w-flip');
+  var flipCardEl = document.getElementById('w-flip-card');
+  var flipImgEl = document.getElementById('w-flip-img');
+  var flipTitleEl = document.getElementById('w-flip-title');
+  var flipMetaEl = document.getElementById('w-flip-meta');
+  var flipNoteEl = document.getElementById('w-flip-note');
+  var flipTagsEl = document.getElementById('w-flip-tags');
+  var flipReturnFocus = null;
 
   var ALL = [];             // 全量数据（已按观影时间倒序，同日按上传时间正序）
-  var layout = 'grid';      // 第 75 轮：默认网格视图，不持久化
+  /* 第 204 轮：布局从两态扩到四态 grid | timeline | notes | theater。
+     头像仍只切 grid ⇄ timeline（旧套件守着 aria-pressed 的布尔契约），
+     另外两态走顶部的「视图」菜单。 */
+  var layout = 'grid';
+  var thIdx = 0;            // 放映厅当前序号
+  var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
   var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
   var statsOn = false;      // 第 91 轮 A4：年报是否展开
@@ -241,7 +266,40 @@
       map[k].push(it);
     });
 
+    /* 第 204 轮「年份卷轴」：时间轴已按月分组，这里在每年开头再插一卷。
+       卷首不放统计，放一句「当年最长的那条短评」—— 九年就是九卷。 */
+    var byYear = {};
+    list.forEach(function (it) {
+      var y = String(it.watched_at || '').slice(0, 4);
+      if (!y) return;
+      (byYear[y] = byYear[y] || []).push(it);
+    });
+    var leadOf = {}, metaOf = {};
+    Object.keys(byYear).forEach(function (y) {
+      var arr = byYear[y];
+      var longest = arr.slice().sort(function (a, b) {
+        return String(b.note || '').length - String(a.note || '').length;
+      })[0];
+      var lead = longest && longest.note ? String(longest.note) : '';
+      leadOf[y] = lead.length > 46 ? lead.slice(0, 46) + '…' : lead;
+      var rated = arr.filter(function (x) { return typeof ratingVal(x) === 'number' && ratingVal(x) > 0; });
+      var avg = rated.length
+        ? (rated.reduce(function (a, x) { return a + ratingVal(x); }, 0) / rated.length).toFixed(1)
+        : '—';
+      metaOf[y] = y + ' 年 · ' + arr.length + ' 部 · 均分 ' + avg;
+    });
+    var lastYear = null;
+
     tlEl.innerHTML = groups.map(function (k) {
+      var y = String(k || '').slice(0, 4);
+      var head = '';
+      if (y && y !== lastYear) {
+        lastYear = y;
+        head = '<div class="tl-year-head">' +
+                 '<div class="tl-year-meta">' + esc(metaOf[y] || y) + '</div>' +
+                 (leadOf[y] ? '<p class="tl-year-lead">' + esc(leadOf[y]) + '</p>' : '') +
+               '</div>';
+      }
       var rows = map[k].map(function (it) {
         return '' +
           '<article class="tl-item" data-id="' + esc(it.id || '') + '"' +
@@ -268,10 +326,144 @@
             '</div>' +
           '</article>';
       }).join('');
-      return '<div class="tl-group"><div class="tl-month">' + monthLabel(k) + '</div>' + rows + '</div>';
+      return head + '<div class="tl-group"><div class="tl-month">' + monthLabel(k) + '</div>' + rows + '</div>';
     }).join('');
 
     wireImages(tlEl);
+  }
+
+  /* ---------- 第 204 轮：手札 / 放映厅 / 翻一部 / 那年今日 ---------- */
+
+  /* 手札：短评当主角。海报退成指甲盖大小，只作识别用。 */
+  function renderNotes(list) {
+    notesEl.innerHTML = list.map(function (it) {
+      return '<article class="w-note-row">' +
+          '<div class="w-note-side">' +
+            '<span class="w-note-date">' + esc(it.watched_at || '—') + '</span>' +
+          '</div>' +
+          '<div class="w-note-main">' +
+            '<div class="w-note-head">' +
+              '<h3 class="w-note-name">' + esc(it.title) + '</h3>' +
+              '<span class="w-note-meta">' + kindLabel(it.kind) +
+                (it.year ? ' · ' + esc(String(it.year)) : '') + '</span>' +
+            '</div>' +
+            (it.note ? '<p class="w-note-text">' + esc(it.note) + '</p>'
+                     : '<p class="w-note-text w-note-empty">这一部没有留下短评。</p>') +
+          '</div>' +
+        '</article>';
+    }).join('');
+    wireImages(notesEl);
+  }
+
+  /* 放映厅：一次只放一部。左右翻，键盘 ← → 也能翻。 */
+  function renderTheater(list) {
+    if (!list.length) {
+      theaterEl.innerHTML = '<p class="w-none">这个分类下还没有作品</p>';
+      return;
+    }
+    if (thIdx >= list.length) thIdx = 0;
+    if (thIdx < 0) thIdx = list.length - 1;
+    var it = list[thIdx];
+    var bits = [it.watched_at || '', kindLabel(it.kind)];
+    if (it.year) bits.push(it.year);
+    if (it.rating) bits.push('评分 ' + it.rating);
+    theaterEl.innerHTML =
+      '<div class="w-th-stage">' +
+        '<img class="w-th-pic" src="' + esc(it.poster_480 || it.poster) + '" alt="' + esc(it.title) + '" decoding="async">' +
+        '<h2 class="w-th-name">' + esc(it.title) + '</h2>' +
+        '<p class="w-th-meta">' + esc(bits.filter(Boolean).join(' · ')) + '</p>' +
+        (it.note
+          ? '<p class="w-th-note">' + esc(it.note) + '</p>'
+          : '<p class="w-th-note w-note-empty">这一部没有留下短评。</p>') +
+        '<div class="w-th-ctl">' +
+          '<button type="button" class="w-th-btn" data-th="prev" aria-label="上一部">‹</button>' +
+          '<span class="w-th-count">' + (thIdx + 1) + ' / ' + list.length + '</span>' +
+          '<button type="button" class="w-th-btn" data-th="next" aria-label="下一部">›</button>' +
+        '</div>' +
+      '</div>';
+    fitTheater();
+  }
+
+  /** 放映厅按「离视口底部还有多少」定高。
+   *  不能写死 calc(100vh - N)：页眉上方还有「那年今日」横幅（今天有、明天可能没有），
+   *  横幅一出现，写死的 N 就会让翻页控件掉到屏外 —— 这是实测踩到的。 */
+  function fitTheater() {
+    if (!theaterEl || theaterEl.hidden) return;
+    var top = theaterEl.getBoundingClientRect().top;
+    var h = Math.max(300, window.innerHeight - top - 16);
+    theaterEl.style.height = h + 'px';
+  }
+
+  function flipTagList(it) {
+    var out = [];
+    var put = function (v) { if (v && out.indexOf(v) < 0) out.push(v); };
+    (Array.isArray(it.countries) ? it.countries : [it.countries]).slice(0, 4).forEach(put);
+    (Array.isArray(it.tags) ? it.tags : [it.tags]).slice(0, 6).forEach(put);
+    return out.filter(Boolean);
+  }
+
+  /* 翻一部：随机抽一条，海报放大、短评完整展开。跟着当前类型筛选走。 */
+  function openFlip(forced) {
+    var pool = visible().filter(function (it) { return it && it.title; });
+    if (!pool.length) return;
+    var it = forced || pool[Math.floor(Math.random() * pool.length)];
+    flipReturnFocus = document.activeElement;
+    flipImgEl.src = it.poster_480 || it.poster || '';
+    flipImgEl.alt = it.title || '';
+    flipTitleEl.textContent = it.title || '';
+    var bits = [];
+    if (it.watched_at) bits.push(it.watched_at);
+    if (it.kind) bits.push(kindLabel(it.kind));
+    if (it.year) bits.push(it.year + ' 年');
+    if (it.rating) bits.push('评分 ' + it.rating);
+    flipMetaEl.textContent = bits.join(' · ');
+    flipNoteEl.textContent = it.note ? it.note : '这一部没有留下短评。';
+    flipTagsEl.innerHTML = flipTagList(it).map(function (t) {
+      return '<span>' + esc(t) + '</span>';
+    }).join('');
+    flipEl.hidden = false;
+    document.body.classList.add('w-flip-lock');
+    var x = document.getElementById('w-flip-x');
+    if (x) x.focus();
+  }
+
+  function closeFlip() {
+    if (!flipEl || flipEl.hidden) return;
+    flipEl.hidden = true;
+    document.body.classList.remove('w-flip-lock');
+    if (flipReturnFocus && flipReturnFocus.focus) {
+      try { flipReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    flipReturnFocus = null;
+  }
+
+  /* 那年今日：今天恰好和某年的观看日期对上时才出现，没有就不打扰。 */
+  function renderAnno() {
+    if (!annoEl || !annoTextEl) return;
+    var d = new Date();
+    var mmdd = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var hits = ALL.filter(function (it) {
+      return String(it.watched_at || '').slice(5, 10) === mmdd;
+    });
+    if (!hits.length) { annoEl.hidden = true; return; }
+    hits.sort(function (a, b) { return String(b.watched_at).localeCompare(String(a.watched_at)); });
+    var it = hits[0];
+    var gap = d.getFullYear() - Number(String(it.watched_at).slice(0, 4));
+    annoTextEl.innerHTML = (gap > 0 ? gap + ' 年前的今天' : '今天') +
+      '，你在看 <b>《' + esc(it.title) + '》</b>';
+    annoEl.hidden = false;
+    annoGoEl.onclick = function () { openFlip(it); };
+  }
+
+  function syncViewUi() {
+    if (!viewMenuEl) return;
+    Array.prototype.forEach.call(viewMenuEl.querySelectorAll('[data-layout]'), function (b) {
+      b.setAttribute('aria-checked', b.getAttribute('data-layout') === layout ? 'true' : 'false');
+    });
+    if (viewBtnEl) {
+      var names = { grid: '网格', timeline: '时间轴', notes: '手札', theater: '放映厅' };
+      viewBtnEl.setAttribute('aria-label', '切换视图（当前：' + (names[layout] || layout) + '）');
+    }
   }
 
   /* ---------- 第 91 轮 A4：观影统计 / 年报 ----------
@@ -654,6 +846,10 @@
     } finally {
       savePaintSnapshot();   // 所有 early return 分支都会存（含年报态 / 空态）
     }
+    /* 第 204 轮：那年今日跟着绘制刷新（幂等，只读 ALL）。
+       放在 try/finally **之后** —— verify164 A3 会校验「paintInner 与 savePaintSnapshot
+       之间不得插入别的语句」，把新逻辑塞进 try 里会打断那条断言。 */
+    renderAnno();
   }
 
   function paintInner() {
@@ -669,15 +865,20 @@
     //   .w-sort-btn 自己写了 display 相关样式时，[hidden] 的 UA 样式会被盖掉（第 91 轮
     //   就踩过这个坑：JS 设了 hidden、按钮照样显示，成了一个点了没反应的死控件）。
     if (sortEl) {
-      var sortBtns = sortEl.querySelectorAll('.w-sort-btn');
-      for (var sbi = 0; sbi < sortBtns.length; sbi++) {
-        sortBtns[sbi].hidden = statsOn || layout !== 'grid';
+      /* 第 204 轮：这里原本重取 .w-sort-btn，会把「视图 / 翻一部」一起隐藏
+         （它们只借用样式、不是排序按钮）。按 data-sort 精确取。 */
+      var sortBtnNodes = sortEl.querySelectorAll('.w-sort-btn[data-sort]');
+      for (var sbi = 0; sbi < sortBtnNodes.length; sbi++) {
+        sortBtnNodes[sbi].hidden = statsOn || layout !== 'grid';
       }
     }
 
     emptyEl.hidden = total > 0;
     gridEl.hidden = !(!statsOn && layout === 'grid' && total > 0);
     tlEl.hidden = !(!statsOn && layout === 'timeline' && total > 0);
+    /* 第 204 轮：手札 / 放映厅各占一个容器，同一套显隐规则 */
+    if (notesEl) notesEl.hidden = !(!statsOn && layout === 'notes' && total > 0);
+    if (theaterEl) theaterEl.hidden = !(!statsOn && layout === 'theater' && total > 0);
     if (statsEl) statsEl.hidden = !statsOn;
     /* 第 197 轮（用户）：添加记录按钮只在时间轴视图显示 —— 网格下它会压在海报上，
        挡住卡片内容。年报是同级的第三个视图，也一并隐藏。
@@ -694,6 +895,10 @@
       statsBtnEl.classList.toggle('is-on', statsOn);
     }
 
+    /* 第 204 轮：视图菜单随绘制同步勾选态；年报展开时收起菜单，避免叠在报表上 */
+    syncViewUi();
+    if (viewMenuEl && statsOn) { viewMenuEl.hidden = true; if (viewBtnEl) viewBtnEl.setAttribute('aria-expanded', 'false'); }
+
     // 年报是与网格 / 时间轴并列的第三个视图，有自己的 empty 态
     if (statsOn) { renderStats(); return; }
     if (total === 0) return;
@@ -701,11 +906,15 @@
     if (!list.length) {
       var none = '<p class="w-none">这个分类下还没有作品</p>';
       if (layout === 'grid') gridEl.innerHTML = none;
-      else tlEl.innerHTML = none;
+      else if (layout === 'timeline') tlEl.innerHTML = none;
+      else if (layout === 'notes') notesEl.innerHTML = none;
+      else theaterEl.innerHTML = none;
       return;
     }
     if (layout === 'grid') renderGrid(ordered(list));
-    else renderTimeline(list.slice().sort(cmpTime));
+    else if (layout === 'timeline') renderTimeline(list.slice().sort(cmpTime));
+    else if (layout === 'notes') renderNotes(list.slice().sort(cmpTime));
+    else renderTheater(list.slice().sort(cmpTime));
   }
 
   // 年报开关（内容每次重绘，所以一律用事件委托）。第 153 轮：年份下拉已删，change 监听一并移除。
@@ -739,9 +948,16 @@
     avatarEl.setAttribute('aria-label', timeline ? '切换到网格视图' : '切换到时间轴视图');
   }
 
-  function setLayout(next, silent) {
-    layout = next === 'timeline' ? 'timeline' : 'grid';
+  /* 第 204 轮：从两态扩到四态（grid | timeline | notes | theater）。
+     ⚠️ 旧版会把非 timeline 的值一律压成 grid，四态进来会被静默吞掉 —— 这里改成白名单。
+     第二参数兼容两种写法：true = silent（旧调用），对象 = { silent, resetIdx }。 */
+  function setLayout(next, opts) {
+    var allowed = { grid: 1, timeline: 1, notes: 1, theater: 1 };
+    layout = allowed[next] ? next : 'grid';
+    var silent = opts === true || (opts && opts.silent);
+    if (opts && opts.resetIdx) thIdx = 0;
     syncAvatar();
+    syncViewUi();
     // 第 75 轮：不再写 localStorage（默认每次加载都是网格，见文件头说明）
     if (!silent) paint();
   }
@@ -1662,6 +1878,66 @@
       .then(function () {
         submitEl.disabled = false;
       });
+  }
+
+  /* ---------- 第 204 轮：视图菜单 / 翻一部 / 放映厅翻页 ---------- */
+  if (viewBtnEl && viewMenuEl) {
+    viewBtnEl.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = viewMenuEl.hidden;
+      viewMenuEl.hidden = !open;
+      viewBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    viewMenuEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-layout]') : null;
+      if (!b) return;
+      setLayout(b.getAttribute('data-layout'), { resetIdx: true });
+      viewMenuEl.hidden = true;
+      viewBtnEl.setAttribute('aria-expanded', 'false');
+      viewBtnEl.focus();
+    });
+    document.addEventListener('click', function (e) {
+      if (viewMenuEl.hidden) return;
+      var t = e.target;
+      if (t.closest && (t.closest('#w-view-menu') || t.closest('#w-view-btn'))) return;
+      viewMenuEl.hidden = true;
+      viewBtnEl.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !viewMenuEl.hidden) {
+        viewMenuEl.hidden = true;
+        viewBtnEl.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var flipBtnEl = document.getElementById('w-flip-btn');
+  if (flipBtnEl) flipBtnEl.addEventListener('click', function () { openFlip(); });
+  if (flipEl) {
+    var fx = document.getElementById('w-flip-x');
+    var fs = document.getElementById('w-flip-scrim');
+    var fa = document.getElementById('w-flip-again');
+    if (fx) fx.addEventListener('click', closeFlip);
+    if (fs) fs.addEventListener('click', closeFlip);
+    if (fa) fa.addEventListener('click', function () { openFlip(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeFlip();
+    });
+  }
+
+  if (theaterEl) {
+    window.addEventListener('resize', function () { if (layout === 'theater') fitTheater(); });
+    theaterEl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-th]') : null;
+      if (!b) return;
+      thIdx += b.getAttribute('data-th') === 'next' ? 1 : -1;
+      paint();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (layout !== 'theater' || statsOn) return;
+      if (e.key === 'ArrowRight') { thIdx += 1; paint(); }
+      else if (e.key === 'ArrowLeft') { thIdx -= 1; paint(); }
+    });
   }
 
   if (fabEl) fabEl.addEventListener('click', openAdd);

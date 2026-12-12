@@ -101,8 +101,8 @@ ok('A6 watch.js：编辑保存解析 anime', /kind = \(kind === 'series' \|\| ki
 ok('A7 watch.js：编辑回填 anime（select 预置）',
   /setField\('add-kind', \(it\.kind === 'series' \|\| it\.kind === 'anime'\) \? it\.kind : 'movie'\)/.test(js));
 ok('A8 scripts/watch/watch-add.mjs：--kind 接受 anime', /args\.kind === 'series' \|\| args\.kind === 'anime'/.test(addJs));
-ok('A9 版本号 bump：watch.css?v=59 / watch.js?v=50',
-  /watch\.css\?v=59"/.test(html) && /watch\.js\?v=50"/.test(html));
+ok('A9 版本号 bump：watch.css?v=66 / watch.js?v=56',
+  /watch\.css\?v=66"/.test(html) && /watch\.js\?v=56"/.test(html));
 
 /* ================= B 数据：海报 + 重分类 ================= */
 console.log('\n== B 数据 ==');

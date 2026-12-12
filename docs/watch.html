@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-watch-512-97e35b7b.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-watch-97e35b7b.png">
 <!-- 第 134 轮：花体字已 base64 内联进 watch.css，移除 preload（避免多下一次无用请求）。 -->
-<link rel="stylesheet" href="watch.css?v=59">
+<link rel="stylesheet" href="watch.css?v=66">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=1">
@@ -55,6 +55,12 @@
        aria-pressed="false" aria-label="切换到时间轴视图"></div>
 </header>
 
+<!-- 第 204 轮「那年今日」：只在今天恰好和某年某部片子的观看日期对上时出现 -->
+<div class="w-anno" id="w-anno" hidden>
+  <span class="w-anno-t" id="w-anno-t"></span>
+  <button type="button" class="w-anno-go" id="w-anno-go">看看</button>
+</div>
+
 <div class="w-bar">
   <div class="w-seg" role="group" aria-label="按类型筛选">
     <button type="button" class="w-seg-btn is-on" data-kind="all" aria-pressed="true">全部</button>
@@ -82,12 +88,26 @@
     <button type="button" class="w-stats-btn" id="w-stats-btn" aria-pressed="false" aria-controls="w-stats" hidden>年度报告</button>
     <button type="button" class="w-sort-btn is-on" data-sort="time" aria-pressed="true">观看时间</button>
     <button type="button" class="w-sort-btn" data-sort="rating" aria-pressed="false">评分</button>
+    <!-- 第 204 轮：视图切换。原先只有史蒂夫头像在两态间盲切，现在给一个可读的入口，
+         四种视图（网格 / 时间轴 / 手札 / 放映厅）从这里选。头像的两态行为保持不变。 -->
+    <button type="button" class="w-sort-btn w-flip-btn" id="w-flip-btn" title="随机翻一部">翻一部</button>
+    <button type="button" class="w-sort-btn w-view-btn" id="w-view-btn"
+            aria-haspopup="true" aria-expanded="false" aria-controls="w-view-menu">视图</button>
+    <div class="w-view-menu" id="w-view-menu" role="menu" hidden>
+      <button type="button" role="menuitemradio" aria-checked="true" data-layout="grid">网格</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-layout="timeline">时间轴</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-layout="notes">手札</button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-layout="theater">放映厅</button>
+    </div>
   </div>
 </div>
 
 <main class="w-main">
   <!-- 网格视图 -->
   <section class="w-grid" id="w-grid" aria-label="海报墙"></section>
+  <!-- 第 204 轮：手札（短评为主，海报退到极小）与放映厅（一次一部） -->
+  <section class="w-notes" id="w-notes" aria-label="手札" hidden></section>
+  <section class="w-theater" id="w-theater" aria-label="放映厅" hidden></section>
   <!-- 第 164 轮：首屏快照恢复。watch.js 渲染完会把海报墙 / 时间轴的 HTML 存进
        sessionStorage；这里在 watch.js 之前先恢复 —— 刷新时页面不会先空 500ms
        再整片出现（用户点刷新按钮看到的「海报墙整片消失再出现」）。
@@ -279,7 +299,24 @@
 </dialog>
 
 <div class="w-toast" id="w-toast" role="status" hidden></div>
-<script src="watch.js?v=50"></script>
+<!-- 第 204 轮「翻一部」：随机翻出看过的一部，海报放大、短评完整展开。
+     不是检索工具，是制造重逢 —— 137 条短评现在只有机会露出第一行。 -->
+<div class="w-flip" id="w-flip" hidden>
+  <div class="w-flip-scrim" id="w-flip-scrim"></div>
+  <div class="w-flip-card" id="w-flip-card" role="dialog" aria-modal="true" aria-labelledby="w-flip-title">
+    <button type="button" class="w-flip-x" id="w-flip-x" aria-label="关闭">×</button>
+    <div class="w-flip-pic"><img id="w-flip-img" alt="" decoding="async"></div>
+    <div class="w-flip-body">
+      <h2 class="w-flip-title" id="w-flip-title"></h2>
+      <p class="w-flip-meta" id="w-flip-meta"></p>
+      <p class="w-flip-note" id="w-flip-note"></p>
+      <div class="w-flip-tags" id="w-flip-tags"></div>
+      <button type="button" class="w-flip-again" id="w-flip-again">再翻一部</button>
+    </div>
+  </div>
+</div>
+
+<script src="watch.js?v=56"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
 <script src="fx.js?v=19" defer fetchpriority="low"></script>

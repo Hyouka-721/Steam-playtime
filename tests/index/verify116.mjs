@@ -27,7 +27,7 @@ const hm = (m) => {
 /* ---------- A 静态 ---------- */
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
-ok('A1 版本参数 CSS 195 / APP 168', html.includes('style.css?v=195') && html.includes('app.js?v=168'),
+ok('A1 版本参数 CSS 195 / APP 169', html.includes('style.css?v=195') && html.includes('app.js?v=169'),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 ok('A2 口径助手 hxScope / hxMinutes 就位，年视图与气泡都走它',
   /function hxScope\(\)/.test(js) && /function hxMinutes\(date\)/.test(js) &&

@@ -31,8 +31,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=50（本轮只改 js）',
-  /watch\.js\?v=50"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=56（本轮只改 js）',
+  /watch\.js\?v=56"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 toggleLayout 里年报态直接 statsOn=false + setLayout(grid)，键盘复用同一函数',
   /if \(statsOn\) \{ statsOn = false; setLayout\('grid'\); return; \}/.test(js) &&
@@ -80,8 +80,10 @@ await page.waitForTimeout(500);
 const a = await st();
 ok('B2 年报下点史蒂夫：一次点击直接退出年报、回到网格（第 157 轮新行为）',
   a.grid && !a.tl && !a.stats && !a.statsBtn && a.pressed === 'false', JSON.stringify(a));
-ok('B3 网格恢复：两个排序按钮回来、头像标签同步为「切换到时间轴」',
-  a.sorts === 2 && a.avatar === '切换到时间轴视图', ` sorts=${a.sorts} avatar=${a.avatar}`);
+/* 第 204 轮：右排新增「翻一部」「视图」两个工具按钮（同样带 .w-sort-btn 样式），
+   所以网格态可见按钮数由 2 变 4；其中真正的排序按钮仍是 2 个。 */
+ok('B3 网格恢复：排序按钮回来（可见 4 = 2 排序 + 翻一部/视图）、头像标签同步为「切换到时间轴」',
+  a.sorts === 4 && a.avatar === '切换到时间轴视图', ` sorts=${a.sorts} avatar=${a.avatar}`);
 
 // 键盘入口（Enter）
 await openStats();

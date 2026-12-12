@@ -39,8 +39,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.css?v=59 / watch.js?v=50（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=59"/.test(html) && /watch\.js\?v=50"/.test(html),
+ok('A1 watch.html 引用 watch.css?v=66 / watch.js?v=56（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=66"/.test(html) && /watch\.js\?v=56"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const yearShapeOk = songsJson.years.every((g) =>

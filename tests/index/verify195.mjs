@@ -23,7 +23,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195 / app.js?v=168', /style\.css\?v=195/.test(html) && /app\.js\?v=168/.test(html));
+ok('A1 版本 style.css?v=195 / app.js?v=169', /style\.css\?v=195/.test(html) && /app\.js\?v=169/.test(html));
 ok('A1 token 收敛：交互 transition 无裸时长（豁免 .header-avatar / .site-title / 大动画）',
   (() => {
     const lines = css.split('\n');

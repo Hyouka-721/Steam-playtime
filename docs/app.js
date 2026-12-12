@@ -2047,7 +2047,11 @@
     const bindFlip = (el, mode) => {
       if (!el) return;
       /* 第 140 轮：点主题按钮走液体动画；其它路径（首屏/其它脚本）仍调 applyTheme 无动画 */
-      const flip = () => applyThemeLiquid(randomTheme(mode), { announce: true });
+      const flip = () => {
+        /* 第 204 轮：手动切过一次就落印记，此后不再被「跟天色」覆盖 */
+        try { localStorage.setItem('theme-manual', '1'); } catch (e) { /* 隐私模式忽略 */ }
+        applyThemeLiquid(randomTheme(mode), { announce: true });
+      };
       el.addEventListener('click', flip);
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
