@@ -350,7 +350,18 @@
     if (!pool.length) return;
     var it = forced || pool[Math.floor(Math.random() * pool.length)];
     flipReturnFocus = document.activeElement;
+    /* 先按数据里的原始宽高把比例占住 —— 图片没下载完时 width:auto 会算成 0，
+       卡片上就是一块空白（线上首次打开实测到过）。有了 width/height 属性，
+       浏览器加载前就能按比例预留空间。 */
+    if (it.poster_w) flipImgEl.setAttribute('width', it.poster_w);
+    if (it.poster_h) flipImgEl.setAttribute('height', it.poster_h);
     flipImgEl.src = it.poster_480 || it.poster || '';
+    /* 加载完成后撤掉这两个属性，交给 CSS 的 height:100%/width:auto 接管，
+       避免属性宽高把图片钉死成原始像素尺寸。 */
+    flipImgEl.onload = function () {
+      flipImgEl.removeAttribute('width');
+      flipImgEl.removeAttribute('height');
+    };
     flipImgEl.alt = it.title || '';
     flipTitleEl.textContent = it.title || '';
     var bits = [];

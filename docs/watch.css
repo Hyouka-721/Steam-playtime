@@ -1316,8 +1316,10 @@ select.w-input { cursor: pointer; }
   height: min(56vh, 430px);
 }
 .w-flip-pic img {
-  height: 100%; width: auto; max-width: 46vw;
+  height: 100%; width: auto; max-width: 46vw; min-width: 110px;
   border-radius: var(--r-sm); display: block;
+  /* 图片未就绪时的占位底色，避免出现一块「透明空缺」 */
+  background: var(--panel-2);
   box-shadow: 0 24px 48px -20px #000, 0 0 0 1px var(--border-hi);
   animation: w-flip-pic-in .34s cubic-bezier(.22, .68, .28, 1) both;
 }
