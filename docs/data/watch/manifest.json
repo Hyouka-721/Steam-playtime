@@ -2,12 +2,12 @@
   "version": 1,
   "source": "watch.json",
   "updated_at": "2026-12-12T14:55:48+08:00",
-  "total": 139,
+  "total": 138,
   "years": [
     {
       "year": "2026",
       "file": "2026.json",
-      "count": 18
+      "count": 17
     },
     {
       "year": "2025",
