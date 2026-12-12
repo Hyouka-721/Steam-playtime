@@ -1270,16 +1270,22 @@ select.w-input { cursor: pointer; }
 .w-flip-x:hover { color: var(--text-strong); border-color: var(--accent-edge); }
 
 /* 海报：以高度定尺寸，方形/竖版都按原比例吃满，成为浮层的视觉主体 */
+/* 第 204 轮修订 M（用户）：浮层海报比例要跟网格一致 —— 网格是 2/3 + cover，
+   浮层原来是「高度定尺、宽度按图片原比例」，于是每部片子宽窄不一。
+   改成同样 2/3 的框 + object-fit: cover，无论原图是 2:3、1:1 还是宽幅，
+   呈现出来的都是同一块矩形。 */
 .w-flip-pic {
-  flex: none; display: flex; align-items: center; justify-content: center;
+  flex: none;
   height: min(56vh, 430px);
+  aspect-ratio: 2 / 3;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--img-bg);
+  box-shadow: 0 24px 48px -20px #000, 0 0 0 1px var(--border-hi);
 }
 .w-flip-pic img {
-  height: 100%; width: auto; max-width: 46vw; min-width: 110px;
-  border-radius: var(--r-sm); display: block;
-  /* 图片未就绪时的占位底色，避免出现一块「透明空缺」 */
-  background: var(--panel-2);
-  box-shadow: 0 24px 48px -20px #000, 0 0 0 1px var(--border-hi);
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
   animation: w-flip-pic-in .34s cubic-bezier(.22, .68, .28, 1) both;
 }
 @keyframes w-flip-pic-in { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
@@ -1314,7 +1320,6 @@ select.w-input { cursor: pointer; }
 @media (max-width: 720px) {
   .w-flip-card { flex-direction: column; gap: 18px; padding: 18px; width: min(420px, 94vw); }
   .w-flip-pic { height: min(42vh, 300px); }
-  .w-flip-pic img { max-width: 100%; }
   .w-flip-title { font-size: 20px; }
   .w-flip-tags { margin-top: 16px; }
 }

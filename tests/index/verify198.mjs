@@ -25,8 +25,8 @@ const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const wcss = fs.readFileSync(ROOT + 'docs/watch.css', 'utf8');
 const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
-ok('A1 版本 watch.css?v=79 / watch.js?v=68',
-  /watch\.css\?v=79/.test(whtml) && /watch\.js\?v=68/.test(whtml));
+ok('A1 版本 watch.css?v=80 / watch.js?v=68',
+  /watch\.css\?v=80/.test(whtml) && /watch\.js\?v=68/.test(whtml));
 ok('A2 代码层无 View Transition FLIP',
   !/startViewTransition/.test(wjs) && !/view-transition-name/.test(wjs) && !/view-transition/.test(wcss),
   '理由：137 个命名图层 + 整页快照 cross-fade 是卡顿与白闪的根因');
