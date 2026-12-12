@@ -67,7 +67,8 @@
   /* 第 204 轮曾把布局扩到四态，用户随后要求删掉手札与放映厅，现回到两态
      grid | timeline。头像的 grid ⇄ timeline 切换（含 aria-pressed 布尔契约）一直没变。 */
   var layout = 'grid';
-  var barQuote = '';        // 筛选行里那句短评（本次页面生命周期内固定，刷新才换）
+  var barQuote = '';        // 筛选行里那句短评
+  var barQuoteItem = null;  // 这句短评属于哪部片子（双击开它的海报用）
   var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
   var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
@@ -865,18 +866,33 @@
   /* 筛选行那句短评：随机取一条，每次加载只抽一次。
      太短的（「？」「心灵的力量」）撑不起一句；太长的在筛选行会被截断 ——
      所以优先 ≤28 字，全是长句时才放宽。 */
+  /* 筛选行那句短评（第 204 轮修订 G）：
+     单击换一句、双击打开这一句对应的那部片子。
+     随机只在「抽签」时发生，结果缓存在 barQuote/barQuoteItem 里 ——
+     paint() 随筛选/排序反复执行，重抽会让句子来回跳。 */
+  function pickQuote(exclude) {
+    var pool = ALL.filter(function (it) {
+      return it && it.note && String(it.note).trim().length >= 8 && it !== exclude;
+    });
+    if (!pool.length) {
+      pool = ALL.filter(function (it) {
+        return it && it.note && String(it.note).trim().length >= 8;
+      });
+    }
+    if (!pool.length) return null;
+    /* 偏爱短句：筛选行窄，长句会被省略号吃掉 */
+    var shortish = pool.filter(function (it) { return String(it.note).trim().length <= 28; });
+    var src = shortish.length ? shortish : pool;
+    return src[Math.floor(Math.random() * src.length)];
+  }
+
   function renderQuote() {
     if (!quoteEl || !quoteTextEl) return;
     if (!barQuote) {
-      var pool = ALL.filter(function (it) {
-        return it && it.note && String(it.note).trim().length >= 8;
-      });
-      if (!pool.length) { quoteEl.hidden = true; return; }
-      var shortish = pool.filter(function (it) {
-        return String(it.note).trim().length <= 28;
-      });
-      var src = shortish.length ? shortish : pool;
-      barQuote = String(src[Math.floor(Math.random() * src.length)].note).trim();
+      var it = pickQuote(null);
+      if (!it) { quoteEl.hidden = true; return; }
+      barQuoteItem = it;
+      barQuote = String(it.note).trim();
     }
     quoteTextEl.textContent = barQuote;
     quoteEl.hidden = false;
@@ -1810,6 +1826,39 @@
 
   /* ---------- 第 204 轮修订 F：视图按钮 = 两态开关（菜单已删） ---------- */
   if (viewBtnEl) viewBtnEl.addEventListener('click', toggleLayout);
+
+  /* ---------- 第 204 轮修订 G：短评句 —— 单击换句 / 双击看片 ----------
+     浏览器的事件顺序是 click → click → dblclick，直接各绑一个会在双击时先换两次句子。
+     做法：单击先等 240ms；第二次点击到达就把定时器撤掉，交给 dblclick 开海报。 */
+  var quoteTimer = null;
+  function nextQuote() {
+    var it = pickQuote(barQuoteItem);
+    if (!it) return;
+    barQuoteItem = it;
+    barQuote = String(it.note).trim();
+    quoteTextEl.textContent = barQuote;
+  }
+  if (quoteEl) {
+    quoteEl.addEventListener('click', function () {
+      if (quoteTimer) return;                    // 这是第二次点击，交给 dblclick
+      quoteTimer = setTimeout(function () {
+        quoteTimer = null;
+        nextQuote();
+      }, 240);
+    });
+    quoteEl.addEventListener('dblclick', function () {
+      if (quoteTimer) { clearTimeout(quoteTimer); quoteTimer = null; }
+      if (barQuoteItem) openFlip(barQuoteItem);
+    });
+    /* 键盘：Enter / 空格 = 换一句（等价单击）。双击对应的「看片」走「翻一部」按钮，
+       这里不再给第二个快捷键，避免和换句抢按键。 */
+    quoteEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        nextQuote();
+      }
+    });
+  }
 
 
   var flipBtnEl = document.getElementById('w-flip-btn');

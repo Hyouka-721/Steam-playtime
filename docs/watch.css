@@ -1343,6 +1343,16 @@ body.w-flip-lock { overflow: hidden; }
   display: flex; align-items: center; gap: 9px;
   margin-right: auto; min-width: 0;
   font-size: 12.5px; color: var(--text-dim); line-height: 1;
+  /* 第 204 轮修订 G：现在可点（单击换句、双击看片），给一点可点的反馈 */
+  cursor: pointer;
+  transition: color .16s;
+}
+.w-quote:hover { color: var(--text-soft); }
+.w-quote:hover::before { background: var(--accent); }
+.w-quote:focus-visible {
+  outline: 2px solid var(--accent-edge);
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
 }
 .w-quote[hidden] { display: none; }
 .w-quote::before {
