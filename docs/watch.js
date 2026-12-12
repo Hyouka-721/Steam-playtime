@@ -54,9 +54,6 @@
   var theaterEl = document.getElementById('w-theater');
   var viewBtnEl = document.getElementById('w-view-btn');
   var viewMenuEl = document.getElementById('w-view-menu');
-  var annoEl = document.getElementById('w-anno');
-  var annoTextEl = document.getElementById('w-anno-t');
-  var annoGoEl = document.getElementById('w-anno-go');
   var flipEl = document.getElementById('w-flip');
   var flipCardEl = document.getElementById('w-flip-card');
   var flipImgEl = document.getElementById('w-flip-img');
@@ -411,8 +408,8 @@
   }
 
   /** 放映厅按「离视口底部还有多少」定高。
-   *  不能写死 calc(100vh - N)：页眉上方还有「那年今日」横幅（今天有、明天可能没有），
-   *  横幅一出现，写死的 N 就会让翻页控件掉到屏外 —— 这是实测踩到的。 */
+   *  不能写死 calc(100vh - N)：页眉区高度会变（标题换行、窄屏折行、将来再加任何
+   *  行内提示），写死的 N 会让翻页控件掉到屏外 —— 这是实测踩到过的。 */
   function fitTheater() {
     if (!theaterEl || theaterEl.hidden) return;
     var top = theaterEl.getBoundingClientRect().top;
@@ -462,25 +459,6 @@
     }
     flipReturnFocus = null;
   }
-
-  /* 那年今日：今天恰好和某年的观看日期对上时才出现，没有就不打扰。 */
-  function renderAnno() {
-    if (!annoEl || !annoTextEl) return;
-    var d = new Date();
-    var mmdd = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    var hits = ALL.filter(function (it) {
-      return String(it.watched_at || '').slice(5, 10) === mmdd;
-    });
-    if (!hits.length) { annoEl.hidden = true; return; }
-    hits.sort(function (a, b) { return String(b.watched_at).localeCompare(String(a.watched_at)); });
-    var it = hits[0];
-    var gap = d.getFullYear() - Number(String(it.watched_at).slice(0, 4));
-    annoTextEl.innerHTML = (gap > 0 ? gap + ' 年前的今天' : '今天') +
-      '，你在看 <b>《' + esc(it.title) + '》</b>';
-    annoEl.hidden = false;
-    annoGoEl.onclick = function () { openFlip(it); };
-  }
-
   function syncViewUi() {
     if (!viewMenuEl) return;
     Array.prototype.forEach.call(viewMenuEl.querySelectorAll('[data-layout]'), function (b) {
@@ -872,10 +850,6 @@
     } finally {
       savePaintSnapshot();   // 所有 early return 分支都会存（含年报态 / 空态）
     }
-    /* 第 204 轮：那年今日跟着绘制刷新（幂等，只读 ALL）。
-       放在 try/finally **之后** —— verify164 A3 会校验「paintInner 与 savePaintSnapshot
-       之间不得插入别的语句」，把新逻辑塞进 try 里会打断那条断言。 */
-    renderAnno();
   }
 
   function paintInner() {

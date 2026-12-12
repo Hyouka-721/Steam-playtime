@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=68（本轮只改 css）',
-  /watch\.css\?v=68"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.css?v=69（本轮只改 css）',
+  /watch\.css\?v=69"/.test(html), (html.match(/watch\.css\?v=\d+/g)||[]).join(' '));
 
 ok('A2 w-fade-in 全站清除（第 171 轮：不再保留空 @keyframes）',
   !/w-fade-in/.test(css));
