@@ -2,10 +2,10 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-13T03:29:34.957Z",
+  "generated_at": "2026-12-13T04:01:11.796Z",
   "generated_at_local": "2026-12-13",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2026-12-12",
+  "last_snapshot_date": "2026-12-13",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 89936,
-    "lifetime_hours": 1498.9,
+    "lifetime_minutes": 89955,
+    "lifetime_hours": 1499.3,
     "owned_games": 56,
     "lifetime_played_games": 39,
-    "total_minutes": 8212,
-    "total_hours": 136.9,
-    "tracked_days": 60,
-    "active_days": 59,
-    "current_streak": 52,
-    "longest_streak": 52,
-    "week_minutes": 899,
+    "total_minutes": 8231,
+    "total_hours": 137.2,
+    "tracked_days": 61,
+    "active_days": 60,
+    "current_streak": 53,
+    "longest_streak": 53,
+    "week_minutes": 918,
     "played_games": 7,
     "best_day": {
       "date": "2026-12-05",
@@ -91,9 +91,9 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 2424,
+      "total_minutes": 2443,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-12"
+      "last_day": "2026-12-13"
     },
     "3009140": {
       "appid": "3009140",
@@ -341,8 +341,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 32216,
-      "last_played": "2026-12-12",
+      "lifetime_minutes": 32235,
+      "last_played": "2026-12-13",
       "purchased_at": "2025-04-14"
     },
     "683320": {
