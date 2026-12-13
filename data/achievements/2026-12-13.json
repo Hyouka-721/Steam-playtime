@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-13",
-  "captured_at": "2026-12-13T16:01:06.285Z",
-  "captured_at_local": "14/12/2026 00:01:06",
+  "captured_at": "2026-12-13T19:01:20.805Z",
+  "captured_at_local": "14/12/2026 03:01:20",
   "game_count": 33,
   "games": {
     "730": {
@@ -359,7 +359,7 @@
           "name": "Kill the Sun",
           "desc": "Survive a solar eclipse, a day darker than night filled with creatures of horror.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/b528155244502c33c5bf0b8d8cee3e08e9637216.jpg",
-          "percent": 30.7,
+          "percent": 30.8,
           "ts": 1787744809
         },
         {
@@ -479,7 +479,7 @@
           "name": "Vehicular Manslaughter",
           "desc": "Defeat an enemy by running it over with a minecart.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a959913d98f2195136a4c8acd11b98281e2109e4.jpg",
-          "percent": 48.9,
+          "percent": 49,
           "ts": 1787373875
         },
         {
@@ -1079,7 +1079,7 @@
           "name": "Going Oldschool",
           "desc": "Bring back the original title screen.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/04998850ce652bde23901e5a4a5838d03d88c725.jpg",
-          "percent": 11.3,
+          "percent": 11.4,
           "ts": 1787912064
         },
         {
@@ -1399,7 +1399,7 @@
           "name": "Nuts and Bolts",
           "desc": "Defeat The Juggernaut",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/81e4bfcfc0b19a261d191113cb2ab69be423a485.jpg",
-          "percent": 70.4,
+          "percent": 70.5,
           "ts": 1791803759
         },
         {
@@ -1703,7 +1703,7 @@
           "name": "Arachnophobia",
           "desc": "Defeat Sarelgaz and its minions.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/c384b484ce229bb8e9e6d4ecfbc3634de47fe87c.jpg",
-          "percent": 33.3,
+          "percent": 33.2,
           "ts": 1793279110
         },
         {
@@ -2782,7 +2782,7 @@
           "name": "这是什么味儿？",
           "desc": "初次到达猛毒下水道。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/a29a4bec0f27a7de2ac488064c45922608f4de75.jpg",
-          "percent": 78.1,
+          "percent": 78,
           "ts": 1742462937
         },
         {
@@ -2934,7 +2934,7 @@
           "name": "也没什么难的嘛，对不对？",
           "desc": "成功完成挑战区域。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/35b87d295d5d5557bc2082896c825660f3b46ede.jpg",
-          "percent": 48.2,
+          "percent": 48.1,
           "ts": 1742876881
         },
         {
@@ -2990,7 +2990,7 @@
           "name": "无暇考古",
           "desc": "初次到达沉睡的庇护所。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/f7a72350ff0c8262f9d00ab75d6aa10b5a653ef4.jpg",
-          "percent": 38.6,
+          "percent": 38.5,
           "ts": 1743505068
         },
         {
@@ -3222,7 +3222,7 @@
           "name": "王后陛下",
           "desc": "打败王后！",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/7f5541c2b8383c0e0eed9a6324210488b1f50815.jpg",
-          "percent": 9.7,
+          "percent": 9.8,
           "ts": 1743160268
         },
         {
@@ -3278,7 +3278,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.9,
+          "percent": 45.8,
           "ts": 1766481498
         }
       ]
@@ -3494,7 +3494,7 @@
           "name": "绿宝石",
           "desc": "用静默猎手打通游戏。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/7766ea775093fa2d9814c3f4ef5636bb18dfb97f.jpg",
-          "percent": 50.4,
+          "percent": 50.3,
           "ts": 1744612883
         },
         {
@@ -3710,7 +3710,7 @@
           "name": "结尾",
           "desc": "结束游戏",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/683320/babd54e574ed82137bfbc80a76a51a9c0987be90.jpg",
-          "percent": 38,
+          "percent": 38.1,
           "ts": 1769868522
         }
       ]
@@ -3886,7 +3886,7 @@
           "name": "X",
           "desc": "X",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/e45a7a71e9f7d8659fd6580d0157cf2d250f69ec.jpg",
-          "percent": 35.4,
+          "percent": 35.5,
           "ts": 1759289302
         },
         {
@@ -4790,7 +4790,7 @@
           "name": "巨型猴子",
           "desc": "部署一个5级猴子塔",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/f7b4af35d8eaad1611f5a219dbc3b088ca3622a7.jpg",
-          "percent": 71.7,
+          "percent": 71.8,
           "ts": 1751285163
         },
         {
@@ -4822,7 +4822,7 @@
           "name": "猴复仇者联盟",
           "desc": "使用4个不同英雄赢得游戏",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/7b2ed13c725a15f4e8c6461aa608c22ab1a51a1e.jpg",
-          "percent": 53.1,
+          "percent": 53.2,
           "ts": 1751247971
         },
         {
@@ -4934,7 +4934,7 @@
           "name": "洞穴篝火",
           "desc": "黑暗中的一束不起眼的火焰…",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/0885ee91651a249e7bd77895157118b3fd7aaf64.jpg",
-          "percent": 25.4,
+          "percent": 25.3,
           "ts": 1775486292
         },
         {
@@ -4950,7 +4950,7 @@
           "name": "一段旅程告终",
           "desc": "找到回家的路……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5477a59da8090acb0ecf85035c0a6d250297ec37.jpg",
-          "percent": 26.5,
+          "percent": 26.4,
           "ts": 1775538011
         },
         {
@@ -5189,7 +5189,7 @@
           "name": "飞天科迪",
           "desc": "向星星发射。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/602ee8c20ef1d17c7e4428a85b3cbcbc78843df4.jpg",
-          "percent": 43,
+          "percent": 43.1,
           "ts": 1755401245
         },
         {
@@ -5421,7 +5421,7 @@
           "name": "传说的开始",
           "desc": "第一次抓到了帕鲁",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/6832ae260dca45c56b64f9144bddb7ecb961e607.jpg",
-          "percent": 92.4,
+          "percent": 92.5,
           "ts": 1774880480
         },
         {
@@ -5429,7 +5429,7 @@
           "name": "铁之心",
           "desc": "制造了10000个金属锭",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/456e89be03e74b450597e88e0886cb62c26ebe4e.jpg",
-          "percent": 27.7,
+          "percent": 27.8,
           "ts": 1775279282
         },
         {
@@ -5437,7 +5437,7 @@
           "name": "帕鲁工作研究实习生",
           "desc": "完成10种帕鲁工作研究",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/2c4f240cfc43182301fbfdb8e55da274f9d70ac1.jpg",
-          "percent": 23.4,
+          "percent": 23.5,
           "ts": 1774879850
         }
       ]
@@ -5509,7 +5509,7 @@
           "name": "我竟然有爱慕者？",
           "desc": "爱慕者数量达到50个。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1669980/3e9789382a32fc226ff8d558fe916d27678efe24.jpg",
-          "percent": 67,
+          "percent": 67.1,
           "ts": 1779280284
         }
       ]
@@ -5661,7 +5661,7 @@
           "name": "危险2",
           "desc": "在危险2中赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f1402a4648bcb88755b5f205bab44f6e2bde02ad.jpg",
-          "percent": 54.7,
+          "percent": 54.6,
           "ts": 1759037149
         },
         {
@@ -5677,7 +5677,7 @@
           "name": "危险4",
           "desc": "在危险4中赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/07c13d9a69b3bc4befd2d8a3443d6d222813f354.jpg",
-          "percent": 42.4,
+          "percent": 42.3,
           "ts": 1761393870
         },
         {
@@ -5685,7 +5685,7 @@
           "name": "危险5",
           "desc": "在危险5中赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/0080e6e8a4bc0122e58422372d019a7c949f6e8f.jpg",
-          "percent": 36.7,
+          "percent": 36.6,
           "ts": 1765537441
         },
         {
@@ -5733,7 +5733,7 @@
           "name": "农业",
           "desc": "达到200收获",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/403d49a26b6e3469983070f96a8a2daace96799c.jpg",
-          "percent": 46.4,
+          "percent": 46.3,
           "ts": 1765509097
         },
         {
@@ -5741,7 +5741,7 @@
           "name": "濒死",
           "desc": "达到-5生命再生",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7fa5e6afe61c1a0e79c978c16b09e7f0672e8ad8.jpg",
-          "percent": 55.5,
+          "percent": 55.4,
           "ts": 1765874649
         },
         {
@@ -5757,7 +5757,7 @@
           "name": "囤积者",
           "desc": "持有3000材料",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/88df9ce2be65c04bd4fb8b0df103f921e03e7429.jpg",
-          "percent": 36.5,
+          "percent": 36.4,
           "ts": 1767156273
         },
         {
@@ -6197,7 +6197,7 @@
           "name": "学生",
           "desc": "达到20等级",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/27aaf83293d10297c7b8864ca1fb3ce20b9098e7.jpg",
-          "percent": 71.5,
+          "percent": 71.4,
           "ts": 1758946873
         },
         {
@@ -6301,7 +6301,7 @@
           "name": "实验",
           "desc": "同时拥有6个不同的武器",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a897188f49e06e54ca4aeb234602513a9153a2f0.jpg",
-          "percent": 47.5,
+          "percent": 47.4,
           "ts": 1766760443
         },
         {
@@ -6317,7 +6317,7 @@
           "name": "魔法与机械",
           "desc": "达到10元素伤害的同时获得3个构筑物",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/885d493e3ce09f35b0c647f5ab66f0eda2ad1b11.jpg",
-          "percent": 40.2,
+          "percent": 40.1,
           "ts": 1766154665
         },
         {
@@ -6437,7 +6437,7 @@
           "name": "草药师",
           "desc": "到第20波袭击结束时收集250个消耗品",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f2a182cab2f75225386f8b03a2f7a7aca40d9fd2.jpg",
-          "percent": 60.7,
+          "percent": 60.6,
           "ts": 1766415006
         },
         {
@@ -6597,7 +6597,7 @@
           "name": "大嗓门 - 深渊",
           "desc": "使用大嗓门在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f9f990cabfe046b7ccd3639d6e058b4b615c653e.jpg",
-          "percent": 18.4,
+          "percent": 18.5,
           "ts": 1774324279
         },
         {
@@ -6773,7 +6773,7 @@
           "name": "学徒 - 深渊",
           "desc": "使用学徒在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg",
-          "percent": 13.3,
+          "percent": 13.4,
           "ts": 1776511058
         },
         {
@@ -6781,7 +6781,7 @@
           "name": "神秘生物 - 深渊",
           "desc": "使用神秘生物在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/074e10ee709de1f2e38dd3706599f3daa65b46cc.jpg",
-          "percent": 12.1,
+          "percent": 12.2,
           "ts": 1775915603
         },
         {
@@ -6829,7 +6829,7 @@
           "name": "公牛 - 深渊",
           "desc": "使用公牛在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/757fc8f0b4c157d08d38e11615c65f57005d7fb3.jpg",
-          "percent": 19.8,
+          "percent": 19.7,
           "ts": 1774586660
         },
         {
@@ -7141,7 +7141,7 @@
           "name": "幸存者",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/73e2d6bab78303292e528beacf51d4ed0c3eaf82.jpg",
-          "percent": 11,
+          "percent": 11.1,
           "ts": 1764243806
         },
         {
