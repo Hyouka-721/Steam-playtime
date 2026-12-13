@@ -1921,10 +1921,13 @@
       kpi('累计时长', hm(meta.lifetime_minutes)) +
       kpi('记录内', hm(tracked)) +
       kpi('单日峰值', peak ? hm(peak[1]) : '—', peak ? peak[0] : '') +
-      /* 第 205 轮：Steam 快照只给 rtime_last_played，购买日期来自
-         data/overrides/purchase-dates.json → meta.games_lifetime[appid].purchased_at。
-         按用户书写习惯显示成 2025.06.26；未登记的游戏仍显示「—」。 */
-      kpi('购买时间', meta.purchased_at ? String(meta.purchased_at).replace(/-/g, '.') : '—');
+      /* 第 205 轮：购买日期来自 data/overrides/purchase-dates.json；
+         第 208 轮：改为「购买信息」—— 价格来自 purchase-prices.json（build 下发 purchase_price），
+         大字价格（¥ 与数字间一个空格）与小字日期并到同一行（复用第 206 轮单日峰值的 .gd-kpi-x 同行样式）。
+         第 209 轮：日期改为横线格式 2025-04-14（与单日峰值日期一致）；价格 0（免费）也照样显示 ¥ 0。 */
+      kpi('购买信息',
+        meta.purchase_price == null ? '—' : '¥ ' + meta.purchase_price,
+        meta.purchased_at ? String(meta.purchased_at) : '');
 
     const weeks = gdWeeks(appid, 12);
     const max = Math.max(1, ...weeks.map((w) => w.minutes));

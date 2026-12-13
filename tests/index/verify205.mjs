@@ -27,17 +27,24 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：app.js?v=170（style.css 本轮未改，保持 195）',
-  /app\.js\?v=170/.test(html) && /style\.css\?v=195/.test(html));
+/* 第 208 轮改判：本轮把「购买时间」升级为「购买信息」（价格大字 + 日期小字同行），
+   style.css 196→197、app.js 170→171；旧判据钉的 style 195 / 购买时间字面量已不成立，
+   判据意图（日期来自覆盖表、逐条正确、末次游玩消失）由 verify208 接续守护。 */
+ok('A1 版本：style.css?v=197 / app.js?v=172（第 208 轮两支都改）',
+  /app\.js\?v=172/.test(html) && /style\.css\?v=197/.test(html));
 ok('A2 购买日期覆盖表格式合法，44 款游戏',
   Object.keys(overrides).length === 44 &&
   Object.values(overrides).every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));
 ok('A3 build 注入 purchased_at，meta 与覆盖表逐条一致',
   /loadPurchaseDates\(\)/.test(build) && /purchased_at: purchaseDates\[String\(appid\)\]/.test(build) &&
   Object.entries(overrides).every(([id, d]) => meta.games_lifetime[id]?.purchased_at === d));
-ok('A4 抽屉 KPI 改为「购买时间」，按点号显示',
-  js.includes("kpi('购买时间', meta.purchased_at") &&
-  js.includes("replace(/-/g, '.')") &&
+/* 第 209 轮再改判：价格 ¥ 与数字间加空格、日期恢复横线格式（与单日峰值一致），
+   旧点号替换已移除；日期仍来自覆盖表并放小字 x（第 208 轮契约的位置意图未变）。 */
+ok('A4 抽屉 KPI 为「购买信息」，¥ 空格价格大字 + 横线日期小字（第 209 轮）',
+  js.includes("kpi('购买信息',") &&
+  js.includes("'¥ ' + meta.purchase_price") &&
+  js.includes("String(meta.purchased_at)") &&
+  !js.includes("replace(/-/g, '.')") &&
   !js.includes("kpi('末次游玩'"));
 
 const browser = await chromium.launch();
@@ -60,21 +67,29 @@ const d = await page.evaluate(() => ({
     v: e.querySelector('.gd-kpi-v')?.textContent.trim(),
   })),
 }));
-const buy = d.kpis.find((x) => x.k === '购买时间');
-ok('B1 抽屉出现「购买时间」KPI，且「末次游玩」消失',
-  !!buy && !d.kpis.some((x) => x.k === '末次游玩') && d.kpis.length === 4, d.kpis);
-ok('B2 Wallpaper Engine 购买日期显示为用户给定的 2022.01.03',
-  buy?.v === '2022.01.03', { appid: '431960', value: buy?.v });
+const buy = d.kpis.find((x) => x.k === '购买信息');
+ok('B1 抽屉出现「购买信息」KPI（第 208 轮），且「末次游玩 / 购买时间」消失',
+  !!buy && !d.kpis.some((x) => x.k === '末次游玩' || x.k === '购买时间') && d.kpis.length === 4, d.kpis);
+/* 第 209 轮：价格带 ¥ 空格、日期保持横线格式；两处都读，确保大字是价格、小字是日期。 */
+const buy2 = await page.evaluate(() => {
+  const c = [...document.querySelectorAll('#gd-kpis .gd-kpi')]
+    .find((e) => e.querySelector('.gd-kpi-k')?.textContent.trim() === '购买信息');
+  return { v: c?.querySelector('.gd-kpi-v')?.textContent.trim(), x: c?.querySelector('.gd-kpi-x')?.textContent.trim() };
+});
+ok('B2 Wallpaper Engine：价格 ¥ 19 + 日期 2022-01-03（第 209 轮空格与横线）',
+  buy2.v === '¥ 19' && buy2.x === '2022-01-03', { appid: '431960', ...buy2 });
 
 await page.keyboard.press('Escape');
 await page.waitForTimeout(350);
 await page.click('#lt-list .rank-item[data-appid="105600"]');
 await page.waitForSelector('#gd.is-open', { timeout: 10000 });
-const d2 = await page.evaluate(() => [...document.querySelectorAll('#gd-kpis .gd-kpi')]
-  .find((e) => e.querySelector('.gd-kpi-k')?.textContent.trim() === '购买时间')
-  ?.querySelector('.gd-kpi-v')?.textContent.trim());
-ok('B3 换一款游戏后购买时间跟随对应数据（泰拉瑞亚 2026.03.21）',
-  d2 === '2026.03.21', d2);
+const d2 = await page.evaluate(() => {
+  const c = [...document.querySelectorAll('#gd-kpis .gd-kpi')]
+    .find((e) => e.querySelector('.gd-kpi-k')?.textContent.trim() === '购买信息');
+  return { v: c?.querySelector('.gd-kpi-v')?.textContent.trim(), x: c?.querySelector('.gd-kpi-x')?.textContent.trim() };
+});
+ok('B3 换一款游戏后购买信息跟随数据（泰拉瑞亚 ¥ 13.5 / 2026-03-21）',
+  d2.v === '¥ 13.5' && d2.x === '2026-03-21', d2);
 ok('B4 全程零 JS 异常', errs.length === 0, errs);
 
 await browser.close();

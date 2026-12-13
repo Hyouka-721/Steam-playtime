@@ -28,8 +28,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css?v=196（本轮只改 CSS，app.js 保持 170）',
-  /style\.css\?v=196/.test(html) && /app\.js\?v=170/.test(html) && !/style\.css\?v=195/.test(html));
+ok('A1 版本：style.css?v=197（本轮只改 CSS，app.js 保持 170）',
+  /style\.css\?v=197/.test(html) && /app\.js\?v=172/.test(html) && !/style\.css\?v=195/.test(html));
 ok('A2 峰值卡用 :has(.gd-kpi-x) 精准命中，flex + baseline 同行对齐',
   /\.gd-kpi:has\(\.gd-kpi-x\)\s*\{[^}]*display:\s*flex[^}]*align-items:\s*baseline/s.test(css));
 ok('A3 标签 flex-basis:100% 独占首行，column-gap 控间距',

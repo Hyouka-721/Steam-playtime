@@ -1977,9 +1977,11 @@ html.liquid-vt *::after {
 }
 .gd-kpi-x { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
 
-/* 第 206 轮：单日峰值卡把「时长」与「日期」并到同一行、按文字基线（视觉底部）对齐。
-   :has(.gd-kpi-x) 只命中带日期的那张卡（当前仅「单日峰值」），另三张 KPI 不受影响；
-   flex-basis:100% 让标签独占首行，column-gap 控制两者间距。字体 / 字号 / 颜色一律不动。 */
+/* 第 206 轮：把「时长/价格」与「日期」并到同一行、按文字基线（视觉底部）对齐。
+   :has(.gd-kpi-x) 命中所有带日期的卡 —— 第 206 轮仅「单日峰值」，
+   第 208 轮起「购买信息」也带日期（价格大字 + 日期小字），两张卡共用此规则；
+   不带日期的「累计时长 / 记录内」不受影响。flex-basis:100% 让标签独占首行，
+   column-gap:7px 就是值与日期之间的那个空格。字体 / 字号 / 颜色一律不动。 */
 .gd-kpi:has(.gd-kpi-x) {
   display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px;
 }

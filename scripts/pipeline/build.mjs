@@ -57,6 +57,29 @@ function loadPurchaseDates() {
 }
 
 /**
+ * 购买价格覆盖（第 208 轮，用户逐只给定）：与 purchase-dates.json 同批 44 款，
+ * Steam 快照拿不到购买价，单独放 data/overrides/purchase-prices.json，
+ * 由 build 下发成 games_lifetime[appid].purchase_price，前端档案抽屉展示「购买信息」。
+ * 格式：{ "appid": 数字 }；GTA5 传承版与增强版都记 72.5；没登记的字段为 null。
+ */
+function loadPurchasePrices() {
+  const file = path.join(OVERRIDE_DIR, 'purchase-prices.json');
+  if (!fs.existsSync(file)) return {};
+  try {
+    const raw = readJson(file);
+    const out = {};
+    for (const [appid, price] of Object.entries(raw)) {
+      const n = Number(price);
+      if (isFinite(n) && n >= 0) out[String(appid)] = n;
+    }
+    return out;
+  } catch (e) {
+    console.warn('[build] WARN: overrides/purchase-prices.json 解析失败:', e.message);
+    return {};
+  }
+}
+
+/**
  * 只给「游戏库 → 时间轴」用的补录数据（第 90 轮）：
  * 有些游玩发生在自动采集开始之前（跟踪期首日之前），Steam 的每日差分拿不到，
  * 但用户希望在时间轴上补上。这类记录**绝不能进 daily**——否则热力图、统计汇总、
@@ -220,6 +243,7 @@ function main() {
 
   const nameOverrides = loadNameOverrides();
   const purchaseDates = loadPurchaseDates();
+  const purchasePrices = loadPurchasePrices();
   const timelineExtra = loadTimelineExtra();
   const snapMeta = loadGameMetaFromLatestSnapshot();
 
@@ -311,6 +335,7 @@ function main() {
       lifetime_minutes: minutes,
       last_played: rtime ? shanghaiDate(new Date(rtime * 1000)) : null,
       purchased_at: purchaseDates[String(appid)] ?? null,
+      purchase_price: purchasePrices[String(appid)] ?? null,
     };
   }
 
