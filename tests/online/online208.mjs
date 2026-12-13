@@ -25,7 +25,7 @@ const ok = (n, c, x) => {
 };
 const md5 = (s) => crypto.createHash('md5').update(Buffer.from(String(s).replace(/\r\n/g, '\n'), 'utf8')).digest('hex');
 const rd = (p) => fs.readFileSync(ROOT + 'docs/' + p, 'utf8');
-const JP = JSON.parse(rd('data/overrides/purchase-prices.json'));
+const JP = JSON.parse(fs.readFileSync(ROOT + 'data/overrides/purchase-prices.json', 'utf8'));
 const JD = JSON.parse(fs.readFileSync(ROOT + 'data/overrides/purchase-dates.json', 'utf8'));
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
