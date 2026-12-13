@@ -1308,11 +1308,21 @@ select.w-input { cursor: pointer; }
   display: flex; flex-direction: column; justify-content: center;
   padding: 2px 0;
 }
-.w-flip-title { font-size: 24px; font-weight: 600; color: var(--text-strong); padding-right: 30px; letter-spacing: .01em; }
-.w-flip-meta { margin-top: 9px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+/* 第 207 轮（用户）：标签与「再翻一部」在刷新/翻页时上下漂移。
+   根因是右栏 justify-content:center，而上方标题（1 或 2 行）与短评（1 或 2 行）
+   高度可变，整块居中就把下方顶上顶下。做法：把标题与短评各固定为「两行高度」
+   （min-height 跟随各自 line-height，em 单位移动端自动适配），
+   字体/字号/颜色/行高一律不动；上方总高恒定，标签与按钮就锚在固定位置。
+   标题两行封顶（3.2em = 2 × 1.6），用固定 line-height 避免 flex 的行高取整差异；
+   短评两行封顶（3.8em = 2 × 1.9），超长仍内部滚动。 */
+.w-flip-title {
+  font-size: 24px; font-weight: 600; color: var(--text-strong); padding-right: 30px; letter-spacing: .01em;
+  line-height: 1.6; height: 3.2em; overflow: hidden;
+}
+.w-flip-meta { margin-top: 9px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; height: 1.6em; overflow: hidden; }
 .w-flip-note {
   margin-top: 18px; font-size: 15px; line-height: 1.9; color: var(--text-soft);
-  overflow-y: auto; overscroll-behavior: contain;
+  height: 3.8em; overflow-y: auto; overscroll-behavior: contain;
 }
 .w-flip-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
 .w-flip-tags span {

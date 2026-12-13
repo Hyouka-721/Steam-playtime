@@ -57,8 +57,8 @@ const rule = (sel, scope = css) => {
 
 /* ---------- A 静态契约 ---------- */
 console.log('== A 静态契约 ==');
-ok('A1 watch.html 引用 watch.css?v=81 / watch.js?v=69（第 90 轮改了渲染结构，两条缓存键都 bump）',
-  /watch\.css\?v=81/.test(html) && /watch\.js\?v=69/.test(html));
+ok('A1 watch.html 引用 watch.css?v=82 / watch.js?v=70（第 90 轮改了渲染结构，两条缓存键都 bump）',
+  /watch\.css\?v=82/.test(html) && /watch\.js\?v=70/.test(html));
 
 const sc = rule('.poster-score');
 ok('A2 本体彻底透明：无 background、无 backdrop-filter、无 isolation',
@@ -156,8 +156,10 @@ ok('B4 计算样式：12px / 600 / #dcb978', rt.fs === '12px' && rt.fw === '600'
   `${rt.fs} ${rt.fw} ${rt.color}`);
 /* 第 90 轮改判：51×23 是胶囊时代的盒子尺寸（padding 2px 8px 撑出来的）；
    内联文字实测 35×16.2（★10.0）/ 27.6×16.2（★9.9），高度不超过片名行高 18.9。 */
-ok('B5 评分是内联文字：高 15~19px、宽 25~40px（不塌，也不再撑高标题行）',
-  rt.h >= 15 && rt.h <= 19 && rt.w >= 25 && rt.w <= 40, `${rt.w}×${rt.h}`);
+/* 第 207 轮改判：满分 10 由 ★10.0 改为 ★10，内联文字宽度从 35px 缩到 24.2px，
+   略低于原下限 25；下限放宽到 22，高度区间与上限不动，契约意图（内联、不塌、不撑高）未变。 */
+ok('B5 评分是内联文字：高 15~19px、宽 22~40px（第 207 轮 ★10 缩短，下限放宽）',
+  rt.h >= 15 && rt.h <= 19 && rt.w >= 22 && rt.w <= 40, `${rt.w}×${rt.h}`);
 ok('B6 1440 无横向溢出 + 零 JS 异常', rt.overflow === 0 && errs.length === 0, `ov=${rt.overflow} err=${errs.length}`);
 
 /* hover 点亮：真鼠标移上去再读计算值 */

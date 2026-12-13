@@ -45,8 +45,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------- A 静态契约 ---------- */
 console.log('== A 静态契约 ==');
-ok('A1 watch.html 引用 watch.css?v=81 / watch.js?v=69（同时改了样式与渲染，两条都 bump）',
-  /watch\.css\?v=81/.test(html) && /watch\.js\?v=69/.test(html),
+ok('A1 watch.html 引用 watch.css?v=82 / watch.js?v=70（同时改了样式与渲染，两条都 bump）',
+  /watch\.css\?v=82/.test(html) && /watch\.js\?v=70/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const gStart = js.indexOf('function renderGrid(');
@@ -158,8 +158,10 @@ ok('B4 全库评分完整落在标题行内，且与日期不重叠',
   `越界 ${rt.rows.filter((r) => !r.inHead).length} / 重叠 ${rt.rows.filter((r) => !r.noOverlap).length}`);
 ok('B5 全库日期仍贴卡片右边缘（≤1.5px）',
   rt.rows.every((r) => r.dateRight <= 1.5), `最大偏离 ${Math.max(...rt.rows.map((r) => r.dateRight))}`);
-ok('B6 ★ 与金色一位小数都在（全库 /^★\\d+\\.\\d$/，且 i 元素存在）',
-  rt.rows.every((r) => /^★\d+\.\d$/.test(r.text) && r.star),
+/* 第 207 轮改判：用户要求满分 10 保持「10」而非「10.0」，判据放宽为接受 ★10；
+   ★ 存在、金色、一位小数这些契约意图未变。 */
+ok('B6 ★ 与金色一位小数都在，满分 10 例外保持 10（第 207 轮）',
+  rt.rows.every((r) => /^★(?:\d+\.\d|10)$/.test(r.text) && r.star),
   rt.rows.slice(0, 4).map((r) => r.text).join(' '));
 const starFs = await p.evaluate(() => getComputedStyle(document.querySelector('.poster-score i')).fontSize);
 ok('B6b ★ 仍是 9px（第 85→89 轮的字阶未被迁移顺手改掉）', starFs === '9px', starFs);

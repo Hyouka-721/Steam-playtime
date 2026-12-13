@@ -38,8 +38,8 @@ const note = (cssNC.match(/\.tl-note \{([^}]*)\}/) || [, ''])[1];
 ok('A6 .tl-note 单行省略（超长 hover 看 title）', /white-space: nowrap/.test(note) && /text-overflow: ellipsis/.test(note));
 ok('A7 缩略图已撤掉第 61 轮的 align-self:flex-start（回到居中）',
   !/align-self: flex-start/.test(cssNC));
-ok('A8 版本号 bump：watch.css?v=81 / watch.js?v=69',
-  /watch\.css\?v=81"/.test(html) && /watch\.js\?v=69"/.test(html));
+ok('A8 版本号 bump：watch.css?v=82 / watch.js?v=70',
+  /watch\.css\?v=82"/.test(html) && /watch\.js\?v=70"/.test(html));
 
 /* ================= B 浏览器 ================= */
 const DATA = JSON.parse(rd('data/watch.json'));

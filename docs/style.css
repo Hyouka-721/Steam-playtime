@@ -1977,6 +1977,16 @@ html.liquid-vt *::after {
 }
 .gd-kpi-x { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
 
+/* 第 206 轮：单日峰值卡把「时长」与「日期」并到同一行、按文字基线（视觉底部）对齐。
+   :has(.gd-kpi-x) 只命中带日期的那张卡（当前仅「单日峰值」），另三张 KPI 不受影响；
+   flex-basis:100% 让标签独占首行，column-gap 控制两者间距。字体 / 字号 / 颜色一律不动。 */
+.gd-kpi:has(.gd-kpi-x) {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px;
+}
+.gd-kpi:has(.gd-kpi-x) .gd-kpi-k { flex-basis: 100%; }
+.gd-kpi:has(.gd-kpi-x) .gd-kpi-v,
+.gd-kpi:has(.gd-kpi-x) .gd-kpi-x { margin-top: 0; }
+
 .gd-sec { margin-top: 22px; }
 .gd-sec-t {
   font-size: 12.5px; font-weight: 600; color: var(--text-dim);

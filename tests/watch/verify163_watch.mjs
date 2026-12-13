@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=81 / watch.js?v=69（本轮改 css+js）',
-  /watch\.css\?v=81"/.test(html) && /watch\.js\?v=69"/.test(html),
+ok('A1 版本：watch.css?v=82 / watch.js?v=70（本轮改 css+js）',
+  /watch\.css\?v=82"/.test(html) && /watch\.js\?v=70"/.test(html),
   `${(html.match(/watch\.css\?v=\d+/g)||[])[0]} ${(html.match(/watch\.js\?v=\d+/g)||[])[0]}`);
 
 ok('A2 CSS 有 is-instant 规则（去 opacity 过渡、留 transform）',

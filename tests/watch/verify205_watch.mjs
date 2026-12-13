@@ -28,8 +28,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=81 / watch.js?v=69',
-  /watch\.css\?v=81/.test(html) && /watch\.js\?v=69/.test(html));
+ok('A1 版本：watch.css?v=82 / watch.js?v=70',
+  /watch\.css\?v=82/.test(html) && /watch\.js\?v=70/.test(html));
 ok('A2 中文短评走楷体族，Songti SC 作为兜底仍在',
   /'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'STSong'/.test(css) &&
   /\.poster-note, \.tl-note, \.w-flip-note, \.w-quote/.test(css));

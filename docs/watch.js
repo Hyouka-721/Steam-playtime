@@ -179,11 +179,18 @@
     return k === 'series' ? '剧集' : k === 'anime' ? '番剧' : '电影';
   }
 
-  // 第 66 轮：统一保留一位小数 —— 9 显示成 9.0、8.5 仍是 8.5，整数不再省略小数位
-  function scoreHtml(r, cls) {
+  /* 第 66 轮：统一保留一位小数 —— 9 显示成 9.0、8.5 仍是 8.5，整数不再省略小数位
+     第 207 轮（用户）：满分 10 是例外，保持「10」而不是「10.0」。
+     注意 toFixed(1) 字面量保留（verify66 A7 / verify90 A3 守着它），只在满分时短路。 */
+  function fmtScore(r) {
     var n = Number(r);
     if (!isFinite(n) || n <= 0) return '';
-    return '<span class="' + (cls || 'poster-score') + '"><i>★</i>' + n.toFixed(1) + '</span>';
+    return n === 10 ? '10' : n.toFixed(1);
+  }
+  function scoreHtml(r, cls) {
+    var s = fmtScore(r);
+    if (!s) return '';
+    return '<span class="' + (cls || 'poster-score') + '"><i>★</i>' + s + '</span>';
   }
 
   // 第 66 轮：网格视图不再显示上映年份，观看日期挪到片名同排右侧 → subLine 退休；
@@ -383,7 +390,8 @@
     if (it.watched_at) bits.push(it.watched_at);
     if (it.kind) bits.push(kindLabel(it.kind));
     if (it.year) bits.push(it.year + ' 年');
-    if (it.rating) bits.push('评分 ' + it.rating);
+    var fs = fmtScore(it.rating);
+    if (fs) bits.push('评分 ' + fs);
     flipMetaEl.textContent = bits.join(' · ');
     flipNoteEl.innerHTML = it.note ? noteHtml(it.note) : '这一部没有留下短评。';
     flipTagsEl.innerHTML = flipTagList(it).map(function (t) {
@@ -769,7 +777,8 @@
   }
   function dupBlock(it, title) {
     var when = it.watched_at ? '，观影于 ' + it.watched_at : '';
-    var score = Number(it.rating) > 0 ? '，评分 ' + Number(it.rating).toFixed(1) : '';
+    var fs = fmtScore(it.rating);
+    var score = fs ? '，评分 ' + fs : '';
     setMsg('《' + title + '》库里已有记录' + when + score +
       '。重看是允许的 —— 再点一次提交即继续添加；想改那条请关掉弹窗，切到时间轴点它。', 'err');
     dupArmed = true;

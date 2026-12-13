@@ -49,8 +49,8 @@ ok('A7 评分格式改为 toFixed(1)（整数也带小数位）', /n\.toFixed\(1
 ok('A8 上映字段优先取 release_date，缺省回退 year',
   /function releaseText\(it\)/.test(js) && /it\.release_date/.test(js) && /releaseText\(it\)/.test(js));
 
-ok('A9 版本号 bump：watch.css?v=81 / watch.js?v=69',
-  /watch\.css\?v=81"/.test(html) && /watch\.js\?v=69"/.test(html));
+ok('A9 版本号 bump：watch.css?v=82 / watch.js?v=70',
+  /watch\.css\?v=82"/.test(html) && /watch\.js\?v=70"/.test(html));
 
 /* -- 数据 -- */
 const byTitle = (t) => data.items.filter((x) => x.title === t);
@@ -161,8 +161,8 @@ for (const W of [1440, 1100, 860, 480, 390, 360]) {
   ok(`B[${W}] 短评紧贴片名行（可见 ${r.noteVisible} 条，间隙 0~12px）`,
     r.noteVisible === r.noteGap,
     `可见 ${r.noteVisible} / 合格 ${r.noteGap}（全库 ${r.noteAll} 条，窄屏为 CSS 隐藏）`);
-  ok(`B[${W}] 评分全部一位小数`,
-    r.scores.length === 0 || r.scores.every((t) => /^★\d+\.\d$/.test(t)), r.scores.slice(0, 4).join(' ') || '（窄屏无评分卡）');
+  ok(`B[${W}] 评分一位小数、满分 10 例外保持 10（第 207 轮）`,
+    r.scores.length === 0 || r.scores.every((t) => /^★(?:\d+\.\d|10)$/.test(t)), r.scores.slice(0, 4).join(' ') || '（窄屏无评分卡）');
   ok(`B[${W}] 整页无横向溢出`, r.overflow === 0, `overflow=${r.overflow}`);
   await c.close();
 }
@@ -214,7 +214,7 @@ for (const W of [1440, 860, 390]) {
   // 第 73 轮：赛博朋克：边缘行者改归「番剧」，另两部仍显示「剧集」
   ok(`C[${W}] 三部在时间轴里显示「剧集 / 番剧 / 剧集」`,
     r.three[0] === '剧集' && r.three[1] === '番剧' && r.three[2] === '剧集', r.three.join(' / '));
-  ok(`C[${W}] 时间轴评分全部一位小数`, r.scores.every((t) => /^★\d+\.\d$/.test(t)), r.scores.slice(0, 5).join(' '));
+  ok(`C[${W}] 时间轴评分一位小数、满分 10 保持 10（第 207 轮）`, r.scores.every((t) => /^★(?:\d+\.\d|10)$/.test(t)), r.scores.slice(0, 5).join(' '));
   ok(`C[${W}] 加了完整上映日期后仍无横向溢出`, r.overflow === 0 && r.worstBodyX <= 0,
     `overflow=${r.overflow} bodyX=${r.worstBodyX}`);
   await c.close();

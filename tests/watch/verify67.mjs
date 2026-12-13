@@ -39,7 +39,7 @@ ok('A4 .tl-item 的缩略图宽度固定（列对齐的基准，所有条目同�
 const enRule = (cssNC.match(/\.tl-en \{([^}]*)\}/) || [, ''])[1];
 ok('A5 英文名不截断：没有 ellipsis / line-clamp，且允许 break-word 折行',
   !/text-overflow/.test(enRule) && !/line-clamp/.test(enRule) && /word-break: break-word/.test(enRule), enRule.replace(/\s+/g, ' '));
-ok('A6 版本号 bump：watch.css?v=81', /watch\.css\?v=81"/.test(html));
+ok('A6 版本号 bump：watch.css?v=82', /watch\.css\?v=82"/.test(html));
 
 /* ================= B 桌面：列对齐 ================= */
 console.log('\n== B 桌面：六列跨条目对齐（1440 / 1280 / 1180 / 1179 / 1100 / 1000 / 900 / 861） ==');
@@ -200,7 +200,7 @@ console.log('\n== F 其他功能 ==');
   ok(`F1 网格视图仍渲染全部 ${N} 条`, r.gridCount === N, `grid=${r.gridCount}/${N}`);
   ok(`F2 时间轴仍渲染全部 ${N} 条`, r.n === N, `tl=${r.n}/${N}`);
   const scores = await p.evaluate(() => [...document.querySelectorAll('#w-tl .tl-score')].map((x) => x.textContent.trim()));
-  ok('F3 评级仍统一一位小数', scores.length > 0 && scores.every((x) => /^★\d+\.\d$/.test(x)), scores.slice(0, 5).join(' '));
+  ok('F3 评级一位小数、满分 10 保持 10（第 207 轮）', scores.length > 0 && scores.every((x) => /^★(?:\d+\.\d|10)$/.test(x)), scores.slice(0, 5).join(' '));
   await c.close();
   await p.screenshot({ path: OUT + 'C2_末行.png' }).catch(() => {});
 }

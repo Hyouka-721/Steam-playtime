@@ -55,8 +55,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=81 / watch.js?v=69',
-  /watch\.css\?v=81/.test(html) && /watch\.js\?v=69/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=82 / watch.js?v=70',
+  /watch\.css\?v=82/.test(html) && /watch\.js\?v=70/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const cInput = (html.match(/<input[^>]*id="add-country"[^>]*>/) || [''])[0];
