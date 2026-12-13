@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-13T19:01:21.154Z",
+  "generated_at": "2026-12-13T22:01:15.114Z",
   "snapshot_date": "2026-12-13",
   "stats": {
     "unlocked": 900,
@@ -148,7 +148,7 @@
           "name": "A Rare Realm",
           "desc": "Some very special seeds can lead to unique and rewarding experiences. Can you find one?",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/ee1bf7006604da48b973c5d793c9b13b68ea7b63.jpg",
-          "percent": 12.7,
+          "percent": 12.8,
           "ts": 1788859975
         },
         {
@@ -372,7 +372,7 @@
           "name": "Rollin’ In Your Grave",
           "desc": "Take a ride in your final resting place.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd3425358bd2760cdf49ef15d0598fce9235f786.jpg",
-          "percent": 0.8,
+          "percent": 0.9,
           "ts": 1788573100
         },
         {
@@ -388,7 +388,7 @@
           "name": "The Great Slime Mitosis",
           "desc": "Find all of the Slime Pets and have them move in!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/e1c0a92f692a92243f7fd948781488c65aa07e21.jpg",
-          "percent": 6,
+          "percent": 6.1,
           "ts": 1788533185
         },
         {
@@ -460,7 +460,7 @@
           "name": "Obsessive Devotion",
           "desc": "Defeat the Ancient Cultist, fanatical leader of the dungeon coven.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg",
-          "percent": 26.5,
+          "percent": 26.6,
           "ts": 1788357156
         },
         {
@@ -820,7 +820,7 @@
           "name": "Miner for Fire",
           "desc": "Craft a molten pickaxe using the hottest of materials.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/bbb5c58dea957db42faaa276c697599f0354f06c.jpg",
-          "percent": 28.3,
+          "percent": 28.4,
           "ts": 1787315821
         },
         {
@@ -852,7 +852,7 @@
           "name": "Goblin Punter",
           "desc": "Triumph over a goblin invasion, a ragtag regiment of crude, barbaric, pointy-eared warriors and their shadowflame sorcerers.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/984d8201f226319980b9a5f13b0a17455587d187.jpg",
-          "percent": 46.1,
+          "percent": 46.2,
           "ts": 1787198010
         },
         {
@@ -940,7 +940,7 @@
           "name": "Slippery Shinobi",
           "desc": "Defeat King Slime, the lord of all things slimy.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/839662b6bd88d0babf10cb9e7d5bafd9d89f3efc.jpg",
-          "percent": 43.6,
+          "percent": 43.7,
           "ts": 1786965934
         },
         {
@@ -1020,7 +1020,7 @@
           "name": "Hey! Listen!",
           "desc": "Encounter a fairy.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/98424268ca1fe5748753b891affa4c20c4ab5147.jpg",
-          "percent": 45.8,
+          "percent": 45.9,
           "ts": 1786782635
         },
         {
