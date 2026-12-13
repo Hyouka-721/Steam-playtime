@@ -152,11 +152,13 @@ steam-playtime/
 | `generated_at` / `generated_at_local` | 生成时间（UTC / 北京日期）；内联新鲜度按它判 |
 | `tracking_since` / `last_snapshot_date` | 统计起点（2026-10-13）/ 最新快照日 |
 | `stats` | `lifetime_minutes` / `total_minutes` / `tracked_days` / `active_days` / `current_streak` / `longest_streak` / `week_minutes` / `played_games` / `best_day{date,minutes}` |
-| `games_lifetime` | `{appid: {name, lifetime_minutes, last_played, img_icon_url}}` |
+| `games_lifetime` | `{appid: {name, lifetime_minutes, last_played, purchased_at, img_icon_url}}`（第 205 轮起） |
 | `ach_stats` / `ach_perfect` | 成就摘要 / 全解锁游戏列表 |
 | `months` | 已产出的月份文件列表 |
 
 `docs/data/daily/YYYY-MM.json`：`days[date] = {total_minutes, games[{appid,name,minutes,is_new}]}`（热力图与当日列表的唯一来源）
+
+⚠️ 第 205 轮：`purchased_at` 来自 `data/overrides/purchase-dates.json`（用户逐只给定，44 款；Steam 快照拿不到购买日），改日期只动这个覆盖表再 `npm run build`，别手改 `docs/data/meta.json`。档案抽屉 KPI 已由「末次游玩」改为「购买时间」，点号格式展示。
 
 ⚠️ appid `431960` 显示名 = `Wallpaper Engine`（源头 `data/overrides/game-names.json`）。合并远端数据时 `index.html` 的 BOOT 行必冲突：取远端最新数据，再把中文名换回英文，**结构/版本号保留我方**。
 
@@ -228,12 +230,12 @@ cinema 专属规则必须带 `[data-theme="cinema"]` 前缀（切回 cream 时 `
 
 ---
 
-## 七、当前状态（2026-11-19）
+## 七、当前状态（2026-12-13，第 205 轮）
 
 | 项 | 值 |
 |---|---|
-| 版本 | 以 `docs/index.html` 现场为准（第 176 轮）：`style.css?v=171` / `app.js?v=150` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`   (watch 侧 `watch.css?v=54` / `watch.js?v=45`) |
-| 本地回归（第 176 轮实测） | index **40 套件 0 红**（`verify175` 17/0，含「卡片里没有第三段文字」）、watch **54 套件 0 红**；`npm test` **76 条 0 FAIL** |
+| 版本 | 以 `docs/index.html` 现场为准（第 205 轮）：`style.css?v=195` / `app.js?v=170` / `fx.js?v=19` / `rain.css?v=9` / `rain.js?v=7` / `ambience.js?v=2` / `motion.js?v=5`   (watch 侧 `watch.css?v=81` / `watch.js?v=69`) |
+| 本地回归（第 205 轮实测） | `npm test` **76 条 0 FAIL**；新套件 `verify205` 8/0、`verify205_watch` 9/0；全量红项与 HEAD 基线逐条对照后确认均为旧契约遗留 |
 | 线上复验 | `online125` **13/0**（三态控件 + 两页同步 + 雨丝盖过页眉 + 三档零溢出 + 零异常）；`online119` **11/0**、`online104_watch` **21/0**、`online103_watch` **16/0**；旧 `online124/123/...` 钉旧版本号复跑假红属预期 |
 | 性能红线 | 二次访问 FCP ≤100ms / 滚动 >50ms 帧 = 0 / **CLS = 0.000** |
 | 数据规模 | 以 `docs/data/meta.json` 为准，别写死数字 |

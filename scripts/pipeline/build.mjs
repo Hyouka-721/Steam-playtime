@@ -35,6 +35,28 @@ function loadNameOverrides() {
 }
 
 /**
+ * 购买时间覆盖（第 205 轮，用户逐只给定）：Steam 快照只有 rtime_last_played，
+ * 拿不到购买日期，所以单独放 data/overrides/purchase-dates.json，
+ * 由 build 下发成 games_lifetime[appid].purchased_at，前端档案抽屉展示「购买时间」。
+ * 格式：{ "appid": "YYYY-MM-DD" }；没登记的游戏该字段为 null，抽屉显示「—」。
+ */
+function loadPurchaseDates() {
+  const file = path.join(OVERRIDE_DIR, 'purchase-dates.json');
+  if (!fs.existsSync(file)) return {};
+  try {
+    const raw = readJson(file);
+    const out = {};
+    for (const [appid, date] of Object.entries(raw)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(date))) out[String(appid)] = String(date);
+    }
+    return out;
+  } catch (e) {
+    console.warn('[build] WARN: overrides/purchase-dates.json 解析失败:', e.message);
+    return {};
+  }
+}
+
+/**
  * 只给「游戏库 → 时间轴」用的补录数据（第 90 轮）：
  * 有些游玩发生在自动采集开始之前（跟踪期首日之前），Steam 的每日差分拿不到，
  * 但用户希望在时间轴上补上。这类记录**绝不能进 daily**——否则热力图、统计汇总、
@@ -197,6 +219,7 @@ function main() {
   }
 
   const nameOverrides = loadNameOverrides();
+  const purchaseDates = loadPurchaseDates();
   const timelineExtra = loadTimelineExtra();
   const snapMeta = loadGameMetaFromLatestSnapshot();
 
@@ -287,6 +310,7 @@ function main() {
       img_icon_url: g.img_icon_url ?? null,
       lifetime_minutes: minutes,
       last_played: rtime ? shanghaiDate(new Date(rtime * 1000)) : null,
+      purchased_at: purchaseDates[String(appid)] ?? null,
     };
   }
 

@@ -1162,10 +1162,20 @@ select.w-input { cursor: pointer; }
   text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 0 10px var(--gold-soft);
 }
 
-/* ③ 字体：短评用衬线体做「引用感」。只加 font-family，字号 12px / 行高 1.55 /
-   颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
-.poster-note, .tl-note {
-  font-family: 'Songti SC', 'STSong', Georgia, 'Times New Roman', serif;
+/* ③ 字体（第 205 轮，用户要求）：短评改用「不太牺牲阅读性的艺术字」。
+   中文走楷体族（Kaiti SC / 华文楷体 / Windows 楷体），比宋体多一点手写气质但仍是正经正文字；
+   保留 Songti SC / STSong 作兜底（verify128 A2 也守着这个字面量）。
+   英文单独走 Palatino/Baskerville 衬线斜体，并由 .w-note-en 放大 1.14 倍——
+   同字号下拉丁字的视觉高度确实比汉字小一圈，不补偿会显得英文短评矮半头。
+   字号 12px / 行高 1.55 / 颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
+.poster-note, .tl-note, .w-flip-note, .w-quote {
+  font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'STSong', serif;
+}
+.w-note-en {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, 'Iowan Old Style', Baskerville, Georgia, serif;
+  font-size: 1.14em;
+  font-style: italic;
+  letter-spacing: .012em;
 }
 
 /* ④ 留白：年报各面板标题字距微增（短标题，不改高度/换行），层次更清楚。

@@ -1921,7 +1921,10 @@
       kpi('累计时长', hm(meta.lifetime_minutes)) +
       kpi('记录内', hm(tracked)) +
       kpi('单日峰值', peak ? hm(peak[1]) : '—', peak ? peak[0] : '') +
-      kpi('末次游玩', meta.last_played || '—');
+      /* 第 205 轮：Steam 快照只给 rtime_last_played，购买日期来自
+         data/overrides/purchase-dates.json → meta.games_lifetime[appid].purchased_at。
+         按用户书写习惯显示成 2025.06.26；未登记的游戏仍显示「—」。 */
+      kpi('购买时间', meta.purchased_at ? String(meta.purchased_at).replace(/-/g, '.') : '—');
 
     const weeks = gdWeeks(appid, 12);
     const max = Math.max(1, ...weeks.map((w) => w.minutes));

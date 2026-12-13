@@ -49,7 +49,7 @@ const cssV = (html.match(/style\.css\?v=(\d+)/) || [])[1];
 const appV = (html.match(/app\.js\?v=(\d+)/) || [])[1];
 const fxV = (html.match(/fx\.js\?v=(\d+)/) || [])[1];
 ok('A1 版本参数 CSS 195 / APP 169 / FX 19',
-  cssV === '195' && appV === '169' && fxV === '19', { css: cssV, app: appV, fx: fxV });
+  cssV === '195' && appV === '170' && fxV === '19', { css: cssV, app: appV, fx: fxV });
 
 const rate = pair('spawnPerSec'), speed = pair('speed'), alpha = pair('alpha'),
   len = pair('length'), ttl = pair('ttl'), thick = pair('thickness');

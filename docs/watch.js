@@ -86,6 +86,22 @@
     });
   }
 
+  /* 第 205 轮：短评中英文分体渲染。
+     中文/日文走楷体族，连续的拉丁词单独包 .w-note-en 走自己的衬线斜体并放大 1.14 倍；
+     "Into the Unknown" / "Till all are one" 这类纯英文短评因此不会比中文短评矮一号。
+     先按原文切片再逐片 esc()，保留原有转义强度，不接受短评里的裸 HTML。 */
+  function noteHtml(s) {
+    var t = String(s == null ? '' : s);
+    var re = /[A-Za-z][A-Za-z0-9'’]*(?:\s+[A-Za-z0-9'’!?.,:;\-]+)*/g;
+    var out = '', last = 0, m;
+    while ((m = re.exec(t)) !== null) {
+      out += esc(t.slice(last, m.index));
+      out += '<span class="w-note-en">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(t.slice(last));
+  }
+
   // watched_at 允许 "2026-10-20" / "2026-10" / "2026" 三种粒度，
   // 补零成定长串再比较，保证可排序且粒度不同也能混排
   function sortKey(d) {
@@ -246,7 +262,7 @@
             scoreHtml(it.rating) +
             (it.watched_at ? '<span class="poster-date">' + esc(it.watched_at) + '</span>' : '') +
           '</div>' +
-          (it.note ? '<p class="poster-note">' + esc(it.note) + '</p>' : '') +
+          (it.note ? '<p class="poster-note">' + noteHtml(it.note) + '</p>' : '') +
         '</article>';
     }).join('');
     wireImages(gridEl);
@@ -318,7 +334,7 @@
                 (releaseText(it) ? '<span class="tl-year">' + esc(releaseText(it)) + '</span>' : '') +
                 scoreHtml(it.rating, 'tl-score') +
               '</div>' +
-              (it.note ? '<p class="tl-note">' + esc(it.note) + '</p>' : '') +
+              (it.note ? '<p class="tl-note">' + noteHtml(it.note) + '</p>' : '') +
             '</div>' +
           '</article>';
       }).join('');
@@ -369,7 +385,7 @@
     if (it.year) bits.push(it.year + ' 年');
     if (it.rating) bits.push('评分 ' + it.rating);
     flipMetaEl.textContent = bits.join(' · ');
-    flipNoteEl.textContent = it.note ? it.note : '这一部没有留下短评。';
+    flipNoteEl.innerHTML = it.note ? noteHtml(it.note) : '这一部没有留下短评。';
     flipTagsEl.innerHTML = flipTagList(it).map(function (t) {
       return '<span>' + esc(t) + '</span>';
     }).join('');
@@ -903,7 +919,7 @@
       barQuoteItem = it;
       barQuote = String(it.note).trim();
     }
-    quoteTextEl.textContent = barQuote;
+    quoteTextEl.innerHTML = noteHtml(barQuote);
     quoteEl.hidden = false;
   }
 
@@ -1851,7 +1867,7 @@
     if (!it) return;
     barQuoteItem = it;
     barQuote = String(it.note).trim();
-    quoteTextEl.textContent = barQuote;
+    quoteTextEl.innerHTML = noteHtml(barQuote);
   }
   if (quoteEl) {
     quoteEl.addEventListener('click', function () {
