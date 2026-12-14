@@ -1,0 +1,87 @@
+/* 第 211 轮：海报墙两处垂直间距收紧
+ *   ① 两排海报之间的间距（.w-grid 行间距）34 -> 28px，列间距 12 不动。
+ *   ② 第一排海报距筛选栏底的总间距 24 -> 18px：.w-bar 底 padding 6 -> 0，
+ *      .w-main 顶 padding 18 不动（窄屏两档原本 4 + 14 = 18，无需跟改）。
+ *
+ * 判据：静态 4 + 1920 运行时 6 + 零异常 1 = 11 条。
+ * 用法：node tests/watch/verify211_watch.mjs（需先起 8895 服务）
+ */
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import { fileURLToPath } from 'url';
+
+const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
+const { chromium } = require('playwright');
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const BASE = 'http://127.0.0.1:8895/watch.html';
+const rd = (p) => fs.readFileSync(ROOT + 'docs/' + p, 'utf8');
+
+const html = rd('watch.html');
+const css = rd('watch.css').replace(/\/\*[\s\S]*?\*\//g, '');
+
+let pass = 0, fail = 0;
+const ok = (n, c, x) => {
+  c ? (pass++, console.log('PASS', n, x === undefined ? '' : '— ' + JSON.stringify(x)))
+    : (fail++, console.log('FAIL', n, '— ' + JSON.stringify(x)));
+};
+
+console.log('== A 静态 ==');
+ok('A1 版本 watch.css?v=83 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=83"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=82"/.test(html));
+ok('A2 桌面网格行间距 28、列间距 12（minmax 234 未动）',
+  /\.w-grid \{[^}]*minmax\(234px, 1fr\)[^}]*gap: 28px 12px/s.test(css));
+ok('A3 .w-bar 底 padding 归零、.w-main 顶 padding 仍为 18',
+  /\.w-bar \{[^}]*padding: 26px 28px 0;/s.test(css) &&
+  /\.w-main \{ padding: 18px 28px 96px;/.test(css));
+ok('A4 窄屏两档未跟改：860 为 28/12、480 为 24/10',
+  /@media \(max-width: 860px\)[\s\S]*?\.w-grid \{[^}]*gap: 28px 12px/.test(css) &&
+  /@media \(max-width: 480px\)[\s\S]*?\.w-grid \{[^}]*gap: 24px 10px/.test(css));
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1920, height: 900 } });
+const errs = [];
+page.on('pageerror', (e) => errs.push(String(e)));
+await page.goto(BASE + '?cb=' + Date.now(), { waitUntil: 'load' });
+await page.waitForFunction(() => document.querySelectorAll('.w-grid > .poster').length > 10);
+await page.waitForTimeout(300);
+
+const m = await page.evaluate(() => {
+  const grid = document.getElementById('w-grid');
+  const bar = document.querySelector('.w-bar');
+  const main = document.querySelector('.w-main');
+  const gs = getComputedStyle(grid);
+  const bs = getComputedStyle(bar);
+  const ms = getComputedStyle(main);
+  const cards = [...grid.children].map((c) => c.getBoundingClientRect());
+  const firstTop = Math.min(...cards.map((r) => r.top));
+  const firstRowBottom = Math.max(...cards.filter((r) => Math.abs(r.top - firstTop) < 2).map((r) => r.bottom));
+  const secondTop = Math.min(...cards.filter((r) => r.top > firstTop + 10).map((r) => r.top));
+  return {
+    barPadBottom: parseFloat(bs.paddingBottom),
+    mainPadTop: parseFloat(ms.paddingTop),
+    rowGap: parseFloat(gs.rowGap),
+    colGap: parseFloat(gs.columnGap),
+    barBottom: bar.getBoundingClientRect().bottom,
+    firstTop, firstRowBottom, secondTop,
+    cards: cards.length,
+  };
+});
+
+console.log('== B 运行时（1920）==');
+ok('B1 筛选栏底到第一排海报顶 = 18px（原 24）',
+  Math.abs((m.firstTop - m.barBottom) - 18) <= 0.6,
+  { gap: +(m.firstTop - m.barBottom).toFixed(2), barBottom: +m.barBottom.toFixed(2), firstTop: +m.firstTop.toFixed(2) });
+ok('B2 两排海报之间 = 28px（原 34）',
+  Math.abs((m.secondTop - m.firstRowBottom) - 28) <= 0.6,
+  { gap: +(m.secondTop - m.firstRowBottom).toFixed(2), rowBottom: +m.firstRowBottom.toFixed(2), secondTop: +m.secondTop.toFixed(2) });
+ok('B3 computed：w-bar padding-bottom = 0px', m.barPadBottom === 0, m.barPadBottom);
+ok('B4 computed：w-main padding-top = 18px', m.mainPadTop === 18, m.mainPadTop);
+ok('B5 computed：grid row-gap = 28px / column-gap = 12px',
+  m.rowGap === 28 && m.colGap === 12, { rowGap: m.rowGap, colGap: m.colGap });
+ok('B6 海报墙正常渲染（>40 张卡）', m.cards > 40, m.cards);
+
+ok('C1 零页面异常', errs.length === 0, errs);
+await browser.close();
+console.log(`\n第 211 轮 海报墙间距：${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);

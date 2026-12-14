@@ -513,7 +513,7 @@ tests/
 ### 补记 19 · 第 128 轮：Watch 页六项视觉精修（2026-11-21，本地完成、**未 push**）
 
 - **用户要求**：做 Watch 页美化，**除视觉层级外**的六项 —— 布局结构、配色、字体、留白、组件风格、动效。
-- **实现原则**：全部为 `docs/watch.css` 末尾追加规则，前面的冻结/断言值一字未动：`.st-panel` data-panel 跨度 4/2/2/4、12 栏栅格、860 复位、圆角令牌、`.w-grid` minmax(234px)+gap34/12、歌单列数 10/5/2、`.st-songs` margin-top14+h3 font14、`.poster-note` 12px 与色 rgb(168,168,180)、`.poster-name` 单行省略、`.poster-score` 描边0/padding0、`.w-sort-btn.is-on` 语义、860 断点数量=1。只动不被断言的属性（font-family / letter-spacing / box-shadow 装饰 / 新派生色 / 入场 opacity）。
+- **实现原则**：全部为 `docs/watch.css` 末尾追加规则，前面的冻结/断言值一字未动：`.st-panel` data-panel 跨度 4/2/2/4、12 栏栅格、860 复位、圆角令牌、`.w-grid` minmax(234px)+gap28/12、歌单列数 10/5/2、`.st-songs` margin-top14+h3 font14、`.poster-note` 12px 与色 rgb(168,168,180)、`.poster-name` 单行省略、`.poster-score` 描边0/padding0、`.w-sort-btn.is-on` 语义、860 断点数量=1。只动不被断言的属性（font-family / letter-spacing / box-shadow 装饰 / 新派生色 / 入场 opacity）。
   - ① 布局结构：歌单年份分组之间加极细金分隔线（相邻兄弟 `::before`，绝对定位、左亮右隐，不占布局、不改列数）。
   - ② 配色：海报评分 hover 的 text-shadow 加柔金辉光（新变量 `--gold-soft`），字色本体不动。
   - ③ 字体：`poster-note` / `tl-note` 加宋体/Georgia 衬线族做「引用感」（字号/色/两行 clamp 全保留）。

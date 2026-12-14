@@ -5,7 +5,7 @@
    ④ 留白：年报面板标题字距微增（h3 font-size14 / margin 不动）
    ⑤ 组件风格：录入 dialog 顶部金高光条伪元素 + 歌单 hover 柔金内高光
    ⑥ 动效：海报/年报卡入场纯 opacity 淡入（不位移）+ reduced-motion 关闭
-   冻结值守门：st-panel 跨度 4/2/2/4、12栏栅格、860复位、圆角令牌、w-grid minmax234+gap34/12、
+   冻结值守门：st-panel 跨度 4/2/2/4、12栏栅格、860复位、圆角令牌、w-grid minmax234+gap28/12、
    歌单列数10/5/2、st-songs margin-top14+h3 font14、poster-note 12px、w-sort-btn.is-on 语义。
    用法：node tests/watch/verify128_watch.mjs（需先起 8895 服务） */
 import { createRequire } from 'node:module';
@@ -46,8 +46,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=82 / watch.js?v=70（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=82/.test(html) && /watch\.js\?v=70/.test(html) &&
+ok('A1 版本：watch.css?v=83 / watch.js?v=70（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=83/.test(html) && /watch\.js\?v=70/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
@@ -56,12 +56,12 @@ ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光
   /\.st-panel h3, \.st-songs h3 \{ letter-spacing: \.6px/.test(code) &&
   /\.w-add::before/.test(code) &&
   !/@keyframes w-fade-in/.test(code));   // 第 171 轮：原判据要求其存在，现已全站删除
-ok('A3 冻结值未动：st-panel 跨度4/2/2/4、12栏、860复位、w-grid 234+gap34/12、歌单10/5/2、st-songs margin14',
+ok('A3 冻结值未动：st-panel 跨度4/2/2/4、12栏、860复位、w-grid 234+gap28/12、歌单10/5/2、st-songs margin14',
   /\.st-panel\[data-panel="months"\]\s*\{ grid-column: span 4/.test(code) &&
   /\.st-panel\[data-panel="buckets"\]\s*\{ grid-column: span 2/.test(code) &&
   /\.st-panels \{[\s\S]*?repeat\(12,/.test(code) &&
   /@media \(max-width: 860px\)/.test(code) &&
-  /minmax\(234px, 1fr\)/.test(code) && /gap: 34px 12px/.test(code) &&
+  /minmax\(234px, 1fr\)/.test(code) && /gap: 28px 12px/.test(code) &&
   /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(code) &&
   /\.st-songs \{[^}]*margin-top: 14px/.test(code));
 /* 第 204 轮修订 I：年报按钮样式已随删除移除，is-on 语义守在 .w-sort-btn 上 */

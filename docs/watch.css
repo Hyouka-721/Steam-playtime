@@ -222,7 +222,9 @@ code {
 .w-bar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
-  padding: 26px 28px 6px;
+  /* 第 211 轮：底 padding 6 -> 0。筛选栏底到海报顶的总间距 = 本值 0 + .w-main 顶 18 = 18px
+     （原 6 + 18 = 24px）。窄屏两档原本就是 4 + 14 = 18px，无需跟改，桌面改完三档一致。 */
+  padding: 26px 28px 0;
 }
 .w-seg {
   display: flex; gap: 4px;
@@ -287,9 +289,10 @@ code {
   /* 2026-10-24 第 60 轮：海报放大到 1.5 倍。minmax 156 -> 234（156×1.5）；
      列间距 20 -> 12，让常见桌面宽度仍保持 5 列 —— 1440 实测列宽 267.19（1.48×）、
      1280 实测 235.19（1.49×）。行间距 26 -> 34 同步放大，大图上下才不贴。
-     注意：auto-fill + 1fr 的列数只能取整，所以「恰好 1.5 倍」只在部分宽度成立。 */
+     注意：auto-fill + 1fr 的列数只能取整，所以「恰好 1.5 倍」只在部分宽度成立。
+     第 211 轮：行间距 34 -> 28（列间距 12 不动），两排海报之间收紧 6px。 */
   grid-template-columns: repeat(auto-fill, minmax(234px, 1fr));
-  gap: 34px 12px;
+  gap: 28px 12px;
   align-items: start;
 }
 .w-grid[hidden] { display: none; }
