@@ -40,7 +40,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const cb = Date.now();
   const [wh, ix, wc, wj, sc, ap] = await Promise.all([
     get('watch.html?cb=' + cb), get('index.html?cb=' + cb),
-    get('watch.css?v=86&cb=' + cb), get('watch.js?v=70&cb=' + cb),
+    get('watch.css?v=87&cb=' + cb), get('watch.js?v=70&cb=' + cb),
     get('style.css?v=196&cb=' + cb), get('app.js?v=170&cb=' + cb),
   ]);
   return {
@@ -53,7 +53,7 @@ const fp = await page.evaluate(async ({ site }) => {
 }, { site: SITE });
 
 ok('A1 线上版本：watch 82/70、index style 196 / app 170',
-  fp.watchTags.includes('watch.css?v=86') && fp.watchTags.includes('watch.js?v=70') &&
+  fp.watchTags.includes('watch.css?v=87') && fp.watchTags.includes('watch.js?v=70') &&
   fp.cssTag === 'style.css?v=196' && fp.appTag === 'app.js?v=170',
   { watch: fp.watchTags, css: fp.cssTag, app: fp.appTag });
 ok('A2 六个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);

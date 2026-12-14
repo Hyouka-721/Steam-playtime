@@ -57,7 +57,7 @@ const ok = (n, c, extra = '') => {
 console.log('== A 静态 ==');
 
 ok('A1 版本号 v24（css）/ v16（js，本轮未动）',
-  /watch\.css\?v=86/.test(html) && /watch\.js\?v=70/.test(html),
+  /watch\.css\?v=87/.test(html) && /watch\.js\?v=70/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const NEED_TOKENS = ['--text-soft', '--text-faint', '--well', '--img-bg', '--on-accent', '--danger',
@@ -132,11 +132,11 @@ ok('A11 第 100 轮：国别/标签说明文字已删，海报提示仍砍掉技
   !/宽 640/.test(tipTxt) && /\.w-token-tip\s*\{[^}]*line-height:\s*1\.55/.test(rulesOnly),
   tipTxt.slice(0, 40));
 
-ok('A12 第 85 轮守卫仍成立：无半像素字号；时间轴 21 / 18.5 / 21（第 214 轮 tl-note 19→21）',
+ok('A12 第 85 轮守卫仍成立：无半像素字号；时间轴 21 / 18.5 / 19（第 215 轮 tl-note 21→19 回退）',
   !/(11|12|13|14)\.5px/.test(css)
   && /\.tl-name\s*\{[^}]*font-size:\s*21px/.test(css)
-  && /\.tl-note\s*\{[^}]*font-size:\s*21px/.test(css),
-  '无半像素档 + 时间轴字号（短评已按 214 轮改判）');
+  && /\.tl-note\s*\{[^}]*font-size:\s*19px/.test(css),
+  '无半像素档 + 时间轴字号（短评已按 215 轮回退）');
 
 /* 第 56 轮跨页契约：头像 / 站名的 transition 与 focus-visible 圆角保持字面量，且与首页一致 */
 const styleCss = fs.readFileSync(ROOT + 'style.css', 'utf8').replace(/\r\n/g, '\n');
