@@ -1,7 +1,8 @@
-/* 第 216 轮：禁用海报拖动 + 禁止顶栏短评框选
- *   ① .poster-pic img 加 -webkit-user-drag:none（禁浏览器默认图片拖动）；
- *   ② .poster 加 user-select:none（海报卡整卡文字/图片不可框选）；
- *   ③ .w-quote 加 user-select:none（顶栏短评可点但不可框选）。
+/* 第 216 轮：禁用海报拖动 + 禁止顶栏短评框选（第 217 轮已按新事实改判）
+ *   ① .poster-pic img 加 -webkit-user-drag:none（禁浏览器默认图片拖动）—— 保留；
+ *   ② 第 216 轮曾给 .poster 加 user-select:none，连带片名/短评无法选中；
+ *      第 217 轮按用户要求移除：海报卡文字恢复正常可选（禁选仅限顶栏短评）；
+ *   ③ .w-quote 加 user-select:none（顶栏短评可点但不可框选）—— 保留。
  *   不动任何 JS 交互（单击换句、双击看片、单击开详情都保留）。
  * 判据：静态 4 + 1920 运行时 5 + 真实拖拽框选 2 + 零异常 1 = 12 条。
  * 用法：node tests/watch/verify216_watch.mjs（需先起 8895 服务）
@@ -34,11 +35,11 @@ const rule = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=87 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=87"/.test(html) && /watch\.js\?v=70"/.test(html) &&
-  !/watch\.css\?v=86"/.test(html));
-ok('A2 .poster 整卡 user-select:none',
-  /user-select:\s*none/.test(rule('.poster')));
+ok('A1 版本 watch.css?v=88 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=88"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=87"/.test(html));
+ok('A2 .poster 未禁选（第 217 轮移除整卡 user-select，片名短评恢复可选）',
+  !/user-select/.test(rule('.poster')));
 ok('A3 .poster-pic img 禁止拖动 -webkit-user-drag:none',
   /-webkit-user-drag:\s*none/.test(rule('.poster-pic img')));
 ok('A4 .w-quote 顶栏短评 user-select:none',
@@ -71,7 +72,7 @@ const m = await page.evaluate(() => {
 
 console.log('== B 运行时 computed（1920）==');
 ok('B1 海报图片 computed -webkit-user-drag = none', m.imgDrag === 'none', m.imgDrag);
-ok('B2 海报卡 computed user-select = none', m.posterSelect === 'none', m.posterSelect);
+ok('B2 海报卡 computed user-select = auto（第 217 轮恢复可选）', m.posterSelect === 'auto', m.posterSelect);
 ok('B3 顶栏短评 computed user-select = none（含内层 span）',
   m.quoteSelect === 'none' && m.quoteTSelect === 'none',
   { quote: m.quoteSelect, span: m.quoteTSelect });
@@ -88,14 +89,15 @@ await page.mouse.up();
 const quoteSel = await page.evaluate(() => window.getSelection().toString());
 ok('C1 顶栏短评拖拽后无文本被选中', quoteSel.length === 0, JSON.stringify(quoteSel));
 
-// 在海报卡文字上纵向拖一段，海报区应同样不可框选
-const pbox = await page.locator('.poster-name').first().boundingBox();
+// 在海报卡文字上纵向拖一段，第 217 轮起海报卡文字应恢复正常可选
+await page.evaluate(() => window.getSelection().removeAllRanges());
+const pbox = await page.locator('.poster-note').first().boundingBox();
 await page.mouse.move(pbox.x + 2, pbox.y + pbox.height / 2);
 await page.mouse.down();
 await page.mouse.move(pbox.x + Math.min(pbox.width - 2, 100), pbox.y + pbox.height / 2, { steps: 6 });
 await page.mouse.up();
 const posterSel = await page.evaluate(() => window.getSelection().toString());
-ok('C2 海报卡文字拖拽后无文本被选中', posterSel.length === 0, JSON.stringify(posterSel));
+ok('C2 海报卡文字拖拽后可被选中（第 217 轮恢复可选）', posterSel.length > 0, JSON.stringify(posterSel));
 
 ok('D1 零页面异常', errs.length === 0, errs);
 await browser.close();

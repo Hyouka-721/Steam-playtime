@@ -1,7 +1,7 @@
-/* online216_watch.mjs — 第 215+216 轮线上复验（共用 watch.css?v=87）
+/* online216_watch.mjs — 第 215+216 轮线上复验（共用 watch.css?v=88）
  * 第 215 轮：短评字号回退 poster12 / tl19 / flip15 / quote14（窄屏13），裁切修复保留；
  * 第 216 轮：禁海报拖动（-webkit-user-drag:none）+ 禁海报/顶栏短评框选（user-select:none）。
- * ① 指纹：线上 watch.css?v=87 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
+ * ① 指纹：线上 watch.css?v=88 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
  * ② 静态：字号回退值 + 裁切修复 + 三处禁拖禁选规则；
  * ③ 1920 实测：computed + 真实鼠标拖拽无框选 + 英文 15.96px 不裁；
  * ④ 零 JS 异常。全程只读，--no-proxy-server。
@@ -37,7 +37,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [wh, wc, wj] = await Promise.all([
-    get('watch.html?cb=' + cb), get('watch.css?v=87&cb=' + cb), get('watch.js?v=70&cb=' + cb),
+    get('watch.html?cb=' + cb), get('watch.css?v=88&cb=' + cb), get('watch.js?v=70&cb=' + cb),
   ]);
   return {
     statuses: [wh.status, wc.status, wj.status],
@@ -46,8 +46,8 @@ const fp = await page.evaluate(async ({ site }) => {
     css: wc.text, js: wj.text,
   };
 }, { site: SITE });
-ok('A1 线上版本：watch.css?v=87 / watch.js?v=70',
-  fp.cssTag === 'watch.css?v=87' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
+ok('A1 线上版本：watch.css?v=88 / watch.js?v=70',
+  fp.cssTag === 'watch.css?v=88' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 css/js 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.css) === md5(rd('watch.css')) && md5(fp.js) === md5(rd('watch.js')),
@@ -77,8 +77,8 @@ ok('B1 字号回退：poster 12 / tl 19 / flip 15 / quote 14',
 ok('B2 裁切修复仍在：英文 1.14em + quote-t padding/margin 5px',
   /\.w-note-en \{[^}]*font-size: 1\.14em/s.test(css) && hasIn('.w-quote-t', 'padding-block:\\s*5px') &&
   hasIn('.w-quote-t', 'margin-block:\\s*-5px'));
-ok('B3 禁拖禁选：poster user-select:none / img -webkit-user-drag:none / quote user-select:none',
-  hasIn('.poster', 'user-select:\\s*none') && hasIn('.poster-pic img', '-webkit-user-drag:\\s*none') &&
+ok('B3 第217轮：poster 不禁选 / img -webkit-user-drag:none / quote user-select:none',
+  !hasIn('.poster', 'user-select') && hasIn('.poster-pic img', '-webkit-user-drag:\\s*none') &&
   hasIn('.w-quote', 'user-select:\\s*none'));
 
 console.log('== C 线上运行时（1920）==');
@@ -107,8 +107,8 @@ const m = await page.evaluate(() => {
   };
   return out;
 });
-ok('C1 computed：img -webkit-user-drag none / poster+quote user-select none',
-  m.imgDrag === 'none' && m.posterSelect === 'none' && m.quoteSelect === 'none' && m.quoteTSelect === 'none',
+ok('C1 computed（第217轮）：img 禁拖 / poster auto / quote+span none',
+  m.imgDrag === 'none' && m.posterSelect === 'auto' && m.quoteSelect === 'none' && m.quoteTSelect === 'none',
   { drag: m.imgDrag, poster: m.posterSelect, quote: m.quoteSelect, span: m.quoteTSelect });
 ok('C2 短评可点光标保留（既有交互未破坏）', m.quoteCursor === 'pointer', m.quoteCursor);
 ok('C3 海报墙正常渲染（>40 张卡）', m.posterCount > 40, m.posterCount);
@@ -127,13 +127,14 @@ await page.mouse.move(qbox.x + Math.min(qbox.width - 2, 120), qbox.y + qbox.heig
 await page.mouse.up();
 const qsel = await page.evaluate(() => window.getSelection().toString());
 ok('D1 顶栏短评拖拽后无文本被选中', qsel.length === 0, JSON.stringify(qsel));
-const pbox = await page.locator('.poster-name').first().boundingBox();
+await page.evaluate(() => window.getSelection().removeAllRanges());
+const pbox = await page.locator('.poster-note').first().boundingBox();
 await page.mouse.move(pbox.x + 2, pbox.y + pbox.height / 2);
 await page.mouse.down();
 await page.mouse.move(pbox.x + Math.min(pbox.width - 2, 100), pbox.y + pbox.height / 2, { steps: 6 });
 await page.mouse.up();
 const psel = await page.evaluate(() => window.getSelection().toString());
-ok('D2 海报卡文字拖拽后无文本被选中', psel.length === 0, JSON.stringify(psel));
+ok('D2 海报卡文字拖拽后可被选中（第217轮恢复可选）', psel.length > 0, JSON.stringify(psel));
 ok('E1 零页面异常', errs.length === 0, errs);
 
 await browser.close();

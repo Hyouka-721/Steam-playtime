@@ -307,9 +307,9 @@ code {
 .poster {
   display: flex; flex-direction: column; gap: 9px;
   min-width: 0;
-  /* 第 216 轮：海报卡是纯展示（单击打开详情），拖动/框选都没有对应功能。
-     user-select:none 让整卡文字不可框选，图片另由 -webkit-user-drag:none 禁止拖动。 */
-  user-select: none; -webkit-user-select: none;
+  /* 第 216 轮曾加 user-select:none 想禁整卡框选，但连带片名/短评也无法选中；
+     第 217 轮按用户要求移除——禁框选只保留在顶栏短评 .w-quote，海报卡文字恢复正常可选。
+     图片拖动仍由 .poster-pic img 的 -webkit-user-drag:none 禁止。 */
 }
 .poster-pic {
   position: relative;
