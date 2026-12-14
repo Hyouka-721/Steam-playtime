@@ -46,7 +46,7 @@ ok('A3 六项规则线上齐备 + 冻结值未回退（跨度/w-grid/歌单列�
   /'Songti SC'/.test(code) && /\.st-panel h3, \.st-songs h3 \{ letter-spacing: \.6px/.test(code) &&
   /\.w-add::before/.test(code) && !/@keyframes w-fade-in/.test(code) &&  // 第 171 轮：空 keyframes 已删
   /\.st-panel\[data-panel="months"\]\s*\{ grid-column: span 4/.test(code) &&
-  /minmax\(234px, 1fr\)/.test(code) && /gap: 28px 12px/.test(code) &&
+  /minmax\(234px, 1fr\)/.test(code) && /gap: 18px 12px/.test(code) &&
   /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(code) &&
   (code.match(/@media \(max-width: 860px\)/g) || []).length === 1);
 await fpCtx.close();
