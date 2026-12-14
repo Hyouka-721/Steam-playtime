@@ -42,8 +42,8 @@ const baseCss = css.slice(0, css.indexOf('@media'));           // 默认规则�
 const i480 = css.indexOf('@media (max-width: 480px)');
 const b480 = css.slice(i480, css.indexOf('@media', i480 + 10));
 
-ok('A1 watch.html 引用 watch.css?v=88 / watch.js?v=70（js 本轮未动）',
-  /watch\.css\?v=88/.test(html) && /watch\.js\?v=70/.test(html),
+ok('A1 watch.html 引用 watch.css?v=89 / watch.js?v=70（js 本轮未动）',
+  /watch\.css\?v=89/.test(html) && /watch\.js\?v=70/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const halfPx = css.match(/font-size:\s*(?:11|12|13|14)\.5px/g) || [];
@@ -90,8 +90,8 @@ ok('A7 .poster-date 桌面 12px / 窄屏 11px（窄屏再收一档是第 66 轮�
   /font-size:\s*12px/.test(rule('.poster-date', baseCss))
   && /font-size:\s*11px/.test(rule('.poster-date', b480)));
 
-ok('A8 .poster-note 12px（第 215 轮回退字号，12.5→12→14→12）',
-  /font-size:\s*12px/.test(rule('.poster-note', baseCss)), rule('.poster-note', baseCss).slice(0, 60));
+ok('A8 .poster-note 13px（第 218 轮 12→13，原 12.5→12→14→12）',
+  /font-size:\s*13px/.test(rule('.poster-note', baseCss)), rule('.poster-note', baseCss).slice(0, 60));
 
 /* ---------- B/C 运行时 ---------- */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

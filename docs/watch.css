@@ -411,8 +411,8 @@ code {
 }
 .poster-note {
   margin: 0;
-  /* 第 214/215 轮：短评 12 ->14（214）->12px（215 回退字号），行高/clamp/颜色不动。 */
-  font-size: 12px; line-height: 1.55;
+  /* 第 214/215/218 轮：短评 12 ->14（214）->12（215 回退）->13px（218），行高/clamp/颜色不动。 */
+  font-size: 13px; line-height: 1.55;
   color: var(--text-soft);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden;
@@ -1183,7 +1183,7 @@ select.w-input { cursor: pointer; }
    保留 Songti SC / STSong 作兜底（verify128 A2 也守着这个字面量）。
    英文单独走 Palatino/Baskerville 衬线斜体，并由 .w-note-en 放大 1.14 倍——
    同字号下拉丁字的视觉高度确实比汉字小一圈，不补偿会显得英文短评矮半头。
-   字号 12px / 行高 1.55 / 颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
+   字号 13px（第 218 轮，原 12）/ 行高 1.55 / 颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
 .poster-note, .tl-note, .w-flip-note, .w-quote {
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'STSong', serif;
 }
@@ -1337,8 +1337,8 @@ select.w-input { cursor: pointer; }
 }
 .w-flip-meta { margin-top: 9px; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; height: 1.6em; overflow: hidden; }
 .w-flip-note {
-  /* 第 214/215 轮：15 ->17（214）->15px（215 回退字号）。两行高度 3.8em 随字号等比，标签/按钮仍不漂移。 */
-  margin-top: 18px; font-size: 15px; line-height: 1.9; color: var(--text-soft);
+  /* 第 214/215/218 轮：15 ->17（214）->15（215 回退）->20px（218）。两行高度 3.8em 随字号等比，标签/按钮仍不漂移。 */
+  margin-top: 18px; font-size: 20px; line-height: 1.9; color: var(--text-soft);
   height: 3.8em; overflow-y: auto; overscroll-behavior: contain;
 }
 .w-flip-tags { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1394,9 +1394,9 @@ body.w-flip-lock { overflow: hidden; }
 .w-quote {
   display: flex; align-items: center; gap: 9px;
   margin-right: auto; min-width: 0;
-  /* 第 214/215 轮：字号 14 ->16（214）->14px（215 回退字号）；line-height 仍 1，
+  /* 第 214/215/218 轮：字号 14 ->16（214）->14（215 回退）->18px（218）；line-height 仍 1，
      height:1em 锁行盒的裁切修复保留——英文 span 放大 1.14em 时字形可溢出但不撑高布局。 */
-  font-size: 14px; color: var(--text-dim); line-height: 1; height: 1em;
+  font-size: 18px; color: var(--text-dim); line-height: 1; height: 1em;
   /* 第 204 轮修订 J（用户「放大短评的字体」）：12.5 → 14，与类型胶囊同排时更清楚 */
   /* 第 204 轮修订 G：现在可点（单击换句、双击看片），给一点可点的反馈 */
   /* 第 216 轮：短评可点但不可框选，避免拖动时误选中文字（截图里整句被蓝色高亮） */
@@ -1428,5 +1428,5 @@ body.w-flip-lock { overflow: hidden; }
 
 /* 窄屏：筛选条折行时它单独占一行，样式同样轻 */
 @media (max-width: 720px) {
-  .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 13px; padding-left: 2px; }   /* 第 214/215 轮：13 ->15（214）->13（215 回退字号） */
+  .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 17px; padding-left: 2px; }   /* 第 214/215/218 轮：13 ->15（214）->13（215 回退）->17（218，沿用窄屏比桌面小 1px 的惯例） */
 }

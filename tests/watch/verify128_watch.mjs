@@ -1,12 +1,12 @@
 /* verify128_watch.mjs — 第 128 轮：Watch 页六项视觉精修（不含视觉层级，用户要求）
    ① 布局结构：歌单年份分组之间极细金分隔（伪元素，不占布局，不改列数 10/5/2）
    ② 配色：海报评分 hover 辉光（只加 text-shadow，不动字色 #dcb978 / var(--accent)）
-   ③ 字体：短评 poster-note/tl-note 衬线族（字号第 215 轮回退 12/19px / 色 rgb(168,168,180) / 两行clamp 不动）
+   ③ 字体：短评 poster-note/tl-note 衬线族（字号第 218 轮 13/19px / 色 rgb(168,168,180) / 两行clamp 不动）
    ④ 留白：年报面板标题字距微增（h3 font-size14 / margin 不动）
    ⑤ 组件风格：录入 dialog 顶部金高光条伪元素 + 歌单 hover 柔金内高光
    ⑥ 动效：海报/年报卡入场纯 opacity 淡入（不位移）+ reduced-motion 关闭
    冻结值守门：st-panel 跨度 4/2/2/4、12栏栅格、860复位、圆角令牌、w-grid minmax234+gap28/12、
-   歌单列数10/5/2、st-songs margin-top14+h3 font14、poster-note 12px（215 轮回退）、w-sort-btn.is-on 语义。
+   歌单列数10/5/2、st-songs margin-top14+h3 font14、poster-note 13px（218 轮）、w-sort-btn.is-on 语义。
    用法：node tests/watch/verify128_watch.mjs（需先起 8895 服务） */
 import { createRequire } from 'node:module';
 
@@ -46,8 +46,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=88 / watch.js?v=70（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=88/.test(html) && /watch\.js\?v=70/.test(html) &&
+ok('A1 版本：watch.css?v=89 / watch.js?v=70（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=89/.test(html) && /watch\.js\?v=70/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&

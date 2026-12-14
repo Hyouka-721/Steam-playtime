@@ -1,7 +1,7 @@
-/* online217_watch.mjs — 第 217 轮线上复验（watch.css?v=88）
+/* online217_watch.mjs — 第 217 轮线上复验（watch.css?v=89）
  * 第 217 轮：禁框选收窄到「仅顶栏短评」——移除 .poster 整卡 user-select:none（片名/短评恢复可选），
  *          保留 .poster-pic img 的 -webkit-user-drag:none（图片禁拖）与 .w-quote 的 user-select:none（顶栏禁选）。
- * ① 指纹：线上 watch.css?v=88 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
+ * ① 指纹：线上 watch.css?v=89 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
  * ② 静态：字号回退值 + 裁切修复 + poster 不禁选/img 禁拖/quote 禁选；
  * ③ 1920 实测：computed + 真实鼠标拖拽（顶栏选不中/海报可选/图片禁拖）+ 英文 15.96px 不裁；
  * ④ 零 JS 异常。全程只读，--no-proxy-server。
@@ -37,7 +37,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [wh, wc, wj] = await Promise.all([
-    get('watch.html?cb=' + cb), get('watch.css?v=88&cb=' + cb), get('watch.js?v=70&cb=' + cb),
+    get('watch.html?cb=' + cb), get('watch.css?v=89&cb=' + cb), get('watch.js?v=70&cb=' + cb),
   ]);
   return {
     statuses: [wh.status, wc.status, wj.status],
@@ -46,8 +46,8 @@ const fp = await page.evaluate(async ({ site }) => {
     css: wc.text, js: wj.text,
   };
 }, { site: SITE });
-ok('A1 线上版本：watch.css?v=88 / watch.js?v=70',
-  fp.cssTag === 'watch.css?v=88' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
+ok('A1 线上版本：watch.css?v=89 / watch.js?v=70',
+  fp.cssTag === 'watch.css?v=89' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 css/js 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.css) === md5(rd('watch.css')) && md5(fp.js) === md5(rd('watch.js')),
@@ -70,9 +70,9 @@ const hasIn = (sel, prop) => {
   while ((m = re.exec(css))) if (new RegExp(prop).test(m[1])) return true;
   return false;
 };
-ok('B1 字号回退：poster 12 / tl 19 / flip 15 / quote 14',
-  fs2('.poster-note') === '12px' && fs2('.tl-note') === '19px' &&
-  fs2('.w-flip-note') === '15px' && fs2('.w-quote') === '14px',
+ok('B1 字号（218 轮）：poster 13 / tl 19 / flip 20 / quote 18',
+  fs2('.poster-note') === '13px' && fs2('.tl-note') === '19px' &&
+  fs2('.w-flip-note') === '20px' && fs2('.w-quote') === '18px',
   { poster: fs2('.poster-note'), tl: fs2('.tl-note'), flip: fs2('.w-flip-note'), quote: fs2('.w-quote') });
 ok('B2 裁切修复仍在：英文 1.14em + quote-t padding/margin 5px',
   /\.w-note-en \{[^}]*font-size: 1\.14em/s.test(css) && hasIn('.w-quote-t', 'padding-block:\\s*5px') &&
@@ -113,8 +113,8 @@ ok('C1 computed（第217轮）：img 禁拖 / poster auto / quote+span none',
   { drag: m.imgDrag, poster: m.posterSelect, quote: m.quoteSelect, span: m.quoteTSelect });
 ok('C2 短评可点光标保留（既有交互未破坏）', m.quoteCursor === 'pointer', m.quoteCursor);
 ok('C3 海报墙正常渲染（>40 张卡）', m.posterCount > 40, m.posterCount);
-ok('C4 字号回退运行时：顶栏 14px / 英文 15.96px / 海报卡 12px',
-  Math.abs(m.en.parentFont - 14) < 0.1 && Math.abs(m.en.enFont - 15.96) < 0.2 && Math.abs(m.posterFont - 12) < 0.1,
+ok('C4 字号运行时（218 轮）：顶栏 18px / 英文 20.52px / 海报卡 13px',
+  Math.abs(m.en.parentFont - 18) < 0.1 && Math.abs(m.en.enFont - 20.52) < 0.2 && Math.abs(m.posterFont - 13) < 0.1,
   { quote: m.en.parentFont, en: m.en.enFont, poster: m.posterFont });
 ok('C5 英文下伸部仍不裁：scrollH ≤ clientH 且行盒落在内容盒内',
   m.en.scrollH <= m.en.clientH && m.en.enTop >= m.en.boxTop - 0.6 && m.en.enBottom <= m.en.boxBottom + 0.6,

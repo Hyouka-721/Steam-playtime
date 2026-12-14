@@ -35,9 +35,9 @@ const rule = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=88 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=88"/.test(html) && /watch\.js\?v=70"/.test(html) &&
-  !/watch\.css\?v=87"/.test(html));
+ok('A1 版本 watch.css?v=89 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=89"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=88"/.test(html));
 ok('A2 .poster 未禁选（第 217 轮移除整卡 user-select，片名短评恢复可选）',
   !/user-select/.test(rule('.poster')));
 ok('A3 .poster-pic img 禁止拖动 -webkit-user-drag:none',
