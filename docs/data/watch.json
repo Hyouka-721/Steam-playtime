@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:27:49+08:00",
+  "updated_at": "2026-12-14T22:29:52+08:00",
   "items": [
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
@@ -2716,23 +2716,24 @@
       "title": "某科学的超电磁炮",
       "kind": "anime",
       "watched_at": "2020-01-21",
-      "added_at": "2026-10-25T16:11:45+08:00",
       "poster": "img/watch/item-344426b0.webp",
+      "added_at": "2026-10-25T16:11:45+08:00",
       "poster_w": 640,
       "poster_h": 960,
       "poster_320": "img/watch/item-344426b0-320.webp",
       "poster_480": "img/watch/item-344426b0-480.webp",
       "title_en": "とある科学の超電磁砲",
       "year": 2009,
-      "rating": 9,
+      "rating": 9.5,
+      "order": 4,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "科幻"
       ],
-      "note": "Only My Railgun",
-      "countries": [
-        "日本"
-      ]
+      "note": "Only My Railgun"
     },
     {
       "id": "2019-12-22-little-forest",
