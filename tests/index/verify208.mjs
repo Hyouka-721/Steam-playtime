@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css?v=197 / app.js?v=172（第 209 轮只 bump app.js）',
-  /style\.css\?v=197/.test(html) && /app\.js\?v=172/.test(html) &&
+ok('A1 版本：style.css?v=198 / app.js?v=172（第 209 轮只 bump app.js）',
+  /style\.css\?v=198/.test(html) && /app\.js\?v=172/.test(html) &&
   !/style\.css\?v=196/.test(html) && !/app\.js\?v=171/.test(html));
 ok('A2 价格表 44 款，与日期表键集合完全一致',
   Object.keys(prices).length === 44 &&
