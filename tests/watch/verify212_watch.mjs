@@ -1,6 +1,7 @@
-/* 第 212 轮：栏内按钮距栏顶 26 -> 13px、两排海报之间 28 -> 18px
- *   ① .w-bar 顶 padding 26 -> 13（底 padding 仍 0，筛选栏底到海报顶仍 18px）；
- *   ② .w-grid 桌面行间距 28 -> 18（列间距 12、minmax 234 与窄屏两档均不动）。
+/* 第 212/213 轮：栏内按钮距栏顶 26 -> 13 -> 10px、两排海报之间 28 -> 18 -> 16px（本套件已按 213 轮改判）
+ *   ① .w-bar 顶 padding 26 -> 13 -> 10（底 padding 仍 0）；
+ *   ② .w-grid 桌面行间距 28 -> 18 -> 16（列间距 12、minmax 234 与窄屏两档均不动）；
+ *   ③ 第 213 轮 .w-main 顶 18 -> 12，筛选栏底到海报顶 18 -> 12px。
  * 判据：静态 5 + 1920 运行时 6 + 零异常 1 = 12 条。
  * 用法：node tests/watch/verify212_watch.mjs（需先起 8895 服务）
  */
@@ -23,15 +24,15 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=84 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=84"/.test(html) && /watch\.js\?v=70"/.test(html) &&
-  !/watch\.css\?v=83"/.test(html));
-ok('A2 .w-bar 顶 padding 13 / 底 0',
-  /\.w-bar \{[^}]*padding: 13px 28px 0;/s.test(css));
-ok('A3 桌面网格行间距 18、列间距 12（minmax 234 未动）',
-  /\.w-grid \{[^}]*minmax\(234px, 1fr\)[^}]*gap: 18px 12px/s.test(css));
-ok('A4 .w-main 顶 padding 仍为 18（筛选栏底到海报顶不被本轮改动）',
-  /\.w-main \{ padding: 18px 28px 96px;/.test(css));
+ok('A1 版本 watch.css?v=85 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=85"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=84"/.test(html));
+ok('A2 .w-bar 顶 padding 10 / 底 0',
+  /\.w-bar \{[^}]*padding: 10px 28px 0;/s.test(css));
+ok('A3 桌面网格行间距 16、列间距 12（minmax 234 未动）',
+  /\.w-grid \{[^}]*minmax\(234px, 1fr\)[^}]*gap: 16px 12px/s.test(css));
+ok('A4 .w-main 顶 padding 12（筛选栏底到海报顶 12）',
+  /\.w-main \{ padding: 12px 28px 96px;/.test(css));
 ok('A5 窄屏两档未跟改：860 为 28/12、480 为 24/10',
   /@media \(max-width: 860px\)[\s\S]*?\.w-grid \{[^}]*gap: 28px 12px/.test(css) &&
   /@media \(max-width: 480px\)[\s\S]*?\.w-grid \{[^}]*gap: 24px 10px/.test(css));
@@ -63,17 +64,17 @@ const m = await page.evaluate(() => {
 });
 
 console.log('== B 运行时（1920）==');
-ok('B1 栏内按钮距栏顶 = 13px（原 26）', Math.abs(m.barTopToSegTop - 13) <= 0.6,
+ok('B1 栏内按钮距栏顶 = 10px（212 轮 13）', Math.abs(m.barTopToSegTop - 10) <= 0.6,
   { gap: m.barTopToSegTop, barPadTop: m.barPadTop });
-ok('B2 两排海报之间 = 18px（原 28）', Math.abs((m.secondTop - m.firstBottom) - 18) <= 0.6,
+ok('B2 两排海报之间 = 16px（212 轮 18）', Math.abs((m.secondTop - m.firstBottom) - 16) <= 0.6,
   { gap: +(m.secondTop - m.firstBottom).toFixed(2) });
-ok('B3 筛选栏底到第一排海报顶仍 = 18px（未被本轮影响）',
-  Math.abs((m.firstTop - m.barBottom) - 18) <= 0.6,
+ok('B3 筛选栏底到第一排海报顶 = 12px（212 轮 18）',
+  Math.abs((m.firstTop - m.barBottom) - 12) <= 0.6,
   { gap: +(m.firstTop - m.barBottom).toFixed(2) });
-ok('B4 computed：bar padding-top 13 / padding-bottom 0',
-  m.barPadTop === 13 && m.barPadBottom === 0, { top: m.barPadTop, bottom: m.barPadBottom });
-ok('B5 computed：grid row-gap 18 / column-gap 12',
-  m.rowGap === 18 && m.colGap === 12, { rowGap: m.rowGap, colGap: m.colGap });
+ok('B4 computed：bar padding-top 10 / padding-bottom 0',
+  m.barPadTop === 10 && m.barPadBottom === 0, { top: m.barPadTop, bottom: m.barPadBottom });
+ok('B5 computed：grid row-gap 16 / column-gap 12',
+  m.rowGap === 16 && m.colGap === 12, { rowGap: m.rowGap, colGap: m.colGap });
 ok('B6 海报墙正常渲染（>40 张卡）', m.cards > 40, m.cards);
 
 ok('C1 零页面异常', errs.length === 0, errs);

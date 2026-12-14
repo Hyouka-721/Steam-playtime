@@ -222,10 +222,12 @@ code {
 .w-bar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
-  /* 第 211 轮：底 padding 6 -> 0。筛选栏底到海报顶的总间距 = 本值 0 + .w-main 顶 18 = 18px
-     （原 6 + 18 = 24px）。窄屏两档原本就是 4 + 14 = 18px，无需跟改，桌面改完三档一致。
-     第 212 轮：顶 padding 26 -> 13（栏内按钮距栏顶 13px），底仍为 0。 */
-  padding: 13px 28px 0;
+  /* 第 211 轮：底 padding 6 -> 0。筛选栏底到海报顶的总间距 = 本值 + .w-main 顶 padding。
+     第 212 轮：顶 padding 26 -> 13（栏内按钮距栏顶 13px），底仍为 0。
+     第 213 轮：顶 padding 13 -> 10（栏内按钮距栏顶 10px），底仍为 0；
+               .w-main 顶 18 -> 12，故筛选栏底到第一排海报顶 = 0 + 12 = 12px。
+               窄屏两档（≤860 / ≤560）保持各自原值，本次只改桌面档。 */
+  padding: 10px 28px 0;
 }
 .w-seg {
   display: flex; gap: 4px;
@@ -283,7 +285,9 @@ code {
 }
 
 /* ================= 网格视图（豆瓣式海报墙）================= */
-.w-main { padding: 18px 28px 96px; }   /* 第 60 轮：底部 60 -> 96，滚到底时最后一行不会被右下角加号（底部占 82px）压住 */
+/* 第 213 轮：顶 padding 18 -> 12。与 .w-bar 底 padding 0 相加，筛选栏底到第一排海报顶 = 12px。
+   底部 96 沿用第 60 轮：滚到底时最后一行不会被右下角加号（底部占 82px）压住。 */
+.w-main { padding: 12px 28px 96px; }
 
 .w-grid {
   display: grid;
@@ -292,9 +296,10 @@ code {
      1280 实测 235.19（1.49×）。行间距 26 -> 34 同步放大，大图上下才不贴。
      注意：auto-fill + 1fr 的列数只能取整，所以「恰好 1.5 倍」只在部分宽度成立。
      第 211 轮：行间距 34 -> 28（列间距 12 不动），两排海报之间收紧 6px。
-     第 212 轮：行间距 28 -> 18（列间距 12 不动），两排海报之间再收紧 10px。 */
+     第 212 轮：行间距 28 -> 18（列间距 12 不动），两排海报之间再收紧 10px。
+     第 213 轮：行间距 18 -> 16（列间距 12 不动），两排海报之间再收紧 2px。 */
   grid-template-columns: repeat(auto-fill, minmax(234px, 1fr));
-  gap: 18px 12px;
+  gap: 16px 12px;
   align-items: start;
 }
 .w-grid[hidden] { display: none; }

@@ -26,8 +26,8 @@ const b480 = blk(cssNC, '@media (max-width: 480px)');
 /* ================= A 静态 ================= */
 console.log('== A 静态取值 ==');
 const gridBase = (cssNC.match(/\.w-grid \{([^}]*)\}/) || [, ''])[1];
-ok('A1 桌面网格 minmax 234px（156×1.5）、gap 18/12（第 212 轮 28→18，860 档 28/12 不动）',
-  /minmax\(234px, 1fr\)/.test(gridBase) && /gap: 18px 12px/.test(gridBase), gridBase.replace(/\s+/g, ' ').trim());
+ok('A1 桌面网格 minmax 234px（156×1.5）、gap 16/12（第 212 轮 28→18，860 档 28/12 不动）',
+  /minmax\(234px, 1fr\)/.test(gridBase) && /gap: 16px 12px/.test(gridBase), gridBase.replace(/\s+/g, ' ').trim());
 ok('A2 ≤860px 网格 minmax 200px、gap 28/12',
   /minmax\(200px, 1fr\)/.test(b860) && /gap: 28px 12px/.test(b860));
 ok('A3 ≤480px 网格 minmax 156px、gap 24/10',
@@ -44,8 +44,8 @@ ok('A6 .tl-thumb 62 → 76px（≤480 52 → 66px）',
   /width: 76px/.test(thumb) && /\.tl-thumb \{ width: 66px; \}/.test(b480), /width: (\d+)px/.exec(thumb)[0]);
 /* 2026-10-24 第 61 轮：时间轴文字改成七行竖排，.tl-name/.tl-note 的间距契约已换代，
    相关判据移到 verify61；这里只留版本号。 */
-ok('A9 版本号 bump：watch.css?v=84 / watch.js?v=70',
-  /watch\.css\?v=84"/.test(html) && /watch\.js\?v=70"/.test(html));
+ok('A9 版本号 bump：watch.css?v=85 / watch.js?v=70',
+  /watch\.css\?v=85"/.test(html) && /watch\.js\?v=70"/.test(html));
 
 /* ================= B 网格几何 ================= */
 console.log('\n== B 网格：海报放大比例（基线来自第 59 轮实测）==');
