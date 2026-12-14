@@ -24,9 +24,9 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=85 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=85"/.test(html) && /watch\.js\?v=70"/.test(html) &&
-  !/watch\.css\?v=84"/.test(html));
+ok('A1 版本 watch.css?v=86 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=86"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=85"/.test(html));
 ok('A2 .w-bar 顶 padding 10 / 底 0',
   /\.w-bar \{[^}]*padding: 10px 28px 0;/s.test(css));
 ok('A3 桌面网格行间距 16、列间距 12（minmax 234 未动）',

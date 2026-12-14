@@ -38,8 +38,8 @@ const note = (cssNC.match(/\.tl-note \{([^}]*)\}/) || [, ''])[1];
 ok('A6 .tl-note 单行省略（超长 hover 看 title）', /white-space: nowrap/.test(note) && /text-overflow: ellipsis/.test(note));
 ok('A7 缩略图已撤掉第 61 轮的 align-self:flex-start（回到居中）',
   !/align-self: flex-start/.test(cssNC));
-ok('A8 版本号 bump：watch.css?v=85 / watch.js?v=70',
-  /watch\.css\?v=85"/.test(html) && /watch\.js\?v=70"/.test(html));
+ok('A8 版本号 bump：watch.css?v=86 / watch.js?v=70',
+  /watch\.css\?v=86"/.test(html) && /watch\.js\?v=70"/.test(html));
 
 /* ================= B 浏览器 ================= */
 const DATA = JSON.parse(rd('data/watch.json'));
@@ -112,7 +112,7 @@ for (const W of [1440, 1100, 900, 860]) {
       : Math.abs(r.bodyH - (r.name.h + 12 + r.en.h + 6 + r.note.h)) < 0.8) && r.overflow === 0,
     `bodyH=${r.bodyH} noteSameLine=${noteSameLine}`);
   /* 第 64 轮：时间轴文字统一 +4px */
-  ok(`B[${W}] 字号 21 / 18.5 / 19（第 64 轮 +4px）`, r.name.fs === '21px' && r.date.fs === '18.5px' && r.note.fs === '19px',
+  ok(`B[${W}] 字号 21 / 18.5 / 21（第 214 轮短评 19→21）`, r.name.fs === '21px' && r.date.fs === '18.5px' && r.note.fs === '21px',
     `${r.name.fs} ${r.date.fs} ${r.note.fs}`);
   ok(`B[${W}] 文本内容正确`, r.name.text === it0.title && r.en.text === it0.title_en &&
     r.date.text === it0.watched_at && r.kind.text === (KIND[it0.kind] || '电影') &&
@@ -181,7 +181,7 @@ const longs = await p.evaluate(() => {
     pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
 });
 ok('D1 超长评语：同一行内省略显示（scrollWidth > clientWidth），不撑破布局',
-  longs.long.noteOverflow === true && longs.long.noteH <= 30 && longs.pageOverflow === 0,   // 第 64 轮：评语 19px / 行高 1.5 = 28.5
+  longs.long.noteOverflow === true && longs.long.noteH <= 33 && longs.pageOverflow === 0,   // 第 214 轮：评语 21px / 行高 1.5 = 31.5
   JSON.stringify(longs.long));
 ok('D2 无英文名的条目：占位不塌（名称仍在原位、无空行）',
   longs.min.hasEn === false && longs.min.hasYear === false && longs.min.hasScore === false && longs.min.itemH < longs.long.itemH + 1,

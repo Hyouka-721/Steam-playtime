@@ -1,5 +1,5 @@
 /* online212_watch.mjs — 第 212 轮上线复验：栏内按钮距栏顶 13px、两排海报之间 18px
- * ① 指纹：线上 watch.html 版本 watch.css?v=85 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
+ * ① 指纹：线上 watch.html 版本 watch.css?v=86 / watch.js?v=70，css/js 与本地 EOL 归一 MD5 全等；
  * ② 1920 实测：按钮距栏顶 13px、两排之间 18px、筛选栏底→海报顶仍 18px；
  * ③ computed：bar padding-top 13 / bottom 0、grid gap 18×12；
  * ④ 零 JS 异常。全程只读，--no-proxy-server。
@@ -35,7 +35,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [wh, wc, wj] = await Promise.all([
-    get('watch.html?cb=' + cb), get('watch.css?v=85&cb=' + cb), get('watch.js?v=70&cb=' + cb),
+    get('watch.html?cb=' + cb), get('watch.css?v=86&cb=' + cb), get('watch.js?v=70&cb=' + cb),
   ]);
   return {
     statuses: [wh.status, wc.status, wj.status],
@@ -44,8 +44,8 @@ const fp = await page.evaluate(async ({ site }) => {
     css: wc.text, js: wj.text,
   };
 }, { site: SITE });
-ok('A1 线上版本：watch.css?v=85 / watch.js?v=70',
-  fp.cssTag === 'watch.css?v=85' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
+ok('A1 线上版本：watch.css?v=86 / watch.js?v=70',
+  fp.cssTag === 'watch.css?v=86' && fp.jsTag === 'watch.js?v=70', { css: fp.cssTag, js: fp.jsTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 css/js 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.css) === md5(rd('watch.css')) && md5(fp.js) === md5(rd('watch.js')),

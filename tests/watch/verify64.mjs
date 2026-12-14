@@ -37,7 +37,7 @@ const fs2 = (sel) => ((cssNC.match(new RegExp('\\.' + sel + ' \\{([^}]*)\\}')) |
 ok('A1 名称 17 → 21px', fs2('tl-name') === '21px', fs2('tl-name'));
 ok('A2 英文名 14.5 → 18.5px', fs2('tl-en') === '18.5px', fs2('tl-en'));
 ok('A3 日期·类别·上映·评级 14.5 → 18.5px', fs2('tl-meta') === '18.5px', fs2('tl-meta'));
-ok('A4 评语 15 → 19px', fs2('tl-note') === '19px', fs2('tl-note'));
+ok('A4 评语 15 → 19px → 21px（第 214 轮短评放大）', fs2('tl-note') === '21px', fs2('tl-note'));
 ok('A5 评级星号 12 → 16px', /\.tl-meta \.tl-score i \{[^}]*font-size: 16px/.test(cssNC));
 ok('A6 .tl-meta 允许折行（字号变大后窄屏不溢出）', /flex-wrap: wrap/.test((cssNC.match(/\.tl-meta \{([^}]*)\}/) || [, ''])[1]));
 ok('A7 标题 role=button + tabindex + aria-label + id 齐全',
@@ -48,8 +48,8 @@ ok('A8 .w-title 有 pointer 光标与 focus-visible 环',
 ok('A9 JS 绑定了标题的 click 与 Enter/空格，并尊重 reduced-motion',
   /getElementById\('w-title'\)/.test(js) && /prefers-reduced-motion/.test(js) &&
   /'Enter' \|\| e\.key === ' '/.test(js));
-ok('A10 版本号 bump：watch.css?v=85 / watch.js?v=70',
-  /watch\.css\?v=85"/.test(html) && /watch\.js\?v=70"/.test(html));
+ok('A10 版本号 bump：watch.css?v=86 / watch.js?v=70',
+  /watch\.css\?v=86"/.test(html) && /watch\.js\?v=70"/.test(html));
 
 /* ================= B 字号与布局实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

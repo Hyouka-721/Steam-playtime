@@ -42,8 +42,8 @@ const baseCss = css.slice(0, css.indexOf('@media'));           // 默认规则�
 const i480 = css.indexOf('@media (max-width: 480px)');
 const b480 = css.slice(i480, css.indexOf('@media', i480 + 10));
 
-ok('A1 watch.html 引用 watch.css?v=85 / watch.js?v=70（js 本轮未动）',
-  /watch\.css\?v=85/.test(html) && /watch\.js\?v=70/.test(html),
+ok('A1 watch.html 引用 watch.css?v=86 / watch.js?v=70（js 本轮未动）',
+  /watch\.css\?v=86/.test(html) && /watch\.js\?v=70/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const halfPx = css.match(/font-size:\s*(?:11|12|13|14)\.5px/g) || [];
@@ -81,17 +81,17 @@ const tlName = rule('.tl-name', css);
 const tlEn = rule('.tl-en', css);
 const tlMeta = rule('.tl-meta', css);
 const tlNote = rule('.tl-note', css);
-ok('A6 时间轴 21 / 18.5 / 18.5 / 19 四档未被归一（第 64 轮契约）',
+ok('A6 时间轴 21 / 18.5 / 18.5 / 21 四档未被归一（第 214 轮 tl-note 19→21）',
   /font-size:\s*21px/.test(tlName) && /font-size:\s*18\.5px/.test(tlEn)
-  && /font-size:\s*18\.5px/.test(tlMeta) && /font-size:\s*19px/.test(tlNote),
+  && /font-size:\s*18\.5px/.test(tlMeta) && /font-size:\s*21px/.test(tlNote),
   [tlName, tlEn, tlMeta, tlNote].map((s) => (s.match(/font-size:\s*[\d.]+px/) || ['?'])[0]).join(' | '));
 
 ok('A7 .poster-date 桌面 12px / 窄屏 11px（窄屏再收一档是第 66 轮的有意设计）',
   /font-size:\s*12px/.test(rule('.poster-date', baseCss))
   && /font-size:\s*11px/.test(rule('.poster-date', b480)));
 
-ok('A8 .poster-note 12px（原 12.5 归一到 12）',
-  /font-size:\s*12px/.test(rule('.poster-note', baseCss)), rule('.poster-note', baseCss).slice(0, 60));
+ok('A8 .poster-note 14px（第 214 轮短评放大，原 12.5→12→14）',
+  /font-size:\s*14px/.test(rule('.poster-note', baseCss)), rule('.poster-note', baseCss).slice(0, 60));
 
 /* ---------- B/C 运行时 ---------- */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

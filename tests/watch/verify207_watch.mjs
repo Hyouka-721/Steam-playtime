@@ -11,7 +11,7 @@
  *  - watch.css 把 .w-flip-title / .w-flip-note 各固定为两行高度（3.2em / 3.8em），
  *    字体字号颜色行高一律不动；右栏 justify-content:center 下上方总高恒定，
  *    标签与按钮锚在固定位置。
- * 版本：watch.css?v=85 / watch.js?v=70（本轮只改这两支，index 未动）。
+ * 版本：watch.css?v=86 / watch.js?v=70（本轮只改这两支，index 未动）。
  *
  * 复验：静态 7 + 运行时 6。
  */
@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=85 / watch.js?v=70',
-  /watch\.css\?v=85/.test(html) && /watch\.js\?v=70/.test(html) &&
+ok('A1 版本：watch.css?v=86 / watch.js?v=70',
+  /watch\.css\?v=86/.test(html) && /watch\.js\?v=70/.test(html) &&
   !/watch\.css\?v=81/.test(html) && !/watch\.js\?v=69/.test(html));
 ok('A2 fmtScore 存在且满分 10 短路、其余 toFixed(1)（verify66 A7 字面量保留）',
   /function fmtScore\(r\)/.test(js) && /n === 10 \? '10' : n\.toFixed\(1\)/.test(js));
@@ -48,8 +48,8 @@ ok('A4 均分统计未被误改（仍 toFixed 保留原精度）',
   /\/ rated\.length\)\.toFixed\(1\)/.test(js) && /avg\.toFixed\(2\)/.test(js));
 ok('A5 标题固定两行高度（height:3.2em + line-height:1.6），字体字号未动',
   /\.w-flip-title \{[^}]*font-size: 24px[^}]*line-height: 1\.6;[^}]*height: 3\.2em/s.test(css));
-ok('A6 短评固定两行高度（height:3.8em + line-height:1.9），字体字号未动',
-  /\.w-flip-note \{[^}]*font-size: 15px[^}]*line-height: 1\.9;[^}]*height: 3\.8em/s.test(css));
+ok('A6 短评固定两行高度（height:3.8em + line-height:1.9），字号 15→17 随 em 等比放大',
+  /\.w-flip-note \{[^}]*font-size: 17px[^}]*line-height: 1\.9;[^}]*height: 3\.8em/s.test(css));
 ok('A7 数据里确有满分 10（冰菓）与整数分（供运行时验证）',
   items.some((x) => x.rating === 10) && items.some((x) => Number.isInteger(x.rating) && x.rating >= 5 && x.rating < 10));
 
@@ -113,8 +113,8 @@ ok('C1 标题与短评高度恒定（不随行数变化）',
   { titleH: titleHeights, noteH: noteHeights });
 ok('C2 标签顶部位置固定（34 次翻页仅 1 个 Y 值）', tagsTops.length === 1, { tagsTops });
 ok('C3 再翻一部按钮顶部位置固定（34 次翻页仅 1 个 Y 值）', againTops.length === 1, { againTops });
-ok('C4 短评字号未改（15px），零 JS 异常',
-  samples.every((s) => s.fontNote === '15px') && errs.length === 0,
+ok('C4 短评字号 17px（第 214 轮 15→17，两行高度仍固定），零 JS 异常',
+  samples.every((s) => s.fontNote === '17px') && errs.length === 0,
   { fontNote: [...new Set(samples.map((s) => s.fontNote))], errs });
 
 await browser.close();
