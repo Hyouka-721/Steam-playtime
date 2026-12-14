@@ -39,15 +39,15 @@
       "title_en": "Love Letter",
       "year": 1995,
       "rating": 9.9,
+      "order": 2,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "爱情",
         "剧情"
       ],
-      "order": 2,
-      "note": "因为我太害羞所以没有把这封信寄出去",
-      "countries": [
-        "日本"
-      ]
+      "note": "因为太害羞所以没有把这封信寄出去"
     },
     {
       "id": "2021-08-02-item",
