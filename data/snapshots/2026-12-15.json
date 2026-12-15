@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-15",
   "data_date": "2026-12-15",
-  "captured_at": "2026-12-15T13:00:50.153Z",
-  "captured_at_local": "15/12/2026 21:00:50",
+  "captured_at": "2026-12-15T16:00:58.993Z",
+  "captured_at_local": "16/12/2026 00:00:58",
   "source": "github-actions",
-  "run_id": "49545881901",
+  "run_id": "49583467188",
   "steamid_hash": "a8474caf",
   "game_count": 56,
   "played_game_count": 39,
@@ -53,7 +53,7 @@
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
       "playtime_forever": 8869,
       "playtime_2weeks": 143,
-      "rtime_last_played": 1797084197,
+      "rtime_last_played": 1797341043,
       "origin": "owned"
     },
     "246420": {
@@ -204,9 +204,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 224,
-      "playtime_2weeks": 214,
-      "rtime_last_played": 1797334542,
+      "playtime_forever": 230,
+      "playtime_2weeks": 220,
+      "rtime_last_played": 1797340654,
       "origin": "owned"
     },
     "489830": {

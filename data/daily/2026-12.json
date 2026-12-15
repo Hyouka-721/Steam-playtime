@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-15T13:01:14.585Z",
+  "generated_at": "2026-12-15T16:01:21.698Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -326,7 +326,7 @@
       ]
     },
     "2026-12-15": {
-      "total_minutes": 104,
+      "total_minutes": 110,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -341,7 +341,7 @@
         {
           "appid": "458710",
           "name": "Kingdom Rush Frontiers",
-          "minutes": 34,
+          "minutes": 40,
           "is_new": false
         },
         {
