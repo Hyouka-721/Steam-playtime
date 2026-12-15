@@ -24,8 +24,8 @@ const ok = (n, c, x) => {
 
 console.log('== A 静态 ==');
 ok('A1 版本 style.css?v=199 / app.js?v=172（本轮只改 css）',
-  /style\.css\?v=200"/.test(html) && /app\.js\?v=173"/.test(html) &&
-  !/style\.css\?v=199"/.test(html));
+  /style\.css\?v=201"/.test(html) && /app\.js\?v=174"/.test(html) &&
+  !/style\.css\?v=200"/.test(html));
 ok('A2 .btn 按压反馈 + 焦点环',
   /\.btn:active \{ transform: scale\(\.96\); \}/.test(css) &&
   /\.btn:focus-visible \{ outline: 2px solid var\(--accent\); outline-offset: 3px; \}/.test(css));

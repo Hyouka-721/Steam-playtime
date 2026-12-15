@@ -2021,9 +2021,16 @@ html.liquid-vt *::after {
 
 .gd-ach { display: flex; flex-direction: column; gap: 1px; }
 .gd-ach-row {
-  display: flex; align-items: baseline; gap: 8px;
+  display: flex; align-items: center; gap: 8px;
   padding: 6px 0; border-bottom: 1px solid var(--border);
   font-size: 13px;
+}
+/* 第 221 轮：抽屉成就图标 —— 复用成就页 .ach-icon 的方形 icon，
+   此处收敛到 24px（成就页是 44px），保持抽屉行紧凑；失败降级占位同尺寸。 */
+.gd-ach-icon, .gd-ach-icon-ph {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: var(--sunken); object-fit: contain;
+  display: block; flex: none;
 }
 .gd-ach-row:last-child { border-bottom: 0; }
 .gd-ach-name {

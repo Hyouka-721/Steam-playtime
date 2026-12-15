@@ -25,7 +25,7 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
 ok('A1 app.js?v=172，且快照 key 在两处一致',
-  /app\.js\?v=173/.test(idx) && /index\.paint\.v1/.test(idx) && /index\.paint\.v1/.test(js),
+  /app\.js\?v=174/.test(idx) && /index\.paint\.v1/.test(idx) && /index\.paint\.v1/.test(js),
   '理由：第148轮改 app.js 存快照 + index.html 内联恢复，两处 key 必须一致');
 
 ok('A2 app.js 在渲染完成后写快照，且跳过骨架态',

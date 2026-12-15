@@ -29,7 +29,7 @@ const ok = (n, c, extra = '') => {
 
 console.log('== A 静态 ==');
 ok('A1 版本：style.css?v=199（本轮只改 CSS，app.js 保持 172）',
-  /style\.css\?v=200/.test(html) && /app\.js\?v=173/.test(html) && !/style\.css\?v=197/.test(html));
+  /style\.css\?v=201/.test(html) && /app\.js\?v=174/.test(html) && !/style\.css\?v=197/.test(html));
 ok('A2 cream 下 .cv-small/.cv-mid 的 400 弱化规则已移除',
   !/\[data-theme="cream"\][^{}]*\.cv-(small|mid)[^{}]*font-weight:\s*400/.test(css) &&
   !/font-weight:\s*400;\s*color:\s*var\(--text-dim\)/.test(css));

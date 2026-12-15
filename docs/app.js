@@ -1979,8 +1979,15 @@
           const pct = achPctText(a.percent);
           const d = achDate(a.ts);
           const gold = isRareAch(a.percent) ? ' is-gold' : '';
+          /* 第 221 轮：抽屉成就行显示对应图标（数据自带 a.icon，Steam CDN）。
+             复用成就页的 onerror 降级：图挂了换成同尺寸占位块，不出现破图。 */
+          const icon = a.icon
+            ? `<img class="gd-ach-icon" src="${escapeHtml(a.icon)}" alt="" loading="lazy"` +
+              ` onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-ph gd-ach-icon-ph'}))">`
+            : '';
           return (
             `<div class="gd-ach-row">` +
+            icon +
             `<span class="gd-ach-name${gold}">${escapeHtml(a.name)}</span>` +
             (pct ? `<span class="gd-ach-pct">${pct}</span>` : '') +
             (d ? `<span class="gd-ach-date">${d}</span>` : '') +

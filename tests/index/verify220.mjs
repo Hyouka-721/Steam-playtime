@@ -24,8 +24,8 @@ const ok = (n, c, x) => {
 
 console.log('== A 静态 ==');
 ok('A1 版本 style.css?v=200 / app.js?v=173',
-  /style\.css\?v=200"/.test(html) && /app\.js\?v=173"/.test(html) &&
-  !/style\.css\?v=199"/.test(html));
+  /style\.css\?v=201"/.test(html) && /app\.js\?v=174"/.test(html) &&
+  !/style\.css\?v=200"/.test(html));
 ok('A2 .seg 死规则已清除（无活跃 .seg 选择器，注释除外）',
   !/^\s*\.seg[\s{]/m.test(css) && !/,\s*\.seg\b/.test(css), {
     activeSel: (css.match(/^\s*\.seg[\s{]/gm) || []).length,
