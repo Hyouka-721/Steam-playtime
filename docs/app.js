@@ -1974,7 +1974,9 @@
         return;
       }
       achNote.textContent = `${rec.unlocked ?? list.length} / ${rec.total ?? list.length} 项`;
-      achBox.innerHTML = list.slice(0, 40)
+      /* 第 221 轮补完：不再只显示最近 40 项 —— 展示全部成就（最多的一款 177 项，
+         图标走 loading=lazy，滚动到视口才加载，全量渲染无性能问题）。 */
+      achBox.innerHTML = list
         .map((a) => {
           const pct = achPctText(a.percent);
           const d = achDate(a.ts);
@@ -1994,8 +1996,7 @@
             `</div>`
           );
         })
-        .join('') +
-        (list.length > 40 ? '<p class="gd-empty">仅显示最近 40 项</p>' : '');
+        .join('');
     });
 
     box.classList.add('is-open');

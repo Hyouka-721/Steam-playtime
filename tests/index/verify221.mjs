@@ -59,11 +59,14 @@ const r = await page.evaluate(() => {
     iconW: cs?.width, iconH: cs?.height,
     layoutOK: imgs[0] && name ? imgs[0].getBoundingClientRect().right <= name.getBoundingClientRect().left + 1 : false,
     nameText: name?.textContent,
+    truncated: /仅显示最近 40 项/.test(document.getElementById('gd-ach')?.textContent || ''),
+    note: document.getElementById('gd-ach-note')?.textContent,
     overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
   };
 });
-ok('B1 杀戮尖塔抽屉成就行全部带图标', r.game === '杀戮尖塔' && r.rows === 40 && r.icons === 40,
-  { game: r.game, rows: r.rows, icons: r.icons });
+ok('B1 杀戮尖塔抽屉展示全部 46 项成就且每行带图标（无 40 项截断）',
+  r.game === '杀戮尖塔' && r.rows === 46 && r.icons === 46 && !r.truncated,
+  { game: r.game, rows: r.rows, icons: r.icons, truncated: r.truncated });
 ok('B2 图标来自 Steam CDN', r.srcOK, { srcOK: r.srcOK });
 ok('B3 图标尺寸 24×24px', r.iconW === '24px' && r.iconH === '24px', { w: r.iconW, h: r.iconH });
 ok('B4 图标在名称左侧、名称文案保留', r.layoutOK && !!r.nameText, { layoutOK: r.layoutOK, name: r.nameText });
