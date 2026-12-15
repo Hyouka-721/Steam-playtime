@@ -61,6 +61,14 @@
   --tint-border: rgba(217, 118, 47, 0.45);
   --ring: rgba(217, 118, 47, 0.22);
   --radius: 10px;
+  /* 第 219 轮：圆角五档 token，与 watch.css 完全同名同值 —— 两页共用一套约定。
+     （本块选择器含 :root，故两套主题都继承；cinema 块不覆盖，视觉零变化。）
+     容器 = --r-md，内部控件 = --r-sm，对话框 = --r-lg，胶囊 = --r-pill。 */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
   --card-bg: linear-gradient(170deg, #fdf3e4, #f8e8d2);
   --card-border: #eee5d9;
   --card-shadow: 0 1px 2px rgba(217, 118, 47, 0.07), 0 6px 18px rgba(180, 90, 40, 0.10);
@@ -1329,11 +1337,13 @@ select:hover, .seg button:hover { border-color: var(--border-hi); }
 .export-actions { margin-left: auto; }
 .btn {
   background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px;
+  border-radius: var(--r-sm); padding: 8px 14px; cursor: pointer; font-size: 14px;
   font-family: inherit; text-decoration: none; display: inline-block;
   transition: border-color var(--t-1), color var(--t-1);
 }
 .btn:hover { border-color: var(--accent-2); color: var(--accent); }
+.btn:active { transform: scale(.96); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn-ghost { background: transparent; }
 
 /* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空。

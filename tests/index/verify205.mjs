@@ -30,8 +30,8 @@ console.log('== A 静态 ==');
 /* 第 208 轮改判：本轮把「购买时间」升级为「购买信息」（价格大字 + 日期小字同行），
    style.css 196→197、app.js 170→171；旧判据钉的 style 195 / 购买时间字面量已不成立，
    判据意图（日期来自覆盖表、逐条正确、末次游玩消失）由 verify208 接续守护。 */
-ok('A1 版本：style.css?v=198 / app.js?v=172（第 208 轮两支都改）',
-  /app\.js\?v=172/.test(html) && /style\.css\?v=198/.test(html));
+ok('A1 版本：style.css?v=199 / app.js?v=172（第 208 轮两支都改）',
+  /app\.js\?v=172/.test(html) && /style\.css\?v=199/.test(html));
 ok('A2 购买日期覆盖表格式合法，44 款游戏',
   Object.keys(overrides).length === 44 &&
   Object.values(overrides).every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)));

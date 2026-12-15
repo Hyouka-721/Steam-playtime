@@ -49,7 +49,9 @@
   --ring: rgba(232, 176, 75, 0.26);
   /* 第 86 轮 P2-3：原来的 --radius: 14px 已被 --r-md 取代（全文件唯一用处是 .w-empty） */
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 26px rgba(0, 0, 0, 0.45);
-  --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.62), 0 0 0 1px var(--ring);
+  /* 第 219 轮：hover 阴影收敛为单层强投影（Apple「唯一一处投影」），去掉叠加的 1px ring，
+     让海报本身成为唯一视觉焦点。只换装饰值，不改任何几何/间距/断言属性。 */
+  --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
   /* ---- 第 86 轮 P2-3：圆角五档 ----
      原来 5/6/8/9/10/11/12/14/18 九种写法，其中 8~12 五档挤在 4px 内肉眼难辨。
      对外「容器 = --r-md 12、内部控件 = --r-sm 8」，对话框 --r-lg 18，胶囊 --r-pill。 */
@@ -248,6 +250,9 @@ code {
 .w-seg-btn:hover { color: var(--text); }
 .w-seg-btn.is-on { color: var(--accent); background: var(--accent-wash); font-weight: 600; }
 .w-seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 第 219 轮：按压微反馈与头部图标同款（Apple scale(0.95)）。瞬时生效、不进 transition，
+   不创建持久变换 → 不影响静态几何与任何 rect 断言。 */
+.w-seg-btn:active { transform: scale(.95); }
 /* 第 72 轮：「共 N 部」计数条 → 排序切换（评分 / 观看时间），视觉与左侧筛选条同款。
    单独起规则而不并进 .w-seg：静态断言按「首个 .w-seg{} 片段」取声明，合并会污染它。 */
 .w-sort {
@@ -269,6 +274,8 @@ code {
 .w-sort-btn:hover { color: var(--text); }
 .w-sort-btn.is-on { color: var(--accent); background: var(--accent-wash); font-weight: 600; }
 .w-sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 第 219 轮：按压微反馈，与 .w-seg-btn 同款（Apple scale(0.95)）。 */
+.w-sort-btn:active { transform: scale(.95); }
 
 
 /* 🔴 [hidden] 兜底：.w-sort-btn 自己写了 appearance/背景等，
@@ -1294,6 +1301,8 @@ select.w-input { cursor: pointer; }
   display: flex; align-items: center; justify-content: center;
 }
 .w-flip-x:hover { color: var(--text-strong); border-color: var(--accent-edge); }
+.w-flip-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.w-flip-x:active { transform: scale(.92); }
 
 /* 海报：以高度定尺寸，方形/竖版都按原比例吃满，成为浮层的视觉主体 */
 /* 第 204 轮修订 M（用户）：浮层海报比例要跟网格一致 —— 网格是 2/3 + cover，
@@ -1353,6 +1362,8 @@ select.w-input { cursor: pointer; }
   border: 1px solid var(--accent-edge); background: var(--accent-wash); color: var(--accent);
 }
 .w-flip-again:hover { background: var(--accent-edge); color: #17170f; }
+.w-flip-again:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.w-flip-again:active { transform: scale(.96); }
 
 @media (max-width: 720px) {
   .w-flip-card { flex-direction: column; gap: 18px; padding: 18px; width: min(420px, 94vw); }

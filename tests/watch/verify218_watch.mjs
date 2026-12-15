@@ -33,9 +33,9 @@ const fs2 = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=89 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=89"/.test(html) && /watch\.js\?v=70"/.test(html) &&
-  !/watch\.css\?v=88"/.test(html));
+ok('A1 版本 watch.css?v=90 / watch.js?v=70（本轮只改 css）',
+  /watch\.css\?v=90"/.test(html) && /watch\.js\?v=70"/.test(html) &&
+  !/watch\.css\?v=89"/.test(html));
 ok('A2 三处字号：poster 13 / flip 20 / quote 18（tl 仍 19 未动）',
   fs2('.poster-note') === '13px' && fs2('.w-flip-note') === '20px' &&
   fs2('.w-quote') === '18px' && fs2('.tl-note') === '19px',
