@@ -92,6 +92,7 @@
     view: 'lifetime',
     drill: { year: null, sel: null }, // 点阵状态：year = 显示的年份；sel = 点开的那一天
     heroAppid: null,  // 悬停中的游戏（背景底纹用），null = 恢复默认底
+    hxTipDate: null,  // 热力图气泡当前指向的日期（同格去重，避免重复重排）
     vt: null,         // 正在跑的 ViewTransition（Chromium 不允许叠第二个）
   };
 
@@ -985,6 +986,11 @@
     const root = $('hx-root');
     if (!tip || !root || !cell) return;
     const ds = cell.dataset.date;
+    /* 第 220 轮：同一格子里移动鼠标会反复触发 mouseover，每次都重写 innerHTML +
+       两次 getBoundingClientRect（强制同步布局）。气泡可见且日期没变时直接跳过，
+       和 setHero 的同值早退同一套路。重绘时 hxTipHide 会隐藏气泡，守卫自然失效。 */
+    if (!tip.hidden && state.hxTipDate === ds) return;
+    state.hxTipDate = ds;
     const min = hxMinutes(ds);
     tip.innerHTML =
       `<b>${hxDateLabel(ds)}</b><span>${min === null ? '尚未记录' : `游玩时长：${hm(min)}`}</span>`;
@@ -1004,6 +1010,7 @@
   function hxTipHide() {
     const tip = $('hx-tip');
     if (tip) tip.hidden = true;
+    state.hxTipDate = null;
   }
 
   /** 点阵下方：某一天的明细（点击格子后展开；再点同一天 = 收起）

@@ -34,7 +34,7 @@ const s = meta.stats || {};
 
 /* ---------- A 静态契约 ---------- */
 ok('A1 版本 style.css?v=195 / app.js?v=172（本轮只动这两支资源）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=172/.test(html),
+  /style\.css\?v=195/.test(html) && /app\.js\?v=173/.test(html),
   '理由：第176轮删副行只改 index.html / style.css / app.js，按红线2只 bump 真改过的文件');
 
 const labels = [...html.matchAll(/<div class="card-label">([^<]+)<\/div>/g)].map((m) => m[1]);

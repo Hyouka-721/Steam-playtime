@@ -31,7 +31,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 ok('A1 版本：style.css?v=195 / app.js?v=172（193 轮再收间距、删提示语后缀）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=172/.test(html),
+  /style\.css\?v=195/.test(html) && /app\.js\?v=173/.test(html),
   (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 静态：PERFECT_AT 表含八款、无 .badge-name 规则、有 .badge-date',

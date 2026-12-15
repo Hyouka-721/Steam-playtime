@@ -591,20 +591,19 @@ a { color: var(--accent); }
 .ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hint { font-size: 13px; color: var(--text-dim); }
 
-select, .seg button {
+select {
   background: var(--sunken); color: var(--text);
   border: 1px solid var(--border); border-radius: 8px;
   padding: 6px 12px; font-size: 14px; cursor: pointer; font-family: inherit;
   outline: none; transition: border-color var(--t-1);
 }
-select:hover, .seg button:hover { border-color: var(--border-hi); }
+select:hover { border-color: var(--border-hi); }
 /* 2026-10-18 首屏优化：删除从未被引用的历史控件样式
    （.search / .date-input / .switch / .day-nav / .chart-calendar /
      .lg-item / .diag / .subtitle / .header-meta / .drill-tip /
      .btn-icon / .warn-text / .glist / .gname / .gbar* / .gmin /
-     .tag.multi —— 均无 HTML/JS 引用，属旧版控件残留） */
-.seg { display: flex; gap: 4px; }
-.seg button.active { background: var(--tint-2); color: var(--accent); border-color: var(--tint-border); }
+     .tag.multi / .seg —— 均无 HTML/JS 引用，属旧版控件残留；
+     2026-12-15 第220轮清掉残留的 .seg 空壳规则，select 声明原样保留） */
 
 .chart { width: 100%; height: 320px; }
 

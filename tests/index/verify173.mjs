@@ -25,7 +25,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 
 ok('A1 版本：app.js?v=172 / style.css?v=195',
-  /app\.js\?v=172/.test(idx) && /style\.css\?v=195/.test(idx),
+  /app\.js\?v=173/.test(idx) && /style\.css\?v=195/.test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',
