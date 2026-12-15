@@ -145,7 +145,7 @@ ok('C7 浮层标签与「再翻一部」位置固定',
   new Set(flips.map((s) => s.tagsTop)).size === 1 && new Set(flips.map((s) => s.againTop)).size === 1,
   { tags: [...new Set(flips.map((s) => s.tagsTop))], again: [...new Set(flips.map((s) => s.againTop))] });
 await page.click('#w-flip-x');
-await page.waitForSelector('#w-flip[hidden]');
+await page.waitForSelector('#w-flip', { state: 'hidden' });
 await page.waitForTimeout(200);
 
 console.log('== D 线上真实鼠标拖拽 ==');
