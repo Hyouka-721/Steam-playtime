@@ -55,7 +55,7 @@ const r = await page.evaluate(() => {
   return {
     game: document.getElementById('gd-name')?.textContent,
     rows: rows.length, icons: imgs.length,
-    srcOK: (imgs[0]?.getAttribute('src') || '').startsWith('https://steamcdn-a.akamaihd.net/'),
+    srcOK: (imgs[0]?.getAttribute('src') || '').startsWith('img/ach/'),
     iconW: cs?.width, iconH: cs?.height,
     layoutOK: imgs[0] && name ? imgs[0].getBoundingClientRect().right <= name.getBoundingClientRect().left + 1 : false,
     nameText: name?.textContent,
@@ -67,7 +67,7 @@ const r = await page.evaluate(() => {
 ok('B1 杀戮尖塔抽屉展示全部 46 项成就且每行带图标（无 40 项截断）',
   r.game === '杀戮尖塔' && r.rows === 46 && r.icons === 46 && !r.truncated,
   { game: r.game, rows: r.rows, icons: r.icons, truncated: r.truncated });
-ok('B2 图标来自 Steam CDN', r.srcOK, { srcOK: r.srcOK });
+ok('B2 图标来自本地镜像（第 222 轮本地化）', r.srcOK, { srcOK: r.srcOK });
 ok('B3 图标尺寸 24×24px', r.iconW === '24px' && r.iconH === '24px', { w: r.iconW, h: r.iconH });
 ok('B4 图标在名称左侧、名称文案保留', r.layoutOK && !!r.nameText, { layoutOK: r.layoutOK, name: r.nameText });
 ok('B5 无横向溢出、无页面异常', !r.overflow && errs.length === 0, { overflow: r.overflow, errs: errs.slice(0, 3) });

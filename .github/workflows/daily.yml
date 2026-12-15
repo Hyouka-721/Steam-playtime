@@ -76,6 +76,10 @@ jobs:
         run: node scripts/pipeline/localize.mjs
         continue-on-error: true
 
+      - name: Download achievement icons (local mirror)
+        run: node scripts/pipeline/ach-icons.mjs
+        continue-on-error: true
+
       - name: Build site data
         run: node scripts/pipeline/build.mjs
 

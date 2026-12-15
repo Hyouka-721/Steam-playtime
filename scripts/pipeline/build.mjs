@@ -172,7 +172,17 @@ function buildAchievementsDoc(nameOverrides) {
   let unlockedTotal = 0;
   let totalTotal = 0;
   for (const [appid, g] of Object.entries(ach.games ?? {})) {
-    const all = (g.achievements ?? []).slice();
+    const all = (g.achievements ?? []).map((a) => {
+      // 第 222 轮：成就图标本地化。ach-icons.mjs 已把图标落地到 docs/img/ach/<hash>.jpg，
+      // 这里把 a.icon 改写成相对路径（首页成就墙 + 单游戏抽屉共用），并保留原始 CDN URL
+      // 到 icon_orig 便于回滚。找不到本地文件时保留原 URL，前端 onerror 兜底占位块。
+      if (!a.icon) return a;
+      const m = a.icon.match(/\/([0-9a-f]{40})\.(jpg|png)$/i);
+      if (!m) return a;
+      const local = `img/ach/${m[1]}.${m[2].toLowerCase()}`;
+      if (!fs.existsSync(path.join(ROOT, 'docs', local))) return a; // 未落地则维持 CDN
+      return { ...a, icon_orig: a.icon, icon: local };
+    });
     // 有时间戳的按解锁时间倒序；无时间戳（罕见）排在末尾
     all.sort((a, b) => (b.ts ?? 0) - (a.ts ?? 0));
     games[appid] = {
