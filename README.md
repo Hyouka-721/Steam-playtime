@@ -26,6 +26,7 @@ Steam Web API **没有「某天玩了多久」这个接口**，只提供 `playti
 - `data/daily/YYYY-MM.json`：差分产物。
 - `docs/data/meta.json`：汇总统计、游戏索引与采集健康度；**不含完整 steamid**，只有 `steamid_hash`。
 - `docs/data/watch.json`：观影记录（`watch.html` 的唯一数据源），`items` 按 `watched_at` 倒序，同一天按 `added_at` 正序（先上传的居前）；`docs/data/watch/YYYY.json` 是按年分片，由 `npm run shard` 从主文件重建。
+- `docs/data/achievements.json`：成就明细。第 222 轮起 `achievements[].achievements[].icon` 是**本地相对路径** `img/ach/<40位hash>.jpg`，原始 Steam CDN URL 保留在同条 `icon_orig`（回滚用）；图标文件在 `docs/img/ach/`，由 CI 的 `ach-icons.mjs` 增量下载、`build.mjs` 改写路径，勿手改这一个字段。
 - `docs/data/songs.json`：年度歌单（`years[].songs[{title, artist, cover}]`），`cover` 指向 `docs/img/songs/t/` 下的 480×480 WebP 缩略图，留空则显示音符占位。
 - `assets/songs/`：歌单封面**原图**（不发布、页面不引用），只用于重新生成缩略图；`docs/img/songs/t/` 里每张缩略图都必须在它那儿能找到同名原图。
 

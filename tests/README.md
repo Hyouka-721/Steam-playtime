@@ -23,7 +23,7 @@ tests/
 
 ## 运行前提
 
-- Node 用托管运行时：`C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe`
+- Node 用托管运行时：`C:/Users/33329/.workbuddy/binaries/node/versions/22.23.4-6/node`（旧 22.22.2-6 已不存在，用它会 rc=127）
 - Playwright 装在 `C:/Users/33329/.workbuddy/binaries/node/workspace/`（脚本内 `createRequire` 指向它，ESM 不认 `NODE_PATH`）
 - 本地站点服务：`docs/` 起静态服务在 `127.0.0.1:8895`
   ```
@@ -31,11 +31,11 @@ tests/
   ```
 - 跑单个套件：
   ```
-  C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe tests/index/verify117.mjs
+  C:/Users/33329/.workbuddy/binaries/node/versions/22.23.4-6/node tests/index/verify117.mjs
   ```
 - 跑 **index / watch 全部活跃套件**（第 170 轮改为动态枚举——手写清单从 16/44 个滞后到 37/54 个，漏跑 31 个套件，新功能回归无人守）：
   ```bash
-  NODE="C:/Users/33329/.workbuddy/binaries/node/versions/22.22.2-6/node.exe"
+  NODE="C:/Users/33329/.workbuddy/binaries/node/versions/22.23.4-6/node"
   for f in tests/index/verify*.mjs tests/watch/verify*.mjs; do
     out=$("$NODE" "$f" 2>&1) || echo "FAIL $f: $(echo "$out" | grep '^FAIL' | head -1)"
   done
@@ -890,3 +890,24 @@ tests/
 **判据改判**：`verify205/206/208` 版本判据 197→198（无否定断言误伤）；新套件 `verify210` 10/0（静态 5：版本、弱化规则移除、基础规则 500/text-strong、cv-big 保留、注释留痕；运行时 5：两主题 cv-small/cv-mid 全 500、逐项相等、与主卡 lv-m 一致、零异常）。
 
 **验收**：`verify210` 10/0、`verify205` 8/0、`verify206` 9/0、`verify208` 14/0、`npm test` 76/0；实拍确认亮色次级字清晰有分量、与暗色一致。
+
+### 第 211~221 轮（2026-12-14 ~ 12-15，UI 精修与成就展示）：摘要
+
+- **第 219 轮**（设计纪律落地，✅ 上线）：Watch/GameTime 按钮 `:active` scale + focus 焦点环、`--card-hover-shadow` 收敛单层、新增圆角令牌 `--r-xs/sm/md/lg/pill`。
+- **第 220 轮**（精简流畅度，✅ 上线）：`app.js` 热力图 tooltip 去重（`state.hxTipDate`），删 `.seg` 死规则。
+- **第 221 轮**（成就图标 + 全量展示，✅ 上线 `20783877`/`d39cac9c`）：单游戏抽屉成就行加 24px 图标（`.gd-ach-icon`，复用 onerror 占位降级），取消 40 项截断展示全部成就（最多 177 项，loading=lazy）。新套件 `verify221` 10/0。线上沙箱访问不到 Steam CDN → 图标全退化成占位块，埋下第 222 轮本地化。
+- 版本定格：index `style.css?v=201` / `app.js?v=174`，watch `watch.css?v=90` / `watch.js?v=70`。线上已同步到该版本。
+
+### 第 222 轮（2026-12-16）：成就图标本地化（本地提交 `6a990497`，**待推送**）
+
+**用户原话**：提交成就图标本地化，做完上线。
+
+**改动**（纯数据/构建层，**未动任何 CSS/JS/HTML，未 bump 版本**）：
+- 新增 `scripts/pipeline/ach-icons.mjs`：从 `data/achievements/` 最新快照收集去重的 884 个 CDN URL，按 40 位 SHA1 命名下载到 `docs/img/ach/<hash>.jpg`（6.39 MB）；8 并发、已存在且有效 JPEG 就跳过、单张失败重试 3 次不中断主流程；复用 localize.mjs 的 undici ProxyAgent 代理逻辑。
+- `scripts/pipeline/build.mjs`：`buildAchievementsDoc` 里把每条 `a.icon` 改写为 `img/ach/<hash>.jpg`，原 CDN 保留到 `a.icon_orig`（回滚用）；本地文件缺失时维持 CDN + 前端 onerror 兜底。
+- `.github/workflows/daily.yml`：build 前加 ach-icons 步骤（`continue-on-error`），CI 每天自动维护。
+- **判据改判**：`verify221 B2`「图标来自 Steam CDN」→「来自本地镜像 `img/ach/`」（第 222 轮同步，理由写进 ok 文案）。
+
+**新增 `verify222` 12/0**：静态 6（下载脚本、build 改写、workflow 顺序、902 条全本地路径、902 条 icon_orig、884 文件全存在）+ 运行时 6（抽屉 46 项全本地且真实加载、成就墙 902 张全本地无 CDN、抽样 10 张真实加载、零溢出零异常零 404）。
+
+**验收**：`verify222` 12/0、`verify221` 10/0、`npm test` 76/0。全量回归的红项均为历史版本假红（钉 v195/v169/v188 等旧版本 + gd-scrim 点击时序），项目早有记载属 HEAD 基线遗留，本轮零新增红。**状态**：本地 commit `6a990497`，远端无领先，待用户确认后 push。因未改页面版本资源，上线后线上版本串仍是 `style.css?v=201`/`app.js?v=174`，复验只需比对图标路径与 404。
