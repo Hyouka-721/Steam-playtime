@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-16T13:01:11.597Z",
+  "generated_at": "2026-12-16T16:01:17.713Z",
   "snapshot_date": "2026-12-16",
   "stats": {
     "unlocked": 902,
@@ -163,7 +163,7 @@
           "name": "A Rare Realm",
           "desc": "Some very special seeds can lead to unique and rewarding experiences. Can you find one?",
           "icon": "img/ach/ee1bf7006604da48b973c5d793c9b13b68ea7b63.jpg",
-          "percent": 12.8,
+          "percent": 12.7,
           "ts": 1788859975,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/ee1bf7006604da48b973c5d793c9b13b68ea7b63.jpg"
         },
@@ -415,7 +415,7 @@
           "name": "Rollin’ In Your Grave",
           "desc": "Take a ride in your final resting place.",
           "icon": "img/ach/cd3425358bd2760cdf49ef15d0598fce9235f786.jpg",
-          "percent": 0.9,
+          "percent": 0.8,
           "ts": 1788573100,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd3425358bd2760cdf49ef15d0598fce9235f786.jpg"
         },
@@ -433,7 +433,7 @@
           "name": "The Great Slime Mitosis",
           "desc": "Find all of the Slime Pets and have them move in!",
           "icon": "img/ach/e1c0a92f692a92243f7fd948781488c65aa07e21.jpg",
-          "percent": 6.1,
+          "percent": 6,
           "ts": 1788533185,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/e1c0a92f692a92243f7fd948781488c65aa07e21.jpg"
         },
@@ -514,7 +514,7 @@
           "name": "Obsessive Devotion",
           "desc": "Defeat the Ancient Cultist, fanatical leader of the dungeon coven.",
           "icon": "img/ach/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg",
-          "percent": 26.6,
+          "percent": 26.5,
           "ts": 1788357156,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg"
         },
@@ -919,7 +919,7 @@
           "name": "Miner for Fire",
           "desc": "Craft a molten pickaxe using the hottest of materials.",
           "icon": "img/ach/bbb5c58dea957db42faaa276c697599f0354f06c.jpg",
-          "percent": 28.4,
+          "percent": 28.3,
           "ts": 1787315821,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/bbb5c58dea957db42faaa276c697599f0354f06c.jpg"
         },
@@ -955,7 +955,7 @@
           "name": "Goblin Punter",
           "desc": "Triumph over a goblin invasion, a ragtag regiment of crude, barbaric, pointy-eared warriors and their shadowflame sorcerers.",
           "icon": "img/ach/984d8201f226319980b9a5f13b0a17455587d187.jpg",
-          "percent": 46.2,
+          "percent": 46.1,
           "ts": 1787198010,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/984d8201f226319980b9a5f13b0a17455587d187.jpg"
         },
@@ -1054,7 +1054,7 @@
           "name": "Slippery Shinobi",
           "desc": "Defeat King Slime, the lord of all things slimy.",
           "icon": "img/ach/839662b6bd88d0babf10cb9e7d5bafd9d89f3efc.jpg",
-          "percent": 43.7,
+          "percent": 43.6,
           "ts": 1786965934,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/839662b6bd88d0babf10cb9e7d5bafd9d89f3efc.jpg"
         },
@@ -1144,7 +1144,7 @@
           "name": "Hey! Listen!",
           "desc": "Encounter a fairy.",
           "icon": "img/ach/98424268ca1fe5748753b891affa4c20c4ab5147.jpg",
-          "percent": 45.9,
+          "percent": 45.8,
           "ts": 1786782635,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/98424268ca1fe5748753b891affa4c20c4ab5147.jpg"
         },
@@ -2608,7 +2608,7 @@
           "name": "k0n4m1",
           "desc": "30条命秘籍",
           "icon": "img/ach/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg",
-          "percent": 5.4,
+          "percent": 5.3,
           "ts": 1766387568,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg"
         },
@@ -3772,7 +3772,7 @@
           "name": "催化剂",
           "desc": "在单个敌人身上施加99层或以上中毒。",
           "icon": "img/ach/a87d1ba5946edaba49f377f698d4a39af9f327f3.jpg",
-          "percent": 32.9,
+          "percent": 32.8,
           "ts": 1754464717,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/a87d1ba5946edaba49f377f698d4a39af9f327f3.jpg"
         },
@@ -3826,7 +3826,7 @@
           "name": "终结",
           "desc": null,
           "icon": "img/ach/57c10f822ec122dd5003281fe35ab7644e4c7a6d.jpg",
-          "percent": 13.2,
+          "percent": 13.1,
           "ts": 1750073664,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/57c10f822ec122dd5003281fe35ab7644e4c7a6d.jpg"
         },
@@ -3925,7 +3925,7 @@
           "name": "红宝石",
           "desc": "用铁甲战士打通游戏。",
           "icon": "img/ach/e926cbd3e4f886171a18b421cbd2e0f533d8027e.jpg",
-          "percent": 56,
+          "percent": 55.9,
           "ts": 1745063798,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/e926cbd3e4f886171a18b421cbd2e0f533d8027e.jpg"
         },
@@ -4006,7 +4006,7 @@
           "name": "完美",
           "desc": "不受任何伤害打败一名Boss。",
           "icon": "img/ach/3c373a93d323ee814635a4189318da049c4318e7.jpg",
-          "percent": 56.5,
+          "percent": 56.4,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/3c373a93d323ee814635a4189318da049c4318e7.jpg"
         },
@@ -4033,7 +4033,7 @@
           "name": "老大",
           "desc": null,
           "icon": "img/ach/f50d8cb5f4dda21c02e913ca3449d7b059c56b70.jpg",
-          "percent": 78.1,
+          "percent": 78,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/f50d8cb5f4dda21c02e913ca3449d7b059c56b70.jpg"
         },
@@ -4060,7 +4060,7 @@
           "name": "第一勇士",
           "desc": null,
           "icon": "img/ach/62c44786ffa1f24c3ba6d808a1d2d8c9d8739f2a.jpg",
-          "percent": 70.7,
+          "percent": 70.6,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/62c44786ffa1f24c3ba6d808a1d2d8c9d8739f2a.jpg"
         },
@@ -4078,7 +4078,7 @@
           "name": "形状",
           "desc": null,
           "icon": "img/ach/9a068a8306d082300b39cf0107c7a942c53cddad.jpg",
-          "percent": 55.4,
+          "percent": 55.3,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/9a068a8306d082300b39cf0107c7a942c53cddad.jpg"
         },
@@ -4346,7 +4346,7 @@
           "name": "Ж",
           "desc": "Ж",
           "icon": "img/ach/629da0021d945b4c9acef866ad704f0fc7740db6.jpg",
-          "percent": 15.9,
+          "percent": 16,
           "ts": 1760690899,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/629da0021d945b4c9acef866ad704f0fc7740db6.jpg"
         },
@@ -4355,7 +4355,7 @@
           "name": "Д",
           "desc": "Д",
           "icon": "img/ach/cf6138d9b3ff0d6bc91cf2f32570a5a25cdf433a.jpg",
-          "percent": 16.2,
+          "percent": 16.3,
           "ts": 1760539495,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/cf6138d9b3ff0d6bc91cf2f32570a5a25cdf433a.jpg"
         },
@@ -5717,7 +5717,7 @@
           "name": "Happy Easter!",
           "desc": "Find the special Easter level!",
           "icon": "img/ach/f10fccc19ca8eda267edc051b6f79f19e521f898.jpg",
-          "percent": 22.6,
+          "percent": 22.5,
           "ts": 1775620294,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/f10fccc19ca8eda267edc051b6f79f19e521f898.jpg"
         },
@@ -5753,7 +5753,7 @@
           "name": "Ho Ho Ho!",
           "desc": "Find the special christmas level!",
           "icon": "img/ach/720512e70b2e534ebc09f8fa7579a69809ae030a.jpg",
-          "percent": 23,
+          "percent": 22.9,
           "ts": 1766384305,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/720512e70b2e534ebc09f8fa7579a69809ae030a.jpg"
         },
@@ -5771,7 +5771,7 @@
           "name": "Shellebration!",
           "desc": "Find every tortoise and unlock the secret levels.",
           "icon": "img/ach/03d34bad0e7a511e8632b7569dd46a6dc9c66abc.jpg",
-          "percent": 47.1,
+          "percent": 47,
           "ts": 1751289675,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/03d34bad0e7a511e8632b7569dd46a6dc9c66abc.jpg"
         },
@@ -7079,7 +7079,7 @@
           "name": "公牛 - 碰撞区域",
           "desc": "使用公牛在碰撞区域赢一场比赛",
           "icon": "img/ach/ae021d7ac176c173db7f69c23e3ca58be1c6269c.jpg",
-          "percent": 29.5,
+          "percent": 29.4,
           "ts": 1768911693,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/ae021d7ac176c173db7f69c23e3ca58be1c6269c.jpg"
         },
@@ -7268,7 +7268,7 @@
           "name": "幽灵 - 碰撞区域",
           "desc": "使用幽灵在碰撞区域赢一场比赛",
           "icon": "img/ach/c2f38ae68b35fd9e74da69ed44aaf62155c5bb91.jpg",
-          "percent": 26.2,
+          "percent": 26.1,
           "ts": 1767258884,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c2f38ae68b35fd9e74da69ed44aaf62155c5bb91.jpg"
         },
@@ -7754,7 +7754,7 @@
           "name": "采集者3",
           "desc": "搜集5000材料",
           "icon": "img/ach/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 80.4,
+          "percent": 80.3,
           "ts": 1758959421,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg"
         },
