@@ -1381,14 +1381,15 @@ select.w-input { cursor: pointer; }
    每一年上方的白色横线」全部去掉；年份之间的 margin/padding 留着，靠间距分隔，
    视觉上仍是「2025 年 · N 部 · 均分 X」独立成行，只是不再有横线。
    第 225 轮：普通年份的上下外边距/内边距缩小到与首年一致——margin-top 46→6、
-   padding-top 16→2；所有年份间距从此统一，:first-child 覆盖规则已成冗余、删除。 */
+   padding-top 16→2；所有年份间距从此统一，:first-child 覆盖规则已成冗余、删除。
+   第 226 轮：年份卷首字体改成与月份标题相同的橙金色（text-strong → accent #e8b04b）。 */
 .tl-year-head {
   display: flex; flex-direction: column; gap: 9px;
   margin: 6px 0 4px; padding: 2px 0 12px;
 }
 .tl-year-meta {
   font-family: 'Black Rose', 'PingFang SC', sans-serif;
-  font-size: 21px; color: var(--text-strong); letter-spacing: .02em;
+  font-size: 21px; color: var(--accent); letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
 }
 
