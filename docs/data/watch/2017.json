@@ -23,6 +23,32 @@
         "历史"
       ],
       "note": "琅琊有心"
+    },
+    {
+      "id": "2017-05-28-resident-evil-rising",
+      "title": "生化危机：终章",
+      "kind": "movie",
+      "watched_at": "2017-05-28",
+      "added_at": "2026-12-17T19:30:13+08:00",
+      "poster": "blob:https://hyouka-721.github.io/18eae21f-c380-40fc-aff6-642acffa7077",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "blob:https://hyouka-721.github.io/7bd2edeb-6858-4758-8aaf-95f54fd4aed3",
+      "poster_480": "blob:https://hyouka-721.github.io/d7dcfe8b-6606-4bfd-aae7-bf6ce589e3ff",
+      "title_en": "Resident Evil: Rising",
+      "year": 2017,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
+      "tags": [
+        "科幻"
+      ],
+      "note": "人无法同时拥有青春和青春的感受",
+      "__posterPath": "img/watch/resident-evil-rising-756c94b6.webp",
+      "__poster320Path": "img/watch/resident-evil-rising-756c94b6-320.webp",
+      "__poster480Path": "img/watch/resident-evil-rising-756c94b6-480.webp"
     }
   ]
 }
