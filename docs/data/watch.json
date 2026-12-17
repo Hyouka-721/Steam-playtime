@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:29:52+08:00",
+  "updated_at": "2026-12-17T19:30:13+08:00",
   "items": [
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
@@ -3256,6 +3256,29 @@
         "历史"
       ],
       "note": "琅琊有心"
+    },
+    {
+      "id": "2017-05-28-resident-evil-rising",
+      "title": "生化危机：终章",
+      "kind": "movie",
+      "watched_at": "2017-05-28",
+      "added_at": "2026-12-17T19:30:13+08:00",
+      "poster": "img/watch/resident-evil-rising-756c94b6.webp",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "img/watch/resident-evil-rising-756c94b6-320.webp",
+      "poster_480": "img/watch/resident-evil-rising-756c94b6-480.webp",
+      "title_en": "Resident Evil: Rising",
+      "year": 2017,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
+      "tags": [
+        "科幻"
+      ],
+      "note": "人无法同时拥有青春和青春的感受"
     }
   ]
 }
