@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-16T22:42:36.053Z",
+  "generated_at": "2026-12-17T01:01:34.400Z",
   "snapshot_date": "2026-12-16",
   "stats": {
     "unlocked": 902,
-    "total": 2641,
-    "pct": 34.2,
+    "total": 2908,
+    "pct": 31,
     "games": 33
   },
   "games": {
@@ -2608,7 +2608,7 @@
           "name": "k0n4m1",
           "desc": "30条命秘籍",
           "icon": "img/ach/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg",
-          "percent": 5.3,
+          "percent": 5.4,
           "ts": 1766387568,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg"
         },
@@ -3692,7 +3692,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "img/ach/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.9,
+          "percent": 45.8,
           "ts": 1766481498,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg"
         }
@@ -6084,7 +6084,7 @@
     "1623730": {
       "appid": "1623730",
       "name": "幻兽帕鲁",
-      "total": 75,
+      "total": 84,
       "unlocked": 3,
       "achievements": [
         {
@@ -6199,7 +6199,7 @@
     "1794680": {
       "appid": "1794680",
       "name": "吸血鬼幸存者",
-      "total": 243,
+      "total": 501,
       "unlocked": 9,
       "achievements": [
         {

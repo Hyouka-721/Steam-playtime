@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-16",
-  "captured_at": "2026-12-16T22:01:14.915Z",
-  "captured_at_local": "17/12/2026 06:01:14",
+  "captured_at": "2026-12-17T01:01:33.997Z",
+  "captured_at_local": "17/12/2026 09:01:33",
   "game_count": 33,
   "games": {
     "730": {
@@ -2374,7 +2374,7 @@
           "name": "k0n4m1",
           "desc": "30条命秘籍",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/f9aa5e3dd5e28e9e1275369ecfea3961f449f53c.jpg",
-          "percent": 5.3,
+          "percent": 5.4,
           "ts": 1766387568
         },
         {
@@ -3294,7 +3294,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.9,
+          "percent": 45.8,
           "ts": 1766481498
         }
       ]
@@ -5429,7 +5429,7 @@
     "1623730": {
       "appid": "1623730",
       "name": "Palworld",
-      "total": 75,
+      "total": 84,
       "unlocked": 3,
       "achievements": [
         {
@@ -5533,7 +5533,7 @@
     "1794680": {
       "appid": "1794680",
       "name": "Vampire Survivors",
-      "total": 243,
+      "total": 501,
       "unlocked": 9,
       "achievements": [
         {

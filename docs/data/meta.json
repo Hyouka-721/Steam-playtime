@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-16T22:42:36.057Z",
+  "generated_at": "2026-12-17T01:01:34.404Z",
   "generated_at_local": "2026-12-17",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-16",
@@ -14,8 +14,8 @@
   ],
   "ach_stats": {
     "unlocked": 902,
-    "total": 2641,
-    "pct": 34.2,
+    "total": 2908,
+    "pct": 31,
     "games": 33
   },
   "ach_perfect": [
