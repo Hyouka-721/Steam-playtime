@@ -11,7 +11,7 @@
  *  - watch.css 把 .w-flip-title / .w-flip-note 各固定为两行高度（3.2em / 3.8em），
  *    字体字号颜色行高一律不动；右栏 justify-content:center 下上方总高恒定，
  *    标签与按钮锚在固定位置。
- * 版本：watch.css?v=90 / watch.js?v=70（本轮只改这两支，index 未动）。
+ * 版本：watch.css?v=91 / watch.js?v=70（本轮只改这两支，index 未动）。
  *
  * 复验：静态 7 + 运行时 6。
  */
@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=90 / watch.js?v=70',
-  /watch\.css\?v=90/.test(html) && /watch\.js\?v=70/.test(html) &&
+ok('A1 版本：watch.css?v=91 / watch.js?v=70',
+  /watch\.css\?v=91/.test(html) && /watch\.js\?v=70/.test(html) &&
   !/watch\.css\?v=81/.test(html) && !/watch\.js\?v=69/.test(html));
 ok('A2 fmtScore 存在且满分 10 短路、其余 toFixed(1)（verify66 A7 字面量保留）',
   /function fmtScore\(r\)/.test(js) && /n === 10 \? '10' : n\.toFixed\(1\)/.test(js));

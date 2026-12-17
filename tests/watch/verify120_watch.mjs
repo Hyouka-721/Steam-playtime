@@ -26,7 +26,7 @@ const ambienceJs = fs.readFileSync(ROOT + 'docs/ambience.js', 'utf8');
    第 207 轮：watch.css/js 因评分格式 + 浮层固定 bump 到 82/70，rain 两支未动 */
 ok('A1 watch 以 v=9 引用 rain.css、v=7 引用 rain.js，watch 82/70（第 207 轮 bump）',
   /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
-  /watch\.css\?v=90["']/.test(html) && /watch\.js\?v=70["']/.test(html));
+  /watch\.css\?v=91["']/.test(html) && /watch\.js\?v=70["']/.test(html));
 ok('A2 雨丝层在 body 首位、开关在 .w-foot（无 title 气泡）',
   /<body>\s*<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /id="ambience-seg"/.test(html) && /data-amb="rain"/.test(html));
