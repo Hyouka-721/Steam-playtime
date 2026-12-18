@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-18T13:01:15.732Z",
+  "generated_at": "2026-12-18T16:01:20.246Z",
   "snapshot_date": "2026-12-18",
   "stats": {
     "unlocked": 910,
@@ -118,7 +118,7 @@
           "name": "Extra Life",
           "desc": "Die as a hardcore character and survive to tell the tale.",
           "icon": "img/ach/a37354ac72189e0fc5004d9fcfb6fc152639c55f.jpg",
-          "percent": 0.6,
+          "percent": 0.7,
           "ts": 1788927017,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a37354ac72189e0fc5004d9fcfb6fc152639c55f.jpg"
         },
@@ -172,7 +172,7 @@
           "name": "Mastermind",
           "desc": "Defeat the Brain of Cthulhu, an enourmous demon brain which haunts the creeping crimson.",
           "icon": "img/ach/53b00566871f426e2e2a341de81b143c0fd1be9d.jpg",
-          "percent": 35.4,
+          "percent": 35.5,
           "ts": 1788859558,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/53b00566871f426e2e2a341de81b143c0fd1be9d.jpg"
         },
@@ -307,7 +307,7 @@
           "name": "Do You Want to Slay a Snowman?",
           "desc": "Triumph over the frost legion, a festive family of maniacal snowman mobsters.",
           "icon": "img/ach/f00bc8242a3fe3ba2c682ae50eaf9c9a14fe95be.jpg",
-          "percent": 13.6,
+          "percent": 13.7,
           "ts": 1788620480,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/f00bc8242a3fe3ba2c682ae50eaf9c9a14fe95be.jpg"
         },
@@ -397,7 +397,7 @@
           "name": "Slayer of Worlds",
           "desc": "Defeat every boss in Terraria.",
           "icon": "img/ach/98a47ac6d34f74f0f4d8651a929701bd2aa4ae42.jpg",
-          "percent": 21,
+          "percent": 21.1,
           "ts": 1788577961,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/98a47ac6d34f74f0f4d8651a929701bd2aa4ae42.jpg"
         },
@@ -550,7 +550,7 @@
           "name": "It Can Talk?!",
           "desc": "Build a house in a mushroom biome and have the Truffle move in.",
           "icon": "img/ach/5bcc7dd72c781448be7f89fab335d7c789defc92.jpg",
-          "percent": 20.3,
+          "percent": 20.4,
           "ts": 1788259967,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/5bcc7dd72c781448be7f89fab335d7c789defc92.jpg"
         },
@@ -694,7 +694,7 @@
           "name": "Quiet Neighborhood",
           "desc": "Enter a misty graveyard filled with the surly dead.",
           "icon": "img/ach/a3e4fc9470751bf2eec49a0d9fc3409a110328ec.jpg",
-          "percent": 41.6,
+          "percent": 41.7,
           "ts": 1787895216,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a3e4fc9470751bf2eec49a0d9fc3409a110328ec.jpg"
         },
@@ -1054,7 +1054,7 @@
           "name": "Slippery Shinobi",
           "desc": "Defeat King Slime, the lord of all things slimy.",
           "icon": "img/ach/839662b6bd88d0babf10cb9e7d5bafd9d89f3efc.jpg",
-          "percent": 43.6,
+          "percent": 43.7,
           "ts": 1786965934,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/839662b6bd88d0babf10cb9e7d5bafd9d89f3efc.jpg"
         },
@@ -1817,7 +1817,7 @@
           "name": "Elementalist",
           "desc": "Summon 5 rock elementals in any one stage.",
           "icon": "img/ach/f8fe3ef5a578154b61aea11033987270e40271f2.jpg",
-          "percent": 20.7,
+          "percent": 20.6,
           "ts": 1793278827,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/f8fe3ef5a578154b61aea11033987270e40271f2.jpg"
         },
@@ -2787,7 +2787,7 @@
           "name": "Tarzan Boy",
           "desc": "Complete a jungle stage without the hero dying.",
           "icon": "img/ach/c02924410c830976f922ea16eef7b9916aa1ae2a.jpg",
-          "percent": 64.8,
+          "percent": 64.9,
           "ts": 1797510829,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/c02924410c830976f922ea16eef7b9916aa1ae2a.jpg"
         },
@@ -2814,7 +2814,7 @@
           "name": "Cannon Fodder",
           "desc": "Send 1.000 soldiers to their deaths.",
           "icon": "img/ach/9b3a2684e1fcce0a99d7df512e8c972a3109852e.jpg",
-          "percent": 73.8,
+          "percent": 73.9,
           "ts": 1797333906,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/9b3a2684e1fcce0a99d7df512e8c972a3109852e.jpg"
         },
@@ -2850,7 +2850,7 @@
           "name": "Hero of the Day",
           "desc": "Level up any hero to level 5.",
           "icon": "img/ach/83af00b09e4b4ad8e007a931feec3f24b23b0497.jpg",
-          "percent": 77.9,
+          "percent": 78,
           "ts": 1797002636,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/83af00b09e4b4ad8e007a931feec3f24b23b0497.jpg"
         },
@@ -2913,7 +2913,7 @@
           "name": "Organic Impulse",
           "desc": "Make a Desert Bantah move.",
           "icon": "img/ach/4d6f6e11709f799af4a6269a87eacf34961253d5.jpg",
-          "percent": 64.6,
+          "percent": 64.5,
           "ts": 1796213727,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/4d6f6e11709f799af4a6269a87eacf34961253d5.jpg"
         },
@@ -2994,7 +2994,7 @@
           "name": "First Blood",
           "desc": "Kill one enemy.",
           "icon": "img/ach/4661095d12e0b8f3a74594e0769c248293babdc2.jpg",
-          "percent": 93.9,
+          "percent": 93.8,
           "ts": 1795949061,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/4661095d12e0b8f3a74594e0769c248293babdc2.jpg"
         },
@@ -3127,7 +3127,7 @@
           "name": "第四个果实",
           "desc": "完成第四章。",
           "icon": "img/ach/dd319d4bc1c97c09afc8aeb0ca501254de19fef1.jpg",
-          "percent": 73.7,
+          "percent": 73.8,
           "ts": 1772547303,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/557600/dd319d4bc1c97c09afc8aeb0ca501254de19fef1.jpg"
         },
@@ -3979,7 +3979,7 @@
           "name": "进阶10",
           "desc": "通关进阶模式10。",
           "icon": "img/ach/ec78e69e6d880a6f43b7927b6fcaa2ebfc300b8a.jpg",
-          "percent": 14.9,
+          "percent": 14.8,
           "ts": 1746107552,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/ec78e69e6d880a6f43b7927b6fcaa2ebfc300b8a.jpg"
         },
@@ -4033,7 +4033,7 @@
           "name": "忍者",
           "desc": "在一回合中打出10张小刀。",
           "icon": "img/ach/b8455f00df2e011dd9c1f56a372a482d6851f756.jpg",
-          "percent": 27.8,
+          "percent": 27.7,
           "ts": 1744636313,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/b8455f00df2e011dd9c1f56a372a482d6851f756.jpg"
         },
@@ -4078,7 +4078,7 @@
           "name": "完美",
           "desc": "不受任何伤害打败一名Boss。",
           "icon": "img/ach/3c373a93d323ee814635a4189318da049c4318e7.jpg",
-          "percent": 56.5,
+          "percent": 56.4,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/3c373a93d323ee814635a4189318da049c4318e7.jpg"
         },
@@ -4087,7 +4087,7 @@
           "name": "守护者",
           "desc": null,
           "icon": "img/ach/387d8bcb7169cbcef26e66c155eed304d3912237.jpg",
-          "percent": 84.9,
+          "percent": 84.8,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/387d8bcb7169cbcef26e66c155eed304d3912237.jpg"
         },
@@ -4132,7 +4132,7 @@
           "name": "第一勇士",
           "desc": null,
           "icon": "img/ach/62c44786ffa1f24c3ba6d808a1d2d8c9d8739f2a.jpg",
-          "percent": 70.7,
+          "percent": 70.6,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/62c44786ffa1f24c3ba6d808a1d2d8c9d8739f2a.jpg"
         },
@@ -4177,7 +4177,7 @@
           "name": "蓝宝石",
           "desc": "用故障机器人打通游戏。",
           "icon": "img/ach/25555ae8bb55b62fc14298281a79a0af253470cb.jpg",
-          "percent": 44,
+          "percent": 43.9,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/25555ae8bb55b62fc14298281a79a0af253470cb.jpg"
         },
@@ -4283,7 +4283,7 @@
           "name": " ",
           "desc": " ",
           "icon": "img/ach/bd019113472872fd7846256d05f54553a2b16ab8.jpg",
-          "percent": 13.1,
+          "percent": 13,
           "ts": 1761283642,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/bd019113472872fd7846256d05f54553a2b16ab8.jpg"
         },
@@ -4292,7 +4292,7 @@
           "name": "Ъ",
           "desc": "Ъ",
           "icon": "img/ach/26ecdd3055f24ea58e203e6ced1c04dbea2fea99.jpg",
-          "percent": 13.2,
+          "percent": 13.1,
           "ts": 1761282617,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/26ecdd3055f24ea58e203e6ced1c04dbea2fea99.jpg"
         },
@@ -4319,7 +4319,7 @@
           "name": "Ы",
           "desc": "Ы",
           "icon": "img/ach/204abf420924c7d62418b295f503a4facd39f11b.jpg",
-          "percent": 13.6,
+          "percent": 13.5,
           "ts": 1761124678,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/204abf420924c7d62418b295f503a4facd39f11b.jpg"
         },
@@ -4499,7 +4499,7 @@
           "name": "І",
           "desc": "І",
           "icon": "img/ach/e8cdb13d93bec10a5a618fe3b78cc7ceee1ef6ff.jpg",
-          "percent": 18.7,
+          "percent": 18.6,
           "ts": 1759815073,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/e8cdb13d93bec10a5a618fe3b78cc7ceee1ef6ff.jpg"
         },
@@ -4913,7 +4913,7 @@
           "name": "R",
           "desc": "R",
           "icon": "img/ach/7538a86739d2b2b23e973db43b15468ede98a294.jpg",
-          "percent": 60.5,
+          "percent": 60.4,
           "ts": 1759225893,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/7538a86739d2b2b23e973db43b15468ede98a294.jpg"
         },
@@ -5469,7 +5469,7 @@
           "name": "猴子粉丝俱乐部",
           "desc": "创建或登录您的Ninja Kiwi账户，在云端保存您的进度",
           "icon": "img/ach/a387c0b4943507c7c9ac73e8a16ac17cc6989956.jpg",
-          "percent": 74.8,
+          "percent": 74.9,
           "ts": 1751101750,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/a387c0b4943507c7c9ac73e8a16ac17cc6989956.jpg"
         },
@@ -5747,7 +5747,7 @@
           "name": "绝望者：一",
           "desc": "那些流连得太久的人……",
           "icon": "img/ach/db1547e01931baef788d7a57869accc57c9b1669.jpg",
-          "percent": 87.2,
+          "percent": 87.1,
           "ts": 1774703815,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/db1547e01931baef788d7a57869accc57c9b1669.jpg"
         },
@@ -5789,7 +5789,7 @@
           "name": "Happy Easter!",
           "desc": "Find the special Easter level!",
           "icon": "img/ach/f10fccc19ca8eda267edc051b6f79f19e521f898.jpg",
-          "percent": 22.6,
+          "percent": 22.5,
           "ts": 1775620294,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/f10fccc19ca8eda267edc051b6f79f19e521f898.jpg"
         },
@@ -5905,7 +5905,7 @@
           "name": "果敢的恶魔",
           "desc": "死了都要秀。",
           "icon": "img/ach/c0a8abfe121396d38573aa7f1dff601585a6faad.jpg",
-          "percent": 30.1,
+          "percent": 30,
           "ts": 1755849140,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/c0a8abfe121396d38573aa7f1dff601585a6faad.jpg"
         },
@@ -6021,7 +6021,7 @@
           "name": "蛟龙入海",
           "desc": null,
           "icon": "img/ach/b0367c766e85e84f43856267d7795d5902a7c5cb.jpg",
-          "percent": 52.7,
+          "percent": 52.8,
           "ts": 1775884454,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/b0367c766e85e84f43856267d7795d5902a7c5cb.jpg"
         },
@@ -6306,7 +6306,7 @@
           "name": "大蒜",
           "desc": "找到5只烤鸡。 ",
           "icon": "img/ach/1b5eb79295086f2f55cc65ba5207107e0b205d47.jpg",
-          "percent": 93.4,
+          "percent": 93.3,
           "ts": 1771759517,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1794680/1b5eb79295086f2f55cc65ba5207107e0b205d47.jpg"
         },
@@ -6782,7 +6782,7 @@
           "name": "公牛 - 深渊",
           "desc": "使用公牛在深渊赢一场比赛",
           "icon": "img/ach/757fc8f0b4c157d08d38e11615c65f57005d7fb3.jpg",
-          "percent": 19.8,
+          "percent": 19.7,
           "ts": 1774586660,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/757fc8f0b4c157d08d38e11615c65f57005d7fb3.jpg"
         },
@@ -7070,7 +7070,7 @@
           "name": "流浪汉 - 碰撞区域",
           "desc": "使用流浪汉在碰撞区域赢一场比赛",
           "icon": "img/ach/6671888624539605ef878729233323e62079c6e2.jpg",
-          "percent": 7.9,
+          "percent": 7.8,
           "ts": 1769229576,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/6671888624539605ef878729233323e62079c6e2.jpg"
         },
@@ -7205,7 +7205,7 @@
           "name": "渔夫 - 碰撞区域",
           "desc": "使用渔夫在碰撞区域赢一场比赛",
           "icon": "img/ach/20fb9e5db8738aed05bc7a4393f537ab255a8926.jpg",
-          "percent": 13,
+          "percent": 12.9,
           "ts": 1768560105,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/20fb9e5db8738aed05bc7a4393f537ab255a8926.jpg"
         },
@@ -7250,7 +7250,7 @@
           "name": "赛博格 - 碰撞区域",
           "desc": "使用赛博格在碰撞区域赢一场比赛",
           "icon": "img/ach/d7b31cd675c843a865fca1f5206d87a579b7360d.jpg",
-          "percent": 20.6,
+          "percent": 20.5,
           "ts": 1768122848,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/d7b31cd675c843a865fca1f5206d87a579b7360d.jpg"
         },
@@ -7313,7 +7313,7 @@
           "name": "快速学习者",
           "desc": "在第6波前达到10等级",
           "icon": "img/ach/1273ddb2cd85bc0041020209e1ccba3f201e33b2.jpg",
-          "percent": 27.5,
+          "percent": 27.4,
           "ts": 1767603829,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/1273ddb2cd85bc0041020209e1ccba3f201e33b2.jpg"
         },
@@ -7394,7 +7394,7 @@
           "name": "不可阻挡之力",
           "desc": "使用近战攻击击中至少25个敌人",
           "icon": "img/ach/b1e6b688acba2c931beee99290078173d848f0e5.jpg",
-          "percent": 49.1,
+          "percent": 49,
           "ts": 1766901925,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/b1e6b688acba2c931beee99290078173d848f0e5.jpg"
         },
@@ -7484,7 +7484,7 @@
           "name": "草药师",
           "desc": "到第20波袭击结束时收集250个消耗品",
           "icon": "img/ach/f2a182cab2f75225386f8b03a2f7a7aca40d9fd2.jpg",
-          "percent": 60.8,
+          "percent": 60.7,
           "ts": 1766415006,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f2a182cab2f75225386f8b03a2f7a7aca40d9fd2.jpg"
         },
@@ -7511,7 +7511,7 @@
           "name": "谨慎",
           "desc": "击杀距离你超过700范围的1000个敌人",
           "icon": "img/ach/16df32f14160c50de41802664cc65a595c479a55.jpg",
-          "percent": 76.7,
+          "percent": 76.6,
           "ts": 1766371336,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/16df32f14160c50de41802664cc65a595c479a55.jpg"
         },
@@ -7583,7 +7583,7 @@
           "name": "完美眼力",
           "desc": "达到300范围",
           "icon": "img/ach/2a0717ada7db265529946cff8b13fd3ad9e5fcb4.jpg",
-          "percent": 44.6,
+          "percent": 44.5,
           "ts": 1766133556,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/2a0717ada7db265529946cff8b13fd3ad9e5fcb4.jpg"
         },
@@ -7826,7 +7826,7 @@
           "name": "采集者3",
           "desc": "搜集5000材料",
           "icon": "img/ach/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 80.3,
+          "percent": 80.4,
           "ts": 1758959421,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg"
         },
@@ -8365,7 +8365,7 @@
           "name": "白手起家",
           "desc": "存款达到 10,000。",
           "icon": "img/ach/91fdd82dd51f2a0057e4bf546b2a872f9578b59e.jpg",
-          "percent": 63.2,
+          "percent": 63.1,
           "ts": 1762680792,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/91fdd82dd51f2a0057e4bf546b2a872f9578b59e.jpg"
         },
@@ -8374,7 +8374,7 @@
           "name": "零号区霸主",
           "desc": null,
           "icon": "img/ach/88e69db1a1878f814b6d2dccc2563b51add166cc.jpg",
-          "percent": 64.9,
+          "percent": 64.8,
           "ts": 1762678065,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/88e69db1a1878f814b6d2dccc2563b51add166cc.jpg"
         },
