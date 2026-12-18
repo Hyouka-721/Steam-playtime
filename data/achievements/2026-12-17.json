@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-17",
-  "captured_at": "2026-12-18T01:01:26.689Z",
-  "captured_at_local": "18/12/2026 09:01:26",
+  "captured_at": "2026-12-18T01:39:18.302Z",
+  "captured_at_local": "18/12/2026 09:39:18",
   "game_count": 33,
   "games": {
     "730": {
@@ -119,7 +119,7 @@
           "name": "Mastermind",
           "desc": "Defeat the Brain of Cthulhu, an enourmous demon brain which haunts the creeping crimson.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/53b00566871f426e2e2a341de81b143c0fd1be9d.jpg",
-          "percent": 35.4,
+          "percent": 35.5,
           "ts": 1788859558
         },
         {
@@ -367,7 +367,7 @@
           "name": "Do You Want to Slay a Snowman?",
           "desc": "Triumph over the frost legion, a festive family of maniacal snowman mobsters.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/f00bc8242a3fe3ba2c682ae50eaf9c9a14fe95be.jpg",
-          "percent": 13.6,
+          "percent": 13.7,
           "ts": 1788620480
         },
         {
@@ -623,7 +623,7 @@
           "name": "It Can Talk?!",
           "desc": "Build a house in a mushroom biome and have the Truffle move in.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/5bcc7dd72c781448be7f89fab335d7c789defc92.jpg",
-          "percent": 20.3,
+          "percent": 20.4,
           "ts": 1788259967
         },
         {
@@ -991,7 +991,7 @@
           "name": "Extra Life",
           "desc": "Die as a hardcore character and survive to tell the tale.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a37354ac72189e0fc5004d9fcfb6fc152639c55f.jpg",
-          "percent": 0.6,
+          "percent": 0.7,
           "ts": 1788927017
         },
         {
@@ -2078,7 +2078,7 @@
           "name": "着迷",
           "desc": "获得你的第一个护符",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/367520/6d15e62c48ba57d23e72b8f24fb775a44223cb8f.jpg",
-          "percent": 76.7,
+          "percent": 76.6,
           "ts": 1781790646
         }
       ]
@@ -2094,7 +2094,7 @@
           "name": "地板大师",
           "desc": "造出一百个地板。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/391730/1f226f4dc9994837b5ee1f2ec399695e61cf462c.jpg",
-          "percent": 46.2,
+          "percent": 46.1,
           "ts": 1771585111
         },
         {
@@ -2550,7 +2550,7 @@
           "name": "Cannon Fodder",
           "desc": "Send 1.000 soldiers to their deaths.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/9b3a2684e1fcce0a99d7df512e8c972a3109852e.jpg",
-          "percent": 73.8,
+          "percent": 73.9,
           "ts": 1797333906
         },
         {
@@ -2558,7 +2558,7 @@
           "name": "Hero of the Day",
           "desc": "Level up any hero to level 5.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/83af00b09e4b4ad8e007a931feec3f24b23b0497.jpg",
-          "percent": 77.9,
+          "percent": 78,
           "ts": 1797002636
         },
         {
@@ -2606,7 +2606,7 @@
           "name": "Tarzan Boy",
           "desc": "Complete a jungle stage without the hero dying.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/c02924410c830976f922ea16eef7b9916aa1ae2a.jpg",
-          "percent": 64.8,
+          "percent": 64.9,
           "ts": 1797510829
         },
         {
@@ -2670,7 +2670,7 @@
           "name": "阻挡去路的巨影",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/502500/70e61c557b4976ce0cc54051205d3cb865dd0f7d.jpg",
-          "percent": 63.9,
+          "percent": 64,
           "ts": 1765255504
         },
         {
@@ -2750,7 +2750,7 @@
           "name": "全情投入",
           "desc": "完成游戏。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/557600/bb553ac31f0f4562d6becab271a3aa010800b181.jpg",
-          "percent": 70.2,
+          "percent": 70.1,
           "ts": 1772600241
         },
         {
@@ -2878,7 +2878,7 @@
           "name": "天降正义",
           "desc": "用电梯压死一名敌人。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/41baff6d953900352da041c6db439de2e434210a.jpg",
-          "percent": 27.8,
+          "percent": 27.9,
           "ts": 1743250551
         },
         {
@@ -2902,7 +2902,7 @@
           "name": "一目了然",
           "desc": "打败肿胀眼魔！",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/4cb400b0bf054143ee448dab50eb3cf587de5e9d.jpg",
-          "percent": 38.6,
+          "percent": 38.7,
           "ts": 1742877489
         },
         {
@@ -2942,7 +2942,7 @@
           "name": "怕黑吗？",
           "desc": "初次到达被遗忘的陵墓",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d383a200d8b3c53988332fd97d8459cea08507b0.jpg",
-          "percent": 49.9,
+          "percent": 50,
           "ts": 1743049746
         },
         {
@@ -3022,7 +3022,7 @@
           "name": "顶上决战",
           "desc": "初次到达时钟室。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/0452b59170b2f1359159c978a537057d17e6ffc4.jpg",
-          "percent": 56.9,
+          "percent": 57,
           "ts": 1742567257
         },
         {
@@ -3038,7 +3038,7 @@
           "name": "蛛蛛那么可爱",
           "desc": "吸收蜘蛛符文！",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/58a8e13072225ea2321362055f3059fbf6e57a2e.jpg",
-          "percent": 38.9,
+          "percent": 39,
           "ts": 1742826781
         },
         {
@@ -3134,7 +3134,7 @@
           "name": "进门前请先脱鞋",
           "desc": "初次到达山巅城堡。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/aa8169dd24866c088886fcac2d76ae1c88744a53.jpg",
-          "percent": 54.1,
+          "percent": 54.2,
           "ts": 1742567552
         },
         {
@@ -3150,7 +3150,7 @@
           "name": "就连老鼠也不愿来……",
           "desc": "初次到达作呕地窖。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/a54a7fca1bffa9b34f3eeb39a8a77a144ed6df52.jpg",
-          "percent": 38.6,
+          "percent": 38.7,
           "ts": 1742877244
         },
         {
@@ -3270,7 +3270,7 @@
           "name": "长得真快！",
           "desc": "让抱腿兽进化",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/05a9742a3958d845b7c4fdcfd0bc5f19d8948c77.jpg",
-          "percent": 19.1,
+          "percent": 19,
           "ts": 1742915546
         },
         {
@@ -3278,7 +3278,7 @@
           "name": "放牧者",
           "desc": "同时激活2只宠物",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/409342f362db4ea000ff039ee5a9fc9e642e7f9d.jpg",
-          "percent": 18.3,
+          "percent": 18.2,
           "ts": 1744517539
         },
         {
@@ -3334,7 +3334,7 @@
           "name": "耸肩无视",
           "desc": "在只剩1点生命的情况下赢得一场战斗。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/f2b4b55470d774f304b1b41da617955bec09806b.jpg",
-          "percent": 58.8,
+          "percent": 58.9,
           "ts": 1744612882
         },
         {
@@ -3790,7 +3790,7 @@
           "name": "R",
           "desc": "R",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/7538a86739d2b2b23e973db43b15468ede98a294.jpg",
-          "percent": 60.5,
+          "percent": 60.4,
           "ts": 1759225893
         },
         {
@@ -4158,7 +4158,7 @@
           "name": "І",
           "desc": "І",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/e8cdb13d93bec10a5a618fe3b78cc7ceee1ef6ff.jpg",
-          "percent": 18.7,
+          "percent": 18.6,
           "ts": 1759815073
         },
         {
@@ -4262,7 +4262,7 @@
           "name": "М",
           "desc": "М",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/ac16f58b33ac9d9fcc5cbc2618fda3fbe14afbee.jpg",
-          "percent": 14.7,
+          "percent": 14.6,
           "ts": 1760932902
         },
         {
@@ -4310,7 +4310,7 @@
           "name": "Ы",
           "desc": "Ы",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/204abf420924c7d62418b295f503a4facd39f11b.jpg",
-          "percent": 13.6,
+          "percent": 13.5,
           "ts": 1761124678
         },
         {
@@ -4334,7 +4334,7 @@
           "name": "Ъ",
           "desc": "Ъ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/26ecdd3055f24ea58e203e6ced1c04dbea2fea99.jpg",
-          "percent": 13.2,
+          "percent": 13.1,
           "ts": 1761282617
         },
         {
@@ -4342,7 +4342,7 @@
           "name": " ",
           "desc": " ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/bd019113472872fd7846256d05f54553a2b16ab8.jpg",
-          "percent": 13.1,
+          "percent": 13,
           "ts": 1761283642
         },
         {
@@ -4894,7 +4894,7 @@
           "name": "挑战者",
           "desc": "赢得1场每日挑战",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/960090/a94b49cb05f2e31df7af37effd6c27412dfe635d.jpg",
-          "percent": 42.8,
+          "percent": 42.9,
           "ts": 1751101738
         },
         {
@@ -4950,7 +4950,7 @@
           "name": "烟与雾",
           "desc": "在盘旋的雾中，篝火变成了灰烬……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/43d272d17259e581e85738ed7dcb02c62b5b669f.jpg",
-          "percent": 35.3,
+          "percent": 35.2,
           "ts": 1775135656
         },
         {
@@ -4966,7 +4966,7 @@
           "name": "复燃的死灰",
           "desc": "在一个阴暗的洞穴里，温暖的承诺……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/2a7a5a77c61b21bb7abcaae6c6c07fc06c5b76a1.jpg",
-          "percent": 27.8,
+          "percent": 27.7,
           "ts": 1775486292
         },
         {
@@ -4990,7 +4990,7 @@
           "name": "一段旅程告终",
           "desc": "找到回家的路……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5477a59da8090acb0ecf85035c0a6d250297ec37.jpg",
-          "percent": 26.4,
+          "percent": 26.3,
           "ts": 1775538011
         },
         {
@@ -5006,7 +5006,7 @@
           "name": "绝望者：五",
           "desc": "其他人在路上迷失……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/6169b6c633a353ef307a678f65b31a00415edf3e.jpg",
-          "percent": 52.7,
+          "percent": 52.6,
           "ts": 1774705771
         },
         {
@@ -5022,7 +5022,7 @@
           "name": "绝望者：十五",
           "desc": "余烬人迷失在黑暗中……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/1e159fe8d411c388b0f6f5463711fd8f88fec9d1.jpg",
-          "percent": 28.9,
+          "percent": 28.8,
           "ts": 1775480917
         },
         {
@@ -5046,7 +5046,7 @@
           "name": "赔偿",
           "desc": "一个被撕碎的网……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/0864b2a6eb5ad3d9393a8a568316ecf8af5c21f9.jpg",
-          "percent": 51.1,
+          "percent": 51,
           "ts": 1774704910
         },
         {
@@ -5054,7 +5054,7 @@
           "name": "一片池塘的吞食",
           "desc": "贪婪的两栖动物伸出舌头……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/82fae55eaa0e1f5a1fe482c908608fd8927d2ce3.jpg",
-          "percent": 53,
+          "percent": 52.9,
           "ts": 1774704974
         },
         {
@@ -5078,7 +5078,7 @@
           "name": "建筑工的觉醒",
           "desc": "重新点亮昏暗的导航光……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/e646f2370604354d21289f5e138bb7fb4819dc6f.jpg",
-          "percent": 28.1,
+          "percent": 28,
           "ts": 1775480917
         },
         {
@@ -5221,7 +5221,7 @@
           "name": "二人同心",
           "desc": "你们成功了！二人同心，其利断金！",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/785537e13a8c7231a63e8d8fa8bd64a060a06b49.jpg",
-          "percent": 30.5,
+          "percent": 30.4,
           "ts": 1784180142
         },
         {
@@ -5237,7 +5237,7 @@
           "name": "果敢的恶魔",
           "desc": "死了都要秀。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/c0a8abfe121396d38573aa7f1dff601585a6faad.jpg",
-          "percent": 30.1,
+          "percent": 30,
           "ts": 1755849140
         }
       ]
@@ -5781,7 +5781,7 @@
           "name": "濒死",
           "desc": "达到-5生命再生",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7fa5e6afe61c1a0e79c978c16b09e7f0672e8ad8.jpg",
-          "percent": 55.5,
+          "percent": 55.6,
           "ts": 1765874649
         },
         {
@@ -6229,7 +6229,7 @@
           "name": "布尔乔亚",
           "desc": "立即获得3个IV级别的武器",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/91aa74266f75fb2e72b176d849a00362ea72cf1b.jpg",
-          "percent": 66.7,
+          "percent": 66.8,
           "ts": 1758946820
         },
         {
@@ -6333,7 +6333,7 @@
           "name": "饮血者",
           "desc": "达到40%生命窃取",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/10f2cb964ddc4a1406f2bd04c26dc2a96fc7368f.jpg",
-          "percent": 27.5,
+          "percent": 27.6,
           "ts": 1765969844
         },
         {
@@ -6341,7 +6341,7 @@
           "name": "实验",
           "desc": "同时拥有6个不同的武器",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a897188f49e06e54ca4aeb234602513a9153a2f0.jpg",
-          "percent": 47.5,
+          "percent": 47.6,
           "ts": 1766760443
         },
         {
@@ -6357,7 +6357,7 @@
           "name": "魔法与机械",
           "desc": "达到10元素伤害的同时获得3个构筑物",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/885d493e3ce09f35b0c647f5ab66f0eda2ad1b11.jpg",
-          "percent": 40.2,
+          "percent": 40.3,
           "ts": 1766154665
         },
         {
@@ -6381,7 +6381,7 @@
           "name": "盲目贪婪",
           "desc": "达到100%拾取范围",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/60705eb8f220f2da61c175779bbcde92d2000579.jpg",
-          "percent": 72.3,
+          "percent": 72.4,
           "ts": 1765968857
         },
         {
@@ -6501,7 +6501,7 @@
           "name": "过度杀戮",
           "desc": "单次攻击对敌人造成1000伤害",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/4da1da5be36d3dcb7cbb90d4dd24619e8775cafb.jpg",
-          "percent": 69.7,
+          "percent": 69.8,
           "ts": 1765969879
         },
         {
@@ -6525,7 +6525,7 @@
           "name": "臭脚",
           "desc": "总计行走20000步",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/d1316b38489701daf44fd3d750085305859e57d2.jpg",
-          "percent": 65.7,
+          "percent": 65.8,
           "ts": 1766154315
         },
         {
@@ -6533,7 +6533,7 @@
           "name": "未被腐蚀",
           "desc": "以0诅咒完成一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/e39751bab7def49ed79282a17a54d7f2291b6b7a.jpg",
-          "percent": 41.6,
+          "percent": 41.7,
           "ts": 1766649640
         },
         {
@@ -6541,7 +6541,7 @@
           "name": "倒霉",
           "desc": "在单个商店中刷新10次",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/694683372c031ee6445bac8bec7768bf34e57090.jpg",
-          "percent": 64,
+          "percent": 64.1,
           "ts": 1765969645
         },
         {
@@ -6869,7 +6869,7 @@
           "name": "公牛 - 深渊",
           "desc": "使用公牛在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/757fc8f0b4c157d08d38e11615c65f57005d7fb3.jpg",
-          "percent": 19.8,
+          "percent": 19.7,
           "ts": 1774586660
         },
         {
@@ -7013,7 +7013,7 @@
           "name": "潜水员 - 深渊",
           "desc": "使用潜水员在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/bf0f4414371101130ad536d26c0f540a10ea3871.jpg",
-          "percent": 15,
+          "percent": 14.9,
           "ts": 1774002778
         },
         {
@@ -7053,7 +7053,7 @@
           "name": "驯兽师",
           "desc": "使用驯兽师赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/b9ab40c4cc8fe1db74d1bedb9b6db10dc9988828.jpg",
-          "percent": 7.1,
+          "percent": 7.2,
           "ts": 1774075275
         }
       ]
@@ -7165,7 +7165,7 @@
           "name": "实验室",
           "desc": "抵达实验室。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/6a0d1cde327db4d83eae97089cff25bc9ac16e57.jpg",
-          "percent": 33.5,
+          "percent": 33.4,
           "ts": 1763182077
         },
         {
