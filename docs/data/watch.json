@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:30:13+08:00",
+  "updated_at": "2026-12-18T19:34:04+08:00",
   "items": [
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
@@ -1895,6 +1895,7 @@
       "kind": "movie",
       "watched_at": "2020-12-01",
       "poster": "img/watch/the-truman-show-5ad1d462.webp",
+      "added_at": "2026-10-25T14:18:12+08:00",
       "poster_w": 640,
       "poster_h": 963,
       "poster_320": "img/watch/the-truman-show-5ad1d462-320.webp",
@@ -1902,15 +1903,15 @@
       "title_en": "The Truman Show",
       "year": 1998,
       "rating": 8,
+      "order": 3,
+      "countries": [
+        "美国"
+      ],
       "tags": [
         "剧情",
         "科幻"
       ],
-      "note": "如果再也见不到你，祝你早安，午安，晚安",
-      "added_at": "2026-10-25T14:18:12+08:00",
-      "countries": [
-        "美国"
-      ]
+      "note": "假如再也不见，祝你早安，午安，晚安"
     },
     {
       "id": "2020-11-22-white-cat-legend",
