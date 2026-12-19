@@ -7,11 +7,11 @@
       "kind": "movie",
       "watched_at": "2026-12-19",
       "added_at": "2026-12-19T23:50:49+08:00",
-      "poster": "blob:https://hyouka-721.github.io/c7b80de1-b128-48d4-8791-330cd3527a9e",
+      "poster": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536.webp",
       "poster_w": 640,
       "poster_h": 996,
-      "poster_320": "blob:https://hyouka-721.github.io/f707bfd6-ea84-450c-9f8c-537d68193d98",
-      "poster_480": "blob:https://hyouka-721.github.io/9adc4c01-3ab4-47e5-9c72-a29be8b10b1a",
+      "poster_320": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-320.webp",
+      "poster_480": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-480.webp",
       "title_en": "The Lord of the Rings: The Two Tower",
       "year": 2002,
       "rating": 8,
@@ -22,10 +22,7 @@
       "tags": [
         "奇幻"
       ],
-      "note": "岂曰无衣，与子同袍",
-      "__posterPath": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536.webp",
-      "__poster320Path": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-320.webp",
-      "__poster480Path": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-480.webp"
+      "note": "岂曰无衣，与子同袍"
     },
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
