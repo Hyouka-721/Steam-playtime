@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-19",
   "data_date": "2026-12-19",
-  "captured_at": "2026-12-19T07:00:51.217Z",
-  "captured_at_local": "19/12/2026 15:00:51",
+  "captured_at": "2026-12-19T10:01:05.690Z",
+  "captured_at_local": "19/12/2026 18:01:05",
   "source": "github-actions",
-  "run_id": "50457383064",
+  "run_id": "50473727993",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 40,
@@ -34,7 +34,7 @@
       "name": "Terraria",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "playtime_forever": 12108,
-      "playtime_2weeks": 108,
+      "playtime_2weeks": 77,
       "rtime_last_played": 1797255038,
       "origin": "owned"
     },
@@ -105,9 +105,9 @@
       "appid": "281990",
       "name": "Stellaris",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
-      "playtime_forever": 11,
-      "playtime_2weeks": 11,
-      "rtime_last_played": 1797663648,
+      "playtime_forever": 25,
+      "playtime_2weeks": 25,
+      "rtime_last_played": 1797670871,
       "origin": "owned"
     },
     "286690": {
@@ -213,9 +213,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 330,
-      "playtime_2weeks": 300,
-      "rtime_last_played": 1797657638,
+      "playtime_forever": 378,
+      "playtime_2weeks": 349,
+      "rtime_last_played": 1797666634,
       "origin": "owned"
     },
     "489830": {
@@ -286,7 +286,7 @@
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "playtime_forever": 32570,
-      "playtime_2weeks": 1502,
+      "playtime_2weeks": 1462,
       "rtime_last_played": 1797509095,
       "origin": "owned"
     },

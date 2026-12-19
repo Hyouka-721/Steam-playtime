@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-19T07:01:13.917Z",
+  "generated_at": "2026-12-19T10:01:24.926Z",
   "generated_at_local": "2026-12-19",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-19",
@@ -13,9 +13,9 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 910,
+    "unlocked": 914,
     "total": 3134,
-    "pct": 29,
+    "pct": 29.2,
     "games": 34
   },
   "ach_perfect": [
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 90486,
-    "lifetime_hours": 1508.1,
+    "lifetime_minutes": 90548,
+    "lifetime_hours": 1509.1,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 8762,
-    "total_hours": 146,
+    "total_minutes": 8824,
+    "total_hours": 147.1,
     "tracked_days": 67,
     "active_days": 66,
     "current_streak": 59,
     "longest_streak": 59,
-    "week_minutes": 385,
+    "week_minutes": 447,
     "played_games": 8,
     "best_day": {
       "date": "2026-12-05",
@@ -75,7 +75,7 @@
       "appid": "281990",
       "name": "Stellaris",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
-      "total_minutes": 11,
+      "total_minutes": 25,
       "first_day": "2026-12-19",
       "last_day": "2026-12-19"
     },
@@ -91,7 +91,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 330,
+      "total_minutes": 378,
       "first_day": "2026-11-29",
       "last_day": "2026-12-19"
     },
@@ -207,7 +207,7 @@
       "appid": "281990",
       "name": "Stellaris",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
-      "lifetime_minutes": 11,
+      "lifetime_minutes": 25,
       "last_played": "2026-12-19",
       "purchased_at": null,
       "purchase_price": null
@@ -315,7 +315,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 330,
+      "lifetime_minutes": 378,
       "last_played": "2026-12-19",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42

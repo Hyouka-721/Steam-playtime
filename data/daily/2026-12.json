@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-19T07:01:13.129Z",
+  "generated_at": "2026-12-19T10:01:24.410Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -406,7 +406,7 @@
       ]
     },
     "2026-12-19": {
-      "total_minutes": 36,
+      "total_minutes": 98,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -415,19 +415,19 @@
         {
           "appid": "458710",
           "name": "Kingdom Rush Frontiers",
-          "minutes": 13,
+          "minutes": 61,
+          "is_new": false
+        },
+        {
+          "appid": "281990",
+          "name": "Stellaris",
+          "minutes": 25,
           "is_new": false
         },
         {
           "appid": "431960",
           "name": "Wallpaper Engine",
           "minutes": 12,
-          "is_new": false
-        },
-        {
-          "appid": "281990",
-          "name": "Stellaris",
-          "minutes": 11,
           "is_new": false
         }
       ]
