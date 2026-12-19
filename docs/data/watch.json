@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T23:50:49+08:00",
+  "updated_at": "2026-12-19T23:54:44+08:00",
   "items": [
     {
       "id": "2026-12-19-the-lord-of-the-rings-the-two-tower",
@@ -194,23 +194,24 @@
       "title": "罗小黑战记2",
       "kind": "movie",
       "watched_at": "2026-09-06",
-      "added_at": "2026-10-25T18:03:02+08:00",
       "poster": "img/watch/the-legend-of-hei-2-a9974493.webp",
+      "added_at": "2026-10-25T18:03:02+08:00",
       "poster_w": 640,
       "poster_h": 916,
       "poster_320": "img/watch/the-legend-of-hei-2-a9974493-320.webp",
       "poster_480": "img/watch/the-legend-of-hei-2-a9974493-480.webp",
       "title_en": "The Legend of Hei 2",
       "year": 2025,
-      "rating": 8.5,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
       "tags": [
         "动画",
         "奇幻"
       ],
-      "note": "呦呦鹿鸣，食野之苹",
-      "countries": [
-        "中国"
-      ]
+      "note": "呦呦鹿鸣，食野之苹"
     },
     {
       "id": "2026-09-05-robot-dreams",
