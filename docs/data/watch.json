@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-12-18T19:50:05+08:00",
+  "updated_at": "2026-12-19T23:50:49+08:00",
   "items": [
+    {
+      "id": "2026-12-19-the-lord-of-the-rings-the-two-tower",
+      "title": "指环王：双塔奇兵",
+      "kind": "movie",
+      "watched_at": "2026-12-19",
+      "added_at": "2026-12-19T23:50:49+08:00",
+      "poster": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536.webp",
+      "poster_w": 640,
+      "poster_h": 996,
+      "poster_320": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-320.webp",
+      "poster_480": "img/watch/the-lord-of-the-rings-the-two-tower-ae72c536-480.webp",
+      "title_en": "The Lord of the Rings: The Two Tower",
+      "year": 2002,
+      "rating": 8,
+      "order": 3,
+      "countries": [
+        "新西兰"
+      ],
+      "tags": [
+        "奇幻"
+      ],
+      "note": "岂曰无衣，与子同袍"
+    },
     {
       "id": "2026-12-06-the-lord-of-the-rings-the-fellowship-of-the-ring",
       "title": "指环王：护戒使者",
