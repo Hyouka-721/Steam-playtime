@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-19T10:01:24.926Z",
+  "generated_at": "2026-12-19T11:34:00.615Z",
   "generated_at_local": "2026-12-19",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-19",
@@ -73,7 +73,7 @@
     },
     "281990": {
       "appid": "281990",
-      "name": "Stellaris",
+      "name": "群星",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
       "total_minutes": 25,
       "first_day": "2026-12-19",
@@ -142,7 +142,7 @@
     },
     "204450": {
       "appid": "204450",
-      "name": "Call of Juarez Gunslinger",
+      "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
       "lifetime_minutes": 0,
       "last_played": null,
@@ -205,12 +205,12 @@
     },
     "281990": {
       "appid": "281990",
-      "name": "Stellaris",
+      "name": "群星",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
       "lifetime_minutes": 25,
       "last_played": "2026-12-19",
-      "purchased_at": null,
-      "purchase_price": null
+      "purchased_at": "2026-12-18",
+      "purchase_price": 14.85
     },
     "286690": {
       "appid": "286690",
@@ -2230,7 +2230,7 @@
     "low_confidence_days": 1,
     "manual_days": 0,
     "shared_game_count": 0,
-    "name_overrides": 56,
+    "name_overrides": 57,
     "last_error": null
   }
 }

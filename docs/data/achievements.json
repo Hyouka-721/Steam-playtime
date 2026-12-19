@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-19T10:01:24.922Z",
+  "generated_at": "2026-12-19T11:34:00.609Z",
   "snapshot_date": "2026-12-19",
   "stats": {
     "unlocked": 914,
@@ -2280,7 +2280,7 @@
     },
     "281990": {
       "appid": "281990",
-      "name": "Stellaris",
+      "name": "群星",
       "total": 226,
       "unlocked": 1,
       "achievements": [

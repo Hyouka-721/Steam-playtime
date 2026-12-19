@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-19T10:01:24.910Z",
+  "generated_at": "2026-12-19T11:34:00.558Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -420,7 +420,7 @@
         },
         {
           "appid": "281990",
-          "name": "Stellaris",
+          "name": "群星",
           "minutes": 25,
           "is_new": false
         },
