@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-19T01:30:25.233Z",
-  "snapshot_date": "2026-12-18",
+  "generated_at": "2026-12-19T04:01:38.134Z",
+  "snapshot_date": "2026-12-19",
   "stats": {
     "unlocked": 910,
     "total": 2908,
@@ -1952,7 +1952,7 @@
           "name": "Legend of Linirea.",
           "desc": "Train a hero up to max level.",
           "icon": "img/ach/f6acfbaa8cfae8ff0457789315a7103d0db898d4.jpg",
-          "percent": 63.5,
+          "percent": 63.4,
           "ts": 1791976501,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/f6acfbaa8cfae8ff0457789315a7103d0db898d4.jpg"
         },
@@ -1979,7 +1979,7 @@
           "name": "Nuts and Bolts",
           "desc": "Defeat The Juggernaut",
           "icon": "img/ach/81e4bfcfc0b19a261d191113cb2ab69be423a485.jpg",
-          "percent": 70.5,
+          "percent": 70.4,
           "ts": 1791803759,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/81e4bfcfc0b19a261d191113cb2ab69be423a485.jpg"
         },
@@ -3808,7 +3808,7 @@
           "name": "哦！甜甜圈！",
           "desc": "用狂宴击杀甜圈。",
           "icon": "img/ach/5c9fb117629ca3e0812a1dec824505fea8982fc9.jpg",
-          "percent": 8,
+          "percent": 7.9,
           "ts": 1765887586,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/5c9fb117629ca3e0812a1dec824505fea8982fc9.jpg"
         },
@@ -3880,7 +3880,7 @@
           "name": "嗑药",
           "desc": "在战斗中拥有50点或以上力量。",
           "icon": "img/ach/5220d1c554ec293254e53bf09db09ee7084292eb.jpg",
-          "percent": 23.2,
+          "percent": 23.1,
           "ts": 1750230021,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/5220d1c554ec293254e53bf09db09ee7084292eb.jpg"
         },
@@ -3979,7 +3979,7 @@
           "name": "进阶10",
           "desc": "通关进阶模式10。",
           "icon": "img/ach/ec78e69e6d880a6f43b7927b6fcaa2ebfc300b8a.jpg",
-          "percent": 14.9,
+          "percent": 14.8,
           "ts": 1746107552,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/ec78e69e6d880a6f43b7927b6fcaa2ebfc300b8a.jpg"
         },
@@ -4024,7 +4024,7 @@
           "name": "时间吞噬者",
           "desc": null,
           "icon": "img/ach/92a08788e62ec08c84036cacb60524e16d56d9ed.jpg",
-          "percent": 49.3,
+          "percent": 49.2,
           "ts": 1744642112,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/92a08788e62ec08c84036cacb60524e16d56d9ed.jpg"
         },
@@ -4033,7 +4033,7 @@
           "name": "忍者",
           "desc": "在一回合中打出10张小刀。",
           "icon": "img/ach/b8455f00df2e011dd9c1f56a372a482d6851f756.jpg",
-          "percent": 27.8,
+          "percent": 27.7,
           "ts": 1744636313,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/b8455f00df2e011dd9c1f56a372a482d6851f756.jpg"
         },
@@ -4087,7 +4087,7 @@
           "name": "守护者",
           "desc": null,
           "icon": "img/ach/387d8bcb7169cbcef26e66c155eed304d3912237.jpg",
-          "percent": 84.9,
+          "percent": 84.8,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/387d8bcb7169cbcef26e66c155eed304d3912237.jpg"
         },
@@ -4114,7 +4114,7 @@
           "name": "机械人偶",
           "desc": null,
           "icon": "img/ach/05775d810fc3b0c51bd0b7b2f8c7e4de8a9895a3.jpg",
-          "percent": 65.7,
+          "percent": 65.6,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/05775d810fc3b0c51bd0b7b2f8c7e4de8a9895a3.jpg"
         },
@@ -4168,7 +4168,7 @@
           "name": "进阶0",
           "desc": "解锁进阶模式。",
           "icon": "img/ach/a24229e0772b333e8e374c22cffd8619998bb19b.jpg",
-          "percent": 66.3,
+          "percent": 66.2,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/a24229e0772b333e8e374c22cffd8619998bb19b.jpg"
         },
@@ -4177,7 +4177,7 @@
           "name": "蓝宝石",
           "desc": "用故障机器人打通游戏。",
           "icon": "img/ach/25555ae8bb55b62fc14298281a79a0af253470cb.jpg",
-          "percent": 44,
+          "percent": 43.9,
           "ts": 1744612883,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/25555ae8bb55b62fc14298281a79a0af253470cb.jpg"
         },
@@ -4186,7 +4186,7 @@
           "name": "耸肩无视",
           "desc": "在只剩1点生命的情况下赢得一场战斗。",
           "icon": "img/ach/f2b4b55470d774f304b1b41da617955bec09806b.jpg",
-          "percent": 58.9,
+          "percent": 58.8,
           "ts": 1744612882,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/f2b4b55470d774f304b1b41da617955bec09806b.jpg"
         }
