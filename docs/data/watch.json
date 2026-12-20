@@ -1,6 +1,29 @@
 {
-  "updated_at": "2026-12-20T09:40:16+08:00",
+  "updated_at": "2026-12-20T16:20:44+08:00",
   "items": [
+    {
+      "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
+      "title": "指环王：王者无敌",
+      "kind": "movie",
+      "watched_at": "2026-12-20",
+      "added_at": "2026-12-20T16:20:44+08:00",
+      "poster": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6.webp",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6-320.webp",
+      "poster_480": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6-480.webp",
+      "title_en": "The Lord of the Rings: The Return of the King",
+      "year": 2003,
+      "rating": 7.5,
+      "order": 3,
+      "countries": [
+        "新西兰"
+      ],
+      "tags": [
+        "奇幻"
+      ],
+      "note": "The end of the journey"
+    },
     {
       "id": "2026-12-19-the-lord-of-the-rings-the-two-tower",
       "title": "指环王：双塔奇兵",
