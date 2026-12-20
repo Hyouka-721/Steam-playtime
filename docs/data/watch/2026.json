@@ -2,6 +2,32 @@
   "year": "2026",
   "items": [
     {
+      "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
+      "title": "指环王：王者无敌",
+      "kind": "movie",
+      "watched_at": "2026-12-20",
+      "added_at": "2026-12-20T16:20:44+08:00",
+      "poster": "blob:https://hyouka-721.github.io/666c84c0-b401-46c4-9e14-d32c707fd6c7",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "blob:https://hyouka-721.github.io/e3a603f0-58d6-4e9f-8e1a-0fcd591e7807",
+      "poster_480": "blob:https://hyouka-721.github.io/b9a58298-bf9f-4ace-bd93-931e662782d7",
+      "title_en": "The Lord of the Rings: The Return of the King",
+      "year": 2003,
+      "rating": 7.5,
+      "order": 3,
+      "countries": [
+        "新西兰"
+      ],
+      "tags": [
+        "奇幻"
+      ],
+      "note": "The end of the journey",
+      "__posterPath": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6.webp",
+      "__poster320Path": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6-320.webp",
+      "__poster480Path": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6-480.webp"
+    },
+    {
       "id": "2026-12-19-the-lord-of-the-rings-the-two-tower",
       "title": "指环王：双塔奇兵",
       "kind": "movie",
