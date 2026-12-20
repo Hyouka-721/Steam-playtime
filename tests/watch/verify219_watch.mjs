@@ -25,8 +25,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=93 / watch.js?v=70（本轮只改 css）',
-  /watch\.css\?v=93"/.test(wh) && /watch\.js\?v=70"/.test(wh) &&
+ok('A1 版本 watch.css?v=94 / watch.js?v=71（本轮只改 css）',
+  /watch\.css\?v=94"/.test(wh) && /watch\.js\?v=71"/.test(wh) &&
   !/watch\.css\?v=89"/.test(wh));
 ok('A2 筛选/排序按钮按压反馈 scale(.95)',
   /\.w-seg-btn:active \{ transform: scale\(\.95\); \}/.test(wc) &&
