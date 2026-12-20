@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-20",
-  "captured_at": "2026-12-20T07:01:14.458Z",
-  "captured_at_local": "20/12/2026 15:01:14",
+  "captured_at": "2026-12-20T10:01:16.502Z",
+  "captured_at_local": "20/12/2026 18:01:16",
   "game_count": 34,
   "games": {
     "730": {
@@ -3398,7 +3398,7 @@
           "name": "重生",
           "desc": "完成游戏并返回起点。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/638230/d98c93739f1dc41bb7fe85fadf88f6a42e1eab17.jpg",
-          "percent": 45.8,
+          "percent": 45.9,
           "ts": 1766481498
         }
       ]
