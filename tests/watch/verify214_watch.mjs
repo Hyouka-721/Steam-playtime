@@ -26,8 +26,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=94 / watch.js?v=71（本轮只改 css）',
-  /watch\.css\?v=94"/.test(html) && /watch\.js\?v=71"/.test(html) &&
+ok('A1 版本 watch.css?v=95 / watch.js?v=72（本轮只改 css）',
+  /watch\.css\?v=95"/.test(html) && /watch\.js\?v=72"/.test(html) &&
   !/watch\.css\?v=89"/.test(html));
 const fs2 = (sel) => {
   // 选择器列表里也有 .w-quote（字体规则块），要跳过没有 font-size 的块

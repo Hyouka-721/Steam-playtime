@@ -726,8 +726,11 @@
                   '<span class="st-song-cover">' +
                     (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
                   '</span>' +
-                  '<span class="st-song-title">' + esc(s.title) + '</span>' +
-                  '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
+                  /* 第 233 轮：歌名与歌手同处一行（歌手靠右），两者的字号/颜色沿用原样式不变 */
+                  '<span class="st-song-meta">' +
+                    '<span class="st-song-title">' + esc(s.title) + '</span>' +
+                    '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
+                  '</span>' +
                 '</li>';
               }).join('') + '</ol>' +
             '</div>';
