@@ -6,8 +6,8 @@
       "title": "指环王：王者无敌",
       "kind": "movie",
       "watched_at": "2026-12-20",
-      "added_at": "2026-12-20T16:20:44+08:00",
       "poster": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6.webp",
+      "added_at": "2026-12-20T16:20:44+08:00",
       "poster_w": 640,
       "poster_h": 948,
       "poster_320": "img/watch/the-lord-of-the-rings-the-return-of-the-king-9f24abb6-320.webp",
@@ -22,7 +22,7 @@
       "tags": [
         "奇幻"
       ],
-      "note": "The end of the journey"
+      "note": "Everything that has a beginning, has an end."
     },
     {
       "id": "2026-12-19-the-lord-of-the-rings-the-two-tower",
