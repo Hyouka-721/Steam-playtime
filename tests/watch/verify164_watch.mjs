@@ -37,7 +37,7 @@ const ok = (n, c, extra = '') => {
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
 ok('A1 版本：watch.js?v=72（css 本轮未改，保持 v52）',
-  /watch\.js\?v=72"/.test(html) && /watch\.css\?v=96"/.test(html));
+  /watch\.js\?v=72"/.test(html) && /watch\.css\?v=97"/.test(html));
 
 ok('A2 watch.html 在 #w-grid 之后有 sessionStorage 恢复脚本（早于 watch.js）',
   /watch\.paint\.v1/.test(html) &&

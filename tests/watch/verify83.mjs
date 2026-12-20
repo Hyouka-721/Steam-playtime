@@ -64,7 +64,7 @@ ok('A4 状态同步仍在：syncViewUi 负责「视图」按钮的 aria-label �
   /viewBtnEl\.setAttribute\('aria-label', label\)/.test(jsNC) &&
   /avatarEl\.setAttribute\('aria-label', statsOn \? '关闭年度报告' : '打开年度报告'\)/.test(jsNC));
 
-ok('A5 版本号：watch.css?v=96 / watch.js?v=72', /watch\.css\?v=96"/.test(html) && /watch\.js\?v=72"/.test(html));
+ok('A5 版本号：watch.css?v=97 / watch.js?v=72', /watch\.css\?v=97"/.test(html) && /watch\.js\?v=72"/.test(html));
 
 /* ================= mock ================= */
 const MOCK = {

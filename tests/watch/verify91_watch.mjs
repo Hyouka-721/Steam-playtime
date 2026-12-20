@@ -62,8 +62,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=96 / watch.js?v=72',
-  /watch\.css\?v=96/.test(html) && /watch\.js\?v=72/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=97 / watch.js?v=72',
+  /watch\.css\?v=97/.test(html) && /watch\.js\?v=72/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
