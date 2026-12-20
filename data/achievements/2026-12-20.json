@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-20",
-  "captured_at": "2026-12-20T19:01:16.615Z",
-  "captured_at_local": "21/12/2026 03:01:16",
+  "captured_at": "2026-12-20T22:01:12.294Z",
+  "captured_at_local": "21/12/2026 06:01:12",
   "game_count": 34,
   "games": {
     "730": {
@@ -1831,7 +1831,7 @@
           "name": "Still counts as one",
           "desc": "Have your Elves deal 10000 points of damage.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/43c14acde0946419a3e98ab39932d6c0910783de.jpg",
-          "percent": 13.3,
+          "percent": 13.2,
           "ts": 1795324750
         },
         {
@@ -2398,7 +2398,7 @@
           "name": "这么熟练",
           "desc": "使用25张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/4f48b4262e14e6b25f09d7df1e00392b8c65d0f2.jpg",
-          "percent": 68.8,
+          "percent": 68.9,
           "ts": 1641914486
         },
         {
@@ -3894,7 +3894,7 @@
           "name": "R",
           "desc": "R",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/7538a86739d2b2b23e973db43b15468ede98a294.jpg",
-          "percent": 60.4,
+          "percent": 60.5,
           "ts": 1759225893
         },
         {
@@ -3966,7 +3966,7 @@
           "name": "D",
           "desc": "D",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/9724ef306baf3ddf303183de977c81337e529b28.jpg",
-          "percent": 42.5,
+          "percent": 42.6,
           "ts": 1759241537
         },
         {
@@ -4078,7 +4078,7 @@
           "name": "1",
           "desc": "1",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/3c49904e0f6a719c64f6185edaace89e2c999205.jpg",
-          "percent": 31.8,
+          "percent": 31.9,
           "ts": 1759325060
         },
         {
@@ -4158,7 +4158,7 @@
           "name": "Й",
           "desc": "Й",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/ac385386042d582f2a74c09b1376b13cfbd18045.jpg",
-          "percent": 24.2,
+          "percent": 24.3,
           "ts": 1759398507
         },
         {
@@ -4206,7 +4206,7 @@
           "name": "Г",
           "desc": "Г",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/310f6f5146e077d7550a26abd884f8e317735a19.jpg",
-          "percent": 21.9,
+          "percent": 22,
           "ts": 1759481614
         },
         {
@@ -4318,7 +4318,7 @@
           "name": "Д",
           "desc": "Д",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/cf6138d9b3ff0d6bc91cf2f32570a5a25cdf433a.jpg",
-          "percent": 16.2,
+          "percent": 16.3,
           "ts": 1760539495
         },
         {
@@ -4326,7 +4326,7 @@
           "name": "Ж",
           "desc": "Ж",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/629da0021d945b4c9acef866ad704f0fc7740db6.jpg",
-          "percent": 15.9,
+          "percent": 16,
           "ts": 1760690899
         },
         {
@@ -4366,7 +4366,7 @@
           "name": "М",
           "desc": "М",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/ac16f58b33ac9d9fcc5cbc2618fda3fbe14afbee.jpg",
-          "percent": 14.6,
+          "percent": 14.7,
           "ts": 1760932902
         },
         {
@@ -4414,7 +4414,7 @@
           "name": "Ы",
           "desc": "Ы",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/204abf420924c7d62418b295f503a4facd39f11b.jpg",
-          "percent": 13.5,
+          "percent": 13.6,
           "ts": 1761124678
         },
         {
@@ -4438,7 +4438,7 @@
           "name": "Ъ",
           "desc": "Ъ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/26ecdd3055f24ea58e203e6ced1c04dbea2fea99.jpg",
-          "percent": 13.1,
+          "percent": 13.2,
           "ts": 1761282617
         },
         {
@@ -4446,7 +4446,7 @@
           "name": " ",
           "desc": " ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/bd019113472872fd7846256d05f54553a2b16ab8.jpg",
-          "percent": 13,
+          "percent": 13.1,
           "ts": 1761283642
         },
         {
