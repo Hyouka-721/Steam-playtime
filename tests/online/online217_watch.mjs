@@ -1,7 +1,7 @@
-/* online217_watch.mjs — 第 217 轮线上复验（watch.css?v=95）
+/* online217_watch.mjs — 第 217 轮线上复验（watch.css?v=96）
  * 第 217 轮：禁框选收窄到「仅顶栏短评」——移除 .poster 整卡 user-select:none（片名/短评恢复可选），
  *          保留 .poster-pic img 的 -webkit-user-drag:none（图片禁拖）与 .w-quote 的 user-select:none（顶栏禁选）。
- * ① 指纹：线上 watch.css?v=95 / watch.js?v=72，css/js 与本地 EOL 归一 MD5 全等；
+ * ① 指纹：线上 watch.css?v=96 / watch.js?v=72，css/js 与本地 EOL 归一 MD5 全等；
  * ② 静态：字号回退值 + 裁切修复 + poster 不禁选/img 禁拖/quote 禁选；
  * ③ 1920 实测：computed + 真实鼠标拖拽（顶栏选不中/海报可选/图片禁拖）+ 英文 15.96px 不裁；
  * ④ 零 JS 异常。全程只读，--no-proxy-server。
@@ -37,7 +37,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [wh, wc, wj] = await Promise.all([
-    get('watch.html?cb=' + cb), get('watch.css?v=95&cb=' + cb), get('watch.js?v=72&cb=' + cb),
+    get('watch.html?cb=' + cb), get('watch.css?v=96&cb=' + cb), get('watch.js?v=72&cb=' + cb),
   ]);
   return {
     statuses: [wh.status, wc.status, wj.status],
@@ -46,8 +46,8 @@ const fp = await page.evaluate(async ({ site }) => {
     css: wc.text, js: wj.text,
   };
 }, { site: SITE });
-ok('A1 线上版本：watch.css?v=95 / watch.js?v=72',
-  fp.cssTag === 'watch.css?v=95' && fp.jsTag === 'watch.js?v=72', { css: fp.cssTag, js: fp.jsTag });
+ok('A1 线上版本：watch.css?v=96 / watch.js?v=72',
+  fp.cssTag === 'watch.css?v=96' && fp.jsTag === 'watch.js?v=72', { css: fp.cssTag, js: fp.jsTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 css/js 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.css) === md5(rd('watch.css')) && md5(fp.js) === md5(rd('watch.js')),

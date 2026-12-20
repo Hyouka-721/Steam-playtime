@@ -25,8 +25,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=95 / watch.js?v=72（本轮只改 css）',
-  /watch\.css\?v=95"/.test(html) && /watch\.js\?v=72"/.test(html) &&
+ok('A1 版本 watch.css?v=96 / watch.js?v=72（本轮只改 css）',
+  /watch\.css\?v=96"/.test(html) && /watch\.js\?v=72"/.test(html) &&
   !/watch\.css\?v=89"/.test(html));
 ok('A2 .w-bar 顶 padding 10 / 底 0',
   /\.w-bar \{[^}]*padding: 10px 28px 0;/s.test(css));

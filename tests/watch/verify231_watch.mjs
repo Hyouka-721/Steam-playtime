@@ -44,7 +44,7 @@ const oldLeft = fs.readdirSync(dir).filter((f) => oldHashes.some((h) => f.includ
 ok('A5 旧海报文件（9 个）已全部删除', oldLeft.length === 0, { left: oldLeft });
 const newCount = fs.readdirSync(dir).filter((f) => ITEMS.some((it) => f.includes(it.hash)));
 ok('A6 新海报文件（9 个）齐备', newCount.length === 9, { count: newCount.length });
-ok('A7 版本串未 bump（数据轮）', /watch\.css\?v=95"/.test(rd('watch.html')) && /watch\.js\?v=72"/.test(rd('watch.html')));
+ok('A7 版本串未 bump（数据轮）', /watch\.css\?v=96"/.test(rd('watch.html')) && /watch\.js\?v=72"/.test(rd('watch.html')));
 
 console.log('== B 运行时（本地 8895）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

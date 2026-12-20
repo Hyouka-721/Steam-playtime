@@ -24,7 +24,7 @@ const gaps = [...css.matchAll(/\.w-stats \.st-top-list \{[^}]*gap:\s*(\d+)px\s+(
 const baseGap = /\.st-top-list \{[^}]*gap:\s*(\d+)px\s+(\d+)px/.exec(css);
 ok('A3 三处年度影视行距均 12、列距不变', gaps.length === 2 && gaps.every((g) => g.row === 12) && gaps[0].col === 12 && gaps[1].col === 10 && baseGap && +baseGap[1] === 12 && +baseGap[2] === 12, { base: baseGap && [+baseGap[1], +baseGap[2]], responsive: gaps });
 ok('A4 watch.js bump 到 v71', /watch\.js\?v=72"/.test(html) && !/watch\.js\?v=70"/.test(html));
-ok('A5 watch.css bump 到 v94', /watch\.css\?v=95"/.test(html) && !/watch\.css\?v=93"/.test(html));
+ok('A5 watch.css bump 到 v94', /watch\.css\?v=96"/.test(html) && !/watch\.css\?v=93"/.test(html));
 ok('A6 9 部年度影视数据仍在', /年度影视/.test(js) && /st-top-list/.test(js));
 
 console.log('== B 运行时（本地 8895）==');
