@@ -224,272 +224,11 @@
     }
   }
 
-  // ---------- 主题 ----------
-  /** 2 套主题（1 浅 + 1 深）：切换只改 <html data-theme>，配色全部走 CSS 变量。
-      2026-11-05 第 105 轮加入 cinema「影院黑」（与观影页 watch.html 同源的深色）。
-      第 106 轮按用户要求删掉 mint / dawn / night 三套，只剩 cream 暖阳米（浅）
-      与 cinema 影院黑（深）；单击史蒂夫在两套之间来回切。 */
-  const THEMES = [
-    { id: 'cream', name: '暖阳米', mode: 'light' },
-    { id: 'cinema', name: '影院黑', mode: 'dark' },
-  ];
-  const themeName = (id) => (THEMES.find((t) => t.id === id) ?? THEMES[0]).name;
-
-  function currentTheme() {
-    // 第 141 轮：动画期间 dataset 要到结束才落地，但业务上的"当前主题"应视作揭示目标，
-    // 否则连点第二次的 randomTheme() 会基于滞后的旧主题算出重复值（表现为"没切换"）。
-    const t = liquidPending || document.documentElement.dataset.theme;
-    return THEMES.some((x) => x.id === t) ? t : 'cream';
-  }
-
-  function applyTheme(id, { announce = false } = {}) {
-    if (!THEMES.some((t) => t.id === id)) id = 'cream';
-    document.documentElement.dataset.theme = id;
-    // 第 203 轮：色阶的明度/饱和度按主题算，换主题必须重刷，否则深色底上留浅色档
-    paintRankColors();
-    // 持久化：刷新 / 重新进入页面时沿用（2026-10-18 起取代刷新随机换主题）；
-    // <head> 内联脚本首屏前读同一 key，隐私模式下静默失败不影响当前会话
-    try { localStorage.setItem('theme', id); } catch (e) { /* 隐私模式下忽略 */ }
-    syncThemeUi(id);
-    if (announce) toast(`主题：${themeName(id)}`);
-  }
-
-  /** 同步主题开关（史蒂夫头像）的无障碍名（首屏内联脚本先于本脚本应用了持久化主题，
-      文案也要随之更新）。2026-10-24 起这个 id 挂在头像上，不再是小黄人。
-      2026-10-31 第 82 轮：全站移除 title 悬停气泡，主题信息改由 aria-label 承载 ——
-      读屏仍能读到「当前：某主题」，鼠标悬停则不再弹任何提示。 */
-  function syncThemeUi(id = currentTheme()) {
-    const light = $('theme-light');
-    if (light) light.setAttribute('aria-label', `切换主题（当前：${themeName(id)}）`);
-  }
-
-  /** 随机挑一个与当前不同的主题；第 106 轮起只剩两套，点一次必切到另一套 */
-  function randomTheme(mode) {
-    const cur = currentTheme();
-    const all = mode === 'all' ? THEMES : THEMES.filter((t) => t.mode === mode);
-    const pool = all.filter((t) => t.id !== cur);
-    // 组内全被排除时（当前主题不在该组）直接全组随机
-    const list = pool.length ? pool : all;
-    return list[Math.floor(Math.random() * list.length)].id;
-  }
-
-  /* ---------- 第 141 轮：双层真实 DOM 主题切换（Game Time 专属）----------
-     第 140 轮用 View Transition 拍整页静态快照 → 2040ms 里雨丝/流星被冻成图片，
-     快照移除时跳位（VT API 本质限制，给雨丝单独 view-transition-name 也没用）。
-     第 141 轮改为两层真实 DOM：
-       · 底层 = 真实页面（旧主题），雨丝/流星/所有业务状态全程 live 不动；
-       · 揭示层 = #liquid-reveal（克隆页面视觉内容 + 新主题变量），z-index 11 夹在
-         内容(≤10) 与 雨丝(12)/流星(20) 之间，用同一个 #liquidClip 逐帧揭示。
-     于是揭示区看到新主题内容 + 持续运动的雨丝/流星，未揭示区保持旧主题 live。
-     流星/雨丝**不克隆**：真实层浮在揭示层之上，天然连续（克隆 canvas 会得到空白画布）。
-     动画结束 → applyTheme(id, announce) 切真实页主题 → 移除揭示层 → 复位 path → 清锁。
-     时长 2040ms = 1700ms 基准 × 1.2（用户指定 1.2×）。 */
-  const LIQUID_DUR = 2040;
-  /* 第 150 轮：液流起点（视口坐标，px）。三种写法：
-     - 'right'  → 跟随视口最右边缘（innerWidth），窗口多宽都贴右边（当前）
-     - 数字     → 绝对 px 坐标
-     - null     → 回退「史蒂夫按钮中心下沿」的原始行为
-     Y 同理（数字 / null）。 */
-  const LIQUID_ORIGIN_X = 'right';
-  const LIQUID_ORIGIN_Y = 0;
-  let liquidRaf = 0;
-  let liquidAbort = null;   // 当前动画的强制清理函数（回退/连点时先收尾，避免旧 id 覆盖）
-  let liquidPending = null; // 动画目标主题：动画期间 currentTheme() 读它，保证连点选到不同主题
-
-  /** 剥掉克隆层的 id 避免重复（id 选择器样式由 style.css 的 .lr-id-* 规则兜底）。
-      改成同名 class 是为了让 #lt-detail / #view-data 等关键布局在新层里继续生效。 */
-  function stripCloneIds(root) {
-    const all = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[id]')));
-    all.forEach((el) => {
-      const id = el.getAttribute('id');
-      if (!id) return;
-      el.removeAttribute('id');
-      el.classList.add('lr-id-' + id);
-    });
-  }
-
-  /** 克隆 body 的视觉内容成新主题揭示层；套 data-theme=id 让 CSS 变量解析为新配色。
-      跳过 script / svg defs / canvas / rain-layer / toast / 已有揭示层：
-      流星与雨丝由真实层浮在上方（z 20 / 12 > 揭示层 11），克隆它们反而会冻结。 */
-  function buildLiquidReveal(id) {
-    const src = document.body;
-    const reveal = document.createElement('div');
-    reveal.id = 'liquid-reveal';        // 唯一 id（克隆进来的 id 已全部剥掉）
-    reveal.className = 'liquid-reveal';
-    reveal.dataset.theme = id;          // 新主题 CSS 变量从容器向下继承
-    reveal.setAttribute('aria-hidden', 'true');
-    reveal.setAttribute('inert', '');
-    Array.prototype.forEach.call(src.children, (node) => {
-      if (node === reveal) return;
-      const tag = node.tagName;
-      if (tag === 'SCRIPT' || tag === 'SVG' || tag === 'CANVAS' || tag === 'STYLE') return;
-      if (node.id === 'fx-canvas' || node.id === 'rain-layer' || node.id === 'liquid-reveal') return;
-      if (node.classList.contains('toast')) return;
-      const c = node.cloneNode(true);
-      stripCloneIds(c);
-      reveal.appendChild(c);
-    });
-    /* 第 203 轮补修：揭示层是「旧页深克隆 + 目标主题容器」。
-       克隆会连行内样式一起复制，而第 203 轮起排行榜条色是**按主题算出来的行内色**——
-       不重算的话，克隆体里留着旧主题的条色，动画结束时真实页才切色，
-       视觉上就是「色块闪一下」。这里按目标主题 id 把克隆体里的条色重刷一遍。 */
-    try { paintRankColors(id, reveal); } catch (e) { /* 上色失败不影响揭示 */ }
-    // select / checkbox 的当前值是 property，cloneNode 不会复制 —— 手动同步保留业务状态
-    const realFields = src.querySelectorAll('input,select,textarea');
-    const cloneFields = reveal.querySelectorAll('input,select,textarea');
-    for (let i = 0; i < realFields.length && i < cloneFields.length; i++) {
-      cloneFields[i].value = realFields[i].value;
-      if (realFields[i].checked !== undefined) cloneFields[i].checked = realFields[i].checked;
-    }
-    return reveal;
-  }
-
-  function liquidPath(p, phase, cx, cy, W, H) {
-    const f = (n) => n.toFixed(1);
-    const circ = (x, y, r) => 'M ' + f(x - r) + ' ' + f(y) + ' a ' + f(r) + ' ' + f(r) +
-      ' 0 1 0 ' + f(r * 2) + ' 0 a ' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-r * 2) + ' 0 Z';
-    const parts = [];
-    const topY = cy;
-    if (p < 0.32) {
-      const q = p / 0.32, end = topY + (H - topY) * q, wBase = 10 + 8 * Math.sin(q * Math.PI);
-      const left = [], right = [], steps = 18;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps, y = topY + (end - topY) * t;
-        const wob = Math.sin(t * 9 + phase * 3) * 6 * t;
-        const w = wBase * (0.7 + 0.3 * Math.sin(t * 14 - phase * 4)) * (1 - 0.25 * t);
-        left.push(f(cx + wob - w) + ' ' + f(y));
-        right.unshift(f(cx + wob + w) + ' ' + f(y));
-      }
-      parts.push('M ' + left.join(' L ') + ' L ' + right.join(' L ') + ' Z');
-      parts.push(circ(cx + Math.sin(phase * 5) * 5, end + 14 + 22 * q, 4 + 3 * Math.sin(q * Math.PI)));
-    } else if (p < 0.52) {
-      const q = (p - 0.32) / 0.20;
-      parts.push('M ' + f(cx - 16) + ' ' + f(topY) + ' L ' + f(cx + 16) + ' ' + f(topY) +
-        ' L ' + f(cx + 10 + Math.sin(phase * 4) * 5) + ' ' + f(H) + ' L ' + f(cx - 10) + ' ' + f(H) + ' Z');
-      for (let j = 0; j < 5; j++) {
-        const a = (j / 5) * Math.PI + Math.PI * 0.1, d = (18 + j * 7) * q;
-        parts.push(circ(cx + Math.cos(a) * d * 1.6, H - Math.sin(a) * d - 4, 3 + 2 * Math.sin(j + phase * 3)));
-      }
-    } else {
-      const q = (p - 0.52) / 0.48, eased = 1 - Math.pow(1 - q, 3);
-      const surfaceY = H - (H + 40) * eased, amp = 16 * (1 - q * 0.5), k = 5;
-      const pts = ['M -20 ' + f(H + 20), 'L -20 ' + f(surfaceY)];
-      for (let x = -20; x <= W + 20; x += 14) {
-        const y = surfaceY + Math.sin(x / W * Math.PI * 2 * k + phase * 4) * amp +
-          Math.sin(x / W * Math.PI * 2 * (k * 2) - phase * 3) * amp * 0.35;
-        pts.push('L ' + f(x) + ' ' + f(y));
-      }
-      pts.push('L ' + f(W + 20) + ' ' + f(H + 20) + ' Z');
-      parts.push(pts.join(' '));
-    }
-    return parts.join(' ');
-  }
-
-  /** 双层 DOM 液体主题切换：复用 state.vt 锁；
-      减少动效/无 clipPath 支持/克隆失败/有其它动画在跑 → 直接 applyTheme 回退。 */
-  function applyThemeLiquid(id, { announce = false } = {}) {
-    if (!THEMES.some((t) => t.id === id)) id = 'cream';
-    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pathEl = document.getElementById('liquidPath');
-    const clipOK = window.CSS && CSS.supports && CSS.supports('clip-path', 'url(#x)');
-    // 沿用第 140 轮的 startViewTransition 能力探针：老浏览器缺 VT API 时统一保守回退，
-    // 双层 DOM 虽不依赖 VT，但保留同一能力门槛可避免两套路径在不同浏览器分叉。
-    if (!document.startViewTransition || reduce || !pathEl || !clipOK || state.vt) {
-      if (liquidAbort) liquidAbort();   // 连点打断旧动画：先清理，再由本次直接切
-      applyTheme(id, { announce });     // 回退：无动画，行为与原来完全一致
-      return;
-    }
-    const root = document.documentElement;
-    const btn = $('theme-light');
-    const r = btn ? btn.getBoundingClientRect() : { left: innerWidth - 60, width: 40, bottom: 60 };
-    // 第 150 轮：起点 = 'right'(跟随视口右缘) / 数字(绝对) / null(按钮中心下沿)
-    const cx = LIQUID_ORIGIN_X === 'right' ? innerWidth
-      : LIQUID_ORIGIN_X == null ? r.left + r.width / 2
-        : LIQUID_ORIGIN_X;
-    const cy = LIQUID_ORIGIN_Y == null ? r.bottom : LIQUID_ORIGIN_Y;
-    const W = innerWidth, H = innerHeight;
-
-    // 建揭示层（克隆失败立即回退，不留半截 DOM）
-    let reveal;
-    try { reveal = buildLiquidReveal(id); }
-    catch (e) { applyTheme(id, { announce }); return; }
-
-    // 第 141 轮补修3：显式把揭示层宽高锁定为「底层可布局宽高」（clientWidth/Height），
-    // 不用 inset:0 —— 经典滚动条下 fixed 全宽与 body 内容宽会差一个滚动条宽度，
-    // 不锁死会让揭层瞬间内容横向位移（用户反馈的「切换回画面有明显位移」）。
-    reveal.style.width = document.documentElement.clientWidth + 'px';
-    reveal.style.height = document.documentElement.clientHeight + 'px';
-
-    root.style.setProperty('--liquid-dur', LIQUID_DUR + 'ms');
-    root.classList.add('liquid-vt');
-    state.vt = true;                  // 占锁：视图切换的 setView 会自动回退成直接切
-    liquidPending = id;               // 动画期间的业务当前主题（供连点选不同色）
-    document.body.appendChild(reveal);
-    // 🔴 必须先 append 再读样式：游离节点不在文档级联里，getComputedStyle 拿不到变量。
-    // 揭示层是 data-theme=目标主题，读出它的滚动条滑块色/轨道色锁到 html ——
-    // 滚动条是浏览器渲染层、不吃 transition 冻结，必须从动画第一帧起就是新主题色。
-    // 第 141 轮补修5：轨道也要一起锁！原先轨道 transparent 透出 html 背景，而 html 背景
-    // 要到 finish() 才切 → 出现「滑块立刻变色、轨道背后背景滞后到结束才变」的割裂。
-    let sbThumb = '', sbTrack = '';
-    try {
-      const cs = getComputedStyle(reveal);
-      sbThumb = cs.getPropertyValue('--scroll-thumb').trim();
-      sbTrack = cs.getPropertyValue('--scroll-track').trim();
-    } catch (e) {}
-    if (sbThumb) root.style.setProperty('--scroll-thumb', sbThumb);
-    if (sbTrack) root.style.setProperty('--scroll-track', sbTrack);
-    reveal.scrollTop = window.scrollY; // sticky 页眉两层滚动位置对齐
-    pathEl.setAttribute('d', liquidPath(0, 0, cx, cy, W, H));
-
-    let done = false;
-    const cleanup = () => {
-      cancelAnimationFrame(liquidRaf);
-      if (reveal.parentNode) reveal.remove();
-      pathEl.setAttribute('d', 'M0 0 Z');
-      root.style.removeProperty('--scroll-thumb');  // 撤掉内联，回到 dataset 主题自带值
-      root.style.removeProperty('--scroll-track');
-      root.classList.remove('liquid-vt');
-      state.vt = null;
-      liquidAbort = null;
-      liquidPending = null;
-    };
-    const finish = () => {
-      if (done) return;
-      done = true;
-      // 先把真实页面切到新主题（持久化 + aria + toast 都走 applyTheme 原逻辑）。
-      // .liquid-vt 此刻仍挂着，CSS 把全页颜色过渡冻结为 none（transition-property:none）。
-      applyTheme(id, { announce });
-      // 🔴 关键：强制同步布局，让新主题颜色在「过渡冻结」状态下真正提交到渲染树。
-      // 否则紧接着 cleanup() 移除 .liquid-vt 恢复过渡后，浏览器会把这次尚未提交的颜色
-      // 变化当作新过渡来执行，揭掉揭示层时底层又从旧色渐变 → 闪一下。
-      void document.body.offsetHeight;
-      // 此时底层已是最终新色且已提交，再移除揭示层不会闪回。
-      cleanup();
-    };
-    // 连点 / 切视图打断：清掉揭示层但**不**应用本次主题（由后续那次直接切负责）
-    liquidAbort = () => { if (done) return; done = true; cleanup(); };
-
-    const t0 = performance.now();
-    const frame = (now) => {
-      const p = Math.min(1, (now - t0) / LIQUID_DUR);
-      pathEl.setAttribute('d', liquidPath(p, (now - t0) / 1000, cx, cy, W, H));
-      if (p < 1) liquidRaf = requestAnimationFrame(frame);
-      else finish();
-    };
-    liquidRaf = requestAnimationFrame(frame);
-  }
-
-  function toast(msg) {
-    document.querySelectorAll('.toast').forEach((t) => t.remove());
-    const el = document.createElement('div');
-    el.className = 'toast';
-    el.textContent = msg;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 1500);
-  }
-
-  // 第 141 轮：离页时若液体动画在跑，立即清理揭示层（bfcache 冻结/返回时不留旧主题快照）
-  window.addEventListener('pagehide', () => { if (liquidAbort) liquidAbort(); });
+  // ---------- 主题（第 242 轮：首页固定暖阳米单主题）----------
+  /* 用户放弃影院黑，主题切换与液体揭示动画整套移除：
+     首页 data-theme 由 <head> 内联脚本写死 cream，不再有 cinema / 随天色切换 / 按钮切换。
+     paintRankColors / rankColor 保留（固定 cream 后自动走浅色档）。
+     观影页 watch.html 是独立的纯暗色界面，其配色不受本文件影响。 */
 
   /* ---------- load ----------
      2026-10-18 首屏优化（两轮）：
@@ -717,26 +456,19 @@
     return Math.max(0, Math.min(1, t));
   }
 
-  /** 色阶取样：明度/饱和度随主题走 —— 深色底上要提亮降饱和，否则整排发闷。
-   *  theme 显式传入是为了给「液体揭示层」上色：那层是旧页克隆 + 目标主题容器，
-   *  而克隆体里带的是旧主题算出的行内色，必须按目标主题重算一遍。 */
-  function rankColor(t, theme) {
-    const dark = (theme || document.documentElement.dataset.theme || 'cream') === 'cinema';
+  /** 色阶取样：第 242 轮首页固定暖阳米单主题，色阶只用浅色档（白底上压明度才不刺眼）。
+   *  原 dark 深色档随影院黑一并移除（观影页独立，不走本文件）。 */
+  function rankColor(t) {
     const hue = 212 + t * 174;
-    /* 深色档要提高明度、收一点饱和：实测 48%/20% 起在 #14141a 上发闷，
-       提到 54%/24% 起才「亮而不荧光」。浅色档反向 —— 白底上要压明度才不刺眼。 */
-    const sat = dark ? 24 + t * 44 : 14 + t * 58;
-    const lit = dark ? 54 + t * 13 : 66 - t * 15;
+    const sat = 14 + t * 58;
+    const lit = 66 - t * 15;
     return `hsl(${hue.toFixed(0)} ${sat.toFixed(0)}% ${lit.toFixed(0)}%)`;
   }
 
-  /** 按 data-t 重刷条色。渲染后与主题切换后都要调一次 —— 色阶是按主题算的，
-   *  不重刷就会在深色底上留着浅色档的明度。 */
-  function paintRankColors(theme, rootEl) {
-    const root = rootEl || document;
-    const id = theme || document.documentElement.dataset.theme;
-    root.querySelectorAll('.rank-bar > span[data-t]').forEach((el) => {
-      el.style.backgroundColor = rankColor(Number(el.dataset.t) || 0, id);
+  /** 按 data-t 重刷条色（渲染后调一次，给榜单条上浅色档色阶）。 */
+  function paintRankColors() {
+    document.querySelectorAll('.rank-bar > span[data-t]').forEach((el) => {
+      el.style.backgroundColor = rankColor(Number(el.dataset.t) || 0);
     });
   }
 
@@ -2053,9 +1785,8 @@
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (opts.instant || !document.startViewTransition || reduce) { run(); return; }
     if (state.vt) {
-      // 第 141 轮：若液体主题动画正在跑，先清掉揭示层（旧视图克隆）再切视图，
-      // 否则揭示层会残留下一个视图的画面直到动画结束。清锁后本视图仍走直接切，不叠加动画。
-      if (liquidAbort) liquidAbort();
+      // 第 242 轮：液体主题动画已整体移除，state.vt 现在只服务视图切换自身；
+      // 上一次视图过渡未结束时再次切视图，直接切、不叠加动画。
       run(); return;
     }
     const t = document.startViewTransition(run);
@@ -2064,28 +1795,9 @@
   }
 
   function bind() {
-    // 站标（小黄人）：点击随机切换浅色主题；键盘 Enter / 空格同样支持
-    const bindFlip = (el, mode) => {
-      if (!el) return;
-      /* 第 140 轮：点主题按钮走液体动画；其它路径（首屏/其它脚本）仍调 applyTheme 无动画 */
-      const flip = () => {
-        /* 第 204 轮：手动切过一次就落印记，此后不再被「跟天色」覆盖 */
-        try { localStorage.setItem('theme-manual', '1'); } catch (e) { /* 隐私模式忽略 */ }
-        applyThemeLiquid(randomTheme(mode), { announce: true });
-      };
-      el.addEventListener('click', flip);
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          flip();
-        }
-      });
-    };
-    // 只有史蒂夫头像绑定主题切换（2026-10-24 起从左侧小黄人搬过来，id 仍是 #theme-light，
-    // 所以 bindFlip / syncThemeUi 一行都不用改）；
-    // 左侧小黄人是观影记录入口（<a href="watch.html">，纯导航、无 JS）；
-    // 氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。
-    bindFlip($('theme-light'), 'all');
+    /* 第 242 轮：主题切换按钮（史蒂夫头像 #theme-light）已移除 —— 首页固定暖阳米单主题。
+       左侧小黄人是观影记录入口（<a href="watch.html">，纯导航、无 JS）；
+       氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
     /* 热力图（第 111 轮换成一年点阵）：
        悬停出气泡、点击在点阵下方展开当天游戏列表；再点同一天 = 收起。
@@ -2221,8 +1933,7 @@
       // 而不是一张全是「—」的空白卡片
       paintSkeletons();
       fitRankRows();   // 骨架期先按视口定好行高，换真行时零跳动
-      // 主题已由 <head> 内联脚本按 localStorage 决定（默认 cream），这里只同步站标提示文案
-      syncThemeUi();
+      // 第 242 轮：主题固定 cream（由 <head> 内联脚本写死），主题切换按钮已移除，无需同步文案。
       if (!(await load())) return;
       clearTimeout(watchdog);
       clearCardSkeleton();

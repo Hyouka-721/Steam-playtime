@@ -27,29 +27,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fbf7f1">
   <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-fb74092c.png">
-<script>
-  /* 主题持久化（2026-10-18 起，取代原先「每次进入/刷新随机换主题」）：
-     沿用 localStorage 里用户手动选过的主题；从未选过则跟随系统深浅
-     （浅色 → 暖阳米 cream，深色 → 影院黑 cinema）。
-     仍在首屏前应用，避免闪默认配色；隐私模式下读写抛错时静默回落默认。 */
-  (function () {
-    /* 2026-11-05 第 106 轮：只保留 cream / cinema 两套（mint / dawn / night 已删除）。
-       白名单必须与 app.js 的 THEMES 一致：漏了这里，用户选过影院黑后刷新会被判为
-       无效值而回落到默认主题。 */
-    var ids = ['cream', 'cinema'];
-    var saved = null, manual = null;
-    try { saved = localStorage.getItem('theme'); manual = localStorage.getItem('theme-manual'); } catch (e) {}
-    /* 第 204 轮（用户：「屋里那盏灯」）：没手动选过时，主题跟着天色走 ——
-       06:00–18:00 暖阳米，入夜转影院黑。
-       原先的默认是「跟随系统深浅」，现在以色取代：系统偏好只管设备，天色管屋里。
-       手动点过主题按钮会写 theme-manual，从此以手动选择为准，不再随时间变。 */
-    var hour = new Date().getHours();
-    var bySky = (hour >= 6 && hour < 18) ? 'cream' : 'cinema';
-    var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme =
-      manual && ids.indexOf(saved) >= 0 ? saved : (manual ? (sysDark ? 'cinema' : 'cream') : bySky);
-  })();
-</script>
+<!-- 第 242 轮：Game Time 首页固定暖阳米（cream）单主题 —— 用户放弃影院黑，
+     彻底移除主题切换（含随天色/系统深浅自动变暗、液体揭示动画）。
+     首屏不再读 localStorage/时钟，直接写死 cream，零闪烁、零切换割裂。
+     观影页 watch.html 是独立的纯暗色界面，不受本改动影响。 -->
+<script>document.documentElement.dataset.theme = 'cream';</script>
 <!-- 资源提示（2026-10-18 首屏优化）：
      · 字体已全部本地化（Black Rose woff2），原先 jsdelivr / fonts.loli.net 两套
        远程字体 CSS 与 ZCOOL KuaiLe 请求整体移除——它们曾阻塞渲染，且字体迟迟到位
@@ -59,7 +41,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=203">
+<link rel="stylesheet" href="style.css?v=204">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -84,16 +66,7 @@
 </head>
 <body>
 
-<!-- 第 140 轮：液体主题切换的 SVG 裁剪路径（userSpaceOnUse=视口坐标）。
-     path 的 d 由 app.js 的 rAF 逐帧更新；view-transition-new(root) 引用它裁剪新主题快照。
-     0 尺寸 + aria-hidden，不占布局、不进无障碍树；不支持 clip-path:url 时回退直接切换。 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="liquidClip" clipPathUnits="userSpaceOnUse">
-      <path id="liquidPath" d="M0 0 Z"></path>
-    </clipPath>
-  </defs>
-</svg>
+<!-- 第 242 轮：液体主题切换的 SVG 裁剪路径已随主题切换一并移除（首页固定暖阳米单主题）。 -->
 
 <!-- 背景氛围层（流星）：全屏 fixed + pointer-events:none，不拦截任何点击与输入 -->
 <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -111,12 +84,11 @@
   </div>
   <h1 class="site-title" id="site-title" role="button" tabindex="0"
       aria-label="返回顶部">My Game Time</h1>
-  <!-- Minecraft 史蒂夫+狼：2026-10-24 起是**主题切换开关**（原由左侧小黄人承担）。
-       交互契约沿用小黄人原来那一套：单击在三套浅色主题间随机切换并写入 localStorage，
-       回车 / 空格同样可用；第 82 轮起全站不再有 title 悬停气泡，当前主题名改由 aria-label 承载。
-       它不再负责氛围特效（那是页脚 #fx-seg 文字开关）。 -->
-  <div class="header-avatar" id="theme-light" role="button" tabindex="0"
-       aria-label="切换浅色主题"></div>
+  <!-- Minecraft 史蒂夫+狼：第 242 轮起改为纯装饰（原为影院黑/暖阳米主题切换开关）。
+       用户放弃影院黑、首页固定暖阳米单主题，主题切换连同液体动画一并移除。
+       保留元素本身是为了维持三列网格（1fr auto 1fr）右侧的视觉平衡；
+       移除 id/role/tabindex/aria，不再是可点击控件。氛围特效仍由页脚 #fx-seg 控制。 -->
+  <div class="header-avatar" aria-hidden="true"></div>
 </header>
 
 <!-- 概览 · 五张统计卡（其中四张可点击导航，替代原 Tab 栏）
@@ -350,7 +322,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=174" onerror="__appFail()"></script>
+<script src="app.js?v=175" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。

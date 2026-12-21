@@ -172,105 +172,14 @@
       固定视口、pointer-events:none、z-index 2 —— 只做质感，不参与点击与布局，
       且压在页眉（z-index 10）之下让页眉保持干净。它叠在本站原有的 SVG 噪点之上。
    ③ 所有新增规则一律带 [data-theme="cinema"] 前缀，另一套主题零影响。 */
-[data-theme="cinema"] {
-  color-scheme: dark;
-  --bg: #0a0b10;
-  --bg-layers:
-    radial-gradient(620px 190px at 50% -40px, rgba(232, 176, 75, 0.40), transparent 76%),
-    radial-gradient(1200px 560px at 50% -12%, rgba(232, 176, 75, 0.15), transparent 64%),
-    radial-gradient(1500px 760px at 50% -22%, rgba(232, 176, 75, 0.07), transparent 70%),
-    radial-gradient(760px 420px at 92% 8%, rgba(120, 130, 200, 0.055), transparent 60%),
-    linear-gradient(165deg, transparent 0 34%, rgba(232, 176, 75, 0.055) 50%, transparent 66%),
-    /* 第 240 轮：同步观影页第 239 轮的下方固定光 —— 左右暖/冷 + 底部暖，
-       本站 body 背景已是 fixed，直接加层即可，给榜单背后的留白添层次。 */
-    radial-gradient(720px 800px at 5% 72%, rgba(232, 176, 75, 0.26), transparent 62%),
-    radial-gradient(740px 820px at 95% 76%, rgba(120, 130, 200, 0.22), transparent 62%),
-    radial-gradient(1300px 320px at 50% 103%, rgba(232, 176, 75, 0.13), transparent 68%),
-    linear-gradient(180deg, rgba(232, 176, 75, 0.05), transparent 260px);
-  --panel: #13151b;
-  --panel-2: #191c23;
-  --panel-hi: #1e222b;
-  --panel-lo: rgba(20, 20, 26, 0.55);
-  --card-shine: inset 0 1px 0 rgba(255, 255, 255, 0.055);
-  --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --sunken: #0d0f14;
-  --border: #22252e;
-  --border-hi: #3a3f4c;
-  --text: #c6cad6;
-  --text-dim: #949aa8;
-  --text-faint: #666c7b;
-  --text-strong: #f4f6fa;
-  --accent: #e3b45d;
-  --accent-2: #bd8b38;
-  --warn: #e0a24a;
-  --ok: #5ad6a0;
-  /* 第 173 轮饼图专用色板（暗色下提高明度与饱和） */
-  --pie-1: #f0a35c; --pie-2: #4fc3d7; --pie-3: #b39ddb;
-  --pie-4: #ff7a9c; --pie-5: #7ddb8b; --pie-6: #8b8b99;
-  --tint-1: rgba(232, 176, 75, 0.08);
-  --tint-2: rgba(232, 176, 75, 0.16);
-  --tint-border: rgba(232, 176, 75, 0.45);
-  --ring: rgba(232, 176, 75, 0.26);
-  --radius: 12px;
-  /* 第 240 轮：统计卡压暗到接近背景（#0a0b10），弱化描边与阴影，让卡片「浮」在背景上
-     而不是突兀的深灰方块；数字与进度条仍用原字色/色条，可读性不变。 */
-  --card-bg: linear-gradient(168deg, #0d0f14, #090a0f);
-  --card-border: #191d25;
-  --border-hi: #21252e;
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015), 0 1px 2px rgba(0, 0, 0, 0.5);
-  --card-hover-shadow: 0 0 0 1px rgba(227, 180, 92, 0.20), 0 22px 44px -14px rgba(0, 0, 0, 0.85);
-  --header-bg: rgba(9, 10, 15, 0.86);
-  /* 第 127 轮：金银铜提亮一档，影院黑底上奖牌色更鲜明（cream 主题不动） */
-  --medal-1: #f5c45e; --medal-2: #d3cfe0; --medal-3: #e0a273;
-  --medal-shadow-1: none; --medal-shadow-2: none; --medal-shadow-3: none;
-  --gold: var(--medal-1);
-  --gold-glow: rgba(232, 176, 75, 0.30);
-  --ring-backdrop: #0a0b10;
-  --track: rgba(255, 255, 255, 0.08);
-  --bar-grad: linear-gradient(90deg, #c08a2e, #e8b04b);
-  --badge-bg: rgba(20, 20, 26, 0.92); --badge-text: #f5f5f8;
-  --tl-line: linear-gradient(180deg, rgba(232, 176, 75, 0.5), transparent);
-  --scroll-thumb: #2c2c37;
-  --scroll-track: #0a0b10;
-  --chart-axis: #9696a6; --chart-split: rgba(255, 255, 255, 0.12); --chart-title: #9696a6;
-  --chart-tip-bg: #17171e; --chart-tip-border: #33333f; --chart-tip-text: #f5f5f8;
-  --chart-legend-off: #5a5a67;
-  --chart-cum-a: #e8b04b; --chart-cum-b: #c08a2e; --chart-line: #f0c878;
-  --chart-cum-a2: #f0a35c; --chart-cum-b2: #c97a2f; --chart-line2: #f0b47a;
-  /* 第 108 轮：与顶部放映机暖光同系，但更淡、更去饱和，
-     避免与金色强调色 / 选中卡高光混淆成「亮斑」。 */
-  --fx-meteor: #bfa677;
-  /* 第 127 轮：动效 token（对齐 watch.css，两主题同值，切主题不动效） */
-  --t-1: .16s; --t-2: .22s; --t-3: .32s;
-  --ease: cubic-bezier(.22, .68, .28, 1);
-}
 
-[data-theme="cinema"] .site-header {
-  background:
-    radial-gradient(620px 160px at 50% -36px, rgba(232, 176, 75, 0.36), transparent 74%),
-    radial-gradient(1200px 420px at 50% -20%, rgba(232, 176, 75, 0.10), transparent 70%),
-    /* 第 241 轮（V2）：第 97 轮那条 1px 冷灰硬线在暖顶光下把页眉/内容切成两段，
-       影院黑下让页眉底色在底部 1/3 渐隐到透明，与内容背景无缝衔接。
-       色值沿用 --header-bg 的 rgba(9,10,15,0.86)，只把末段 alpha 收到 0。 */
-    linear-gradient(180deg, rgba(9, 10, 15, 0.86) 0%, rgba(9, 10, 15, 0.86) 66%, rgba(9, 10, 15, 0) 100%);
-}
+
+
 /* 第 241 轮（V2）：影院黑去掉页眉底边那条 1px 线；
    全局 ::after 保留给 cream 主题，本规则只作用于深色，另一套主题零影响。 */
-[data-theme="cinema"] .site-header::after { display: none; }
 
-[data-theme="cinema"] body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.5px);
-  background-size: 3px 3px, 5px 5px;
-  background-position: 0 0, 1px 2px;
-  opacity: .62;
-}
+
+
 
 * { box-sizing: border-box; }
 
@@ -516,13 +425,7 @@ a { color: var(--accent); }
   border-color: var(--border-hi);
   /* 第 179 轮：右侧 30 天走势条已删，主卡回默认纵向布局（.card 的 flex column） */
 }
-[data-theme="cinema"] .card-hero {
-  /* 第 240 轮：暖光晕 0.20→0.07，与压暗后的卡底相称，数字仍被暖光轻托。 */
-  background:
-    radial-gradient(150% 190% at 26% 105%, rgba(232, 150, 60, 0.07), transparent 58%),
-    linear-gradient(150deg, var(--tint-2), transparent 55%),
-    var(--card-bg);
-}
+
 /* 主卡数字用容器查询单位：字号跟着**这一列**的宽度走，
    否则 1081 宽时「1473 h 34 min」@27px 会比列宽多出 ~48px（五列下主卡只有 269px）。 */
 .card-hero-main { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; min-width: 0; container-type: inline-size; }
@@ -592,11 +495,7 @@ a { color: var(--accent); }
 .panel-main { background: var(--panel-hi); }
 /* 第 240 轮：影院黑下排行榜主面板压暗融入背景（与统计卡同一口径），不动全局
    --panel-hi 以免影响弹窗/其他面板；只覆盖 .panel-main 的底色/描边/阴影。 */
-[data-theme="cinema"] .panel-main {
-  background: linear-gradient(168deg, #0e1016, #0a0b10);
-  border-color: #191d25;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.015), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
+
 .panel-lo { background: var(--panel-lo); box-shadow: none; }
 .panel-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -1588,94 +1487,11 @@ select:hover { border-color: var(--border-hi); }
 }
 
 /* ============================================================
-   第 141 轮：双层真实 DOM 主题切换（替代第 140 轮的 VT 静态快照）
-   ------------------------------------------------------------
-   VT 是整页静态快照，2040ms 里雨丝/流星被冻成图片、揭掉时跳位。
-   改为两层真实 DOM：底层真页面保持旧主题 live；揭示层 #liquid-reveal
-   克隆页面视觉内容 + 新主题变量，用同一个 #liquidClip 逐帧揭示。
-   🔴 z-index 分层是核心：揭示层 z=11 —— 高于内容（页眉 10、卡片 auto），
-      低于雨丝（rain.css z=12）与流星（z=20）—— 于是雨丝/流星始终浮在揭示层
-      **之上**全程连续运动，也不会被克隆（克隆 canvas 只会得到空白画布）。
-   html.liquid-vt 仍作唯一的动画态标记（与第 140 轮同款钩子，套件可复用）。
+/* ============================================================
+   第 242 轮：主题切换与液体揭示动画整体移除（首页固定暖阳米单主题）。
+   原双层 DOM 揭示层 #liquid-reveal、clipPath、liquid-vt 冻结规则、
+   lr-id-* 克隆兜底样式均已删除；观影页 watch.html 是独立纯暗色界面，不受影响。
    ============================================================ */
-#liquid-reveal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  /* 宽高由 JS 显式设为 clientWidth/clientHeight（= 底层 body 内容宽），
-     不写 inset:0 —— 经典滚动条下 fixed 全宽与 body 内容宽可能差一个滚动条宽度。 */
-  z-index: 11;                 /* 内容之上、雨丝(12)/流星(20)之下 —— 特效层全程 live */
-  /* 🔴 overflow:hidden 而非 auto：揭示层内容(整页)高于视口，auto 会让它自己长出滚动条
-     把内容区挤窄 → 揭层瞬间横向位移。hidden 下仍可用 scrollTop 编程滚动对齐，
-     且 sticky 页眉照样按 scrollTop 吸附。 */
-  overflow: hidden;
-  pointer-events: none;        /* 揭示层不拦交互；真页面状态照常 live */
-  clip-path: url(#liquidClip);
-  /* 背景与 body 一致（变量已随 data-theme=新主题解析），保证揭示区底色也换掉 */
-  background-color: var(--bg);
-  /* 第 151 轮修闪：与 body 的背景完全一致 —— 补上 body 有、这里原先漏掉的 140×140 SVG 噪点
-     （body 是「噪点 + var(--bg-layers)」，揭示层原先只有 var(--bg-layers)，
-     揭层瞬间噪点层突然出现也会有细微跳变）。data URI 与 html,body 那处逐字节相同。 */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-    var(--bg-layers);
-  background-attachment: fixed;
-}
-/* 第 151 轮修闪：揭示层复刻 cinema 的 body::before 点阵。
-   🔴 body::before 是**伪元素**，cloneNode 不会复制；且选择器要求 body 是 cinema 后代，
-   而揭示层内没有 body → 揭示层完全没有这层点阵。揭层瞬间底层点阵突然出现，
-   实测颗粒度 12→22（+78%）、亮度 +4 色阶 → 深色画面「闪一下」。
-   （浅色主题无此规则，所以深→浅不闪。）
-   复刻时尺寸/位置/透明度与 body::before 完全一致，且两者都是 fixed 相对视口，
-   图案逐像素对齐；揭示层有 clip-path，::before 只会在已揭示区域显示 → 揭层无缝。 */
-#liquid-reveal[data-theme="cinema"]::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 2;                  /* 与 body::before 同层：压在内容上、页眉(10)之下 */
-  pointer-events: none;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
-    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.5px);
-  background-size: 3px 3px, 5px 5px;
-  background-position: 0 0, 1px 2px;
-  opacity: .62;
-}
-/* 揭示层内页眉复刻 sticky 定位：滚动位置由 JS 设 scrollTop 对齐真页面 */
-#liquid-reveal .site-header { position: sticky; top: 0; z-index: 10; }
-/* 克隆时剥掉 id 换成 .lr-id-* class（避免重复 id），这里补回 id 选择器承载的关键样式 */
-@media (min-width: 861px) {
-  #liquid-reveal .lr-id-lt-detail .panel-head { position: relative; }
-  #liquid-reveal .lr-id-lt-detail .panel-head > .panel-title > h2 {
-    position: absolute; left: 50%; transform: translateX(-50%);
-  }
-}
-#liquid-reveal .lr-id-lt-detail[hidden] { display: none; }
-#liquid-reveal .lr-id-idle-list { padding-top: 4px; }
-@supports (display: grid) {
-  #liquid-reveal .view.active.lr-id-view-data > .panel { margin-bottom: 0; }
-  #liquid-reveal .view.active.lr-id-view-data {
-    display: grid; gap: 20px; align-content: start;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  }
-  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-export,
-  #liquid-reveal .view.active.lr-id-view-data > .lr-id-panel-about { grid-column: 1 / -1; }
-}
-/* 第 141 轮修闪：动画期间冻结底层所有颜色过渡。
-   body/页眉/卡片/面板/榜单都有 .15~.3s 的 background-color/color transition，
-   若 finish() 改 data-theme 后不再锁定，揭掉揭示层的瞬间底层还在从旧色渐变 →
-   「新色→旧色→新色」闪一下。动画期间统一 transition:none，让 applyTheme 的
-   颜色变化瞬间到位；结束移除 .liquid-vt 后过渡自然恢复（此后不再有主题切换）。
-   只作用于 color/background/border/box-shadow，不碰 transform/opacity（动效契约不变）。 */
-/* 🔴 第 141 轮补修4：必须同时冻结 html 自身 —— `html.liquid-vt *` 只匹配**后代**，
-   不含 html 元素本身。而滚动条轨道是 transparent、露出的是 html 的背景色，html 的
-   `background-color .25s` 过渡若不冻结，揭层后轨道底色仍在渐变 → 柱子背后跳变。 */
-html.liquid-vt,
-html.liquid-vt *,
-html.liquid-vt *::before,
-html.liquid-vt *::after {
-  transition-property: none !important;
-}
 /* 🔴 第 141 轮补修4：不要用 scrollbar-color！
    一旦设置标准的 scrollbar-color，Chrome 会弃用 `::-webkit-scrollbar{width:10px}`
    自定义样式、切换到系统原生滚动条（Windows 约 17px 宽）→ 滚动条占位宽度突变 →
@@ -1719,14 +1535,7 @@ html.liquid-vt *::after {
   align-items: start;
 }
 /* 影院黑：深灰 → 亮蓝四档，取自参考截图的蓝阶；未采集比底色更深 */
-[data-theme="cinema"] .hx {
-  --hx-na: #212129;
-  --hx-l0: #2b2b35;
-  --hx-l1: #2f4fc4;
-  --hx-l2: #4c6ef5;
-  --hx-l3: #7ba4f8;
-  --hx-l4: #b9d6ff;
-}
+
 .hx-dow { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(7, var(--hx)); row-gap: var(--hx-rowgap); }
 .hx-dow span {
   display: flex; align-items: center; justify-content: flex-end; padding-right: 8px;
@@ -2169,17 +1978,7 @@ body.gd-lock { overflow: hidden; }
    旧主题页面，于是裁剪扫过时出现一块块带旧主题底色的色块（用户反馈的「色块闪烁」）。
    2px 的模糊本身几乎看不见，不值得拿它换这个风险。 */
 /* 深底上「左深右亮」的流光会冲淡色阶，把对比压到原来的 ~60% */
-[data-theme="cinema"] .rank-bar > span {
-  background-image: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.22) 0%,
-    rgba(0, 0, 0, 0.06) 55%,
-    rgba(255, 255, 255, 0.26) 96%,
-    rgba(255, 255, 255, 0.34) 100%
-  );
-}
+
 
 /* 徽章 / 胶囊图外环在深色下本来就亮，给一层极淡金雾让它们「浮」起来 */
-[data-theme="cinema"] .rank-capsule-wrap.is-perfect {
-  filter: drop-shadow(0 0 6px rgba(227, 180, 92, 0.22));
-}
+
