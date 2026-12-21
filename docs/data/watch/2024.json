@@ -171,11 +171,11 @@
       "kind": "movie",
       "watched_at": "2024-11-15",
       "added_at": "2026-12-21T18:41:48+08:00",
-      "poster": "blob:https://hyouka-721.github.io/18764d60-8d52-4800-bac1-4a06989e0d0d",
+      "poster": "img/watch/infernal-affairs-3d50d926.webp",
       "poster_w": 640,
       "poster_h": 917,
-      "poster_320": "blob:https://hyouka-721.github.io/627bbdfe-a41b-477a-b81b-647fe6112482",
-      "poster_480": "blob:https://hyouka-721.github.io/33e1c561-3711-4198-bd01-c6fd89ee4bcc",
+      "poster_320": "img/watch/infernal-affairs-3d50d926-320.webp",
+      "poster_480": "img/watch/infernal-affairs-3d50d926-480.webp",
       "title_en": "Infernal Affairs",
       "year": 2002,
       "rating": 7,
@@ -186,10 +186,7 @@
       "tags": [
         "犯罪"
       ],
-      "note": "再回首，已是百年身",
-      "__posterPath": "img/watch/infernal-affairs-3d50d926.webp",
-      "__poster320Path": "img/watch/infernal-affairs-3d50d926-320.webp",
-      "__poster480Path": "img/watch/infernal-affairs-3d50d926-480.webp"
+      "note": "再回首，已是百年身"
     },
     {
       "id": "2024-11-13-arcane",
