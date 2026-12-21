@@ -29,7 +29,7 @@ const ok = (n, c, extra = '') => {
 
 console.log('== A 静态 ==');
 ok('A1 版本：style.css?v=199（本轮只改 CSS，app.js 保持 170）',
-  /style\.css\?v=202/.test(html) && /app\.js\?v=174/.test(html) && !/style\.css\?v=195/.test(html));
+  /style\.css\?v=203/.test(html) && /app\.js\?v=174/.test(html) && !/style\.css\?v=195/.test(html));
 ok('A2 峰值卡用 :has(.gd-kpi-x) 精准命中，flex + baseline 同行对齐',
   /\.gd-kpi:has\(\.gd-kpi-x\)\s*\{[^}]*display:\s*flex[^}]*align-items:\s*baseline/s.test(css));
 ok('A3 标签 flex-basis:100% 独占首行，column-gap 控间距',
