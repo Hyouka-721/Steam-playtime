@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T18:05:13+08:00",
+  "updated_at": "2026-12-21T18:41:48+08:00",
   "items": [
     {
       "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
@@ -732,6 +732,29 @@
       "countries": [
         "美国"
       ]
+    },
+    {
+      "id": "2024-11-15-infernal-affairs",
+      "title": "无间道",
+      "kind": "movie",
+      "watched_at": "2024-11-15",
+      "added_at": "2026-12-21T18:41:48+08:00",
+      "poster": "img/watch/infernal-affairs-3d50d926.webp",
+      "poster_w": 640,
+      "poster_h": 917,
+      "poster_320": "img/watch/infernal-affairs-3d50d926-320.webp",
+      "poster_480": "img/watch/infernal-affairs-3d50d926-480.webp",
+      "title_en": "Infernal Affairs",
+      "year": 2002,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "犯罪"
+      ],
+      "note": "再回首，已是百年身"
     },
     {
       "id": "2024-11-13-arcane",
