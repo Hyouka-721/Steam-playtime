@@ -23,8 +23,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=201 / app.js?v=174',
-  /style\.css\?v=201"/.test(html) && /app\.js\?v=174"/.test(html) &&
+ok('A1 版本 style.css?v=202 / app.js?v=174',
+  /style\.css\?v=202"/.test(html) && /app\.js\?v=174"/.test(html) &&
   !/style\.css\?v=200"/.test(html));
 ok('A2 抽屉成就行渲染 a.icon',
   /class="gd-ach-icon" src="\$\{escapeHtml\(a\.icon\)\}"/.test(js));
