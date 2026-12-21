@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-21T10:01:32.493Z",
+  "generated_at": "2026-12-21T13:01:15.276Z",
   "generated_at_local": "2026-12-21",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-21",
@@ -13,7 +13,7 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 917,
+    "unlocked": 918,
     "total": 3134,
     "pct": 29.3,
     "games": 34
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 90692,
-    "lifetime_hours": 1511.5,
+    "lifetime_minutes": 90758,
+    "lifetime_hours": 1512.6,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 8968,
-    "total_hours": 149.5,
+    "total_minutes": 9034,
+    "total_hours": 150.6,
     "tracked_days": 69,
-    "active_days": 67,
-    "current_streak": 0,
-    "longest_streak": 60,
-    "week_minutes": 0,
+    "active_days": 68,
+    "current_streak": 61,
+    "longest_streak": 61,
+    "week_minutes": 66,
     "played_games": 8,
     "best_day": {
       "date": "2026-12-05",
@@ -91,17 +91,17 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 395,
+      "total_minutes": 442,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-20"
+      "last_day": "2026-12-21"
     },
     "646570": {
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "total_minutes": 2893,
+      "total_minutes": 2912,
       "first_day": "2026-10-16",
-      "last_day": "2026-12-20"
+      "last_day": "2026-12-21"
     },
     "3009140": {
       "appid": "3009140",
@@ -315,8 +315,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 395,
-      "last_played": "2026-12-20",
+      "lifetime_minutes": 442,
+      "last_played": "2026-12-21",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
     },
@@ -387,8 +387,8 @@
       "appid": "646570",
       "name": "杀戮尖塔",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "lifetime_minutes": 32685,
-      "last_played": "2026-12-20",
+      "lifetime_minutes": 32704,
+      "last_played": "2026-12-21",
       "purchased_at": "2025-04-14",
       "purchase_price": 28.9
     },
