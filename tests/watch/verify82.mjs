@@ -50,8 +50,8 @@ ok('A3 页脚三段顺序：更新于 → 总数 → 回到 Game Time（DOM 顺�
     return i > 0 && j > i && k > j;
   })());
 
-ok('A4 版本号：watch.js?v=72 / watch.css?v=97（js 加计数，css 加窄屏竖排）',
-  /watch\.js\?v=72"/.test(html) && /watch\.css\?v=97"/.test(html));
+ok('A4 版本号：watch.js?v=72 / watch.css?v=98（js 加计数，css 加窄屏竖排）',
+  /watch\.js\?v=72"/.test(html) && /watch\.css\?v=98"/.test(html));
 
 /* ================= mock ================= */
 const MOCK = {

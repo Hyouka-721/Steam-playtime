@@ -1214,8 +1214,10 @@ select.w-input { cursor: pointer; }
 
 /* ⑤ 组件风格：录入弹窗顶部一条金色高光条（伪元素，不占布局），
    与放映机光晕语言呼应；dialog 的 border/shadow/radius 原样不动。
+   第 238 轮：删掉 .w-add 的 position:relative —— 它覆盖了 dialog 原生 fixed，
+   使 showModal() 时浏览器 scroll-into-view 把背景滚到顶。原生 fixed 本身就是
+   ::before(absolute) 的 containing block，高光条照常显示。
    年报歌单卡片 hover 时加一层柔金内高光（box-shadow 装饰，不动边框）。 */
-.w-add { position: relative; }
 .w-add::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, var(--accent), transparent 72%);

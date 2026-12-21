@@ -17,7 +17,7 @@
  *   6 无重叠：日历图标完全落在面板内、且在首行之上（4 档桌面宽度）
  *   7 移动端：≤860px 图标随 .rank-last 隐藏，无残留空白，行同样上移 33.19px
  *   8 功能未损：日历浮层开关 / 一级月历 / 二级明细、卡片、列表行数、主题
- *   9 无 JS 异常；版本号 ?v=97 / ?v=100
+ *   9 无 JS 异常；版本号 ?v=98 / ?v=100
  */
 import { createRequire } from 'node:module';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
