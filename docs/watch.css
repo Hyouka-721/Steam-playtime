@@ -11,11 +11,17 @@
   color-scheme: dark;
   --bg: #0b0b0e;
   /* 第 80 轮 A2：顶部放映机光晕 —— 中间一束窄而暖的「灯」，外加一圈更宽的散射，
-     最外层仍是原来那抹冷色补光。全部由 radial-gradient 生成，0 素材。 */
+     最外层仍是原来那抹冷色补光。全部由 radial-gradient 生成，0 素材。
+     第 239 轮：下方补三层固定光（左侧暖 / 右侧冷 / 底部暖），用 fixed 钉在视口，
+     滚动时始终在，给海报墙背后的留白添层次；海报卡片有实底，光不透到海报上。
+     前四层 scroll 保持顶部光晕随文档走，后三层 fixed 走视口，见 body 的 attachment。 */
   --bg-glow: radial-gradient(560px 152px at 50% -34px, rgba(232, 176, 75, 0.34), transparent 74%),
              radial-gradient(1100px 520px at 50% -10%, rgba(232, 176, 75, 0.11), transparent 62%),
              radial-gradient(760px 420px at 92% 8%, rgba(120, 130, 200, 0.055), transparent 60%),
-             linear-gradient(180deg, rgba(232, 176, 75, 0.04), transparent 240px);
+             linear-gradient(180deg, rgba(232, 176, 75, 0.04), transparent 240px),
+             radial-gradient(720px 800px at 5% 72%, rgba(232, 176, 75, 0.26), transparent 62%),
+             radial-gradient(740px 820px at 95% 76%, rgba(120, 130, 200, 0.22), transparent 62%),
+             radial-gradient(1300px 320px at 50% 103%, rgba(232, 176, 75, 0.13), transparent 68%);
   --header-bg: rgba(10, 10, 13, 0.82);
   --panel: #14141a;
   --card-bg: linear-gradient(170deg, #17171e, #101015);
@@ -87,6 +93,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image: var(--bg-glow);
+  /* 第 239 轮：前四层顶部光晕随文档滚动（scroll），后三层下方补光钉在视口（fixed）。 */
+  background-attachment: scroll, scroll, scroll, scroll, fixed, fixed, fixed;
   background-repeat: no-repeat;
   color: var(--text);
   font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -142,6 +150,8 @@ code {
      body 上那层金晕透过来只剩 18%，所以这里再叠一层同形状的暖光（不新增素材）。 */
   background:
     radial-gradient(560px 128px at 50% -30px, rgba(232, 176, 75, 0.30), transparent 72%),
+    /* 第 239 轮：顶光向下延续一层淡渐变，与下方固定光衔接出层次。 */
+    linear-gradient(180deg, rgba(232, 176, 75, 0.11), transparent 100%),
     var(--header-bg);
   backdrop-filter: blur(10px);
   /* 第 132 轮（方案 A+）：去掉 1px 实边框，改用 ::after 伪元素画两端渐隐的细线 ——

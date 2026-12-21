@@ -21,7 +21,7 @@ console.log('== A 静态 ==');
 ok('A1 .w-add 无 position:relative', !/\.w-add \{ position: relative; \}/.test(css));
 ok('A2 .w-add 无 position:fixed 硬覆盖（用原生 dialog fixed）', !/\.w-add \{ position: fixed/.test(css));
 ok('A3 高光条 ::before 仍在（absolute 定位）', /\.w-add::before \{[\s\S]*?position: absolute; top: 0; left: 0; right: 0; height: 2px;/.test(css));
-ok('A4 css bump 到 v98，js 仍 v72', /watch\.css\?v=98"/.test(html) && /watch\.js\?v=72"/.test(html) && !/watch\.css\?v=97"/.test(html));
+ok('A4 css bump 到 v98，js 仍 v72', /watch\.css\?v=99"/.test(html) && /watch\.js\?v=72"/.test(html) && !/watch\.css\?v=97"/.test(html));
 
 console.log('== B 运行时（本地 8895，时间轴视图点条目编辑）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
