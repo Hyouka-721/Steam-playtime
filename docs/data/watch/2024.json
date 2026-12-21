@@ -166,6 +166,32 @@
       ]
     },
     {
+      "id": "2024-11-15-infernal-affairs",
+      "title": "无间道",
+      "kind": "movie",
+      "watched_at": "2024-11-15",
+      "added_at": "2026-12-21T18:41:48+08:00",
+      "poster": "blob:https://hyouka-721.github.io/18764d60-8d52-4800-bac1-4a06989e0d0d",
+      "poster_w": 640,
+      "poster_h": 917,
+      "poster_320": "blob:https://hyouka-721.github.io/627bbdfe-a41b-477a-b81b-647fe6112482",
+      "poster_480": "blob:https://hyouka-721.github.io/33e1c561-3711-4198-bd01-c6fd89ee4bcc",
+      "title_en": "Infernal Affairs",
+      "year": 2002,
+      "rating": 7,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "犯罪"
+      ],
+      "note": "再回首，已是百年身",
+      "__posterPath": "img/watch/infernal-affairs-3d50d926.webp",
+      "__poster320Path": "img/watch/infernal-affairs-3d50d926-320.webp",
+      "__poster480Path": "img/watch/infernal-affairs-3d50d926-480.webp"
+    },
+    {
       "id": "2024-11-13-arcane",
       "title": "英雄联盟：双城之战",
       "kind": "series",
