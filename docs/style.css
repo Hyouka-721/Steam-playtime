@@ -316,21 +316,24 @@ a { color: var(--accent); }
 /* 2026-10-18 首屏优化：.subtitle / .header-meta 已无引用（旧页头元素），删除 */
 /* 头像：CSS 背景呈现，不可拖动/另存。
    2026-10-18 换成 Minecraft 史蒂夫+狼（264×255 / 64 色，后改外部 WebP）。
-   第 242 轮起改为纯装饰（原为主题切换开关，随影院黑主题一并移除）：
-   aria-hidden=true、无 tabindex/role，保留视觉维持三列网格右侧平衡。
-   指针态 / hover 缩放 / active 回弹等样式沿用至今，仅不再是可聚焦控件。
+   第 242 轮主题移除后改纯装饰；第 245 轮起赋予新职能：氛围快捷开关
+   （点击/回车/空格循环 关→流星→雨滴，与页脚 #ambience-seg 共用状态）。
+   指针态 / hover 缩放 / active 回弹 / focus-visible 键盘焦点环随之恢复，
+   与观影页 .w-avatar 同一套手感（132px 同尺寸元素、同一 scale 系数）。
    注意：contain 保证等比不拉伸；去掉 scaleX(-1) 保持原图朝向。 */
 .header-avatar {
   width: 132px; height: 132px;
   background: url("img/steve-ceb15b8a.webp") center / contain no-repeat;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   justify-self: end;
-  user-select: none; -webkit-tap-highlight-color: transparent;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   /* 第 56 轮跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免）。
-     第 244 轮：cursor:pointer / hover / active / focus-visible 随主题切换按钮一并移除
-     （纯装饰不可点）；transition 保留以守跨页契约。 */
+     第 245 轮：cursor:pointer / hover / active / focus-visible 随氛围快捷开关恢复。 */
   transition: transform .18s ease;
 }
+.header-avatar:hover { transform: scale(1.05); }
+.header-avatar:active { transform: scale(0.96); }
+.header-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
 /* 第 244 轮：主题切换提示 .toast / @keyframes toast-in 已删（首页无 toast 调用；
    观影页用的是独立的 .w-toast，不受影响）。 */
 

@@ -1,7 +1,7 @@
 /* 第 244 轮：彻底清理影院黑主题与主题切换动画的残留（第242轮已删主体，本轮收尾）
  *   ① fx.js 删主题变化 MutationObserver + refreshColors 死函数（底噪仍由 resize→buildDust 生成）
  *   ② style.css 删 .toast/@keyframes toast-in（首页无 toast 调用）、清理 cinema/liquid 历史注释
- *   ③ .header-avatar 删 cursor:pointer/hover/active/focus-visible（纯装饰），保留 transition 跨页契约
+ *   ③ .header-avatar 交互样式曾随主题切换删除；第245轮起作为氛围快捷开关恢复（本脚本断言同步更新）
  *   ④ 删主题切换动画原型 开发文档/prototypes/b8-ripple-theme.html + 导航链接
  *   ⑤ bump fx.js v19→20（两页引用）、style.css v204→205；app.js 保持 v175
  *   观影页 watch.* 与门户页 home.* 零改动（fx.js 共用但删的监听对纯单主题页无影响）
@@ -26,13 +26,13 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css v205 / fx.js v20 / app.js v175', /style\.css\?v=205"/.test(idx) && /fx\.js\?v=20"/.test(idx) && /fx\.js\?v=20"/.test(watch) && /app\.js\?v=175"/.test(idx));
+ok('A1 版本：style.css v206 / fx.js v20 / app.js v175', /style\.css\?v=206"/.test(idx) && /fx\.js\?v=20"/.test(idx) && /fx\.js\?v=20"/.test(watch) && /app\.js\?v=175"/.test(idx));
 ok('A2 fx.js 主题监听与 refreshColors 已删', !/MutationObserver\(refreshColors\)/.test(fx) && !/function refreshColors\(\)/.test(fx) && /attributeFilter: \['data-theme'\]/.test(fx) === false);
 ok('A3 fx.js 底噪仍由 resize→buildDust 生成', /function buildDust\(\)/.test(fx) && /readColor\(\);\s*\n\s*resize\(\)/.test(fx));
 // 去掉注释再判（"已删"说明性注释里也会提到这些词）
 const codeOnly = css.replace(/\/\*[\s\S]*?\*\//g, '');
 ok('A4 style.css 无 .toast / toast-in 死代码（除注释）', !/\.toast\s*\{/.test(codeOnly) && !/@keyframes toast-in/.test(codeOnly));
-ok('A5 .header-avatar 无主题按钮交互样式（除注释）', !/\.header-avatar\s*\{[^}]*cursor:\s*pointer/.test(codeOnly) && !/\.header-avatar:hover/.test(codeOnly) && !/\.header-avatar:focus-visible/.test(codeOnly));
+ok('A5 .header-avatar 交互样式随第245轮氛围快捷开关恢复（历史244断言已退役）', /\.header-avatar\s*\{[^}]*cursor:\s*pointer/.test(codeOnly) && /\.header-avatar:hover/.test(codeOnly) && /\.header-avatar:focus-visible/.test(codeOnly));
 ok('A6 .header-avatar transition 跨页契约保留', /\.header-avatar \{[\s\S]*?transition: transform \.18s ease;/.test(css));
 ok('A7 原型文件 b8-ripple-theme.html 已删且导航无链接', !fs.existsSync(ROOT + '开发文档/prototypes/b8-ripple-theme.html') && !/b8-ripple-theme/.test(protoNav));
 ok('A8 观影页仍纯 cinema、头像仍可点', /data-theme="cinema"/.test(watch) && /\.w-avatar \{[^}]*cursor: pointer/.test(rd('docs/watch.css')));
@@ -64,7 +64,7 @@ const home = await h.page.evaluate(() => {
   };
 });
 ok('B1 首页固定 cream', home.theme === 'cream', { theme: home.theme });
-ok('B2 头像纯装饰（非手型/不可聚焦）', home.cursor !== 'pointer' && !home.focusable, { cursor: home.cursor, focusable: home.focusable });
+ok('B2 头像第245轮起为氛围快捷开关（手型/可聚焦）', home.cursor === 'pointer' && home.focusable, { cursor: home.cursor, focusable: home.focusable });
 ok('B3 头像 transition 契约 .18s 保留', home.transition === '0.18s', { transition: home.transition });
 ok('B4 五卡正常、无 toast、零溢出', home.cards === 5 && !home.toast && home.overflowX === 0, home);
 ok('B5 首页零 JS 异常', h.errs.length === 0, { errs: h.errs.slice(0, 3) });

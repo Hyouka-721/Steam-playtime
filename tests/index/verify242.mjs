@@ -28,9 +28,9 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=205 / app.js?v=175', /style\.css\?v=205"/.test(html) && /app\.js\?v=175"/.test(html) && !/style\.css\?v=204"/.test(html));
+ok('A1 版本 style.css?v=206 / app.js?v=175', /style\.css\?v=206"/.test(html) && /app\.js\?v=175"/.test(html) && !/style\.css\?v=205"/.test(html));
 ok('A2 首屏脚本写死 cream（无 localStorage/时钟/系统偏好）', /document\.documentElement\.dataset\.theme = 'cream';/.test(html) && !/getItem\('theme'\)/.test(html) && !/bySky|prefers-color-scheme/.test(html));
-ok('A3 主题按钮 #theme-light 已移除', !/id="theme-light"/.test(html) && !/role="button" tabindex="0"\s*\n?\s*aria-label="切换/.test(html));
+ok('A3 主题按钮 #theme-light 已移除（头像现为氛围开关，非主题）', !/id="theme-light"/.test(html) && !/aria-label="切换(浅色|深色|主题)/.test(html));
 ok('A4 液体揭示 SVG defs 已移除', !/id="liquidClip"/.test(html) && !/id="liquidPath"/.test(html));
 ok('A5 app.js 主题/液体动画整套已移除', !/const THEMES|function applyTheme|applyThemeLiquid|function liquidPath|buildLiquidReveal|syncThemeUi/.test(app));
 ok('A6 rankColor 固定浅色档（无 cinema/dark 分支）', /function rankColor\(t\)/.test(app) && /const sat = 14 \+ t \* 58/.test(app) && !/const dark =/.test(app));
@@ -62,7 +62,7 @@ const r = await p.evaluate(() => {
   };
 });
 ok('B1 即便 localStorage=cinema，主题仍固定 cream', r.theme === 'cream', { theme: r.theme });
-ok('B2 无主题按钮、头像不可交互', !r.themeBtn && !r.avatarInteractive, { themeBtn: r.themeBtn, avatarInteractive: r.avatarInteractive });
+ok('B2 无主题按钮；头像第245轮起为氛围开关（可交互）', !r.themeBtn && r.avatarInteractive, { themeBtn: r.themeBtn, avatarInteractive: r.avatarInteractive });
 ok('B3 无液体揭示 defs', !r.liquidDefs, { liquidDefs: r.liquidDefs });
 ok('B4 页面为暖阳米底色', r.bodyBg === 'rgb(251, 247, 241)', { bodyBg: r.bodyBg });
 ok('B5 五张统计卡正常、榜单条浅色档色阶', r.cardCount === 5 && !!r.rankBarColor, { cardCount: r.cardCount, rankBarColor: r.rankBarColor });

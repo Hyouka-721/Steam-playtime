@@ -41,7 +41,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=205">
+<link rel="stylesheet" href="style.css?v=206">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -74,9 +74,9 @@
 
 <header class="site-header">
   <div class="brand">
-    <!-- 小黄人站标：2026-10-24 第 3 次职能调整 —— 主题切换交给右侧史蒂夫，
-         它改为**观影记录入口**（点击进入 watch.html）。观影页里同一个形象负责返回，
-         于是这个图标在全站统一表示「游戏时长 ⇄ 观影记录」的页面切换。 -->
+    <!-- 小黄人站标：**观影记录入口**（点击进入 watch.html）。观影页里同一个形象负责返回，
+         于是这个图标在全站统一表示「游戏时长 ⇄ 观影记录」的页面切换。
+         右侧史蒂夫自第 245 轮起是氛围快捷开关，两者职能互不重叠。 -->
     <a class="logo" id="logo-watch" href="watch.html"
        aria-label="进入观影记录">
       <img src="img/minion-0ef9a202.webp" alt="小黄人" draggable="false" width="460" height="420" decoding="async">
@@ -84,11 +84,13 @@
   </div>
   <h1 class="site-title" id="site-title" role="button" tabindex="0"
       aria-label="返回顶部">My Game Time</h1>
-  <!-- Minecraft 史蒂夫+狼：第 242 轮起改为纯装饰（原为影院黑/暖阳米主题切换开关）。
-       用户放弃影院黑、首页固定暖阳米单主题，主题切换连同液体动画一并移除。
-       保留元素本身是为了维持三列网格（1fr auto 1fr）右侧的视觉平衡；
-       移除 id/role/tabindex/aria，不再是可点击控件。氛围特效仍由页脚 #fx-seg 控制。 -->
-  <div class="header-avatar" aria-hidden="true"></div>
+  <!-- Minecraft 史蒂夫+狼：第 245 轮起是「氛围快捷开关」—— 点击/回车/空格在
+       关 → 流星 → 雨滴 三态间循环，与页脚 #ambience-seg 共用 ambience.js 的状态
+       （localStorage['ambience.mode']），任一切换另一处自动同步，跨页也保持。
+       历史沿革：原为主题切换开关 → 第 242 轮主题移除后改纯装饰 → 本轮赋予新职能。
+       保持三列网格（1fr auto 1fr）右侧视觉平衡；绑定在 ambience.js 里完成。 -->
+  <div class="header-avatar" id="ambience-avatar" role="button" tabindex="0"
+       aria-label="切换背景氛围，当前：流星"></div>
 </header>
 
 <!-- 概览 · 五张统计卡（其中四张可点击导航，替代原 Tab 栏）
@@ -311,8 +313,9 @@
   </span>
 </footer>
 
-<!-- fx.js 自己绑定页脚的氛围开关（#fx-seg），app.js 不再参与特效状态；
-     仍保持它先加载，任何外部脚本都能安全读取 window.__fx -->
+<!-- ambience.js 统一管氛围：页脚 #ambience-seg 三态按钮 + 顶部史蒂夫头像快捷开关，
+     两者共用 localStorage['ambience.mode']，任一处切换另一处自动同步；app.js 不参与。
+     fx.js 保持先加载，任何外部脚本都能安全读取 window.__fx -->
 <script>
 /* 第 84 轮：首页也注册同一个 Service Worker（与 watch.html 共享 scope，重复注册是幂等的）。
    只做「离线可打开 + 静态资源缓存」，数据仍网络优先，刷新即最新。 */
@@ -332,7 +335,7 @@ if ('serviceWorker' in navigator) {
 <script src="fx.js?v=20" defer fetchpriority="low"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏榜单骨架屏晚渲染 -->
 <script src="rain.js?v=7" async fetchpriority="low"></script>
-<script src="ambience.js?v=2" defer fetchpriority="low"></script>
+<script src="ambience.js?v=3" defer fetchpriority="low"></script>
 
 <!-- 第 202 轮：单游戏档案抽屉。常驻 DOM、关闭时 visibility:hidden 不占位也不拦截点击；
      内容全部由 app.js 用已有数据填充，不新增任何网络请求（成就明细复用 ensureAchDetail）。 -->

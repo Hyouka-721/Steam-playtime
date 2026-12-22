@@ -17,6 +17,11 @@
   var KEY = 'ambience.mode';
   var seg = document.getElementById('ambience-seg');
   if (!seg) return;
+  /* 第 245 轮：首页史蒂夫头像 = 氛围快捷开关（观影页无此元素，自动跳过）。
+     三态循环顺序与页脚按钮从左到右一致：关 → 流星 → 雨滴 → 关。 */
+  var avatar = document.getElementById('ambience-avatar');
+  var ORDER = ['off', 'meteor', 'rain'];
+  var LABEL = { off: '关', meteor: '流星', rain: '雨滴' };
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mode = 'off';
@@ -46,6 +51,11 @@
       var on = b.getAttribute('data-amb') === mode;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.disabled = reduced.matches && b.getAttribute('data-amb') !== 'off';
+    }
+    /* 头像回显：aria-label 报当前态，press 态用于视觉/无障碍一致。 */
+    if (avatar) {
+      avatar.setAttribute('aria-label', '切换背景氛围，当前：' + LABEL[mode]);
+      avatar.setAttribute('aria-pressed', mode === 'off' ? 'false' : 'true');
     }
   }
 
@@ -116,6 +126,19 @@
     var next = b.getAttribute('data-amb');
     if (next !== mode) set(next);
   });
+
+  /* 第 245 轮：史蒂夫头像快捷切换。点击 / Enter / 空格 → 切到三态里的下一档；
+     系统要求减少动效时只允许 off，点它保持 off（与页脚按钮禁用逻辑一致）。 */
+  if (avatar) {
+    var cycle = function () {
+      if (reduced.matches) { if (mode !== 'off') set('off'); return; }
+      set(ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length]);
+    };
+    avatar.addEventListener('click', cycle);
+    avatar.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycle(); }
+    });
+  }
 
   function onReducedChange() {
     if (reduced.matches) apply('off', false);
