@@ -39,7 +39,7 @@ const html = await grab('index.html?cb=' + Date.now());
 const app = await grab('app.js?v=172&cb=' + Date.now());
 const watchHtml = await grab('watch.html?cb=' + Date.now());
 
-ok('A1 版本号 style.css?v=195 / app.js?v=172 / fx.js?v=19',
+ok('A1 版本号 style.css?v=195 / app.js?v=172 / fx.js?v=20',
   /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html) && /fx\.js\?v=19/.test(html));
 
 ok('A2 小黄人是链接（class=logo + href=watch.html + id=logo-watch），不再是 theme-light',

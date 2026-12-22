@@ -41,7 +41,7 @@
      无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
 <link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=204">
+<link rel="stylesheet" href="style.css?v=205">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -329,7 +329,7 @@ if ('serviceWorker' in navigator) {
      fx.js 是独立 IIFE，只读 localStorage 与 CSS 变量，不依赖 app.js，
      所以「执行时机从 app.js 之前挪到之后」不会影响它。 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
-<script src="fx.js?v=19" defer fetchpriority="low"></script>
+<script src="fx.js?v=20" defer fetchpriority="low"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏榜单骨架屏晚渲染 -->
 <script src="rain.js?v=7" async fetchpriority="low"></script>
 <script src="ambience.js?v=2" defer fetchpriority="low"></script>

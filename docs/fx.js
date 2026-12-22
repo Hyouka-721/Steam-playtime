@@ -124,10 +124,9 @@
   function readColor() {
     colors.meteor = hexToRgb(cssVar(CONFIG.meteor.colorVar));
   }
-  function refreshColors() {
-    readColor();
-    buildDust(); // 主题色变化时重建底噪；在屏流星保留自己的颜色，不会突变
-  }
+  /* 第 244 轮：refreshColors() 已删 —— 它只服务主题切换时的配色刷新。
+     首页固定暖阳米单主题、观影页本就纯影院黑，两页都不再切主题，此函数成死代码。
+     底噪仍由 resize() → buildDust() 正常生成，流星配色由启动时的 readColor() 读取。 */
 
   function isLite() {
     return window.innerWidth <= CONFIG.lite.maxWidth || coarse.matches;
@@ -422,11 +421,8 @@
     }, 160);
   });
 
-  // 主题切换后刷新粒子配色与底噪；在屏粒子保留出生色，故不会瞬间变色
-  new MutationObserver(refreshColors).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme'],
-  });
+  /* 第 244 轮：主题切换监听（MutationObserver on data-theme）已删 ——
+     首页固定暖阳米、观影页纯影院黑，全站无主题切换，此监听永不触发。 */
 
   // 系统「减少动态效果」开关变化 → 立即生效
   const onReducedChange = () => setMode(mode, false);
@@ -434,9 +430,8 @@
   else if (reduced.addListener) reduced.addListener(onReducedChange);
 
   /* ========================== ⑨ 启动 ==========================
-     先取主题色再 resize：resize() 内部就会用正确颜色画一次底噪，
-     不必像旧版那样「用默认色画一遍 → refreshColors 再重画一遍」，
-     省掉一次全屏离屏画布重建（dpr2 下约几十 ms，曾偶发首屏 longtask）。 */
+     先取色再 resize：resize() 内部就会用正确颜色画一次底噪，
+     一次到位，不做重复的离屏画布重建（dpr2 下曾偶发首屏 longtask）。 */
   readColor();
   resize();
   syncButtons();

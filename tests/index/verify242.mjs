@@ -28,7 +28,7 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=204 / app.js?v=175', /style\.css\?v=204"/.test(html) && /app\.js\?v=175"/.test(html) && !/style\.css\?v=203"/.test(html));
+ok('A1 版本 style.css?v=205 / app.js?v=175', /style\.css\?v=205"/.test(html) && /app\.js\?v=175"/.test(html) && !/style\.css\?v=204"/.test(html));
 ok('A2 首屏脚本写死 cream（无 localStorage/时钟/系统偏好）', /document\.documentElement\.dataset\.theme = 'cream';/.test(html) && !/getItem\('theme'\)/.test(html) && !/bySky|prefers-color-scheme/.test(html));
 ok('A3 主题按钮 #theme-light 已移除', !/id="theme-light"/.test(html) && !/role="button" tabindex="0"\s*\n?\s*aria-label="切换/.test(html));
 ok('A4 液体揭示 SVG defs 已移除', !/id="liquidClip"/.test(html) && !/id="liquidPath"/.test(html));

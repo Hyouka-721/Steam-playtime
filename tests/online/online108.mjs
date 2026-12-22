@@ -33,7 +33,7 @@ const ver = await page.evaluate(() => {
 });
 ok('A1 线上版本 CSS 133 / APP 119 / FX 19', ver.css === '133' && ver.app === '119' && ver.fx === '19', ver);
 const js = await page.evaluate(async () => {
-  const r = await fetch('fx.js?v=19&t=' + Date.now(), { cache: 'no-store' });
+  const r = await fetch('fx.js?v=20&t=' + Date.now(), { cache: 'no-store' });
   return r.ok ? r.text() : '';
 });
 ok('A2 线上 fx.js 已加载且为第 110 轮四项调整版（密度 / 速度 / 亮度 / 不透明度 / 层次 / 渐隐 / 内容避让）', !!js &&

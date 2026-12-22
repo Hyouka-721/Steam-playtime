@@ -1,6 +1,6 @@
 /* Steam 游戏时长统计 —— 多主题（3 套，全浅色）配色系统，点击站标随机切换，
    选择记入 localStorage，刷新 / 重新进入沿用（2026-10-18 起不再刷新随机换） */
-/* 主题切换只改 CSS 变量，布局与功能完全一致 */
+/* 第 244 轮：首页固定暖阳米单主题，主题切换与液体动画已整体移除 */
 
 /* 网站名花体字 Black Rose（本地嵌入，GitHub Pages 静态托管）
    2026-10-18 首屏优化：
@@ -62,7 +62,6 @@
   --ring: rgba(217, 118, 47, 0.22);
   --radius: 10px;
   /* 第 219 轮：圆角五档 token，与 watch.css 完全同名同值 —— 两页共用一套约定。
-     （本块选择器含 :root，故两套主题都继承；cinema 块不覆盖，视觉零变化。）
      容器 = --r-md，内部控件 = --r-sm，对话框 = --r-lg，胶囊 = --r-pill。 */
   --r-xs: 6px;
   --r-sm: 8px;
@@ -159,24 +158,9 @@
   --ease: cubic-bezier(.22, .68, .28, 1);
 }
 
-/* ⑩ 影院黑：与观影页 watch.html 同源的一套深色（第 105 轮加入；第 106 轮起成为站上唯一的深色主题）。
-   变量清单与 cream 完全对齐，只换值不换结构 —— 任何组件都不需要为它写第二套规则。
-   本站仅存的另一套主题是浅色「暖阳米」；这套是 #0b0b0e 影院黑 + 放映机金，
-   并且额外带来浅色主题没有的两件东西 —— 顶部打光、背景胶片颗粒。
-
-   ① 打光：watch.css 的 --bg-glow 是「中间一束窄暖光 + 一圈宽散射 + 右上冷补光」，
-      这里把它并进 index 的 --bg-layers，保留本站的斜向方向光与底部反射，
-      避免只有顶上亮、下半屏死黑。页眉自身是 0.82 黑底会吃掉 body 的暖光，
-      所以 .site-header 再叠一层同形状的光（与 watch 页 .w-header 的做法一致）。
-   ② 纹理：watch.css 第 80 轮的两层错位点阵（3px / 5px）铺在 body::before 上，
-      固定视口、pointer-events:none、z-index 2 —— 只做质感，不参与点击与布局，
-      且压在页眉（z-index 10）之下让页眉保持干净。它叠在本站原有的 SVG 噪点之上。
-   ③ 所有新增规则一律带 [data-theme="cinema"] 前缀，另一套主题零影响。 */
-
-
-
-/* 第 241 轮（V2）：影院黑去掉页眉底边那条 1px 线；
-   全局 ::after 保留给 cream 主题，本规则只作用于深色，另一套主题零影响。 */
+/* ⑩ 背景层：暖阳米底 + 斜向暖光 + 底部反射（第 244 轮起首页单主题）。
+   顶部打光与斜向方向光保留，让页面有纵深；观影页 watch.html 是独立的暗色界面，
+   它的 --bg-glow / 点阵纹理由 watch.css 自带，与本页无关。 */
 
 
 
@@ -262,7 +246,7 @@ a { color: var(--accent); }
 
 /* 2026-10-18 站标与史蒂夫头像同比放大 ×1.222（108 → 132px），保持原比例不失真；
    两者用同一缩放系数，视觉体量一致。≤480px 断点同步 72 → 88px。
-   2026-10-24 站标（小黄人）改为 <a> 观影记录入口（原为「主题切换」按钮），
+   2026-10-24 站标（小黄人）改为 <a> 观影记录入口，
    hover / active / focus-visible 的反馈保持不变——它仍是一个可点击控件。 */
 .logo {
   color: var(--accent);
@@ -297,10 +281,8 @@ a { color: var(--accent); }
        ① 暖金辉光 0 0 26px rgba(232,176,75,.18)  —— 影院黑下让白字「浮」起来的那层光
        ② 悬停变色 → var(--accent)
        ③ 过渡 0.16s + cubic-bezier(.22,.68,.28,1)，即 watch 的 --t-1 / --ease 字面值
-     影院黑（cinema）下 --text-strong = #f5f5f8、--accent = #e8b04b，与 watch 的 cinema
-     变量**完全同值**，所以两页标题在这套主题下逐像素一致。
-     奶油（cream）下 --text-strong 是深棕、--accent 是橙，颜色不同但「悬停变强调色」
-     这条交互逻辑完全一致 —— 浅色主题若也用白字会直接看不见。
+     首页 --text-strong 是深棕、--accent 是橙，故用深棕字 + 悬停变强调色；
+     观影页 watch.html 是暗色底、用白字，两页各自的变量与配色独立。
      ⚠️ text-shadow / transition 只影响绘制，不参与布局，不会影响 .site-title 的
      6.73em 定宽与 CLS（见下方第 93 轮注释）。 */
   text-shadow: 0 0 26px rgba(232, 176, 75, 0.18);
@@ -334,36 +316,23 @@ a { color: var(--accent); }
 /* 2026-10-18 首屏优化：.subtitle / .header-meta 已无引用（旧页头元素），删除 */
 /* 头像：CSS 背景呈现，不可拖动/另存。
    2026-10-18 换成 Minecraft 史蒂夫+狼（264×255 / 64 色，后改外部 WebP）。
-   2026-10-24 起是**主题切换开关**（职能从左侧小黄人搬过来）：
-   指针态 / hover 缩放 / active 回弹 / focus-visible 键盘焦点环全部恢复，
-   与小黄人当年那套手感一致（130/132px 同尺寸元素，同一套 scale 系数）。
-   它不再负责氛围特效（页脚 #fx-seg），也不再用 aria-hidden（现在是可聚焦控件）。
+   第 242 轮起改为纯装饰（原为主题切换开关，随影院黑主题一并移除）：
+   aria-hidden=true、无 tabindex/role，保留视觉维持三列网格右侧平衡。
+   指针态 / hover 缩放 / active 回弹等样式沿用至今，仅不再是可聚焦控件。
    注意：contain 保证等比不拉伸；去掉 scaleX(-1) 保持原图朝向。 */
 .header-avatar {
   width: 132px; height: 132px;
   background: url("img/steve-ceb15b8a.webp") center / contain no-repeat;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   justify-self: end;
-  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-  /* 第 56 轮跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免） */
+  user-select: none; -webkit-tap-highlight-color: transparent;
+  /* 第 56 轮跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免）。
+     第 244 轮：cursor:pointer / hover / active / focus-visible 随主题切换按钮一并移除
+     （纯装饰不可点）；transition 保留以守跨页契约。 */
   transition: transform .18s ease;
 }
-.header-avatar:hover { transform: scale(1.05); }
-.header-avatar:active { transform: scale(0.96); }
-.header-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
-/* 切换主题时的一闪提示 */
-.toast {
-  position: fixed; left: 50%; bottom: 34px; transform: translateX(-50%);
-  z-index: 50; padding: 9px 20px; border-radius: 999px;
-  background: var(--panel); border: 1px solid var(--border-hi);
-  box-shadow: var(--card-shadow); color: var(--text);
-  font-size: 14px; letter-spacing: .5px; pointer-events: none;
-  animation: toast-in .22s ease both;
-}
-@keyframes toast-in {
-  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
-  to { opacity: 1; transform: translateX(-50%) translateY(0); }
-}
+/* 第 244 轮：主题切换提示 .toast / @keyframes toast-in 已删（首页无 toast 调用；
+   观影页用的是独立的 .w-toast，不受影响）。 */
 
 /* ---- 导航卡片（第 175 轮 C 版：累计主卡 + 四张带口径副行的小卡） ---- */
 /* 2026-10-17：dock 栏 ↔ 统计卡区 ↔ 下方展示区的三区间距调大 */
@@ -391,7 +360,7 @@ a { color: var(--accent); }
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius); padding: 16px 16px;
-  /* 第 97 轮：顶部 1px 高光 + 外阴影 = 「浮起」。深色主题下高光是 5% 白，
+     第 97 轮：顶部 1px 高光 + 外阴影 = 「浮起」。
      浅色下是 70% 白 —— 同一个变量，两种明暗关系。
      ⚠️ 第 175 轮：上下内边距 18 → 12。四张小卡各多了一行口径副行（约 20px），
      不收回内边距的话卡区会从 143px 长到 163px，1440×860 的首屏 8 款就退成 7 款。
@@ -417,7 +386,7 @@ a { color: var(--accent); }
 .card-hero {
   /* 第 180 轮（用户「继承 v2c-hero 的字体和光照关系」）：卡底叠一层暖橙径向光晕，
      数字像被背后暖光照亮 —— 光晕用多层背景的第一层实现（最上层），不引入伪元素、零布局风险；
-     cream 主题淡、cinema 主题浓（见下方 data-theme 覆盖）。 */
+     暖阳米下用淡档。 */
   background:
     radial-gradient(140% 170% at 26% 100%, rgba(217, 118, 47, 0.10), transparent 55%),
     linear-gradient(150deg, var(--tint-2), transparent 55%),
@@ -448,7 +417,7 @@ a { color: var(--accent); }
 .card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 500; color: var(--text-dim); margin-left: 4px; letter-spacing: .14em; }
 
 /* 第 184 轮（用户）：四张小卡的大数字与主卡同字号同字重（500 / 负字距 / 44px 档），
-   颜色全部白色（cinema）/深墨（cream，同一语义变量）；小字也是白色，弱化只靠字号。
+   颜色为深墨（同一语义变量）；小字同色，弱化只靠字号。
    🔴 字号用视口单位不用 cqw：小卡没有 container-type（cqw 会退化成视口宽的 1%，爆字号）。
    等高网格里主卡（label+44px 数字）仍是最高的卡，卡区高度预算不受影响。 */
 .card-value .cv-big { font-size: clamp(24px, 3.1vw, 44px); font-weight: 500; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.05; }
@@ -458,7 +427,6 @@ a { color: var(--accent); }
 .card-value .cv-mid { font-size: clamp(13px, 1.53vw, 22px); font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 
 /* 第 194 轮（用户从六版实验中选定 G）：统计卡浅色主题专属层级 —— 数字粗大挑大梁。
-   深色不动（深色原本白字层级就好，用户明确只说亮色不好）。
    第 210 轮（用户）：次级字体（cv-small / cv-mid，如 49 min、12-14）在亮色下被压成
    400 字重 + 淡化灰，显得比暗色细一档；用户要求改成与暗色相同 —— 故移除原弱化覆盖，
    回退到基础规则（font-weight 500 / --text-strong），两主题次级字完全一致。
@@ -485,8 +453,7 @@ a { color: var(--accent); }
      这一项的统一收益不值得动守卫。 */
   border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px;
   box-shadow: var(--card-shadow);
-  /* 第 97 轮：主题切换时面板底色跟着柔和过渡（原来只有 body 有过渡，
-     面板是硬切，切到深色主题时内容区会「啪」一下跳色）。 */
+  /* 面板底色柔和过渡（第 97 轮固有视觉，与主题切换无关）。 */
   transition: background-color var(--t-3) var(--ease), border-color var(--t-3) var(--ease);
 }
 /* 第 97 轮：面板分三档，靠**明度差**而不是边框来分主次 ——
@@ -1719,17 +1686,17 @@ select:hover { border-color: var(--border-hi); }
    第 200 轮（2026-12-10）：卡片层次微调（方案 B 落地）
    ------------------------------------------------------------
    来源：experiments/skins/skin-b-depth.css 四选一验证，用户选定 B 并同意上线。
-   落地时按「主题变量化」重写，cinema 主题自动适配，不再写死暖色：
+   落地时按「主题变量化」重写，不再写死暖色：
 
    · 卡片圆角    var(--radius) → calc(var(--radius) + 4px)，即 10 → 14
-                 跟着变量走，两套主题共用（cinema 同样 10 → 14）
+                 跟着变量走，统一从 10 → 14
    · 进度条      7 → 8px，圆角 4 → 5px（填充必须同步改，否则右端露出直角）
    · 行首强调条  hover 时上下 8 → 12px、宽 3 → 2.5px
                  它默认 scaleY(0)，只在悬停时可见，所以这条只影响悬停观感
 
    ⚠️ 阴影刻意**不动**。验证版曾把阴影换成写死暖色的三层，但实测原
       --card-shadow（0 1px 2px α.07 + 0 6px 18px α.10）与验证版
-      （α.06 + α.14/-6px）肉眼无法区分；而写死暖色会让 cinema 主题的
+      （α.06 + α.14/-6px）肉眼无法区分；而写死暖色会让暗色主题的
       卡片带上橙色脏光。既然看不出，就不必为它破坏主题变量体系。
 
    全部为绘制属性，不参与布局：--rank-row-h 由 app.js 的 fitRankRows()
@@ -1955,30 +1922,3 @@ body.gd-lock { overflow: hidden; }
      名称右侧那 22px「给单行条让位」的留白不再需要 —— 留着会把名字和「在玩」标签一起挤成省略号 */
   .rank-name { padding-right: 0; }
 }
-
-/* ============================================================
-   第 203 轮（2026-12-11）：深色主题重做为独立设计（用户：第五项）
-   ------------------------------------------------------------
-   之前 cinema 只是把 cream 的变量逐个换成暗色值 —— 结构一致、气质相同，
-   等于「同一套设计调了亮度」。这次把它当成另一套语言来做：
-
-   · 底色从**中性黑**转**冷灰蓝**（#0a0b10 起，面板带一点蓝），
-     中性黑会让金色压在灰底上显得脏；冷底能把暖金衬出来
-   · 金色收敛一档：#e8b04b → #e3b45d，降饱和，去掉「荧光金」的廉价感
-   · 圆角 10 → 12：深色下边缘更吃光，稍大一点才显得柔
-   · 卡片层次改为「玻璃 + 极淡金边」：内高光 + 近距投影 + 远距柔影三层，
-     悬停时用 1px 暖金描边代替纯黑投影
-   · 进度条轨道压淡（.10 → .08），因为色阶本身已经是彩色的，
-     轨道再亮会跟色阶抢注意力（配合第 203 轮第一项）
-   ============================================================ */
-
-/* 第 203 轮补修：这里原本给深色卡片加了 backdrop-filter: blur(2px) 当「玻璃层」，
-   已撤除 —— backdrop-filter 采样的是**元素背后**的画面，而主题切换走的是
-   「旧页克隆成揭示层 + 裁剪动画」：揭示层里的每张卡会隔着透明父层模糊到下面的
-   旧主题页面，于是裁剪扫过时出现一块块带旧主题底色的色块（用户反馈的「色块闪烁」）。
-   2px 的模糊本身几乎看不见，不值得拿它换这个风险。 */
-/* 深底上「左深右亮」的流光会冲淡色阶，把对比压到原来的 ~60% */
-
-
-/* 徽章 / 胶囊图外环在深色下本来就亮，给一层极淡金雾让它们「浮」起来 */
-
