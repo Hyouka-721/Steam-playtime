@@ -31,7 +31,7 @@ ok('A3 玩了什么已清空月度内容、改为三块汇总',
   !/id="rp-back"/.test(html) && !/rp-month/.test(html) && !/rp-bar-slot/.test(html) &&
   !/function renderReplay/.test(app) && !/rpMonth/.test(app));
 ok('A4 版本串与数据文件',
-  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=6"/.test(html) &&
+  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=7"/.test(html) &&
   /\.rp-summary-head/.test(css) && /\.rp-block/.test(css));
 
 console.log('== B 运行时 ==');

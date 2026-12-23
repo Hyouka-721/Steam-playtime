@@ -23,15 +23,16 @@ ok('A1 四张统计卡废除、主界面仅超大总时长 + 游戏榜单',
   /id="lh-hero"/.test(html) && /id="c-lifetime"/.test(html) && /id="lt-list"/.test(html) &&
   /\.lh-hero \{[\s\S]*?background: none;/.test(style) &&
   /clamp\(88px, 12vw, 176px\)/.test(style));
-ok('A2 三块并列、纯展示、无点击控件',
-  /class="rp-cols"/.test(html) && /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/.test(css) &&
+ok('A2 左列上下叠 + 右列独立、纯展示、无点击控件',
+  /class="rp-cols"/.test(html) && /class="rp-stack"/.test(html) &&
+  /grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/.test(css) &&
   !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/export-actions/.test(html) &&
   !/btn-csv-daily/.test(html) && !/rpJump/.test(app) && !/hxGrid\.addEventListener\('click'/.test(app));
 ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 25px/.test(css));
 ok('A4 版本串与导航',
-  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=6"/.test(html) &&
+  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=7"/.test(html) &&
   (html.match(/data-view="replay"/g) || []).length === 1);
 
 console.log('== B 运行时 ==');
@@ -81,10 +82,10 @@ const rp = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B2 三栏横向并列（同一 y、三个 x）',
+ok('B2 左列「最近游玩 + 数据」上下叠、右列「游戏时间轴」独立',
   rp.hash === '#/replay' && rp.cols.length === 3 &&
-  new Set(rp.cols.map((c) => c.y)).size === 1 &&
-  rp.cols[0].x < rp.cols[1].x && rp.cols[1].x < rp.cols[2].x &&
+  rp.cols[0].x === rp.cols[1].x && rp.cols[1].y > rp.cols[0].y &&
+  rp.cols[2].x > rp.cols[0].x && rp.cols[2].y === rp.cols[0].y &&
   rp.overflowX === 0, rp.cols);
 ok('B3 面板去背景填充、字号放大、点阵不溢出',
   rp.panelBg === 'rgba(0, 0, 0, 0)' && rp.panelBorder === '0px' &&

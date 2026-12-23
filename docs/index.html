@@ -43,7 +43,7 @@
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=6">
+<link rel="stylesheet" href="replay.css?v=7">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -183,8 +183,10 @@
       <h2 class="rp-title">玩了什么</h2>
     </div>
 
-    <!-- 三块并列，纯展示、不承载点击功能；去除背景填充，仅保留内容与排版 -->
+    <!-- 第 257 轮：左列上下叠「最近游玩 + 数据」，右列独立「游戏时间轴」；
+         纯展示、不承载点击功能；去除背景填充，仅保留内容与排版 -->
     <div class="rp-cols">
+      <div class="rp-stack">
       <!-- ① 一年点阵（原「最近游玩」） -->
       <section class="rp-block" id="rp-sec-heatmap" aria-label="游玩点阵">
         <div class="rp-block-head">
@@ -213,18 +215,7 @@
         </div>
       </section>
 
-      <!-- ② 游戏时间轴（原「游戏库」，按周汇总每日分游戏时长） -->
-      <section class="rp-block" id="rp-sec-timeline" aria-label="游戏时间轴">
-        <div class="rp-block-head">
-          <h3 class="rp-block-title">游戏时间轴</h3>
-          <span class="rp-block-sub">按周汇总</span>
-        </div>
-        <div class="panel">
-          <div id="timeline" class="timeline"></div>
-        </div>
-      </section>
-
-      <!-- ③ 数据报告（原「数据」视图） -->
+      <!-- ② 数据报告（原「数据」视图，紧接「最近游玩」正下方） -->
       <section class="rp-block" id="rp-sec-data" aria-label="数据报告">
         <div class="rp-block-head">
           <h3 class="rp-block-title">数据</h3>
@@ -255,6 +246,18 @@
               <li>时长由 Steam 服务器统计，含离线游玩与挂机时间。</li>
             </ul>
           </div>
+        </div>
+      </section>
+      </div><!-- /rp-stack -->
+
+      <!-- ③ 游戏时间轴（原「游戏库」，按周汇总每日分游戏时长；独占右列） -->
+      <section class="rp-block" id="rp-sec-timeline" aria-label="游戏时间轴">
+        <div class="rp-block-head">
+          <h3 class="rp-block-title">游戏时间轴</h3>
+          <span class="rp-block-sub">按周汇总</span>
+        </div>
+        <div class="panel">
+          <div id="timeline" class="timeline"></div>
         </div>
       </section>
     </div>

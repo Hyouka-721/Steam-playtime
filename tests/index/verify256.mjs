@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=6"/.test(html) &&
+  /href="style\.css\?v=212"/.test(html) && /href="replay\.css\?v=7"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
@@ -26,11 +26,11 @@ ok('A2 榜单字阶与移动端页眉紧凑化',
   /#lt-list \.rank-name-t \{ font-size: 17px; \}/.test(style) &&
   /#lt-list \.rank-min \{ font-size: 15\.5px; \}/.test(style) &&
   /@media \(max-width: 480px\) \{[\s\S]*?\.logo, \.header-avatar \{ width: 62px; height: 62px; \}[\s\S]*?\.site-title \{ font-size: 30px; \}/.test(style));
-ok('A3 三栏时间轴紧凑化与右栏字阶',
-  /\.rp-root \.tl-game\.lg \{ width: 104px; height: 48px; \}/.test(css) &&
-  /\.rp-root \.tl-item \{ grid-template-columns: 76px 22px 1fr; \}/.test(css) &&
+ok('A3 两列布局与时间轴字阶',
+  /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
+  /\.rp-root \.tl-item \{ grid-template-columns: 88px 26px 1fr; \}/.test(css) &&
   /\.rp-root \.rp-value \{ font-size: 25px;/.test(css) &&
-  /\.rp-root \.about ul \{ grid-template-columns: 1fr;/.test(css));
+  /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -63,9 +63,9 @@ const rp = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B2 三栏同 y、时间轴紧凑（104×48、中栏 < 7000px 原 15682）、内容齐全',
-  rp.b1.y === rp.b2.y && rp.b2.y === rp.b3.y && rp.lgW === 104 && rp.lgH === 48 &&
-  rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 4 && rp.overflowX === 0, rp);
+ok('B2 左列上下叠 + 右列独立、时间轴 132×61 且 < 7000px、内容齐全',
+  rp.b1.x === rp.b3.x && rp.b3.y > rp.b1.y && rp.b2.x > rp.b1.x && rp.b2.y === rp.b1.y &&
+  rp.lgW === 132 && rp.lgH === 61 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 4 && rp.overflowX === 0, rp);
 await ctx.close();
 
 console.log('== C 运行时 390×844 ==');
