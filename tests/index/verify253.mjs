@@ -21,8 +21,8 @@ const css = rd('docs/replay.css');
 ok('A1 四张统计卡废除、主界面仅超大总时长 + 游戏榜单',
   !/id="cards"/.test(html) && !/id="c-recent"/.test(html) && !/id="c-games"/.test(html) &&
   /id="lh-hero"/.test(html) && /id="c-lifetime"/.test(html) && /id="lt-list"/.test(html) &&
-  /radial-gradient\(72% 150% at 50% 100%, rgba\(217, 118, 47, 0\.22\)/.test(style) &&
-  /clamp\(72px, 12vw, 180px\)/.test(style));
+  /radial-gradient\(140% 170% at 26% 100%, rgba\(217, 118, 47, 0\.20\)/.test(style) &&
+  /clamp\(96px, 13vw, 190px\)/.test(style));
 ok('A2 三块并列、纯展示、无点击控件',
   /class="rp-cols"/.test(html) && /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/.test(css) &&
   !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/export-actions/.test(html) &&
@@ -31,7 +31,7 @@ ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 24px/.test(css));
 ok('A4 版本串与导航',
-  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=209"/.test(html) && /href="replay\.css\?v=5"/.test(html) &&
+  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=210"/.test(html) && /href="replay\.css\?v=5"/.test(html) &&
   (html.match(/data-view="replay"/g) || []).length === 1);
 
 console.log('== B 运行时 ==');

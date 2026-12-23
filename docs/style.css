@@ -1908,42 +1908,45 @@ body.gd-lock { overflow: hidden; }
 }
 
 /* ============================================================
-   第 253 轮：主界面超大总游玩时长（继承 v2c-hero 字体与暖光照语言）
-   · 小时金色细体主数字 + 分钟/单位小字，背后暖橙径向光晕，
-     对应第 180 轮「卡底暖光晕」的放大版（44px → 180px 档）。
+   第 254 轮：主界面超大总游玩时长 —— 严格继承第 179~185 轮 v2c-hero 的
+   「字体 + 光照关系」，由卡片尺度（44px 档）放大到整页 hero 尺度（190px 档）：
+   · 光照：左下角斜射的暖橙径向光晕 at 26% 100% + 150° 斜光带叠到卡底，
+     数字像被背后一盏暖灯照亮（第 180 轮原版两层渐变，不引入 text-shadow）。
+   · 字体：500 字重（Windows 雅黑 Regular 档才显细，900→700 无变化）、
+     -0.02em 负字距；小时金色（--accent）、分钟与小时同字重只是小一号
+     （--text-strong）、单位小字 -dim 并拉开 .14em 字距；无逗号「1506h58min」。
    · 独立 .lh- 前缀，不碰上方位置敏感断言块。
    ============================================================ */
 .lh-hero {
   position: relative;
-  text-align: center;
-  padding: 48px 20px 42px;
+  text-align: left;
+  padding: 46px 28px 42px;
   margin: 0 auto 22px;
   max-width: 1120px;
   background:
-    radial-gradient(72% 150% at 50% 100%, rgba(217, 118, 47, 0.22), transparent 62%),
-    radial-gradient(48% 120% at 50% 78%, rgba(232, 176, 75, 0.14), transparent 70%);
+    radial-gradient(140% 170% at 26% 100%, rgba(217, 118, 47, 0.20), transparent 58%),
+    linear-gradient(150deg, var(--tint-2), transparent 55%);
   border-bottom: 1px solid var(--border);
 }
-.lh-kicker { font-size: 14px; letter-spacing: .28em; color: var(--text-dim); margin: 0 0 14px; }
-.lh-value { font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1; }
+.lh-kicker { font-size: 13px; line-height: 1.15; letter-spacing: .8px; color: var(--text-dim); margin: 0 0 14px; }
+.lh-value { font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em; }
 .lh-value .lv-h {
-  font-size: clamp(72px, 12vw, 180px);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  color: var(--accent);
-  text-shadow: 0 6px 36px rgba(217, 118, 47, 0.24);
-}
-.lh-value .lv-m {
-  font-size: clamp(28px, 3.8vw, 56px);
+  font-size: clamp(96px, 13vw, 190px);
   font-weight: 500;
   letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.lh-value .lv-m {
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-strong);
-  margin-left: 10px;
+  margin-left: 4px;
 }
 .lh-value .lv-u {
-  font-size: clamp(16px, 2vw, 28px);
+  font-size: clamp(18px, 2.2vw, 28px);
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .14em;
   color: var(--text-dim);
-  margin: 0 4px;
+  margin-left: 6px;
 }
