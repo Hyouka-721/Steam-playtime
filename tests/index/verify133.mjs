@@ -38,8 +38,9 @@ ok('A4 骨架延迟出现：sk-appear(.35s both) + shimmer 保留｜第134轮方
   /\.sk-block \{[\s\S]*?animation: sk-shimmer 1\.8s ease-in-out \.25s infinite, sk-appear \.3s ease \.35s both/.test(styleCode) &&
   /\.card-value\.sk-value \{[\s\S]*?animation: sk-shimmer 1\.8s ease-in-out \.25s infinite, sk-appear \.3s ease \.35s both/.test(styleCode) &&
   /@keyframes sk-appear \{ from \{ opacity: 0; \} to \{ opacity: 1; \} \}/.test(styleCode));
-ok('A4b 花体字已 base64 内联（两页 CSS 均含 data:font/woff2，无 url(blackrose)）｜第134轮方案D',
-  /data:font\/woff2;base64,/.test(styleCode) && /data:font\/woff2;base64,/.test(watchCode) &&
+ok('A4b 花体字已 base64 内联（第246轮起抽到共享 font.css，两页 CSS 无重复、无 url(blackrose)）',
+  /data:font\/woff2;base64,/.test(fs.readFileSync(ROOT + 'docs/font.css', 'utf8')) &&
+  !/data:font\/woff2;base64,/.test(styleCode) && !/data:font\/woff2;base64,/.test(watchCode) &&
   !/url\('blackrose\.woff2'\)/.test(styleCode) && !/url\('blackrose\.woff2'\)/.test(watchCode));
 ok('A5 冻结值未动：index 6.73em / rank-item 六列网格 / @keyframes sk-shimmer 仍在',
   /width: 6\.73em/.test(styleCode) &&

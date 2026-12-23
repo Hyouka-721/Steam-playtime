@@ -20,7 +20,7 @@ console.log('== A 静态 ==');
 ok('A1 宽屏 .w-main 底部 padding 7px', /\.w-main \{ padding: 12px 28px 7px;/.test(css));
 ok('A2 窄屏 .w-main 底部 padding 仍 84px（加号避让）', /\.w-main \{ padding: 14px 18px 84px;/.test(css));
 ok('A3 .w-foot 顶 padding 仍 8px（未动）', /\.w-foot \{\s*padding: 8px 28px 44px;/.test(css));
-ok('A4 css bump 到 v97，js 仍 v72', /watch\.css\?v=99"/.test(html) && /watch\.js\?v=72"/.test(html) && !/watch\.css\?v=96"/.test(html));
+ok('A4 css bump 到 v97，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html) && !/watch\.css\?v=96"/.test(html));
 
 console.log('== B 运行时（本地 8895）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

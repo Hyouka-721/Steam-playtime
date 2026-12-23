@@ -1,7 +1,7 @@
-/* online218_watch.mjs — 第 218 轮线上复验（watch.css?v=99）
+/* online218_watch.mjs — 第 218 轮线上复验（watch.css?v=100）
  * 第 218 轮：三处短评字号调整 —— 海报卡 12→13、浮层 15→20、顶栏 14→18（窄屏 13→17）；
  *          第 214 轮英文下伸部修复与第 217 轮禁拖禁选范围全部保留。
- * ① 指纹：线上 watch.css?v=99 / watch.js?v=72，css/js 与本地 EOL 归一 MD5 全等；
+ * ① 指纹：线上 watch.css?v=100 / watch.js?v=72，css/js 与本地 EOL 归一 MD5 全等；
  * ② 静态：三处新字号 + 裁切修复 + poster 不禁选/img 禁拖/quote 禁选；
  * ③ 1920 实测：computed + 英文 20.52px 不裁 + 浮层 76px 两行高度与标签不漂移 + 真实鼠标拖拽；
  * ④ 零 JS 异常。全程只读，--no-proxy-server。
@@ -37,7 +37,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [wh, wc, wj] = await Promise.all([
-    get('watch.html?cb=' + cb), get('watch.css?v=99&cb=' + cb), get('watch.js?v=72&cb=' + cb),
+    get('watch.html?cb=' + cb), get('watch.css?v=100&cb=' + cb), get('watch.js?v=72&cb=' + cb),
   ]);
   return {
     statuses: [wh.status, wc.status, wj.status],
@@ -46,8 +46,8 @@ const fp = await page.evaluate(async ({ site }) => {
     css: wc.text, js: wj.text,
   };
 }, { site: SITE });
-ok('A1 线上版本：watch.css?v=99 / watch.js?v=72',
-  fp.cssTag === 'watch.css?v=99' && fp.jsTag === 'watch.js?v=72', { css: fp.cssTag, js: fp.jsTag });
+ok('A1 线上版本：watch.css?v=100 / watch.js?v=72',
+  fp.cssTag === 'watch.css?v=100' && fp.jsTag === 'watch.js?v=72', { css: fp.cssTag, js: fp.jsTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 css/js 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.css) === md5(rd('watch.css')) && md5(fp.js) === md5(rd('watch.js')),

@@ -26,7 +26,7 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css v206 / fx.js v20 / app.js v175', /style\.css\?v=206"/.test(idx) && /fx\.js\?v=20"/.test(idx) && /fx\.js\?v=20"/.test(watch) && /app\.js\?v=175"/.test(idx));
+ok('A1 版本：style.css v206 / fx.js v20 / app.js v175', /style\.css\?v=207"/.test(idx) && /fx\.js\?v=20"/.test(idx) && /fx\.js\?v=20"/.test(watch) && /app\.js\?v=175"/.test(idx));
 ok('A2 fx.js 主题监听与 refreshColors 已删', !/MutationObserver\(refreshColors\)/.test(fx) && !/function refreshColors\(\)/.test(fx) && /attributeFilter: \['data-theme'\]/.test(fx) === false);
 ok('A3 fx.js 底噪仍由 resize→buildDust 生成', /function buildDust\(\)/.test(fx) && /readColor\(\);\s*\n\s*resize\(\)/.test(fx));
 // 去掉注释再判（"已删"说明性注释里也会提到这些词）

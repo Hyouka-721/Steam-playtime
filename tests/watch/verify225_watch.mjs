@@ -22,8 +22,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=99 / watch.js?v=72（本轮只改 css）',
-  /watch\.css\?v=99"/.test(wh) && /watch\.js\?v=72"/.test(wh) &&
+ok('A1 版本 watch.css?v=100 / watch.js?v=72（本轮只改 css）',
+  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=72"/.test(wh) &&
   !/watch\.css\?v=91"/.test(wh));
 const headBlock = (wc.match(/\.tl-year-head \{[\s\S]*?\}/) || [''])[0];
 ok('A2 .tl-year-head 间距统一到首年值（margin-top 6 / padding-top 2）',

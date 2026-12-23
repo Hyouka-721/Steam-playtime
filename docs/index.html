@@ -32,16 +32,13 @@
      首屏不再读 localStorage/时钟，直接写死 cream，零闪烁、零切换割裂。
      观影页 watch.html 是独立的纯暗色界面，不受本改动影响。 -->
 <script>document.documentElement.dataset.theme = 'cream';</script>
-<!-- 资源提示（2026-10-18 首屏优化）：
-     · 字体已全部本地化（Black Rose woff2），原先 jsdelivr / fonts.loli.net 两套
-       远程字体 CSS 与 ZCOOL KuaiLe 请求整体移除——它们曾阻塞渲染，且字体迟迟到位
-       才导致的跳变/闪烁正是本次要修的问题之一
-     · 仅保留首屏真正需要的第三方源：Steam 游戏横幅图（列表首行）与成就图标 -->
-<!-- 第 134 轮：花体字已 base64 内联进 style.css，不再需要 preload（原 preload 会多下一次
-     无用的 11KB 请求，因为 CSS 里的 data: URI 已经在解析时提供字体）。 -->
-<link rel="preconnect" href="https://cdn.cloudflare.steamstatic.com" crossorigin>
-<link rel="preconnect" href="https://media.steampowered.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=206">
+<!-- 资源提示（第 246 轮）：
+     · 字体与游戏/成就图均已全本地化，原先指向 Steam CDN 的两条 preconnect 已删
+       （封面 57 款全在本地 img/covers/，preconnect 只会白建无用连接）。
+     · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
+       无 FOIT/FOUT 跳变，也无需 preload。 -->
+<link rel="stylesheet" href="font.css?v=1">
+<link rel="stylesheet" href="style.css?v=207">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->

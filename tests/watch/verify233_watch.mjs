@@ -23,7 +23,7 @@ ok('A1 JS 已用 .st-song-meta 包住歌名+歌手', /<span class="st-song-meta"
 ok('A2 CSS 有 .st-song-meta 横向 flex', /\.st-song-meta \{[^}]*display: flex;[^}]*justify-content: space-between/.test(css));
 ok('A3 歌名字号颜色未变（12px / text-strong）', /\.st-song-title \{[^}]*font-size: 12px;[^}]*color: var\(--text-strong\)/.test(css));
 ok('A4 歌手段字号颜色未变（11px / text-faint）', /\.st-song-artist \{[^}]*font-size: 11px;[^}]*color: var\(--text-faint\)/.test(css));
-ok('A5 双侧 bump 到 js v72 / css v95', /watch\.js\?v=72"/.test(html) && /watch\.css\?v=99"/.test(html) && !/watch\.js\?v=71"/.test(html) && !/watch\.css\?v=94"/.test(html));
+ok('A5 双侧 bump 到 js v72 / css v95', /watch\.js\?v=72"/.test(html) && /watch\.css\?v=100"/.test(html) && !/watch\.js\?v=71"/.test(html) && !/watch\.css\?v=94"/.test(html));
 
 console.log('== B 运行时（本地 8895）==');
 async function ensureTimeline(page) {

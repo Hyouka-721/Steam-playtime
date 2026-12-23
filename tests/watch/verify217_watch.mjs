@@ -36,8 +36,8 @@ const rule = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=99 / watch.js?v=72（本轮只改 css）',
-  /watch\.css\?v=99"/.test(html) && /watch\.js\?v=72"/.test(html) &&
+ok('A1 版本 watch.css?v=100 / watch.js?v=72（本轮只改 css）',
+  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html) &&
   !/watch\.css\?v=89"/.test(html));
 ok('A2 .poster 未禁选（第 217 轮移除整卡 user-select）',
   !/user-select/.test(rule('.poster')));

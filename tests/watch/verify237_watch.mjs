@@ -45,7 +45,7 @@ const need = ['infernal-affairs-3d50d926', 'the-legend-of-hei-b5f5e85f', 'the-le
 const allThree = need.every((h) => ['', '-320', '-480'].every((s) => fs.existsSync(dir + h + s + '.webp')));
 ok('A6 三组新海报三档文件齐全', allThree);
 // 版本未 bump（数据轮）
-ok('A7 数据轮未 bump 版本（css v97 / js v72）', /watch\.css\?v=99"/.test(rd('watch.html')) && /watch\.js\?v=72"/.test(rd('watch.html')));
+ok('A7 数据轮未 bump 版本（css v97 / js v72）', /watch\.css\?v=100"/.test(rd('watch.html')) && /watch\.js\?v=72"/.test(rd('watch.html')));
 ok('A8 全站零 blob（主文件）', d.items.every((x) => !String(x.poster || '').startsWith('blob:')));
 
 console.log('== B 运行时（本地 8895）==');

@@ -52,8 +52,8 @@ self.addEventListener('install', function (e) {
 });
 
 /** 预热外壳缓存：逐个失败互不影响（addAll 是全成或全败，这里不用它）。
- *  ⚠️ 必须把 style.css / app.js / fx.js 一起收进来 —— 首次访问时 SW 还没接管，
- *  这几个请求根本没经过 fetch 事件，不预热的话「断网刷新」会没有脚本、整页空白。
+ *  ⚠️ 必须把 font.css / style.css / app.js / fx.js 一起收进来 —— 首次访问时 SW 还没接管，
+ *  这几个请求根本没经过 fetch 事件，不预热的话「断网刷新」会缺样式/字体/脚本。
  *  版本号是变的，所以这里**从 index.html 现场解析**（?v=NN），不在 SW 里写死。 */
 function warmup() {
   return caches.open(SHELL).then(function (cache) {
@@ -64,7 +64,7 @@ function warmup() {
       .catch(function () { return ''; })
       .then(function (html) {
         var list = base.slice();
-        var re = /(?:src|href)="((?:style|app|fx)\.(?:css|js)\?v=\d+)"/g;
+        var re = /(?:src|href)="((?:font|style|app|fx)\.(?:css|js)\?v=\d+)"/g;
         var m;
         while ((m = re.exec(html))) list.push(m[1]);
         return Promise.all(list.map(function (u) {
