@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-23T13:01:26.282Z",
+  "generated_at": "2026-12-23T16:01:37.739Z",
   "snapshot_date": "2026-12-23",
   "stats": {
     "unlocked": 921,
@@ -2715,7 +2715,7 @@
           "name": "这么熟练",
           "desc": "使用25张不同的创意工坊壁纸",
           "icon": "img/ach/4f48b4262e14e6b25f09d7df1e00392b8c65d0f2.jpg",
-          "percent": 68.9,
+          "percent": 68.8,
           "ts": 1641914486,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/4f48b4262e14e6b25f09d7df1e00392b8c65d0f2.jpg"
         },
@@ -2733,7 +2733,7 @@
           "name": "小试牛刀",
           "desc": "使用10张不同的创意工坊壁纸",
           "icon": "img/ach/1c2250cab3953159e542b9ff4bd5be9ec75c9f61.jpg",
-          "percent": 83.9,
+          "percent": 83.8,
           "ts": 1641276879,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/1c2250cab3953159e542b9ff4bd5be9ec75c9f61.jpg"
         }

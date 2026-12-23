@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-23",
-  "captured_at": "2026-12-23T13:01:25.879Z",
-  "captured_at_local": "23/12/2026 21:01:25",
+  "captured_at": "2026-12-23T16:01:37.447Z",
+  "captured_at_local": "24/12/2026 00:01:37",
   "game_count": 34,
   "games": {
     "730": {
@@ -2366,7 +2366,7 @@
           "name": "小试牛刀",
           "desc": "使用10张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/1c2250cab3953159e542b9ff4bd5be9ec75c9f61.jpg",
-          "percent": 83.9,
+          "percent": 83.8,
           "ts": 1641276879
         },
         {
@@ -2398,7 +2398,7 @@
           "name": "这么熟练",
           "desc": "使用25张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/4f48b4262e14e6b25f09d7df1e00392b8c65d0f2.jpg",
-          "percent": 68.9,
+          "percent": 68.8,
           "ts": 1641914486
         },
         {
