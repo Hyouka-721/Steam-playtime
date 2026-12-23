@@ -38,7 +38,7 @@
      · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
        无 FOIT/FOUT 跳变，也无需 preload。 -->
 <link rel="stylesheet" href="font.css?v=1">
-<link rel="stylesheet" href="style.css?v=210">
+<link rel="stylesheet" href="style.css?v=211">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -91,15 +91,15 @@
        aria-label="打开玩了什么 · 汇总展示" title="玩了什么 · 汇总展示"></div>
 </header>
 
-<!-- ① 游戏时长（主界面：超大总游玩时长 + 下方游戏时长及详情）
-     第 253 轮：四张统计卡全部废除，总时长按 v2c-hero 的字体与暖光照语言放大展示。 -->
+<!-- ① 游戏时长（主界面：超大艺术字总时长与游戏详情并入同一栏）
+     第 255 轮：四张统计卡与「累计游戏时长」字样废除，总时长用 Black Rose 花体字
+     直接并入游戏详情面板顶部，与下方 57 行榜单同栏、无底色填充。 -->
 <section class="view active" id="view-lifetime">
-  <div class="lh-hero" id="lh-hero">
-    <p class="lh-kicker">累计游戏时长</p>
-    <div class="lh-value sk-value" id="c-lifetime">—</div>
-  </div>
   <div id="lt-main">
     <div class="panel panel-main">
+      <div class="lh-hero" id="lh-hero">
+        <div class="lh-value sk-value" id="c-lifetime">—</div>
+      </div>
       <div id="lt-list" class="rank-list">
         <!-- 骨架屏（2026-10-18 首屏优化）：直接写在 HTML 里，随首个字节就显示，
              不必等 app.js 下载执行（GitHub Pages 每次请求 TTFB 300~580ms，
