@@ -1528,7 +1528,7 @@
     const h = (location.hash || '').replace(/^#\/?/, '');
     if (!h) return false;
     const seg = h.split('/').filter(Boolean);
-    const view = ['lifetime', 'recent', 'ach', 'timeline', 'data'].includes(seg[0]) ? seg[0] : null;
+    const view = ['lifetime', 'recent', 'ach', 'timeline', 'data', 'replay'].includes(seg[0]) ? seg[0] : null;
     if (!view) return false;
     // 第 115 轮：'g/<appid>' 段已废弃（单游戏下钻整条线删除），带了也只按视图处理
     switchView(view, { instant: true });
@@ -1538,6 +1538,15 @@
   /* ---------- 新增交互的一次性绑定（放在 bind() 之后调用，避免改动原函数体） ---------- */
   function bindMore() {
     ensureHeroLayer();
+    // 第 248 轮：史蒂夫头像 → 「玩了什么」月度回顾（点击 / Enter / 空格）
+    const steve = $('steve-replay');
+    if (steve) {
+      const openReplay = () => switchView('replay');
+      steve.addEventListener('click', openReplay);
+      steve.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReplay(); }
+      });
+    }
     // 第 85 轮：游戏库卡恢复独立视图后，点击绑定也要回来（第 83 轮删卡时被一并移除）
     const gamesCard = $('card-games');
     if (gamesCard) gamesCard.addEventListener('click', () => switchView('timeline'));
@@ -1783,6 +1792,15 @@
       if (v === 'timeline') renderTimeline();
       if (v === 'data') renderReport();
       if (v === 'lifetime') fitRankRows();
+      if (v === 'replay') {
+        renderReplay();
+        // 成就明细按需加载（与成就页共用同一 Promise），到位后重绘本月成就
+        if (!state.achReady) {
+          ensureAchDetail().then(() => {
+            if (state.view === 'replay') renderReplay();
+          });
+        }
+      }
       syncHash();
     };
     // #11 视图过渡：支持的浏览器用 View Transitions，不支持的（或用户要求减少动效）直接切
@@ -1924,6 +1942,167 @@
 
     $('btn-csv-daily').addEventListener('click', () => download('steam-daily.csv', csvDaily()));
     $('btn-csv-lifetime').addEventListener('click', () => download('steam-games-lifetime.csv', csvLifetime()));
+  }
+
+  /* ---------- 第 248 轮：玩了什么（月度游戏活动 + 成就解锁，史蒂夫头像进入） ----------
+     数据全部来自首屏已有的 state.days / state.meta，成就明细复用 ensureAchDetail()，
+     不新增数据管线。UI 参考 Steam Replay 的章节式大数字 + 占比条，配色沿用暖阳米。 */
+  let rpMonth = null;
+
+  function rpMonthList() {
+    return (state.meta?.months || []).slice().sort();
+  }
+
+  function rpAchOf(month) {
+    const out = [];
+    for (const [appid, g] of Object.entries(state.ach?.games || {})) {
+      for (const a of (g.achievements || [])) {
+        if (!a.ts) continue;
+        const d = new Date(a.ts * 1000);
+        const ym = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        if (ym !== month) continue;
+        out.push({
+          ...a, appid,
+          gameName: g.name || state.meta?.games_index?.[appid]?.name || appid,
+          date: String(d.getDate()).padStart(2, '0')
+        });
+      }
+    }
+    return out.sort((a, b) => b.ts - a.ts);
+  }
+
+  function renderReplay() {
+    const root = $('rp-root');
+    if (!root) return;
+    const months = rpMonthList();
+    if (!months.length) { root.innerHTML = '<div class="rp-empty">暂无月度数据</div>'; return; }
+    if (!rpMonth || !months.includes(rpMonth)) rpMonth = months[months.length - 1];
+    const [y, mo] = rpMonth.split('-');
+    const titleMonth = Number(y) + ' 年 ' + Number(mo) + ' 月';
+
+    // 汇总该月每日数据（全量已在 state.days，零网络）
+    const days = [];
+    for (const [date, day] of state.days) {
+      if (date.startsWith(rpMonth + '-') && day) days.push([date, day]);
+    }
+    days.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    let totalMin = 0, activeDays = 0, newGames = 0;
+    let peak = { date: '', min: 0 };
+    const byGame = new Map();
+    for (const [date, day] of days) {
+      const m = Math.max(0, Number(day.total_minutes) || 0);
+      totalMin += m;
+      if (m > 0) activeDays++;
+      if (m > peak.min) peak = { date, min: m };
+      for (const g of (day.games || [])) {
+        const gm = Math.max(0, Number(g.minutes) || 0);
+        if (!gm) continue;
+        const id = String(g.appid);
+        const cur = byGame.get(id) || {
+          appid: id,
+          name: g.name || state.meta?.games_index?.[id]?.name || id,
+          minutes: 0
+        };
+        cur.minutes += gm;
+        if (g.is_new) newGames++;
+        byGame.set(id, cur);
+      }
+    }
+    const games = [...byGame.values()].sort((a, b) => b.minutes - a.minutes);
+    const achs = rpAchOf(rpMonth);
+
+    // 最长连续游玩天数（按该月自然日遍历，有记录且 >0 才算）
+    const activeSet = new Set(days.filter(([, d]) => (d.total_minutes || 0) > 0).map(([d]) => d));
+    const lastDay = Number(days.length ? days[days.length - 1][0].slice(8, 10) : 0);
+    let streak = 0, bestStreak = 0;
+    for (let i = 1; i <= lastDay; i++) {
+      const ds = rpMonth + '-' + String(i).padStart(2, '0');
+      if (activeSet.has(ds)) { streak++; bestStreak = Math.max(bestStreak, streak); }
+      else streak = 0;
+    }
+
+    const hours = (totalMin / 60).toFixed(1);
+    const lede = totalMin > 0
+      ? '这个月你打开了 <strong>' + games.length + ' 款游戏</strong>，投入 <strong>' + hours +
+        ' 小时</strong>，在 ' + activeDays + ' 天里留下了记录，还解锁了 <strong>' + achs.length + ' 项成就</strong>。'
+      : '这个月还没有游戏记录。';
+    const monthBtns = months.map((m) =>
+      '<button type="button" class="rp-month' + (m === rpMonth ? ' is-on' : '') +
+      '" data-month="' + m + '" aria-pressed="' + (m === rpMonth ? 'true' : 'false') + '">' +
+      Number(m.slice(0, 4)) + '.' + Number(m.slice(5, 7)) + '</button>'
+    ).join('');
+
+    const pie = ['var(--pie-1)', 'var(--pie-2)', 'var(--pie-3)'];
+    const topsHtml = games.slice(0, 3).map((g, i) => {
+      const pct = totalMin > 0 ? Math.round((g.minutes / totalMin) * 100) : 0;
+      return '<div class="rp-top">' +
+        '<img class="rp-top-cover" src="' + CAPSULE(g.appid) + '" srcset="' + CAPSULE_SET(g.appid) +
+        '" alt="" loading="lazy" decoding="async">' +
+        '<div class="rp-top-body">' +
+        '<div class="rp-top-rank">NO. ' + (i + 1) + '</div>' +
+        '<div class="rp-top-name" title="' + escapeHtml(g.name) + '">' + escapeHtml(g.name) + '</div>' +
+        '<div class="rp-top-hours">' + (g.minutes / 60).toFixed(1) + '<small>小时</small></div>' +
+        '<div class="rp-top-bar"><span style="width:' + pct + '%;background:' + pie[i] + '"></span></div>' +
+        '<div class="rp-top-pct">占本月 ' + pct + '%</div>' +
+        '</div></div>';
+    }).join('');
+
+    // 该月全部自然日的柱状图
+    const barMax = Math.max(1, peak.min);
+    const barSlots = [];
+    for (let i = 1; i <= lastDay; i++) {
+      const ds = rpMonth + '-' + String(i).padStart(2, '0');
+      const m = Math.max(0, Number(state.days.get(ds)?.total_minutes) || 0);
+      const h = m > 0 ? Math.max(4, Math.round((m / barMax) * 100)) : 0;
+      barSlots.push('<div class="rp-bar-slot' + (m === 0 ? ' is-zero' : '') +
+        (m === peak.min && m > 0 ? ' is-peak' : '') + '" title="' + ds + ' · ' + hm(m) + '">' +
+        '<div class="rp-bar" style="height:' + h + '%"></div></div>');
+    }
+
+    const achHtml = achs.length
+      ? achs.map((a) =>
+          '<div class="rp-ach">' +
+          (a.icon ? '<img class="rp-ach-img" src="' + escapeHtml(a.icon) + '" alt="" loading="lazy" decoding="async">' : '') +
+          '<div class="rp-ach-main">' +
+          '<div class="rp-ach-name" title="' + escapeHtml(a.name) + '">' + escapeHtml(a.name) + '</div>' +
+          '<div class="rp-ach-game">' + escapeHtml(a.gameName) + '</div>' +
+          '<div class="rp-ach-meta">' + a.date + ' 日 · ' + (a.percent != null ? a.percent + '% 玩家拥有' : '已解锁') + '</div>' +
+          '</div></div>'
+        ).join('')
+      : '<div class="rp-empty">' + (state.achReady ? '这个月还没有解锁成就' : '成就明细加载中…') + '</div>';
+
+    root.innerHTML =
+      '<div class="rp-toolbar"><div class="rp-months">' + monthBtns + '</div>' +
+      '<button type="button" class="rp-back" id="rp-back">← 返回游戏时长</button></div>' +
+      '<div class="rp-hero"><p class="rp-kicker">STEAM REPLAY · 玩了什么</p>' +
+      '<h2 class="rp-title"><em>' + titleMonth + '</em></h2>' +
+      '<p class="rp-lede">' + lede + '</p></div>' +
+      '<div class="rp-stats">' +
+      '<div class="rp-stat"><div class="rp-stat-num">' + hours + '<small>小时</small></div><div class="rp-stat-label">本月总时长</div></div>' +
+      '<div class="rp-stat"><div class="rp-stat-num">' + activeDays + '<small>天</small></div><div class="rp-stat-label">有游玩记录</div></div>' +
+      '<div class="rp-stat"><div class="rp-stat-num">' + games.length + '<small>款</small></div><div class="rp-stat-label">玩过的游戏</div></div>' +
+      '<div class="rp-stat"><div class="rp-stat-num">' + achs.length + '<small>项</small></div><div class="rp-stat-label">解锁成就</div></div>' +
+      '</div>' +
+      '<section class="rp-section"><div class="rp-sec-head"><h3 class="rp-sec-title">最常玩</h3>' +
+      '<span class="rp-sec-sub">按本月游玩时长排名</span></div>' +
+      '<div class="rp-tops">' + (topsHtml || '<div class="rp-empty">本月暂无游玩数据</div>') + '</div></section>' +
+      '<section class="rp-section"><div class="rp-sec-head"><h3 class="rp-sec-title">每日活动</h3>' +
+      '<span class="rp-sec-sub">' + titleMonth + ' · 柱高为当日时长</span></div>' +
+      '<div class="rp-days"><div class="rp-bars">' + barSlots.join('') + '</div>' +
+      '<div class="rp-bar-labels"><span>1 日</span><span>' + lastDay + ' 日</span></div></div></section>' +
+      '<div class="rp-highlights">' +
+      '<div class="rp-hl"><div class="rp-hl-v">' + bestStreak + ' 天</div><div class="rp-hl-k">最长连续游玩</div></div>' +
+      '<div class="rp-hl"><div class="rp-hl-v">' + (peak.min ? hm(peak.min) : '—') + '</div><div class="rp-hl-k">单日峰值' + (peak.date ? ' · ' + peak.date.slice(5) : '') + '</div></div>' +
+      '<div class="rp-hl"><div class="rp-hl-v">' + new Set(days.flatMap(([, d]) => (d.games || []).filter((g) => g.is_new).map((g) => String(g.appid)))).size + ' 款</div><div class="rp-hl-k">本月新玩</div></div>' +
+      '</div>' +
+      '<section class="rp-section"><div class="rp-sec-head"><h3 class="rp-sec-title">成就解锁</h3>' +
+      '<span class="rp-sec-sub">' + titleMonth + ' · 共 ' + achs.length + ' 项</span></div>' +
+      '<div class="rp-ach-grid">' + achHtml + '</div></section>';
+
+    root.querySelectorAll('.rp-month').forEach((b) => {
+      b.addEventListener('click', () => { rpMonth = b.dataset.month; renderReplay(); });
+    });
+    $('rp-back')?.addEventListener('click', () => switchView('lifetime'));
   }
 
   (async function init() {

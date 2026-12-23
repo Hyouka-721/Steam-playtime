@@ -32,8 +32,8 @@ ok('A3 两页均引 font.css?v=1，且版本串正确',
   /href="font\.css\?v=1"/.test(html) && /href="font\.css\?v=1"/.test(wat) &&
   /href="style\.css\?v=207"/.test(html) && /href="watch\.css\?v=100"/.test(wat));
 ok('A4 首页无 Steam CDN preconnect', !/rel="preconnect"/.test(html));
-ok('A5 sw.js 预热含 font.css、仍不含 blackrose.woff2',
-  /font\|style\|app\|fx/.test(sw) && !/var SHELL_LIST = \[[^\]]*blackrose\.woff2/.test(sw));
+ok('A5 sw.js 预热含 font.css 与 replay.css、仍不含 blackrose.woff2',
+  /font\|style\|replay\|app\|fx/.test(sw) && !/var SHELL_LIST = \[[^\]]*blackrose\.woff2/.test(sw));
 ok('A6 CSS 大括号配对', sc.split('{').length === sc.split('}').length && wc.split('{').length === wc.split('}').length && font.split('{').length === font.split('}').length);
 
 console.log('== B 运行时 ==');

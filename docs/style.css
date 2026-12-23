@@ -296,9 +296,9 @@ a { color: var(--accent); }
 /* 2026-10-18 首屏优化：.subtitle / .header-meta 已无引用（旧页头元素），删除 */
 /* 头像：CSS 背景呈现，不可拖动/另存。
    2026-10-18 换成 Minecraft 史蒂夫+狼（264×255 / 64 色，后改外部 WebP）。
-   第 242 轮主题移除后改纯装饰；第 245 轮起赋予新职能：氛围快捷开关
-   （点击/回车/空格循环 关→流星→雨滴，与页脚 #ambience-seg 共用状态）。
-   指针态 / hover 缩放 / active 回弹 / focus-visible 键盘焦点环随之恢复，
+   第 242 轮主题移除后改纯装饰；第 245 轮曾任氛围快捷开关；
+   第 248 轮起是「玩了什么」月度回顾入口（点击/回车/空格打开 #view-replay）。
+   指针态 / hover 缩放 / active 回弹 / focus-visible 键盘焦点环沿用至今，
    与观影页 .w-avatar 同一套手感（132px 同尺寸元素、同一 scale 系数）。
    注意：contain 保证等比不拉伸；去掉 scaleX(-1) 保持原图朝向。 */
 .header-avatar {

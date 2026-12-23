@@ -1,0 +1,305 @@
+/* ============================================================
+   玩了什么 · 月度游戏回顾（第 248 轮）
+   UI 参考 Steam Replay 的章节式大数字 / 占比条 / 杂志感排版，
+   配色沿用首页暖阳米变量；独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块。
+   ============================================================ */
+
+.rp-root {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 4px 40px;
+  color: var(--text);
+}
+.rp-loading {
+  padding: 90px 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 15px;
+}
+
+/* ---- 顶部：月份切换 + 返回 ---- */
+.rp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.rp-months {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rp-month {
+  appearance: none;
+  border: 1px solid var(--border-hi);
+  background: var(--sunken);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 15px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background var(--t-1), color var(--t-1), border-color var(--t-1);
+}
+.rp-month:hover { border-color: var(--accent); color: var(--text-strong); }
+.rp-month.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.rp-month:focus-visible, .rp-back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.rp-back {
+  appearance: none;
+  border: 1px solid var(--border-hi);
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: color var(--t-1), border-color var(--t-1);
+}
+.rp-back:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---- 章首：大标题 + 一句话叙事 ---- */
+.rp-hero {
+  padding: 14px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.rp-kicker {
+  font-size: 12px;
+  letter-spacing: .22em;
+  color: var(--accent);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.rp-title {
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  margin: 0 0 14px;
+  color: var(--text-strong);
+  font-weight: 500;
+}
+.rp-title em { font-style: normal; color: var(--accent); }
+.rp-lede {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 0;
+  max-width: 760px;
+}
+
+/* ---- 四个大数字卡 ---- */
+.rp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 38px;
+}
+.rp-stat {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--card-shadow), var(--inset-shine);
+  padding: 22px 22px 20px;
+  min-width: 0;
+}
+.rp-stat-num {
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: var(--text-strong);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rp-stat-num small {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--text-dim);
+  margin-left: 3px;
+  font-weight: 400;
+}
+.rp-stat-label {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.rp-stat:nth-child(1) .rp-stat-num { color: var(--accent); }
+
+/* ---- 章节通用 ---- */
+.rp-section { margin-bottom: 40px; }
+.rp-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rp-sec-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-strong);
+  margin: 0;
+}
+.rp-sec-sub { font-size: 12px; color: var(--text-faint); }
+
+/* ---- Top 3 最常玩 ---- */
+.rp-tops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.rp-top {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.rp-top-cover {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  display: block;
+  background: var(--sunken);
+}
+.rp-top-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+.rp-top-rank { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 500; }
+.rp-top-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-strong);
+  margin: 3px 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-top-hours { font-size: 22px; color: var(--text-strong); font-weight: 500; }
+.rp-top-hours small { font-size: 12px; color: var(--text-faint); font-weight: 400; margin-left: 2px; }
+.rp-top-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--sunken);
+  margin-top: 12px;
+  overflow: hidden;
+}
+.rp-top-bar > span { display: block; height: 100%; border-radius: 99px; }
+.rp-top-pct { font-size: 12px; color: var(--text-faint); margin-top: 7px; }
+
+/* ---- 每日活动柱状图 ---- */
+.rp-days {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--card-shadow);
+  padding: 20px 22px 18px;
+}
+.rp-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 128px;
+}
+.rp-bar-slot { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.rp-bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--accent), #efb46b);
+  transition: transform var(--t-1);
+}
+.rp-bar-slot.is-zero .rp-bar { background: var(--border-hi); opacity: .6; }
+.rp-bar-slot.is-peak .rp-bar { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
+.rp-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* ---- 高光条（最长连续 / 单日峰值 / 本月新玩） ---- */
+.rp-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 38px;
+}
+.rp-hl {
+  border: 1px solid var(--tint-border);
+  background: var(--tint-1);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+}
+.rp-hl-v { font-size: 22px; font-weight: 500; color: var(--accent-2); }
+.rp-hl-k { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+/* ---- 本月成就解锁 ---- */
+.rp-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+.rp-ach {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  min-width: 0;
+}
+.rp-ach-img {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  background: var(--sunken);
+}
+.rp-ach-main { min-width: 0; flex: 1; }
+.rp-ach-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rp-ach-game { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+.rp-ach-meta { font-size: 11px; color: var(--accent-2); margin-top: 2px; }
+.rp-empty {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-faint);
+  background: var(--card-bg);
+  border: 1px dashed var(--border-hi);
+  border-radius: var(--r-md);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .rp-stats { grid-template-columns: repeat(2, 1fr); }
+  .rp-tops { grid-template-columns: 1fr; }
+  .rp-highlights { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .rp-stats { gap: 10px; }
+  .rp-stat { padding: 16px; }
+  .rp-ach-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-month, .rp-back, .rp-bar { transition: none; }
+}

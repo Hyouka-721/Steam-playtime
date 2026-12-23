@@ -36,7 +36,7 @@ const fp = await fpPage.evaluate(async ({ site }) => {
   const cb = Date.now();
   const [i, w, j, c, a] = await Promise.all([
     g('index.html?cb=' + cb), g('watch.html?cb=' + cb),
-    g('rain.js?v=7&cb=' + cb), g('rain.css?v=7&cb=' + cb), g('ambience.js?v=3&cb=' + cb),
+    g('rain.js?v=7&cb=' + cb), g('rain.css?v=7&cb=' + cb), g('ambience.js?v=4&cb=' + cb),
   ]);
   return { i: i.t, w: w.t, j: j.t, c: c.t, a: a.t, st: [i.s, w.s, j.s, c.s, a.s] };
 }, { site: SITE });
