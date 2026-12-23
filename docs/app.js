@@ -2022,9 +2022,11 @@
     }
 
     const hours = (totalMin / 60).toFixed(1);
+    const achReady = state.achReady;
     const lede = totalMin > 0
       ? '这个月你打开了 <strong>' + games.length + ' 款游戏</strong>，投入 <strong>' + hours +
-        ' 小时</strong>，在 ' + activeDays + ' 天里留下了记录，还解锁了 <strong>' + achs.length + ' 项成就</strong>。'
+        ' 小时</strong>，在 ' + activeDays + ' 天里留下了记录，' +
+        (achReady ? '还解锁了 <strong>' + achs.length + ' 项成就</strong>。' : '成就明细载入中…')
       : '这个月还没有游戏记录。';
     const monthBtns = months.map((m) =>
       '<button type="button" class="rp-month' + (m === rpMonth ? ' is-on' : '') +
@@ -2081,7 +2083,7 @@
       '<div class="rp-stat"><div class="rp-stat-num">' + hours + '<small>小时</small></div><div class="rp-stat-label">本月总时长</div></div>' +
       '<div class="rp-stat"><div class="rp-stat-num">' + activeDays + '<small>天</small></div><div class="rp-stat-label">有游玩记录</div></div>' +
       '<div class="rp-stat"><div class="rp-stat-num">' + games.length + '<small>款</small></div><div class="rp-stat-label">玩过的游戏</div></div>' +
-      '<div class="rp-stat"><div class="rp-stat-num">' + achs.length + '<small>项</small></div><div class="rp-stat-label">解锁成就</div></div>' +
+      '<div class="rp-stat"><div class="rp-stat-num">' + (achReady ? achs.length + '<small>项</small>' : '…') + '</div><div class="rp-stat-label">解锁成就</div></div>' +
       '</div>' +
       '<section class="rp-section"><div class="rp-sec-head"><h3 class="rp-sec-title">最常玩</h3>' +
       '<span class="rp-sec-sub">按本月游玩时长排名</span></div>' +
@@ -2096,7 +2098,7 @@
       '<div class="rp-hl"><div class="rp-hl-v">' + new Set(days.flatMap(([, d]) => (d.games || []).filter((g) => g.is_new).map((g) => String(g.appid)))).size + ' 款</div><div class="rp-hl-k">本月新玩</div></div>' +
       '</div>' +
       '<section class="rp-section"><div class="rp-sec-head"><h3 class="rp-sec-title">成就解锁</h3>' +
-      '<span class="rp-sec-sub">' + titleMonth + ' · 共 ' + achs.length + ' 项</span></div>' +
+      '<span class="rp-sec-sub">' + titleMonth + ' · ' + (achReady ? '共 ' + achs.length + ' 项' : '载入中') + '</span></div>' +
       '<div class="rp-ach-grid">' + achHtml + '</div></section>';
 
     root.querySelectorAll('.rp-month').forEach((b) => {
