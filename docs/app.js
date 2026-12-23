@@ -2020,11 +2020,6 @@
       body = '<div class="rp-tip-total">当日总时长 <b>' + hm(info.minutes) + '</b></div>' +
         '<div class="rp-tip-list">' + shown + more + '</div>';
     }
-    if (info.achs.length) {
-      const names = info.achs.slice(0, 3).map((a) => escapeHtml(a.name)).join('、');
-      body += '<div class="rp-tip-ach">解锁 ' + info.achs.length + ' 项成就' +
-        (names ? '：' + names + (info.achs.length > 3 ? ' 等' : '') : '') + '</div>';
-    }
     if (info.note) body += '<div class="rp-tip-note">' + info.note + '</div>';
     t.innerHTML = '<div class="rp-tip-head">' + head + '</div>' + body;
     rpTipSlot = slot;
@@ -2135,13 +2130,7 @@
         '</div></div>';
     }).join('');
 
-    // 该月全部自然日的柱状图 + 悬停详情数据（当日游戏明细、成就、采集备注）
-    const achByDate = new Map();
-    for (const a of achs) {
-      const k = rpMonth + '-' + a.date;
-      if (!achByDate.has(k)) achByDate.set(k, []);
-      achByDate.get(k).push(a);
-    }
+    // 该月全部自然日的柱状图 + 悬停详情数据（当日游戏明细、采集备注；不含成就）
     rpDayInfo = new Map();
     const barMax = Math.max(1, peak.min);
     const barSlots = [];
@@ -2157,10 +2146,9 @@
           minutes: Number(g.minutes) || 0
         }))
         .sort((a, b) => b.minutes - a.minutes);
-      const dayAchs = achByDate.get(ds) || [];
       const note = day && (day.confidence === 'low' || (Number(day.span_days) || 1) > 1)
         ? ((Number(day.span_days) || 1) > 1 ? '含 ' + day.span_days + ' 天补采' : '低置信度') : '';
-      rpDayInfo.set(ds, { date: ds, minutes: m, games: gamesOfDay, achs: dayAchs, note });
+      rpDayInfo.set(ds, { date: ds, minutes: m, games: gamesOfDay, note });
       const aria = ds + '，' + hm(m) + (gamesOfDay.length ? '，' + gamesOfDay.map((g) => g.name + ' ' + hm(g.minutes)).join('、') : '');
       barSlots.push('<div class="rp-bar-slot' + (m === 0 ? ' is-zero' : '') +
         (m === peak.min && m > 0 ? ' is-peak' : '') + '" data-day="' + ds +

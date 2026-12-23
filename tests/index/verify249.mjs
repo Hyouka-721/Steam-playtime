@@ -18,7 +18,7 @@ const app = rd('docs/app.js');
 const css = rd('docs/replay.css');
 ok('A1 返回按钮与月份按钮列表已移除', !/id="rp-back"/.test(html) && !/rp-back/.test(app) && !/rp-month\b/.test(app) && !/\.rp-month\b/.test(css));
 ok('A2 左右箭头与气泡样式存在', /id="rp-prev"/.test(app) && /id="rp-next"/.test(app) && /\.rp-tip\b/.test(css) && /\$\('rp-tip'\)/.test(app));
-ok('A3 版本串', /src="app\.js\?v=179"/.test(html) && /href="replay\.css\?v=2"/.test(html));
+ok('A3 版本串', /src="app\.js\?v=180"/.test(html) && /href="replay\.css\?v=3"/.test(html));
 ok('A4 史蒂夫双向切换绑定', /state\.view === 'replay' \? 'lifetime' : 'replay'/.test(app) && /rpSyncSteve\(\)/.test(app));
 
 console.log('== B 运行时 ==');
@@ -43,9 +43,9 @@ const tip21 = await p.evaluate(() => {
   const t = document.getElementById('rp-tip');
   return { display: t?.style.display, text: t?.innerText, w: t?.offsetWidth, x: Math.round(t?.getBoundingClientRect().x || 0) };
 });
-ok('B2 悬停显示当日总时长、分游戏明细与成就解锁',
+ok('B2 悬停显示当日总时长与分游戏明细、不含成就',
   tip21.display === 'block' && tip21.text.includes('12 月 21 日') && tip21.text.includes('1 h 54 min') &&
-  tip21.text.includes('王国保卫战：前线') && tip21.text.includes('解锁 3 项成就'), tip21);
+  tip21.text.includes('王国保卫战：前线') && !tip21.text.includes('成就'), tip21);
 
 // 零时长柱子同样可悬停
 await p.locator('.rp-bar-slot[data-day="2026-12-23"]').hover();
@@ -111,6 +111,16 @@ await p.focus('#steve-replay'); await p.keyboard.press('Enter'); await p.waitFor
 const s2 = await p.evaluate(() => ({ hash: location.hash, label: document.getElementById('steve-replay')?.getAttribute('aria-label') }));
 ok('B11 史蒂夫键盘切回玩了什么并更新语义', s2.hash === '#/replay' && s2.label === '返回游戏时长', s2);
 ok('B12 零横向溢出、零 JS 异常', await p.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth) && errs.length === 0, { errs: errs.slice(0, 3) });
+const align = await p.evaluate(() => {
+  const r = (s) => {
+    const b = document.querySelector(s).getBoundingClientRect();
+    return { top: Math.round(b.top), bottom: Math.round(b.bottom), center: Math.round((b.top + b.bottom) / 2) };
+  };
+  return { nav: r('.rp-nav'), kicker: r('.rp-kicker'), title: r('.rp-title'), stats: r('.rp-stats'), tops: r('.rp-tops') };
+});
+ok('B13 月份箭头与「STEAM REPLAY · 玩了什么」平齐、下方竖直位置不变',
+  Math.abs(align.nav.center - align.kicker.center) <= 2 &&
+  align.title.top === 446 && align.stats.top === 607 && align.tops.top === 820, align);
 
 await browser.close();
 console.log('\n结果: ' + pass + ' PASS / ' + fail + ' FAIL');
