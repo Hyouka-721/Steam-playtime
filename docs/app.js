@@ -803,8 +803,8 @@
   function hxFit(cols, spaces) {
     const root = $('hx-root');
     if (!root) return;
-    const dowW = parseFloat(getComputedStyle(root).getPropertyValue('--hx-dow-w')) || 26;
-    const W = Math.max(220, root.clientWidth - dowW);
+    /* 第 258 轮：星期列已删，点阵可用全宽 */
+    const W = Math.max(220, root.clientWidth);
     const total = cols + spaces;
     /* 第 112 轮（用户：加大月份间隙、增大列间距、减少右侧留白）：
        不让格子吃掉全部余量 —— 先按「间距 ≈ 0.65 倍格子」定出边长（7~14px），
@@ -900,19 +900,14 @@
     });
     while (cells.length % 7 !== 0) cells.push('<span class="hx-pad"></span>');
 
-    /* ⑤ 月份刻度：按 week 映射到真实列号（跳过间隙列），同一列重复的跳过 */
+    /* ⑤ 月份刻度（第 258 轮）：1~6 月第一行、7~12 月第二行，两行竖直排列，
+       不再按周列号对齐点阵（由 CSS 的 6 列 × 2 行网格控制） */
     const marks = [];
-    let lastCol = -1;
-    for (const { m, week } of monthWeek) {
-      const col = colOf.get(Math.min(week, cols - 1)) ?? 1;
-      if (col <= lastCol) continue;
-      lastCol = col;
-      marks.push(`<span class="hx-ml" style="grid-column:${col}">${m}月</span>`);
-    }
+    for (let m = 1; m <= 12; m++) marks.push(`<span class="hx-ml">${m}月</span>`);
 
     grid.style.gridTemplateColumns = template;
     grid.innerHTML = cells.join('');
-    monthsBox.style.gridTemplateColumns = template;
+    monthsBox.style.gridTemplateColumns = '';
     monthsBox.innerHTML = marks.join('');
 
     /* ⑥ 按实测宽度反解尺寸，让点阵铺满（窗口变化时只更新变量） */

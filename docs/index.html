@@ -38,12 +38,12 @@
      · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
        无 FOIT/FOUT 跳变，也无需 preload。 -->
 <link rel="stylesheet" href="font.css?v=1">
-<link rel="stylesheet" href="style.css?v=212">
+<link rel="stylesheet" href="style.css?v=213">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=7">
+<link rel="stylesheet" href="replay.css?v=8">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -199,9 +199,7 @@
               <p class="hx-sum" id="hx-sum">—</p>
             </div>
             <div class="hx" id="hx-root">
-              <div class="hx-dow" aria-hidden="true">
-                <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
-              </div>
+              <!-- 第 258 轮：删除最左端星期几标签；12 个月改 1~6 / 7~12 两行竖直排列 -->
               <div class="hx-months" id="hx-months" aria-hidden="true"></div>
               <div class="hx-grid" id="hx-grid" role="grid" aria-label="一年游玩热力图"></div>
               <div class="hx-foot">
@@ -292,7 +290,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=182" onerror="__appFail()"></script>
+<script src="app.js?v=183" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。

@@ -81,8 +81,8 @@
 /* ---- 左栏：点阵 ---- */
 .rp-root .hx-sum { font-size: 14px; line-height: 1.6; margin: 0; color: var(--text-dim); }
 .rp-root .hx-sum b { color: var(--text-strong); }
-.rp-root .hx-months,
-.rp-root .hx-ml { font-size: 11px; }
+.rp-root .hx-months { gap: 8px 10px; margin-bottom: 12px; }
+.rp-root .hx-ml { font-size: 12.5px; }
 .rp-root .hx-dow span { font-size: 12px; }
 .rp-root .hx-legend { font-size: 12px; }
 .rp-root .hx-foot { margin-top: 10px; }

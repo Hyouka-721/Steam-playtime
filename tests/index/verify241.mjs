@@ -25,7 +25,7 @@ const ok = (n, c, x) => {
 const cinemaHeader = (css.match(/\[data-theme="cinema"\] \.site-header \{[\s\S]*?\n\}/) || [])[0] || '';
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=212 / app.js?v=182', /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) && !/style\.css\?v=202"/.test(html));
+ok('A1 版本 style.css?v=213 / app.js?v=183', /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) && !/style\.css\?v=202"/.test(html));
 ok('A2 cinema .site-header::after display:none 存在', /\[data-theme="cinema"\] \.site-header::after \{ display: none; \}/.test(css));
 ok('A3 影院黑 header 背景末层为底部溶解渐变', /linear-gradient\(180deg, rgba\(9, 10, 15, 0\.86\) 0%, rgba\(9, 10, 15, 0\.86\) 66%, rgba\(9, 10, 15, 0\) 100%\)/.test(cinemaHeader));
 ok('A4 全局 .site-header::after 线规则保留（cream 用）', /\.site-header::after \{\s*content: ''; position: absolute;[\s\S]*?var\(--border\)/.test(css));
