@@ -38,12 +38,12 @@
      · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
        无 FOIT/FOUT 跳变，也无需 preload。 -->
 <link rel="stylesheet" href="font.css?v=1">
-<link rel="stylesheet" href="style.css?v=208">
+<link rel="stylesheet" href="style.css?v=209">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=4">
+<link rel="stylesheet" href="replay.css?v=5">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -91,34 +91,13 @@
        aria-label="打开玩了什么 · 汇总展示" title="玩了什么 · 汇总展示"></div>
 </header>
 
-<!-- 概览 · 四张统计卡（成就栏目已于第 252 轮删除；其余三张可点击跳转「玩了什么」对应区块）
-     第 176 轮：按用户要求**删掉全部副行**（本周 / 环比 / 已解锁数 / 已玩占比 / 数据截止）——
-     卡片只留「标签 + 数字」。
-     第 252 轮：成就卡删除，列权重 1.5/1/1/1；桌面仍是一行四张。 -->
-<section class="cards" id="cards">
-  <div class="card card-nav card-hero" id="card-lifetime" data-view="lifetime">
-    <div class="card-hero-main">
-      <div class="card-label">游戏时长</div>
-      <div class="card-value sk-value" id="c-lifetime">—</div>
-    </div>
-    <!-- 第 179 轮：主卡 30 天走势（.card-spark）已按用户要求删除 -->
-  </div>
-  <div class="card card-nav" id="card-recent" data-view="recent">
-    <div class="card-label">最近游玩</div>
-    <div class="card-value sk-value" id="c-recent">—</div>
-  </div>
-  <div class="card card-nav" id="card-games" data-view="timeline">
-    <div class="card-label">游戏库</div>
-    <div class="card-value sk-value" id="c-games">—</div>
-  </div>
-  <div class="card card-nav" id="card-data" data-view="data">
-    <div class="card-label">数据</div>
-    <div class="card-value sk-value" id="c-data">—</div>
-  </div>
-</section>
-
-<!-- ① 游戏时长（原游戏累计，经游戏时长卡进入） -->
+<!-- ① 游戏时长（主界面：超大总游玩时长 + 下方游戏时长及详情）
+     第 253 轮：四张统计卡全部废除，总时长按 v2c-hero 的字体与暖光照语言放大展示。 -->
 <section class="view active" id="view-lifetime">
+  <div class="lh-hero" id="lh-hero">
+    <p class="lh-kicker">累计游戏时长</p>
+    <div class="lh-value sk-value" id="c-lifetime">—</div>
+  </div>
   <div id="lt-main">
     <div class="panel panel-main">
       <div id="lt-list" class="rank-list">
@@ -156,7 +135,7 @@
         } catch (e) {}
       })();
       </script>
-      <!-- 第 148 轮：首屏快照恢复。app.js 渲染完会把五张卡的最终文本与榜单 HTML
+      <!-- 第 148 轮：首屏快照恢复。app.js 渲染完会把总时长数字与榜单 HTML
            存进 sessionStorage；这里在 app.js 之前先恢复，刷新时页面不会先空白再重建，
            数据到位后由 app.js 原地覆盖数字/行。只用 sessionStorage，关标签页即清。 -->
       <script>
@@ -166,11 +145,10 @@
           if (!raw) return;
           var s = JSON.parse(raw);
           if (!s || s.schema !== 1) return;
-          var ids = ['c-lifetime', 'c-recent', 'c-ach', 'c-games', 'c-data'];
+          var ids = ['c-lifetime'];
           ids.forEach(function (id, i) {
             var el = document.getElementById(id);
             if (el && s.cards && s.cards[i]) {
-              /* 第 183 轮：五张卡全部是结构化 HTML，恢复统一走 innerHTML */
               el.innerHTML = s.cards[i];
               el.classList.remove('sk-value');
             }
@@ -205,88 +183,81 @@
       <h2 class="rp-title">玩了什么</h2>
     </div>
 
-    <!-- ① 一年点阵（原「最近游玩」，第 111 轮参考「听歌统计」插件）：
-         7 行 = 周一~周日，每列 = 一周，一个点 = 一天。悬停出气泡、点击展开当天游戏。 -->
-    <section class="rp-block" id="rp-sec-heatmap" aria-label="游玩点阵">
-      <div class="rp-block-head">
-        <h3 class="rp-block-title">最近游玩</h3>
-        <span class="rp-block-sub">一年点阵 · 悬停查看当日</span>
-      </div>
-      <div id="lt-detail">
-        <div class="panel panel-main">
-          <div class="panel-head hx-head">
-            <p class="hx-sum" id="hx-sum">—</p>
-            <div class="ctrl">
-              <select class="hx-year" id="hx-year" aria-label="选择年份"></select>
-            </div>
-          </div>
-          <div class="hx" id="hx-root">
-            <div class="hx-dow" aria-hidden="true">
-              <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
-            </div>
-            <div class="hx-months" id="hx-months" aria-hidden="true"></div>
-            <div class="hx-grid" id="hx-grid" role="grid" aria-label="一年游玩热力图"></div>
-            <div class="hx-foot">
-              <span class="hx-legend" aria-hidden="true">
-                <span>少</span><i class="hx-c l0"></i><i class="hx-c l1"></i><i class="hx-c l2"></i><i class="hx-c l3"></i><i class="hx-c l4"></i><span>多</span>
-              </span>
-            </div>
-            <div class="hx-tip" id="hx-tip" role="tooltip" hidden></div>
-          </div>
-          <div class="hx-day" id="hx-day" hidden></div>
+    <!-- 三块并列，纯展示、不承载点击功能；去除背景填充，仅保留内容与排版 -->
+    <div class="rp-cols">
+      <!-- ① 一年点阵（原「最近游玩」） -->
+      <section class="rp-block" id="rp-sec-heatmap" aria-label="游玩点阵">
+        <div class="rp-block-head">
+          <h3 class="rp-block-title">最近游玩</h3>
+          <span class="rp-block-sub">一年点阵</span>
         </div>
-      </div>
-    </section>
+        <div id="lt-detail">
+          <div class="panel panel-main">
+            <div class="panel-head hx-head">
+              <p class="hx-sum" id="hx-sum">—</p>
+            </div>
+            <div class="hx" id="hx-root">
+              <div class="hx-dow" aria-hidden="true">
+                <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
+              </div>
+              <div class="hx-months" id="hx-months" aria-hidden="true"></div>
+              <div class="hx-grid" id="hx-grid" role="grid" aria-label="一年游玩热力图"></div>
+              <div class="hx-foot">
+                <span class="hx-legend" aria-hidden="true">
+                  <span>少</span><i class="hx-c l0"></i><i class="hx-c l1"></i><i class="hx-c l2"></i><i class="hx-c l3"></i><i class="hx-c l4"></i><span>多</span>
+                </span>
+              </div>
+              <div class="hx-tip" id="hx-tip" role="tooltip" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <!-- ② 游戏时间轴（原「游戏库」，按周汇总每日分游戏时长） -->
-    <section class="rp-block" id="rp-sec-timeline" aria-label="游戏时间轴">
-      <div class="rp-block-head">
-        <h3 class="rp-block-title">游戏时间轴</h3>
-        <span class="rp-block-sub">按周汇总</span>
-      </div>
-      <div class="panel">
-        <div id="timeline" class="timeline"></div>
-      </div>
-    </section>
+      <!-- ② 游戏时间轴（原「游戏库」，按周汇总每日分游戏时长） -->
+      <section class="rp-block" id="rp-sec-timeline" aria-label="游戏时间轴">
+        <div class="rp-block-head">
+          <h3 class="rp-block-title">游戏时间轴</h3>
+          <span class="rp-block-sub">按周汇总</span>
+        </div>
+        <div class="panel">
+          <div id="timeline" class="timeline"></div>
+        </div>
+      </section>
 
-    <!-- ③ 数据报告（原「数据」视图） -->
-    <section class="rp-block" id="rp-sec-data" aria-label="数据报告">
-      <div class="rp-block-head">
-        <h3 class="rp-block-title">数据</h3>
-        <span class="rp-block-sub">累计概览与导出</span>
-      </div>
-      <div class="panel" id="panel-export">
-        <div class="export-body">
-          <div class="report" id="report"></div>
-          <div class="export-side">
-            <div class="pace-row">
-              <div class="pace" id="pace"></div>
-              <div class="pie-wrap pie-wrap-compact" id="game-share"></div>
-            </div>
-            <div class="row-actions export-actions">
-              <button class="btn" id="btn-csv-daily">下载每日时长 CSV</button>
-              <button class="btn" id="btn-csv-lifetime">下载游戏累计 CSV</button>
-              <a class="btn btn-ghost" href="data/meta.json" target="_blank" rel="noopener">查看 meta.json</a>
+      <!-- ③ 数据报告（原「数据」视图） -->
+      <section class="rp-block" id="rp-sec-data" aria-label="数据报告">
+        <div class="rp-block-head">
+          <h3 class="rp-block-title">数据</h3>
+          <span class="rp-block-sub">累计概览</span>
+        </div>
+        <div class="panel" id="panel-export">
+          <div class="export-body">
+            <div class="report" id="report"></div>
+            <div class="export-side">
+              <div class="pace-row">
+                <div class="pace" id="pace"></div>
+                <div class="pie-wrap pie-wrap-compact" id="game-share"></div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="panel panel-lo" id="panel-about">
-        <div class="panel-head"><h2>关于数据</h2></div>
-        <div id="health" class="health"></div>
-        <div class="about">
-          <p class="day-summary" id="data-range">—</p>
-          <p><strong>累计游戏时长</strong>来自 Steam 服务器的终身统计（playtime_forever），截至最新快照日，包含开始追踪之前的全部历史。</p>
-          <p><strong>每日记录</strong>由 GitHub Actions 每日 23:30（北京时间）抓取快照，并与上一份差分得出。</p>
-          <ul>
-            <li>每日数据自基线日（首个快照日）开始积累，基线当天无法计算差分。</li>
-            <li><strong>span_days &gt; 1</strong>：表示当天覆盖了对上一次采集之间的若干天（漏采），数值会偏高。</li>
-            <li><strong>低置信度</strong>：出现负增量、异常跳变、家庭共享游戏回归等情况时会被标记，仅作参考。</li>
-            <li>时长由 Steam 服务器统计，含离线游玩与挂机时间。</li>
-          </ul>
+        <div class="panel panel-lo" id="panel-about">
+          <div class="panel-head"><h2>关于数据</h2></div>
+          <div id="health" class="health"></div>
+          <div class="about">
+            <p class="day-summary" id="data-range">—</p>
+            <p><strong>累计游戏时长</strong>来自 Steam 服务器的终身统计（playtime_forever），截至最新快照日，包含开始追踪之前的全部历史。</p>
+            <p><strong>每日记录</strong>由 GitHub Actions 每日 23:30（北京时间）抓取快照，并与上一份差分得出。</p>
+            <ul>
+              <li>每日数据自基线日（首个快照日）开始积累，基线当天无法计算差分。</li>
+              <li><strong>span_days &gt; 1</strong>：表示当天覆盖了对上一次采集之间的若干天（漏采），数值会偏高。</li>
+              <li><strong>低置信度</strong>：出现负增量、异常跳变、家庭共享游戏回归等情况时会被标记，仅作参考。</li>
+              <li>时长由 Steam 服务器统计，含离线游玩与挂机时间。</li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -318,7 +289,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=181" onerror="__appFail()"></script>
+<script src="app.js?v=182" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。
@@ -355,25 +326,15 @@ if ('serviceWorker' in navigator) {
   </div>
 </aside>
 
-<!-- 第 203 轮：移动端底部导航（≤860 才显示；桌面端 display:none）。
-     五个按钮对应现有五个视图，和顶部卡片走同一套 switchView，
-     桌面端完全不受影响 —— 卡片仍是桌面的一级导航。 -->
+<!-- 第 253 轮：移动端底部导航只保留两个顶层视图（史蒂夫头像承载同一切换） -->
 <nav class="mtabs" id="mtabs" aria-label="栏目切换">
   <button type="button" data-view="lifetime" class="on">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></svg>
     <span>时长</span>
   </button>
-  <button type="button" data-rp="heatmap" data-view="replay">
+  <button type="button" data-view="replay">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-    <span>最近</span>
-  </button>
-  <button type="button" data-rp="timeline" data-view="replay">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-    <span>游戏库</span>
-  </button>
-  <button type="button" data-rp="data" data-view="replay">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
-    <span>数据</span>
+    <span>玩了什么</span>
   </button>
 </nav>
 </body>

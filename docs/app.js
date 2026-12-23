@@ -189,13 +189,13 @@
     if (lt && !lt.querySelector('.sk-row') && !lt.querySelector('.rank-item')) {
       lt.innerHTML = rankSkeleton(8);
     }
-    ['c-lifetime', 'c-recent', 'c-ach', 'c-games', 'c-data'].forEach((id) => {
+    ['c-lifetime'].forEach((id) => {
       const el = $(id);
       if (el && el.textContent.trim() === '—') el.classList.add('sk-value');
     });
   }
   function clearCardSkeleton() {
-    ['c-lifetime', 'c-recent', 'c-ach', 'c-games', 'c-data'].forEach((id) => {
+    ['c-lifetime'].forEach((id) => {
       $(id)?.classList.remove('sk-value');
     });
   }
@@ -368,24 +368,8 @@
     const asOf = state.meta.last_snapshot_date;
     clearCardSkeleton(); // 有值了就把占位块撤掉（HTML 里预置的 sk-value 类）
 
-    // 第 83 轮：四张卡（原「游戏库」并入游戏时长视图），数字从 0 滚上来
-    // 第 179 轮：主卡改 hmHero 结构化大数字（asHTML）
+    // 第 253 轮：四张统计卡废除，首页只留超大总游玩时长（hmHero 结构化大数字）
     countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true, state.meta.generated_at);
-    // 最近游玩卡：近两周总时长。口径固定，不随日历浮层里选了哪一天而变化
-    const l14 = lastNDaysTotal(14);
-    // 第 183 轮：四张小卡统一「金色大数字 + 白色小字」（asHTML）
-    countUp($('c-recent'), l14.minutes, cvHM, true, state.meta.generated_at);
-    // 游戏库卡：玩过 / 拥有（第 85 轮随五张卡一起恢复）；第 186 轮：拥有数 55 也是次级数字（中号）
-    $('c-games').innerHTML = cvMid(s.lifetime_played_games ?? 0, ' / ', s.owned_games ?? 0, '');
-
-    if (state.ach?.stats) {
-      countUp($('c-ach'), state.ach.stats.pct, (v) => cvBig(Number(v).toFixed(1), '%'), true, state.meta.generated_at);
-    } else {
-      $('c-ach').textContent = '—';
-    }
-
-    // 数据卡（第 172/183 轮）：时间在前（金色大字），日期在后（白色小字）
-    $('c-data').innerHTML = fmtDataStampHTML(state.meta.generated_at);
 
     const dr = $('data-range');
     if (dr) {
@@ -404,16 +388,9 @@
   function savePaintSnapshot() {
     try {
       const s = state.meta?.stats ?? {};
-      const cards = [
-        hmHero(s.lifetime_minutes ?? 0), // 第 179 轮：主卡是结构化 HTML，恢复时走 innerHTML
-        cvHM(lastNDaysTotal(14).minutes), // 第 183 轮：小卡全部结构化 HTML（恢复走 innerHTML）
-        state.ach?.stats ? cvBig(Number(state.ach.stats.pct).toFixed(1), '%') : '—',
-        cvMid(s.lifetime_played_games ?? 0, ' / ', s.owned_games ?? 0, ''),
-        fmtDataStampHTML(state.meta?.generated_at),
-      ];
+      const cards = [hmHero(s.lifetime_minutes ?? 0)]; // 第 253 轮：只剩超大总时长
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
-      /* 第 183 轮：五张卡全部是结构化 HTML，恢复统一走 innerHTML */
       sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, list: list.innerHTML }));
     } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
   }
@@ -833,7 +810,7 @@
        不让格子吃掉全部余量 —— 先按「间距 ≈ 0.65 倍格子」定出边长（7~14px），
        剩下的宽度全摊给列间距；这样既铺满，又不会变成一排大方块。 */
     const denom = cols + 0.9 * spaces + 0.65 * (total - 1);
-    const c = Math.max(7, Math.min(14, W / denom));
+    const c = Math.max(4, Math.min(14, W / denom));
     const usedByDots = c * cols + 0.9 * c * spaces;
     const gap = Math.max(2, (W - usedByDots) / (total - 1));
     const mgap = c * 0.9;
@@ -911,15 +888,14 @@
       if (ds === today) cls.push('is-today');
       if (ds === state.drill.sel) cls.push('is-sel');
       const live = min !== null;
+      /* 第 253 轮：纯展示，不再给格子 role="button" / tabindex，不承载点击 */
       const label = !live
         ? `${hxDateLabel(ds)}，尚未采集`
         : min > 0
-          ? `${hxDateLabel(ds)}，当天 ${hm(min)}，查看当天游戏`
-          : `${hxDateLabel(ds)}，当天没有游玩，仍可查看当天游戏`;
+          ? `${hxDateLabel(ds)}，当天 ${hm(min)}`
+          : `${hxDateLabel(ds)}，当天没有游玩`;
       cells.push(
-        `<span class="${cls.join(' ')}" data-date="${ds}"` +
-          (live ? ` role="button" tabindex="0"` : '') +
-          ` aria-label="${escapeHtml(label)}"></span>`,
+        `<span class="${cls.join(' ')}" data-date="${ds}" aria-label="${escapeHtml(label)}"></span>`,
       );
     });
     while (cells.length % 7 !== 0) cells.push('<span class="hx-pad"></span>');
@@ -1528,16 +1504,11 @@
     const h = (location.hash || '').replace(/^#\/?/, '');
     if (!h) return false;
     const key = h.split('/').filter(Boolean)[0];
-    // 第 252 轮：顶层只剩 lifetime / replay 两个视图；旧深链平滑落到汇总页对应区块
-    if (key === 'lifetime' || key === 'replay') {
-      switchView(key, { instant: true });
+    // 第 253 轮：顶层只剩 lifetime / replay 两个视图；旧深链统一落到汇总页
+    if (key === 'lifetime' || key === 'replay' || key === 'recent' || key === 'timeline' || key === 'data' || key === 'ach') {
+      switchView(key === 'lifetime' ? 'lifetime' : 'replay', { instant: true });
       return true;
     }
-    if (key === 'recent' || key === 'timeline' || key === 'data') {
-      rpJump(key === 'recent' ? 'heatmap' : key);
-      return true;
-    }
-    if (key === 'ach') { switchView('replay', { instant: true }); return true; }
     return false;
   }
 
@@ -1549,13 +1520,6 @@
     const label = inReplay ? '返回游戏时长' : '打开玩了什么 · 汇总展示';
     steve.setAttribute('aria-label', label);
     steve.setAttribute('title', inReplay ? '返回游戏时长' : '玩了什么 · 汇总展示');
-  }
-
-  /* 第 252 轮：跳到「玩了什么」汇总页的指定区块（点阵图 / 时间轴 / 数据） */
-  function rpJump(sec) {
-    switchView('replay', { instant: true });
-    const el = $('rp-sec-' + sec);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------- 新增交互的一次性绑定（放在 bind() 之后调用，避免改动原函数体） ---------- */
@@ -1571,9 +1535,6 @@
       });
       rpSyncSteve();
     }
-    // 第 252 轮：游戏库卡跳「玩了什么」内时间轴区块
-    const gamesCard = $('card-games');
-    if (gamesCard) gamesCard.addEventListener('click', () => rpJump('timeline'));
     const list = $('lt-list');
     if (list) {
       list.addEventListener('mouseover', (e) => {
@@ -1609,8 +1570,7 @@
       mtabs.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-view]');
         if (!b) return;
-        if (b.dataset.rp) rpJump(b.dataset.rp);
-        else switchView(b.dataset.view);
+        switchView(b.dataset.view);
       });
     }
     const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
@@ -1829,9 +1789,7 @@
        左侧小黄人是观影记录入口（<a href="watch.html">，纯导航、无 JS）；
        氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
-    /* 热力图（第 111 轮换成一年点阵）：
-       悬停出气泡、点击在点阵下方展开当天游戏列表；再点同一天 = 收起。
-       未采集的日子（.lna）没有 role/tabindex，不参与交互。 */
+    /* 第 253 轮：点阵改为纯展示，仅保留悬停气泡，不承载点击 / 年份切换 */
     const hxGrid = $('hx-grid');
     if (hxGrid) {
       hxGrid.addEventListener('mouseover', (e) => {
@@ -1839,47 +1797,6 @@
         if (c) hxTipShow(c); else hxTipHide();
       });
       hxGrid.addEventListener('mouseleave', hxTipHide);
-      hxGrid.addEventListener('focusin', (e) => {
-        const c = e.target.closest('.hx-c');
-        if (c) hxTipShow(c);
-      });
-      hxGrid.addEventListener('focusout', hxTipHide);
-      const pickDay = (cell) => {
-        if (!cell || !cell.dataset.date) return false;
-        const ds = cell.dataset.date;
-        if (hxMinutes(ds) === null) return false;
-        state.drill.sel = state.drill.sel === ds ? null : ds;  // 同一天再点 = 收起
-        renderDrill();
-        /* 第 113 轮（用户：点开当天后「上方元素会跳一下很突兀」）：
-           原来无条件 scrollIntoView({block:'nearest'}) 会把列表底边拽进视口，
-           整页跟着上滚 200~300px。现在只有「列表头完全在视口外」才轻推一下，
-           且只推到头行露出来为止 —— 头行本来就在视野里时一步都不滚。 */
-        const box = $('hx-day');
-        if (box && !box.hidden) {
-          const head = box.querySelector('.hx-day-head') || box;
-          const r = head.getBoundingClientRect();
-          const vh = window.innerHeight;
-          if (r.top > vh - 24) {
-            const dy = Math.min(r.top - 96, r.top - vh + 96);
-            if (dy > 0) window.scrollBy({ top: dy, behavior: 'smooth' });
-          }
-        }
-        return true;
-      };
-      hxGrid.addEventListener('click', (e) => pickDay(e.target.closest('.hx-c')));
-      hxGrid.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        if (pickDay(e.target.closest('.hx-c'))) e.preventDefault();
-      });
-    }
-    const hxYearSel = $('hx-year');
-    if (hxYearSel) {
-      hxYearSel.addEventListener('change', (e) => {
-        state.drill.year = Number(e.target.value);
-        state.drill.sel = null;
-        hxTipHide();
-        renderDrill();
-      });
     }
     /* 窗口变化只重算「格子/间距/月份间隙」三个变量，不重绘 365 个节点 */
     let hxResizeT = 0;
@@ -1894,14 +1811,6 @@
       }, 160);
     });
 
-    const hxDayBox = $('hx-day');
-    if (hxDayBox) {
-      hxDayBox.addEventListener('click', (e) => {
-        if (!e.target.closest('#hx-day-x')) return;
-        state.drill.sel = null;
-        renderDrill();
-      });
-    }
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         hxTipHide();
@@ -1922,12 +1831,6 @@
       });
     }
 
-    // 第 252 轮：游戏时长卡回累计榜；其余三张卡跳「玩了什么」内对应区块
-    $('card-lifetime').addEventListener('click', () => {
-      if (state.view !== 'lifetime') switchView('lifetime');
-    });
-    $('card-recent').addEventListener('click', () => rpJump('heatmap'));
-    $('card-data').addEventListener('click', () => rpJump('data'));
 
     /* 第 115 轮（用户：「从累计榜点进某款游戏时没反应，不可点击」）：
        榜单整行不再挂点击（原来点行会下钻到该游戏的热力图）。
@@ -1940,8 +1843,6 @@
     // 第 111 轮：月份翻页（‹ ›）已随「两月并排日历」一起移除，
     // 现在由点阵上方的年份选择器切换范围。
 
-    $('btn-csv-daily').addEventListener('click', () => download('steam-daily.csv', csvDaily()));
-    $('btn-csv-lifetime').addEventListener('click', () => download('steam-games-lifetime.csv', csvLifetime()));
   }
 
   (async function init() {

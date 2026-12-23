@@ -39,7 +39,7 @@ const fp = await page.evaluate(async ({ site }) => {
   };
 }, { site: SITE });
 ok('A1 线上 index 可访问', fp.status === 200, fp);
-ok('A2 版本仍为 v201/v174（本轮未 bump）', fp.cssTag === 'style.css?v=208' && fp.appTag === 'app.js?v=181', fp);
+ok('A2 版本仍为 v201/v174（本轮未 bump）', fp.cssTag === 'style.css?v=209' && fp.appTag === 'app.js?v=182', fp);
 
 console.log('== B 线上数据 ==');
 const data = await page.evaluate(async ({ site }) => {

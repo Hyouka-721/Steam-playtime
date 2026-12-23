@@ -1,0 +1,111 @@
+/*
+ * 第 253 轮验证：主界面超大总时长 hero + 玩了什么三栏并列纯展示
+ * 用法：node tests/index/verify253.mjs（需本地服务 8895）
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const reqPW = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
+const { chromium } = reqPW('playwright');
+
+const ROOT = process.cwd();
+const rd = (p) => fs.readFileSync(ROOT + '/' + p, 'utf8');
+let pass = 0, fail = 0;
+const ok = (n, c, x) => { c ? (pass++, console.log('PASS', n, x === undefined ? '' : '— ' + JSON.stringify(x))) : (fail++, console.log('FAIL', n, '— ' + JSON.stringify(x))); };
+
+console.log('== A 静态 ==');
+const html = rd('docs/index.html');
+const app = rd('docs/app.js');
+const style = rd('docs/style.css');
+const css = rd('docs/replay.css');
+
+ok('A1 四张统计卡废除、主界面仅超大总时长 + 游戏榜单',
+  !/id="cards"/.test(html) && !/id="c-recent"/.test(html) && !/id="c-games"/.test(html) &&
+  /id="lh-hero"/.test(html) && /id="c-lifetime"/.test(html) && /id="lt-list"/.test(html) &&
+  /radial-gradient\(72% 150% at 50% 100%, rgba\(217, 118, 47, 0\.22\)/.test(style) &&
+  /clamp\(72px, 12vw, 180px\)/.test(style));
+ok('A2 三块并列、纯展示、无点击控件',
+  /class="rp-cols"/.test(html) && /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/.test(css) &&
+  !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/export-actions/.test(html) &&
+  !/btn-csv-daily/.test(html) && !/rpJump/.test(app) && !/hxGrid\.addEventListener\('click'/.test(app));
+ok('A3 去除背景填充、放大字体',
+  /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
+  /font-size: 22px/.test(css) && /font-size: 24px/.test(css));
+ok('A4 版本串与导航',
+  /src="app\.js\?v=182"/.test(html) && /href="style\.css\?v=209"/.test(html) && /href="replay\.css\?v=5"/.test(html) &&
+  (html.match(/data-view="replay"/g) || []).length === 1);
+
+console.log('== B 运行时 ==');
+const browser = await chromium.launch({ args: ['--no-proxy-server'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+await p.waitForTimeout(1500);
+
+const home = await p.evaluate(() => {
+  const hv = document.querySelector('.lh-value .lv-h');
+  const hero = document.querySelector('.lh-hero');
+  return {
+    cards: document.querySelectorAll('.cards').length,
+    text: document.querySelector('.lh-value')?.textContent,
+    fontSize: hv ? parseFloat(getComputedStyle(hv).fontSize) : 0,
+    glow: hero ? getComputedStyle(hero).backgroundImage.includes('radial-gradient') : false,
+    rankRows: document.querySelectorAll('.rank-item').length,
+    rankText: document.querySelector('.rank-item')?.textContent?.slice(0, 60),
+    overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
+  };
+});
+ok('B1 主界面超大总时长（≥100px + 暖光晕）+ 游戏时长详情',
+  home.cards === 0 && home.fontSize >= 100 && home.glow && home.rankRows > 30 && home.overflowX === 0, home);
+
+await p.click('#steve-replay');
+await p.waitForTimeout(1000);
+const rp = await p.evaluate(() => {
+  const cols = [...document.querySelectorAll('.rp-block')].map((e) => {
+    const r = e.getBoundingClientRect();
+    return { id: e.id, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) };
+  });
+  const panel = document.querySelector('#rp-root .panel');
+  return {
+    hash: location.hash,
+    cols,
+    panelBg: panel ? getComputedStyle(panel).backgroundColor : null,
+    panelBorder: panel ? getComputedStyle(panel).borderTopWidth : null,
+    titleFont: parseFloat(getComputedStyle(document.querySelector('.rp-block-title')).fontSize),
+    hxCells: document.querySelectorAll('#hx-grid .hx-c').length,
+    hxClickable: document.querySelectorAll('#hx-grid .hx-c[role="button"]').length,
+    hxOverflow: document.querySelector('#hx-root').scrollWidth - document.querySelector('#hx-root').clientWidth,
+    timeline: document.querySelectorAll('#timeline > *').length,
+    report: document.querySelectorAll('#report .rp-cell').length,
+    controls: document.querySelectorAll('#view-replay button, #view-replay select, #view-replay a').length,
+    overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
+  };
+});
+ok('B2 三栏横向并列（同一 y、三个 x）',
+  rp.hash === '#/replay' && rp.cols.length === 3 &&
+  new Set(rp.cols.map((c) => c.y)).size === 1 &&
+  rp.cols[0].x < rp.cols[1].x && rp.cols[1].x < rp.cols[2].x &&
+  rp.overflowX === 0, rp.cols);
+ok('B3 面板去背景填充、字号放大、点阵不溢出',
+  rp.panelBg === 'rgba(0, 0, 0, 0)' && rp.panelBorder === '0px' &&
+  rp.titleFont >= 20 && rp.hxOverflow === 0, { panelBg: rp.panelBg, panelBorder: rp.panelBorder, titleFont: rp.titleFont, hxOverflow: rp.hxOverflow });
+ok('B4 三块内容齐全、纯展示无点击控件',
+  rp.hxCells > 300 && rp.timeline > 50 && rp.report === 4 && rp.hxClickable === 0 && rp.controls === 0,
+  { hxCells: rp.hxCells, timeline: rp.timeline, report: rp.report, hxClickable: rp.hxClickable, controls: rp.controls });
+
+// 点格子不选中、不展开
+await p.locator('#hx-grid .hx-c').first().click();
+await p.waitForTimeout(250);
+ok('B5 点阵格子无点击效果', await p.evaluate(() => document.querySelectorAll('#hx-grid .hx-c.is-sel').length === 0));
+
+// 史蒂夫双向切换与旧深链
+await p.click('#steve-replay'); await p.waitForTimeout(400);
+ok('B6 史蒂夫返回主界面', await p.evaluate(() => location.hash) === '#/lifetime');
+await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now() + '#/recent', { waitUntil: 'load', timeout: 40000 });
+await p.waitForTimeout(800);
+ok('B7 旧深链落到汇总页', await p.evaluate(() => location.hash === '#/replay' && document.querySelectorAll('.rp-block').length === 3));
+ok('B8 零 JS 异常', errs.length === 0, { errs: errs.slice(0, 3) });
+
+await browser.close();
+console.log('\n结果: ' + pass + ' PASS / ' + fail + ' FAIL');
+process.exit(fail ? 1 : 0);

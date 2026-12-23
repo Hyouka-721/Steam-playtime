@@ -1906,3 +1906,44 @@ body.gd-lock { overflow: hidden; }
      名称右侧那 22px「给单行条让位」的留白不再需要 —— 留着会把名字和「在玩」标签一起挤成省略号 */
   .rank-name { padding-right: 0; }
 }
+
+/* ============================================================
+   第 253 轮：主界面超大总游玩时长（继承 v2c-hero 字体与暖光照语言）
+   · 小时金色细体主数字 + 分钟/单位小字，背后暖橙径向光晕，
+     对应第 180 轮「卡底暖光晕」的放大版（44px → 180px 档）。
+   · 独立 .lh- 前缀，不碰上方位置敏感断言块。
+   ============================================================ */
+.lh-hero {
+  position: relative;
+  text-align: center;
+  padding: 48px 20px 42px;
+  margin: 0 auto 22px;
+  max-width: 1120px;
+  background:
+    radial-gradient(72% 150% at 50% 100%, rgba(217, 118, 47, 0.22), transparent 62%),
+    radial-gradient(48% 120% at 50% 78%, rgba(232, 176, 75, 0.14), transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+.lh-kicker { font-size: 14px; letter-spacing: .28em; color: var(--text-dim); margin: 0 0 14px; }
+.lh-value { font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1; }
+.lh-value .lv-h {
+  font-size: clamp(72px, 12vw, 180px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--accent);
+  text-shadow: 0 6px 36px rgba(217, 118, 47, 0.24);
+}
+.lh-value .lv-m {
+  font-size: clamp(28px, 3.8vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  margin-left: 10px;
+}
+.lh-value .lv-u {
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+  margin: 0 4px;
+}
