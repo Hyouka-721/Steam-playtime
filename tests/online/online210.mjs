@@ -37,7 +37,7 @@ const fp = await page.evaluate(async ({ site }) => {
   const get = async (u) => { const r = await fetch(site + u, { cache: 'reload' }); return { status: r.status, text: await r.text() }; };
   const cb = Date.now();
   const [ix, sc, ap] = await Promise.all([
-    get('index.html?cb=' + cb), get('style.css?v=207&cb=' + cb), get('app.js?v=175&cb=' + cb),
+    get('index.html?cb=' + cb), get('style.css?v=207&cb=' + cb), get('app.js?v=176&cb=' + cb),
   ]);
   return {
     statuses: [ix.status, sc.status, ap.status],
@@ -47,8 +47,8 @@ const fp = await page.evaluate(async ({ site }) => {
   };
 }, { site: SITE });
 
-ok('A1 线上版本：style.css?v=207 / app.js?v=175',
-  fp.cssTag === 'style.css?v=207' && fp.appTag === 'app.js?v=175', { css: fp.cssTag, app: fp.appTag });
+ok('A1 线上版本：style.css?v=207 / app.js?v=176',
+  fp.cssTag === 'style.css?v=207' && fp.appTag === 'app.js?v=176', { css: fp.cssTag, app: fp.appTag });
 ok('A2 三个资源均 200', fp.statuses.every((s) => s === 200), fp.statuses);
 ok('A3 线上 style/app 与本地逐字节一致（EOL 归一 MD5）',
   md5(fp.style) === md5(rd('style.css')) && md5(fp.app) === md5(rd('app.js')),

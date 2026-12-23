@@ -1758,6 +1758,10 @@
     const run = () => {
       // 第 202 轮：切视图时收起档案抽屉，避免它停在另一个视图的上下文里
       closeGameDrawer();
+      /* 第 247 轮：切视图回到顶部。原先只切 .active 面板、不碰滚动位置，
+         从长榜单底部切到别的视图时会停在相同 scrollY，落在新视图半截或空白。
+         放在 run() 内同步执行，View Transitions 的新快照直接取顶部，无二次跳动。 */
+      window.scrollTo(0, 0);
       state.view = v;
       document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));

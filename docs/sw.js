@@ -80,6 +80,33 @@ function warmup() {
   }).catch(function () {});
 }
 
+/* 第 247 轮：清掉海报缓存里的孤儿（换海报后旧哈希文件不再被任何条目引用）。
+   保持缓存名不变以免全量重下约 25MB；离线或取数失败时静默跳过，不影响激活。 */
+function prunePosters() {
+  return fetch('data/watch.json', { cache: 'reload' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.items)) return null;
+      var keep = {};
+      for (var i = 0; i < data.items.length; i++) {
+        var it = data.items[i];
+        ['poster', 'poster_320', 'poster_480'].forEach(function (k) {
+          if (it[k]) keep[new URL(it[k], self.location.origin).pathname] = true;
+        });
+      }
+      return caches.open(CACHE).then(function (cache) {
+        return cache.keys().then(function (keys) {
+          return Promise.all(keys.map(function (req) {
+            var u = new URL(req.url);
+            return keep[u.pathname] ? null : cache.delete(req);
+          }));
+        });
+      });
+    })
+    .catch(function () {});
+}
+
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys()
@@ -89,6 +116,7 @@ self.addEventListener('activate', function (e) {
           return (k === CACHE || k === DATA_CACHE || k === SHELL || k === APP_DATA) ? null : caches.delete(k);
         }));
       })
+      .then(prunePosters)
       .then(function () { return self.clients.claim(); })
   );
 });
