@@ -12,19 +12,19 @@
   color: var(--text);
 }
 .rp-summary-head {
-  padding: 8px 0 18px;
+  padding: 4px 0 16px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 .rp-kicker {
-  font-size: 13px;
-  letter-spacing: .22em;
+  font-size: 12px;
+  letter-spacing: .24em;
   color: var(--accent);
   font-weight: 500;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 .rp-title {
-  font-size: clamp(30px, 3.4vw, 44px);
+  font-size: clamp(28px, 3vw, 38px);
   line-height: 1.15;
   letter-spacing: -.02em;
   margin: 0;
@@ -32,13 +32,18 @@
   font-weight: 500;
 }
 
-/* ---- 两列布局（第 257 轮）：左列「最近游玩 + 数据」上下叠，右列「游戏时间轴」独立 ---- */
+/* ---- 两列布局（第 257 轮建立，第 259 轮加竖分隔线区分「汇总 / 编年」）---- */
 .rp-cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
+  gap: 32px;
   align-items: start;
 }
+.rp-cols > .rp-block {
+  border-left: 1px solid var(--border);
+  padding-left: 30px;
+}
+.rp-cols > .rp-stack { border-left: 0; padding-left: 0; }
 .rp-stack {
   display: flex;
   flex-direction: column;
@@ -81,22 +86,27 @@
 /* ---- 左栏：点阵 ---- */
 .rp-root .hx-sum { font-size: 14px; line-height: 1.6; margin: 0; color: var(--text-dim); }
 .rp-root .hx-sum b { color: var(--text-strong); }
-.rp-root .hx-months { gap: 8px 10px; margin-bottom: 12px; }
+.rp-root .hx-months { margin-bottom: 6px; }
 .rp-root .hx-ml { font-size: 12.5px; }
 .rp-root .hx-dow span { font-size: 12px; }
 .rp-root .hx-legend { font-size: 12px; }
-.rp-root .hx-foot { margin-top: 10px; }
+.rp-root .hx-foot { margin-top: 14px; }
+.rp-root .hx-legend { justify-content: flex-start; }
 .rp-root .hx-c { cursor: default; }
 .rp-root .hx-c:hover { outline: none !important; }
 
-/* ---- 中栏：时间轴（第 256 轮：按窄列重定卡片尺寸与字阶，避免单栏被撑到 15000px+）---- */
+/* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
 .rp-root .timeline { padding-top: 2px; }
 .rp-root .tl-item { grid-template-columns: 88px 26px 1fr; }
+.rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
 .rp-root .tl-left { padding: 2px 4px 0 0; }
-.rp-root .tl-month { font-size: 21px; font-weight: 500; letter-spacing: 0; }
-.rp-root .tl-month-ph { min-height: 25px; }
-.rp-root .tl-week { font-size: 12.5px; margin-top: 2px; }
-.rp-root .tl-week-total { font-size: 20px; font-weight: 500; margin-top: 2px; letter-spacing: 0; }
+.rp-root .tl-month { font-size: 24px; font-weight: 500; letter-spacing: 0; color: var(--accent-2); }
+.rp-root .tl-month-ph { min-height: 28px; }
+.rp-root .tl-week { font-size: 12px; margin-top: 2px; }
+.rp-root .tl-week-total { font-size: 22px; font-weight: 500; margin-top: 2px; letter-spacing: 0; }
 .rp-root .tl-node { min-height: 50px; }
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
@@ -119,21 +129,24 @@
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
-  padding: 12px 0;
+  padding: 16px 0;
 }
-.rp-root .rp-label { font-size: 13px; }
-.rp-root .rp-value { font-size: 25px; margin-top: 3px; }
-.rp-root .rp-sub { font-size: 12.5px; }
+.rp-root .rp-label { font-size: 14px; }
+.rp-root .rp-value { font-size: 30px; margin-top: 4px; }
+.rp-root .rp-sub { font-size: 13px; }
 .rp-root .pace,
 .rp-root .about,
-.rp-root .health { font-size: 13.5px; line-height: 1.65; }
-.rp-root .about { margin-top: 18px; }
+.rp-root .health { font-size: 12.5px; line-height: 1.65; }
+.rp-root .about { margin-top: 22px; color: var(--text-faint); }
+.rp-root .about strong { color: var(--text-dim); }
+.rp-root .panel-head h2 { font-size: 14px; color: var(--text-faint); }
 .rp-root .about ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
 .rp-root .pie-wrap-compact .pie-name,
 .rp-root .pie-wrap-compact .pie-val { font-size: 13px; }
 
 @media (max-width: 1100px) {
   .rp-cols { grid-template-columns: 1fr; gap: 30px; }
+  .rp-cols > .rp-block { border-left: 0; padding-left: 0; }
   .rp-stack { gap: 30px; }
   .rp-root .tl-item { grid-template-columns: 96px 34px 1fr; }
   .rp-root .tl-month { font-size: 23px; }

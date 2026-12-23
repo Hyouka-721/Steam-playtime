@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=213"/.test(html) && /href="replay\.css\?v=8"/.test(html) &&
+  /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=9"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
@@ -29,7 +29,7 @@ ok('A2 榜单字阶与移动端页眉紧凑化',
 ok('A3 两列布局与时间轴字阶',
   /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
   /\.rp-root \.tl-item \{ grid-template-columns: 88px 26px 1fr; \}/.test(css) &&
-  /\.rp-root \.rp-value \{ font-size: 25px;/.test(css) &&
+  /\.rp-root \.rp-value \{ font-size: 30px;/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css));
 
 console.log('== B 运行时 1440×900 ==');
@@ -58,7 +58,7 @@ const rp = await p.evaluate(() => {
   return {
     b1: g('#rp-sec-heatmap'), b2: g('#rp-sec-timeline'), b3: g('#rp-sec-data'),
     lgW: Math.round(lg.getBoundingClientRect().width), lgH: Math.round(lg.getBoundingClientRect().height),
-    hx: document.querySelectorAll('#hx-grid .hx-c').length,
+    hx: document.querySelectorAll('#hx-root .hx-c').length,
     rep: document.querySelectorAll('#report .rp-cell').length,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };

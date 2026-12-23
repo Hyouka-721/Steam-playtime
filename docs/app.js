@@ -809,11 +809,13 @@
     /* 第 112 轮（用户：加大月份间隙、增大列间距、减少右侧留白）：
        不让格子吃掉全部余量 —— 先按「间距 ≈ 0.65 倍格子」定出边长（7~14px），
        剩下的宽度全摊给列间距；这样既铺满，又不会变成一排大方块。 */
-    const denom = cols + 0.9 * spaces + 0.65 * (total - 1);
-    const c = Math.max(4, Math.min(14, W / denom));
-    const usedByDots = c * cols + 0.9 * c * spaces;
+    /* 第 259 轮：拆成上下半年两段后列数减半，收紧间距系数并把上限提到 18px，
+       让每格较全年单段显著放大（1440 下约 15px、390 下约 7.5px） */
+    const denom = cols + 0.7 * spaces + 0.45 * (total - 1);
+    const c = Math.max(4, Math.min(18, W / denom));
+    const usedByDots = c * cols + 0.7 * c * spaces;
     const gap = Math.max(2, (W - usedByDots) / (total - 1));
-    const mgap = c * 0.9;
+    const mgap = c * 0.7;
     root.style.setProperty('--hx', c.toFixed(2) + 'px');
     root.style.setProperty('--hx-gap', gap.toFixed(2) + 'px');
     root.style.setProperty('--hx-mgap', mgap.toFixed(2) + 'px');
@@ -823,17 +825,15 @@
   /** 一年的点阵渲染（下钻某款游戏时，点的深浅换成那款游戏当天的分钟数） */
   function renderDrill() {
     hxTipHide();   // 重绘会移动格子，气泡留着会指向错误位置
-    const grid = $('hx-grid');
-    const monthsBox = $('hx-months');
-    if (!grid || !monthsBox) return;
+    const root = $('hx-root');
+    if (!root || !$('hx-grid-1') || !$('hx-grid-2')) return;
 
     const year = hxYear();
     const jan1 = `${year}-01-01`;
-    const lead = hxDowIndex(jan1);
     const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
     const daysInYear = leap ? 366 : 365;
-    const cols = Math.ceil((lead + daysInYear) / 7);
     const today = todayStr();
+    const doyOf = (ds) => Math.round((Date.parse(ds + 'T12:00:00Z') - Date.parse(jan1 + 'T12:00:00Z')) / 86400000);
 
     /* ① 先扫一遍拿到峰值：四档深浅是「相对本年度峰值」，与插件一致 */
     const days = [];
@@ -848,70 +848,84 @@
       days.push({ ds, min });
     }
 
-    /* ② 每个月 1 号落在第几周 —— 决定「月份间隙列」插在哪里、月份刻度摆在哪儿 */
-    const monthWeek = [];   // [{m, week}]
-    for (let m = 1; m <= 12; m++) {
-      const first = `${year}-${String(m).padStart(2, '0')}-01`;
-      const doy = Math.round((Date.parse(first + 'T12:00:00Z') - Date.parse(jan1 + 'T12:00:00Z')) / 86400000);
-      monthWeek.push({ m, week: Math.floor((lead + doy) / 7) });
-    }
-    const gaps = new Set(monthWeek.filter((x) => x.week > 0).map((x) => x.week));
+    /* ② 第 259 轮：点阵本身按上半年(1~6月) / 下半年(7~12月) 拆成两段独立
+       7 行网格 —— 每段约 26 列而非全年 53 列，每个点因此放大约 60%。
+       每段内仍按周排列、月份边界插间隙列，月份刻度对齐各自月份起点。 */
+    let maxCols = 0, maxSpaces = 0;
+    for (const [idx, mStart, mEnd] of [[1, 1, 6], [2, 7, 12]]) {
+      const firstDate = `${year}-${String(mStart).padStart(2, '0')}-01`;
+      const lastDate = new Date(Date.UTC(year, mEnd, 0)).toISOString().slice(0, 10);
+      const doy0 = doyOf(firstDate), doy1 = doyOf(lastDate);
+      const seg = days.slice(doy0, doy1 + 1);
+      const segLead = hxDowIndex(firstDate);
+      const segCols = Math.ceil((segLead + seg.length) / 7);
 
-    /* ③ 拼列模板：正常周用 --hx，月份边界处插一列 --hx-mgap */
-    const tpl = [];
-    const colOf = new Map();   // week → 该周在网格里的列号（1 基）
-    for (let w = 0; w < cols; w++) {
-      if (gaps.has(w)) tpl.push('var(--hx-mgap)');
-      colOf.set(w, tpl.length + 1);
-      tpl.push('var(--hx)');
-    }
-    const template = tpl.join(' ');
-
-    /* ④ 点阵格子：.hx-pad 补首周空位；月份边界插 7 个 .hx-mgap 占满那一列 */
-    const cells = [];
-    const pushGapCol = () => { for (let k = 0; k < 7; k++) cells.push('<span class="hx-mgap"></span>'); };
-    for (let k = 0; k < lead; k++) cells.push('<span class="hx-pad"></span>');
-    days.forEach(({ ds, min }, i) => {
-      /* 该格属于第几周；跨到新的一周且正好是月份边界 → 先插间隙列 */
-      const week = Math.floor((lead + i) / 7);
-      const prevWeek = i === 0 ? -1 : Math.floor((lead + i - 1) / 7);
-      if (week !== prevWeek && gaps.has(week)) pushGapCol();
-
-      let lv;
-      if (min === null) lv = 'na';
-      else if (min <= 0) lv = 0;
-      else {
-        const r = peak > 0 ? min / peak : 0;
-        lv = r <= 0.25 ? 1 : r <= 0.5 ? 2 : r <= 0.75 ? 3 : 4;
+      const monthWeek = [];
+      for (let m = mStart; m <= mEnd; m++) {
+        const first = `${year}-${String(m).padStart(2, '0')}-01`;
+        monthWeek.push({ m, week: Math.floor((segLead + doyOf(first) - doy0) / 7) });
       }
-      const cls = ['hx-c', 'l' + lv];
-      if (ds === today) cls.push('is-today');
-      if (ds === state.drill.sel) cls.push('is-sel');
-      const live = min !== null;
-      /* 第 253 轮：纯展示，不再给格子 role="button" / tabindex，不承载点击 */
-      const label = !live
-        ? `${hxDateLabel(ds)}，尚未采集`
-        : min > 0
-          ? `${hxDateLabel(ds)}，当天 ${hm(min)}`
-          : `${hxDateLabel(ds)}，当天没有游玩`;
-      cells.push(
-        `<span class="${cls.join(' ')}" data-date="${ds}" aria-label="${escapeHtml(label)}"></span>`,
-      );
-    });
-    while (cells.length % 7 !== 0) cells.push('<span class="hx-pad"></span>');
+      const gaps = new Set(monthWeek.filter((x) => x.week > 0).map((x) => x.week));
 
-    /* ⑤ 月份刻度（第 258 轮）：1~6 月第一行、7~12 月第二行，两行竖直排列，
-       不再按周列号对齐点阵（由 CSS 的 6 列 × 2 行网格控制） */
-    const marks = [];
-    for (let m = 1; m <= 12; m++) marks.push(`<span class="hx-ml">${m}月</span>`);
+      const tpl = [];
+      const colOf = new Map();
+      for (let w = 0; w < segCols; w++) {
+        if (gaps.has(w)) tpl.push('var(--hx-mgap)');
+        colOf.set(w, tpl.length + 1);
+        tpl.push('var(--hx)');
+      }
+      const template = tpl.join(' ');
 
-    grid.style.gridTemplateColumns = template;
-    grid.innerHTML = cells.join('');
-    monthsBox.style.gridTemplateColumns = '';
-    monthsBox.innerHTML = marks.join('');
+      const cells = [];
+      const pushGapCol = () => { for (let k = 0; k < 7; k++) cells.push('<span class="hx-mgap"></span>'); };
+      for (let k = 0; k < segLead; k++) cells.push('<span class="hx-pad"></span>');
+      seg.forEach(({ ds, min }, i) => {
+        const week = Math.floor((segLead + i) / 7);
+        const prevWeek = i === 0 ? -1 : Math.floor((segLead + i - 1) / 7);
+        if (week !== prevWeek && gaps.has(week)) pushGapCol();
 
-    /* ⑥ 按实测宽度反解尺寸，让点阵铺满（窗口变化时只更新变量） */
-    hxFit(cols, gaps.size);
+        let lv;
+        if (min === null) lv = 'na';
+        else if (min <= 0) lv = 0;
+        else {
+          const r = peak > 0 ? min / peak : 0;
+          lv = r <= 0.25 ? 1 : r <= 0.5 ? 2 : r <= 0.75 ? 3 : 4;
+        }
+        const cls = ['hx-c', 'l' + lv];
+        if (ds === today) cls.push('is-today');
+        if (ds === state.drill.sel) cls.push('is-sel');
+        const live = min !== null;
+        const label = !live
+          ? `${hxDateLabel(ds)}，尚未采集`
+          : min > 0
+            ? `${hxDateLabel(ds)}，当天 ${hm(min)}`
+            : `${hxDateLabel(ds)}，当天没有游玩`;
+        cells.push(
+          `<span class="${cls.join(' ')}" data-date="${ds}" aria-label="${escapeHtml(label)}"></span>`,
+        );
+      });
+      while (cells.length % 7 !== 0) cells.push('<span class="hx-pad"></span>');
+
+      const marks = [];
+      let lastCol = -1;
+      for (const { m, week } of monthWeek) {
+        const col = colOf.get(Math.min(week, segCols - 1)) ?? 1;
+        if (col <= lastCol) continue;
+        lastCol = col;
+        marks.push(`<span class="hx-ml" style="grid-column:${col}">${m}月</span>`);
+      }
+
+      const grid = $('hx-grid-' + idx), monthsBox = $('hx-months-' + idx);
+      grid.style.gridTemplateColumns = template;
+      grid.innerHTML = cells.join('');
+      monthsBox.style.gridTemplateColumns = template;
+      monthsBox.innerHTML = marks.join('');
+      maxCols = Math.max(maxCols, segCols);
+      maxSpaces = Math.max(maxSpaces, gaps.size);
+    }
+
+    /* ③ 两段共用同一套格子/间距变量，按实测宽度反解尺寸铺满 */
+    hxFit(maxCols, maxSpaces);
 
     /* ⑦ 概览 + 年份选择器 */
     const sumText = tracked
@@ -1785,7 +1799,7 @@
        氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
     /* 第 253 轮：点阵改为纯展示，仅保留悬停气泡，不承载点击 / 年份切换 */
-    const hxGrid = $('hx-grid');
+    const hxGrid = $('hx-root');  // 第 259 轮：事件委托到根，覆盖上下两段点阵
     if (hxGrid) {
       hxGrid.addEventListener('mouseover', (e) => {
         const c = e.target.closest('.hx-c');

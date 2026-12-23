@@ -1,6 +1,6 @@
-/* 第 258 轮：最近游玩 12 个月改 1~6 / 7~12 两行竖直排列、删除最左端星期列
- * 静态：.hx-dow 移除、.hx-months 6 列、hxFit 全宽、版本 app.js v183 / style.css v213 / replay.css v8
- * 运行时(1440/390)：12 标签两行(1~6 / 7~12)、无星期列、点阵铺满全宽、零溢出零异常
+/* 第 258/259 轮：删除星期列；12 个月的点阵本身按 1~6 / 7~12 拆成两段独立 7 行网格
+ * 静态：.hx-dow 移除、#hx-half 两段、月份刻度按 grid-column 对齐、app.js v184 / style.css v214 / replay.css v9
+ * 运行时(1440/390)：两段各 6 标签、格子显著放大(1440 ≥14px / 390 ≥7px)、全年 365 格、零溢出零异常
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -17,18 +17,20 @@ const css = rd('docs/replay.css');
 const app = rd('docs/app.js');
 
 console.log('== A 静态 ==');
-ok('A1 删除星期列、12 个月两行 6 列',
+ok('A1 删除星期列、点阵拆成上下半年两段独立网格',
   !/class="hx-dow"/.test(html) && !/\.hx-dow \{/.test(style) && !/\.hx-dow span/.test(style) &&
-  /\.hx-months \{[\s\S]*?grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/.test(style) &&
-  /grid-template-columns: minmax\(0, 1fr\);/.test(style) &&
-  /for \(let m = 1; m <= 12; m\+\+\) marks\.push\(`<span class="hx-ml">\$\{m\}月<\/span>`\)/.test(app));
-ok('A2 hxFit 用全宽、月份标签不再按周列号对齐',
+  (html.match(/class="hx-half"/g) || []).length === 2 &&
+  /id="hx-grid-1"/.test(html) && /id="hx-grid-2"/.test(html) &&
+  /id="hx-months-1"/.test(html) && /id="hx-months-2"/.test(html) &&
+  /\.hx-half \+ \.hx-half \{ margin-top: 26px; \}/.test(style));
+ok('A2 hxFit 按半年列数放大格子、月份刻度对齐各自起点',
   /const W = Math\.max\(220, root\.clientWidth\);/.test(app) &&
-  /monthsBox\.style\.gridTemplateColumns = '';/.test(app) &&
+  /Math\.min\(18, W \/ denom\)/.test(app) &&
+  /marks\.push\(`<span class="hx-ml" style="grid-column:\$\{col\}">\$\{m\}月<\/span>`\)/.test(app) &&
   /\.rp-root \.hx-ml \{ font-size: 12\.5px; \}/.test(css));
-ok('A3 版本串 app.js v183 / style.css v213 / replay.css v8',
-  /src="app\.js\?v=183"/.test(html) && /href="style\.css\?v=213"/.test(html) && /href="replay\.css\?v=8"/.test(html) &&
-  !/app\.js\?v=182/.test(html) && !/style\.css\?v=212/.test(html) && !/replay\.css\?v=7/.test(html));
+ok('A3 版本串 app.js v184 / style.css v214 / replay.css v9',
+  /src="app\.js\?v=184"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=9"/.test(html) &&
+  !/app\.js\?v=183/.test(html) && !/style\.css\?v=213/.test(html) && !/replay\.css\?v=8/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -43,19 +45,18 @@ async function snap(w, h) {
   await p.click('#steve-replay');
   await p.waitForTimeout(1000);
   const r = await p.evaluate(() => {
-    const pos = [...document.querySelectorAll('#hx-months .hx-ml')].map((e) => {
-      const b = e.getBoundingClientRect(); return { t: e.textContent, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width) };
+    const marks = (i) => [...document.querySelectorAll('#hx-months-' + i + ' .hx-ml')].map((e) => {
+      const b = e.getBoundingClientRect(); return { t: e.textContent, x: Math.round(b.x), y: Math.round(b.y) };
     });
+    const g = (i) => { const b = document.querySelector('#hx-grid-' + i).getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
     const root = document.querySelector('#hx-root').getBoundingClientRect();
-    const grid = document.querySelector('#hx-grid').getBoundingClientRect();
+    const cell = document.querySelector('#hx-grid-1 .hx-c');
     return {
       dow: document.querySelectorAll('.hx-dow').length,
-      labels: pos.length,
-      r1: pos.slice(0, 6).map((x) => x.t), r2: pos.slice(6, 12).map((x) => x.t),
-      y1: pos[0]?.y, y2: pos[6]?.y, rowsY: new Set(pos.map((x) => x.y)).size,
-      minW: Math.min(...pos.map((x) => x.w)),
-      rootW: Math.round(root.width), gridW: Math.round(grid.width), gridX: Math.round(grid.x), rootX: Math.round(root.x),
-      cells: document.querySelectorAll('#hx-grid .hx-c').length,
+      m1: marks(1), m2: marks(2), g1: g(1), g2: g(2),
+      rootW: Math.round(root.width),
+      cell: cell ? Math.round(cell.getBoundingClientRect().width) : 0,
+      cells: document.querySelectorAll('#hx-grid-1 .hx-c, #hx-grid-2 .hx-c').length,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
@@ -63,15 +64,16 @@ async function snap(w, h) {
   return r;
 }
 const d = await snap(1440, 900);
-ok('B1 1440 两行 1~6 / 7~12、星期列删除、点阵铺满全宽',
-  d.dow === 0 && d.labels === 12 && d.rowsY === 2 && d.y2 > d.y1 &&
-  d.r1.join(',') === '1月,2月,3月,4月,5月,6月' && d.r2.join(',') === '7月,8月,9月,10月,11月,12月' &&
-  d.minW > 30 && d.gridW === d.rootW && d.gridX === d.rootX && d.cells > 300 && d.overflowX === 0, d);
+ok('B1 1440 两段点阵上下排列、格子 15px、全年 365 格、月份对齐',
+  d.dow === 0 && d.m1.map((x) => x.t).join(',') === '1月,2月,3月,4月,5月,6月' &&
+  d.m2.map((x) => x.t).join(',') === '7月,8月,9月,10月,11月,12月' &&
+  d.g2.y > d.g1.y && d.g1.w === d.rootW && d.g2.w === d.rootW &&
+  d.cell >= 14 && d.cells === 365 && d.m1[0].x === d.g1.x && d.m2[0].x === d.g2.x && d.overflowX === 0, d);
 const m = await snap(390, 844);
-ok('B2 390 两行标签不重叠、点阵全宽、零溢出零异常',
-  m.dow === 0 && m.labels === 12 && m.rowsY === 2 && m.minW > 30 &&
-  m.gridW === m.rootW && m.gridX === m.rootX && m.overflowX === 0 && errs.length === 0,
-  { ...m, errs: errs.slice(0, 2) });
+ok('B2 390 两段点阵、格子 ≥7px、零溢出零异常',
+  m.dow === 0 && m.g2.y > m.g1.y && m.g1.w === m.rootW && m.cell >= 7 &&
+  m.cells === 365 && m.overflowX === 0 && errs.length === 0,
+  { cell: m.cell, cells: m.cells, g1: m.g1, g2: m.g2, errs: errs.slice(0, 2) });
 await browser.close();
 console.log('\n结果: ' + pass + ' PASS / ' + fail + ' FAIL');
 process.exit(fail ? 1 : 0);

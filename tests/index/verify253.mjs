@@ -30,9 +30,9 @@ ok('A2 左列上下叠 + 右列独立、纯展示、无点击控件',
   !/btn-csv-daily/.test(html) && !/rpJump/.test(app) && !/hxGrid\.addEventListener\('click'/.test(app));
 ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
-  /font-size: 22px/.test(css) && /font-size: 25px/.test(css));
+  /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 ok('A4 版本串与导航',
-  /src="app\.js\?v=183"/.test(html) && /href="style\.css\?v=213"/.test(html) && /href="replay\.css\?v=8"/.test(html) &&
+  /src="app\.js\?v=184"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=9"/.test(html) &&
   (html.match(/data-view="replay"/g) || []).length === 1);
 
 console.log('== B 运行时 ==');
@@ -73,8 +73,8 @@ const rp = await p.evaluate(() => {
     panelBg: panel ? getComputedStyle(panel).backgroundColor : null,
     panelBorder: panel ? getComputedStyle(panel).borderTopWidth : null,
     titleFont: parseFloat(getComputedStyle(document.querySelector('.rp-block-title')).fontSize),
-    hxCells: document.querySelectorAll('#hx-grid .hx-c').length,
-    hxClickable: document.querySelectorAll('#hx-grid .hx-c[role="button"]').length,
+    hxCells: document.querySelectorAll('#hx-root .hx-c').length,
+    hxClickable: document.querySelectorAll('#hx-root .hx-c[role="button"]').length,
     hxOverflow: document.querySelector('#hx-root').scrollWidth - document.querySelector('#hx-root').clientWidth,
     timeline: document.querySelectorAll('#timeline > *').length,
     report: document.querySelectorAll('#report .rp-cell').length,
@@ -95,9 +95,9 @@ ok('B4 三块内容齐全、纯展示无点击控件',
   { hxCells: rp.hxCells, timeline: rp.timeline, report: rp.report, hxClickable: rp.hxClickable, controls: rp.controls });
 
 // 点格子不选中、不展开
-await p.locator('#hx-grid .hx-c').first().click();
+await p.locator('#hx-root .hx-c').first().click();
 await p.waitForTimeout(250);
-ok('B5 点阵格子无点击效果', await p.evaluate(() => document.querySelectorAll('#hx-grid .hx-c.is-sel').length === 0));
+ok('B5 点阵格子无点击效果', await p.evaluate(() => document.querySelectorAll('#hx-root .hx-c.is-sel').length === 0));
 
 // 史蒂夫双向切换与旧深链
 await p.click('#steve-replay'); await p.waitForTimeout(400);

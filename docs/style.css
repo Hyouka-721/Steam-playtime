@@ -1481,21 +1481,17 @@ select:hover { border-color: var(--border-hi); }
   --hx-l3: #dd8438;
   --hx-l4: #bf6318;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  display: block;
 }
 /* 影院黑：深灰 → 亮蓝四档，取自参考截图的蓝阶；未采集比底色更深 */
 
-/* 第 258 轮：12 个月 1~6 / 7~12 两行竖直排列，星期列删除 */
+/* 第 259 轮：点阵按上半年 / 下半年拆成两段独立 7 行网格，月份刻度对齐各月起点 */
+.hx-half + .hx-half { margin-top: 26px; }
 .hx-months {
-  grid-column: 1; grid-row: 1;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px 10px; margin-bottom: 12px;
+  display: grid; gap: var(--hx-gap); height: 20px; align-items: end; margin-bottom: 6px;
 }
 .hx-ml { font-size: 12.5px; color: var(--text-dim); letter-spacing: .2px; white-space: nowrap; }
 .hx-grid {
-  grid-column: 1; grid-row: 2;
   display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--hx));
   column-gap: var(--hx-gap); row-gap: var(--hx-rowgap);
 }
@@ -1577,7 +1573,7 @@ select:hover { border-color: var(--border-hi); }
 
 @media (max-width: 860px) {
   /* 53 列在手机上放不下：整块横向滚动，不撑破文档（点阵本来就可以左右滑） */
-  .hx { --hx: clamp(6px, 1.55vw, 11px); grid-template-columns: minmax(0, 1fr); overflow-x: auto; padding-bottom: 6px; }
+  .hx { --hx: clamp(6px, 1.55vw, 11px); overflow-x: auto; padding-bottom: 6px; }
   .hx-row { grid-template-columns: 96px minmax(0, 1fr) 84px; gap: 10px; }
   .hx-row .rank-capsule-wrap { transform: scale(.72); transform-origin: left center; margin-right: -34px; }
   .hx-bar { display: none; }
