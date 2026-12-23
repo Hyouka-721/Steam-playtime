@@ -327,13 +327,14 @@ a { color: var(--accent); }
    2×2 的 C 原形只在 ≤900px 出现 —— fitRankRows 只在 >860 参与，那里没有「首屏 8 款」约束。 */
 .cards {
   display: grid; gap: 12px; padding: 28px 28px 10px;
-  grid-template-columns: 1.5fr 1fr 1fr 0.9fr 1fr;
+  /* 第 252 轮：成就卡删除，五列收成四列（1.5/1/1/1） */
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   align-items: stretch;
 }
-/* 1081~1200 这一档五列时主卡只有 ~270px，数字会被压到 19px 左右 —— 仍比「换成两行」划算：
-   两行会让卡区长高 ~58px，1200×900 的首屏 8 款当场退成 7 款。 */
+/* 1081~1200 这一档四列时主卡仍留足大数字宽度；
+   主卡独占第一行时不会撑高卡区（1440×860 首屏 8 整行预算不变）。 */
 @media (max-width: 1080px) {
-  .cards { grid-template-columns: repeat(4, 1fr); }
+  .cards { grid-template-columns: repeat(3, 1fr); }
   #card-lifetime { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {

@@ -1,11 +1,11 @@
 /* ============================================================
-   玩了什么 · 月度游戏回顾（第 248 轮）
-   UI 参考 Steam Replay 的章节式大数字 / 占比条 / 杂志感排版，
-   配色沿用首页暖阳米变量；独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块。
+   玩了什么 · 汇总展示（第 252 轮）
+   原月度回顾（月份箭头 / 大数字 / Top3 / 每日柱图 / 成就解锁）全部清空，
+   本视图现汇总「一年点阵」「游戏时间轴」「数据报告」三块。
+   独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块。
    ============================================================ */
 
 .rp-root {
-  position: relative;
   max-width: 1120px;
   margin: 0 auto;
   padding: 4px 4px 40px;
@@ -18,327 +18,41 @@
   font-size: 15px;
 }
 
-/* ---- 左右箭头切换上一月 / 下一月 ----
-   第 250 轮：下移与章首「STEAM REPLAY · 玩了什么」平齐，绝对定位不占流高，
-   下方标题/四卡/最常玩的竖直位置保持不变（hero 用 padding-top 补回原工具栏高度）。 */
-.rp-toolbar {
-  position: absolute;
-  top: 72px;
-  right: 4px;
-  display: flex;
-  align-items: center;
-  margin: 0;
-}
-.rp-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-  padding: 2px;
-  box-shadow: var(--card-shadow);
-}
-.rp-arrow {
-  appearance: none;
-  width: 26px; height: 26px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--text-strong);
-  font: inherit;
-  font-size: 19px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background var(--t-1), color var(--t-1);
-}
-.rp-arrow:hover:not(:disabled) { background: var(--sunken); color: var(--accent); }
-.rp-arrow:disabled { opacity: .28; cursor: default; }
-.rp-arrow:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.rp-nav-label {
-  min-width: 110px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-strong);
-  user-select: none;
-}
-
-/* ---- 章首：大标题 + 一句话叙事 ---- */
-.rp-hero {
-  padding: 74px 0 28px;
+/* ---- 章首 ---- */
+.rp-summary-head {
+  padding: 14px 0 24px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 .rp-kicker {
   font-size: 12px;
   letter-spacing: .22em;
   color: var(--accent);
   font-weight: 500;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 .rp-title {
-  font-size: clamp(34px, 5vw, 56px);
-  line-height: 1.12;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
   letter-spacing: -.02em;
-  margin: 0 0 14px;
-  color: var(--text-strong);
-  font-weight: 500;
-}
-.rp-title em { font-style: normal; color: var(--accent); }
-.rp-lede {
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--text-dim);
   margin: 0;
-  max-width: 760px;
-}
-
-/* ---- 四个大数字卡 ---- */
-.rp-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 38px;
-}
-.rp-stat {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--card-shadow), var(--inset-shine);
-  padding: 22px 22px 20px;
-  min-width: 0;
-}
-.rp-stat-num {
-  font-size: clamp(34px, 4vw, 50px);
-  line-height: 1.05;
-  letter-spacing: -.03em;
   color: var(--text-strong);
   font-weight: 500;
-  white-space: nowrap;
 }
-.rp-stat-num small {
-  font-size: 16px;
-  letter-spacing: 0;
-  color: var(--text-dim);
-  margin-left: 3px;
-  font-weight: 400;
-}
-.rp-stat-label {
-  margin-top: 9px;
-  font-size: 13px;
-  color: var(--text-faint);
-}
-.rp-stat:nth-child(1) .rp-stat-num { color: var(--accent); }
 
-/* ---- 章节通用 ---- */
-.rp-section { margin-bottom: 40px; }
-.rp-sec-head {
+/* ---- 三个汇总区块 ---- */
+.rp-block { margin-bottom: 34px; }
+.rp-block-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-.rp-sec-title {
-  font-size: 20px;
+.rp-block-title {
+  font-size: 19px;
   font-weight: 500;
   color: var(--text-strong);
   margin: 0;
 }
-.rp-sec-sub { font-size: 12px; color: var(--text-faint); }
-
-/* ---- Top 3 最常玩 ---- */
-.rp-tops {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-.rp-top {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.rp-top-cover {
-  width: 100%;
-  aspect-ratio: 460 / 215;
-  object-fit: cover;
-  display: block;
-  background: var(--sunken);
-}
-.rp-top-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
-.rp-top-rank { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 500; }
-.rp-top-name {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-strong);
-  margin: 3px 0 8px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.rp-top-hours { font-size: 22px; color: var(--text-strong); font-weight: 500; }
-.rp-top-hours small { font-size: 12px; color: var(--text-faint); font-weight: 400; margin-left: 2px; }
-.rp-top-bar {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--sunken);
-  margin-top: 12px;
-  overflow: hidden;
-}
-.rp-top-bar > span { display: block; height: 100%; border-radius: 99px; }
-.rp-top-pct { font-size: 12px; color: var(--text-faint); margin-top: 7px; }
-
-/* ---- 每日活动柱状图 ---- */
-.rp-days {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--card-shadow);
-  padding: 20px 22px 18px;
-}
-.rp-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 128px;
-}
-.rp-bar-slot {
-  flex: 1; min-width: 0; height: 100%;
-  display: flex; flex-direction: column; justify-content: flex-end;
-  cursor: help;
-}
-.rp-bar {
-  width: 100%;
-  min-height: 2px;
-  border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg, var(--accent), #efb46b);
-  transition: filter var(--t-1);
-}
-.rp-bar-slot:hover .rp-bar, .rp-bar-slot:focus-visible .rp-bar { filter: brightness(1.12); }
-.rp-bar-slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
-.rp-bar-slot.is-zero .rp-bar { background: var(--border-hi); opacity: .6; }
-.rp-bar-slot.is-zero:hover .rp-bar { opacity: 1; }
-.rp-bar-slot.is-peak .rp-bar { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
-.rp-bar-labels {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
-  font-size: 11px;
-  color: var(--text-faint);
-}
-
-/* ---- 柱状图悬停详情气泡（fixed 定位，挂在 body 上避免裁切） ---- */
-.rp-tip {
-  position: fixed;
-  z-index: 9999;
-  display: none;
-  pointer-events: none;
-  min-width: 200px;
-  max-width: 290px;
-  padding: 12px 14px;
-  background: var(--card-bg);
-  color: var(--text);
-  border: 1px solid var(--border-hi);
-  border-radius: var(--r-md);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
-  font-size: 12px;
-  line-height: 1.5;
-}
-.rp-tip-head {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-strong);
-  margin-bottom: 6px;
-}
-.rp-tip-total { color: var(--text-dim); margin-bottom: 6px; }
-.rp-tip-total b, .rp-tip-game b { color: var(--accent-2); font-weight: 500; }
-.rp-tip-game { display: flex; justify-content: space-between; gap: 12px; }
-.rp-tip-game span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rp-tip-game b { white-space: nowrap; }
-.rp-tip-more, .rp-tip-empty { color: var(--text-faint); margin-top: 3px; }
-.rp-tip-note { margin-top: 5px; color: var(--text-faint); font-size: 11px; }
-
-/* ---- 高光条（最长连续 / 单日峰值 / 本月新玩） ---- */
-.rp-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 38px;
-}
-.rp-hl {
-  border: 1px solid var(--tint-border);
-  background: var(--tint-1);
-  border-radius: var(--r-md);
-  padding: 16px 18px;
-}
-.rp-hl-v { font-size: 22px; font-weight: 500; color: var(--accent-2); }
-.rp-hl-k { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
-
-/* ---- 本月成就解锁 ---- */
-.rp-ach-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 10px;
-}
-.rp-ach {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  padding: 10px 12px;
-  min-width: 0;
-}
-.rp-ach-img {
-  width: 44px; height: 44px;
-  border-radius: 8px;
-  object-fit: cover;
-  flex: 0 0 auto;
-  background: var(--sunken);
-}
-.rp-ach-main { min-width: 0; flex: 1; }
-.rp-ach-name {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-strong);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.rp-ach-game { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
-.rp-ach-meta { font-size: 11px; color: var(--accent-2); margin-top: 2px; }
-.rp-empty {
-  padding: 30px;
-  text-align: center;
-  color: var(--text-faint);
-  background: var(--card-bg);
-  border: 1px dashed var(--border-hi);
-  border-radius: var(--r-md);
-  font-size: 14px;
-}
-
-@media (max-width: 900px) {
-  .rp-stats { grid-template-columns: repeat(2, 1fr); }
-  .rp-tops { grid-template-columns: 1fr; }
-  .rp-highlights { grid-template-columns: 1fr; }
-}
-@media (max-width: 520px) {
-  .rp-stats { gap: 10px; }
-  .rp-stat { padding: 16px; }
-  .rp-ach-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rp-arrow, .rp-bar { transition: none; }
-}
+.rp-block-sub { font-size: 12px; color: var(--text-faint); }

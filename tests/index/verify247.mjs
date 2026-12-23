@@ -23,7 +23,7 @@ const wjson = rd('docs/data/watch.json');
 const shard = rd('docs/data/watch/2026.json');
 const wat = rd('docs/watch.html');
 
-ok('A1 app.js 切视图回顶且版本 v176', /window\.scrollTo\(0, 0\);/.test(app) && /src="app\.js\?v=180"/.test(html));
+ok('A1 app.js 切视图回顶且版本 v176', /window\.scrollTo\(0, 0\);/.test(app) && /src="app\.js\?v=181"/.test(html));
 ok('A2 SW 按 watch.json 引用集合清孤儿海报', /function prunePosters\(\)/.test(sw) && /\.then\(prunePosters\)/.test(sw) && /var CACHE = 'watch-posters-v1'/.test(sw));
 ok('A3 英文片名三处同步为 The Two Towers',
   !/The Two Tower"/.test(wjson) && /The Two Towers"/.test(wjson) && /The Two Towers"/.test(shard) && /The Two Towers"/.test(wat));
