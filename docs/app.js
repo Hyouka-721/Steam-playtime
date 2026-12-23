@@ -1535,17 +1535,28 @@
     return true;
   }
 
+  /* 第 249 轮：史蒂夫头像双向切换「游戏时长 ↔ 玩了什么」，取代原返回按钮 */
+  function rpSyncSteve() {
+    const steve = $('steve-replay');
+    if (!steve) return;
+    const inReplay = state.view === 'replay';
+    const label = inReplay ? '返回游戏时长' : '打开玩了什么 · 月度游戏回顾';
+    steve.setAttribute('aria-label', label);
+    steve.setAttribute('title', inReplay ? '返回游戏时长' : '玩了什么 · 月度回顾');
+  }
+
   /* ---------- 新增交互的一次性绑定（放在 bind() 之后调用，避免改动原函数体） ---------- */
   function bindMore() {
     ensureHeroLayer();
-    // 第 248 轮：史蒂夫头像 → 「玩了什么」月度回顾（点击 / Enter / 空格）
+    // 第 249 轮：史蒂夫头像在「游戏时长」与「玩了什么」之间双向切换（点击 / Enter / 空格）
     const steve = $('steve-replay');
     if (steve) {
-      const openReplay = () => switchView('replay');
-      steve.addEventListener('click', openReplay);
+      const toggle = () => switchView(state.view === 'replay' ? 'lifetime' : 'replay');
+      steve.addEventListener('click', toggle);
       steve.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReplay(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       });
+      rpSyncSteve();
     }
     // 第 85 轮：游戏库卡恢复独立视图后，点击绑定也要回来（第 83 轮删卡时被一并移除）
     const gamesCard = $('card-games');
@@ -1772,6 +1783,7 @@
          放在 run() 内同步执行，View Transitions 的新快照直接取顶部，无二次跳动。 */
       window.scrollTo(0, 0);
       state.view = v;
+      rpSyncSteve();
       document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
       /* 第 203 轮：移动端底部 tab 与顶部卡片共用同一状态，切哪个都要同步 */
@@ -1948,9 +1960,76 @@
      数据全部来自首屏已有的 state.days / state.meta，成就明细复用 ensureAchDetail()，
      不新增数据管线。UI 参考 Steam Replay 的章节式大数字 + 占比条，配色沿用暖阳米。 */
   let rpMonth = null;
+  let rpDayInfo = new Map();
 
   function rpMonthList() {
     return (state.meta?.months || []).slice().sort();
+  }
+
+  /* 第 249 轮：每日活动柱状图悬停详情气泡（所有柱子，含 0 分钟的日子）。
+     气泡挂在 body 上用 fixed 定位，避免被卡片容器裁切；鼠标离开 / 重绘时收起、
+     滚动时跟着柱子重新定位（不能一 scroll 就隐藏，否则 hover 触发的自动滚动会误杀气泡）。 */
+  let rpTipSlot = null;
+
+  function rpTipHide() {
+    rpTipSlot = null;
+    const t = $('rp-tip');
+    if (t) t.style.display = 'none';
+  }
+
+  function rpTipPos(slot) {
+    const t = $('rp-tip');
+    if (!t || t.style.display !== 'block') return;
+    const r = slot.getBoundingClientRect();
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    let top = Math.min(r.top, r.bottom - 6) - h - 10;
+    if (top < 8) top = r.bottom + 10;
+    t.style.left = Math.round(left) + 'px';
+    t.style.top = Math.round(top) + 'px';
+  }
+
+  function rpTipShow(slot) {
+    const info = rpDayInfo.get(slot.dataset.day);
+    if (!info) return;
+    let t = $('rp-tip');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'rp-tip';
+      t.className = 'rp-tip';
+      t.setAttribute('role', 'tooltip');
+      document.body.appendChild(t);
+      window.addEventListener('scroll', () => {
+        if (rpTipSlot && rpTipSlot.isConnected) rpTipPos(rpTipSlot);
+        else rpTipHide();
+      }, { passive: true });
+    }
+    const week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+    const d = new Date(info.date + 'T12:00:00');
+    const head = Number(info.date.slice(5, 7)) + ' 月 ' + Number(info.date.slice(8, 10)) + ' 日 · ' + week[d.getDay()];
+    let body;
+    if (!info.minutes && !info.games.length) {
+      body = '<div class="rp-tip-empty">当日无游玩记录</div>';
+    } else {
+      const shown = info.games.slice(0, 5).map((g) =>
+        '<div class="rp-tip-game"><span>' + escapeHtml(g.name) + '</span><b>' + hm(g.minutes) + '</b></div>'
+      ).join('');
+      const more = info.games.length > 5
+        ? '<div class="rp-tip-more">另有 ' + (info.games.length - 5) + ' 款游戏</div>' : '';
+      body = '<div class="rp-tip-total">当日总时长 <b>' + hm(info.minutes) + '</b></div>' +
+        '<div class="rp-tip-list">' + shown + more + '</div>';
+    }
+    if (info.achs.length) {
+      const names = info.achs.slice(0, 3).map((a) => escapeHtml(a.name)).join('、');
+      body += '<div class="rp-tip-ach">解锁 ' + info.achs.length + ' 项成就' +
+        (names ? '：' + names + (info.achs.length > 3 ? ' 等' : '') : '') + '</div>';
+    }
+    if (info.note) body += '<div class="rp-tip-note">' + info.note + '</div>';
+    t.innerHTML = '<div class="rp-tip-head">' + head + '</div>' + body;
+    rpTipSlot = slot;
+    t.style.display = 'block';
+    rpTipPos(slot);
   }
 
   function rpAchOf(month) {
@@ -1974,6 +2053,7 @@
   function renderReplay() {
     const root = $('rp-root');
     if (!root) return;
+    rpTipHide();
     const months = rpMonthList();
     if (!months.length) { root.innerHTML = '<div class="rp-empty">暂无月度数据</div>'; return; }
     if (!rpMonth || !months.includes(rpMonth)) rpMonth = months[months.length - 1];
@@ -2028,11 +2108,17 @@
         ' 小时</strong>，在 ' + activeDays + ' 天里留下了记录，' +
         (achReady ? '还解锁了 <strong>' + achs.length + ' 项成就</strong>。' : '成就明细载入中…')
       : '这个月还没有游戏记录。';
-    const monthBtns = months.map((m) =>
-      '<button type="button" class="rp-month' + (m === rpMonth ? ' is-on' : '') +
-      '" data-month="' + m + '" aria-pressed="' + (m === rpMonth ? 'true' : 'false') + '">' +
-      Number(m.slice(0, 4)) + '.' + Number(m.slice(5, 7)) + '</button>'
-    ).join('');
+    // 第 249 轮：月份列表改为左右箭头（首尾月禁用边界按钮）
+    const mi = months.indexOf(rpMonth);
+    const atFirst = mi <= 0, atLast = mi >= months.length - 1;
+    const navHtml =
+      '<div class="rp-nav" role="group" aria-label="切换月份">' +
+      '<button type="button" class="rp-arrow" id="rp-prev" aria-label="上一月"' +
+      (atFirst ? ' disabled' : '') + '>‹</button>' +
+      '<span class="rp-nav-label">' + titleMonth + '</span>' +
+      '<button type="button" class="rp-arrow" id="rp-next" aria-label="下一月"' +
+      (atLast ? ' disabled' : '') + '>›</button>' +
+      '</div>';
 
     const pie = ['var(--pie-1)', 'var(--pie-2)', 'var(--pie-3)'];
     const topsHtml = games.slice(0, 3).map((g, i) => {
@@ -2049,15 +2135,36 @@
         '</div></div>';
     }).join('');
 
-    // 该月全部自然日的柱状图
+    // 该月全部自然日的柱状图 + 悬停详情数据（当日游戏明细、成就、采集备注）
+    const achByDate = new Map();
+    for (const a of achs) {
+      const k = rpMonth + '-' + a.date;
+      if (!achByDate.has(k)) achByDate.set(k, []);
+      achByDate.get(k).push(a);
+    }
+    rpDayInfo = new Map();
     const barMax = Math.max(1, peak.min);
     const barSlots = [];
     for (let i = 1; i <= lastDay; i++) {
       const ds = rpMonth + '-' + String(i).padStart(2, '0');
-      const m = Math.max(0, Number(state.days.get(ds)?.total_minutes) || 0);
+      const day = state.days.get(ds);
+      const m = Math.max(0, Number(day?.total_minutes) || 0);
       const h = m > 0 ? Math.max(4, Math.round((m / barMax) * 100)) : 0;
+      const gamesOfDay = (day?.games || [])
+        .filter((g) => (Number(g.minutes) || 0) > 0)
+        .map((g) => ({
+          name: g.name || state.meta?.games_index?.[String(g.appid)]?.name || String(g.appid),
+          minutes: Number(g.minutes) || 0
+        }))
+        .sort((a, b) => b.minutes - a.minutes);
+      const dayAchs = achByDate.get(ds) || [];
+      const note = day && (day.confidence === 'low' || (Number(day.span_days) || 1) > 1)
+        ? ((Number(day.span_days) || 1) > 1 ? '含 ' + day.span_days + ' 天补采' : '低置信度') : '';
+      rpDayInfo.set(ds, { date: ds, minutes: m, games: gamesOfDay, achs: dayAchs, note });
+      const aria = ds + '，' + hm(m) + (gamesOfDay.length ? '，' + gamesOfDay.map((g) => g.name + ' ' + hm(g.minutes)).join('、') : '');
       barSlots.push('<div class="rp-bar-slot' + (m === 0 ? ' is-zero' : '') +
-        (m === peak.min && m > 0 ? ' is-peak' : '') + '" title="' + ds + ' · ' + hm(m) + '">' +
+        (m === peak.min && m > 0 ? ' is-peak' : '') + '" data-day="' + ds +
+        '" tabindex="0" aria-label="' + escapeHtml(aria) + '">' +
         '<div class="rp-bar" style="height:' + h + '%"></div></div>');
     }
 
@@ -2074,8 +2181,7 @@
       : '<div class="rp-empty">' + (state.achReady ? '这个月还没有解锁成就' : '成就明细加载中…') + '</div>';
 
     root.innerHTML =
-      '<div class="rp-toolbar"><div class="rp-months">' + monthBtns + '</div>' +
-      '<button type="button" class="rp-back" id="rp-back">← 返回游戏时长</button></div>' +
+      '<div class="rp-toolbar">' + navHtml + '</div>' +
       '<div class="rp-hero"><p class="rp-kicker">STEAM REPLAY · 玩了什么</p>' +
       '<h2 class="rp-title"><em>' + titleMonth + '</em></h2>' +
       '<p class="rp-lede">' + lede + '</p></div>' +
@@ -2101,10 +2207,28 @@
       '<span class="rp-sec-sub">' + titleMonth + ' · ' + (achReady ? '共 ' + achs.length + ' 项' : '载入中') + '</span></div>' +
       '<div class="rp-ach-grid">' + achHtml + '</div></section>';
 
-    root.querySelectorAll('.rp-month').forEach((b) => {
-      b.addEventListener('click', () => { rpMonth = b.dataset.month; renderReplay(); });
-    });
-    $('rp-back')?.addEventListener('click', () => switchView('lifetime'));
+    const step = (d) => {
+      const k = months.indexOf(rpMonth) + d;
+      if (k < 0 || k >= months.length) return;
+      rpMonth = months[k];
+      renderReplay();
+    };
+    $('rp-prev')?.addEventListener('click', () => step(-1));
+    $('rp-next')?.addEventListener('click', () => step(1));
+    // 柱状图悬停 / 键盘聚焦显示当日详情
+    const bars = root.querySelector('.rp-bars');
+    if (bars) {
+      bars.addEventListener('mouseover', (e) => {
+        const s = e.target.closest('.rp-bar-slot');
+        if (s) rpTipShow(s);
+      });
+      bars.addEventListener('mouseleave', rpTipHide);
+      bars.addEventListener('focusin', (e) => {
+        const s = e.target.closest('.rp-bar-slot');
+        if (s) rpTipShow(s);
+      });
+      bars.addEventListener('focusout', rpTipHide);
+    }
   }
 
   (async function init() {

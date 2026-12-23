@@ -17,57 +17,53 @@
   font-size: 15px;
 }
 
-/* ---- 顶部：月份切换 + 返回 ---- */
+/* ---- 顶部：左右箭头切换上一月 / 下一月 ---- */
 .rp-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 26px;
+  justify-content: flex-end;
+  margin-bottom: 18px;
 }
-.rp-months {
-  display: flex;
+.rp-nav {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.rp-month {
-  appearance: none;
-  border: 1px solid var(--border-hi);
-  background: var(--sunken);
-  color: var(--text-dim);
-  font: inherit;
-  font-size: 13px;
-  padding: 7px 15px;
+  gap: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
-  cursor: pointer;
-  transition: background var(--t-1), color var(--t-1), border-color var(--t-1);
+  padding: 4px;
+  box-shadow: var(--card-shadow);
 }
-.rp-month:hover { border-color: var(--accent); color: var(--text-strong); }
-.rp-month.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
-.rp-month:focus-visible, .rp-back:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.rp-back {
+.rp-arrow {
   appearance: none;
-  border: 1px solid var(--border-hi);
+  width: 32px; height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
   background: transparent;
-  color: var(--text-dim);
+  color: var(--text-strong);
   font: inherit;
-  font-size: 13px;
-  padding: 7px 14px;
-  border-radius: var(--r-pill);
+  font-size: 22px;
+  line-height: 1;
   cursor: pointer;
-  transition: color var(--t-1), border-color var(--t-1);
+  transition: background var(--t-1), color var(--t-1);
 }
-.rp-back:hover { color: var(--accent); border-color: var(--accent); }
+.rp-arrow:hover:not(:disabled) { background: var(--sunken); color: var(--accent); }
+.rp-arrow:disabled { opacity: .28; cursor: default; }
+.rp-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rp-nav-label {
+  min-width: 116px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  user-select: none;
+}
 
 /* ---- 章首：大标题 + 一句话叙事 ---- */
 .rp-hero {
@@ -212,15 +208,22 @@
   gap: 4px;
   height: 128px;
 }
-.rp-bar-slot { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.rp-bar-slot {
+  flex: 1; min-width: 0; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  cursor: help;
+}
 .rp-bar {
   width: 100%;
   min-height: 2px;
   border-radius: 3px 3px 0 0;
   background: linear-gradient(180deg, var(--accent), #efb46b);
-  transition: transform var(--t-1);
+  transition: filter var(--t-1);
 }
+.rp-bar-slot:hover .rp-bar, .rp-bar-slot:focus-visible .rp-bar { filter: brightness(1.12); }
+.rp-bar-slot:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
 .rp-bar-slot.is-zero .rp-bar { background: var(--border-hi); opacity: .6; }
+.rp-bar-slot.is-zero:hover .rp-bar { opacity: 1; }
 .rp-bar-slot.is-peak .rp-bar { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
 .rp-bar-labels {
   display: flex;
@@ -229,6 +232,43 @@
   font-size: 11px;
   color: var(--text-faint);
 }
+
+/* ---- 柱状图悬停详情气泡（fixed 定位，挂在 body 上避免裁切） ---- */
+.rp-tip {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  pointer-events: none;
+  min-width: 200px;
+  max-width: 290px;
+  padding: 12px 14px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.rp-tip-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 6px;
+}
+.rp-tip-total { color: var(--text-dim); margin-bottom: 6px; }
+.rp-tip-total b, .rp-tip-game b { color: var(--accent-2); font-weight: 500; }
+.rp-tip-game { display: flex; justify-content: space-between; gap: 12px; }
+.rp-tip-game span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-tip-game b { white-space: nowrap; }
+.rp-tip-more, .rp-tip-empty { color: var(--text-faint); margin-top: 3px; }
+.rp-tip-ach {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  color: var(--accent-2);
+}
+.rp-tip-note { margin-top: 5px; color: var(--text-faint); font-size: 11px; }
 
 /* ---- 高光条（最长连续 / 单日峰值 / 本月新玩） ---- */
 .rp-highlights {
@@ -301,5 +341,5 @@
   .rp-ach-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rp-month, .rp-back, .rp-bar { transition: none; }
+  .rp-arrow, .rp-bar { transition: none; }
 }

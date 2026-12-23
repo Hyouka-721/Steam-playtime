@@ -2,7 +2,7 @@
  * 第 248 轮验证：史蒂夫头像 → 「玩了什么」月度回顾（Steam Replay 版式）
  *  - 静态：史蒂夫入口语义、氛围开关已解绑、replay.css/view-replay 存在、版本串
  *  - 运行时：点头像/键盘/深链进入、月度统计与数据一致、Top3/柱状图/成就、
- *            月份切换、返回、氛围开关不受影响、零溢出零异常
+ *            箭头翻月、史蒂夫双向切换、氛围开关不受影响、零溢出零异常
  * 用法：node tests/index/verify248.mjs（需本地服务 8895）
  */
 import fs from 'node:fs';
@@ -24,8 +24,8 @@ const sw = rd('docs/sw.js');
 
 ok('A1 史蒂夫头像语义为月度回顾入口', /id="steve-replay" role="button" tabindex="0"\s+aria-label="打开玩了什么/.test(html));
 ok('A2 ambience.js 已解绑头像、回归页脚单控', !/ambience-avatar/.test(amb) && !/ORDER = \[/.test(amb) && /getElementById\('ambience-seg'\)/.test(amb));
-ok('A3 视图容器与独立样式存在', /id="view-replay"/.test(html) && /href="replay\.css\?v=1"/.test(html) && css.includes('.rp-toolbar') && css.includes('.rp-tops'));
-ok('A4 版本串与 SW 预热正确', /src="app\.js\?v=178"/.test(html) && /src="ambience\.js\?v=4"/.test(html) && /font\|style\|replay\|app\|fx/.test(sw));
+ok('A3 视图容器与独立样式存在', /id="view-replay"/.test(html) && /href="replay\.css\?v=2"/.test(html) && css.includes('.rp-toolbar') && css.includes('.rp-tops'));
+ok('A4 版本串与 SW 预热正确', /src="app\.js\?v=179"/.test(html) && /src="ambience\.js\?v=4"/.test(html) && /font\|style\|replay\|app\|fx/.test(sw));
 ok('A5 applyHash 支持 #/replay 深链', /'data', 'replay'/.test(app) && /if \(v === 'replay'\)/.test(app));
 
 console.log('== B 运行时 ==');
@@ -42,7 +42,7 @@ const snap = () => p.evaluate(() => ({
   tops: [...document.querySelectorAll('.rp-top-name')].map((x) => x.textContent),
   bars: document.querySelectorAll('.rp-bar-slot').length,
   achs: document.querySelectorAll('.rp-ach').length,
-  months: [...document.querySelectorAll('.rp-month')].map((x) => x.dataset.month),
+  nav: document.querySelector('.rp-nav-label')?.textContent,
   overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
 }));
 
@@ -56,11 +56,11 @@ ok('B2 月度统计与当日数据一致（12月 51.5h / 22天 / 7款 / 35成就
 ok('B3 Top3 / 柱状图 / 成就网格齐全', r.tops.length === 3 && r.bars === 23 && r.achs === 35, { tops: r.tops, bars: r.bars, achs: r.achs });
 ok('B4 三列并排、零溢出', await p.evaluate(() => getComputedStyle(document.querySelector('.rp-tops')).gridTemplateColumns.split(' ').length === 3) && r.overflowX === 0);
 
-// 月份切换
-await p.click('.rp-month[data-month="2026-11"]');
+// 月份切换（第 249 轮起为左右箭头）
+await p.click('#rp-prev');
 await p.waitForTimeout(500);
 const r2 = await snap();
-ok('B5 切 11 月数据随之更新', r2.title === '2026 年 11 月' && r2.stats[0] === '72.7小时' && r2.achs === 43, { title: r2.title, stats: r2.stats, achs: r2.achs });
+ok('B5 上一月箭头切 11 月数据随之更新', r2.title === '2026 年 11 月' && r2.stats[0] === '72.7小时' && r2.achs === 43, { title: r2.title, stats: r2.stats, achs: r2.achs });
 
 // 氛围开关不受影响
 const ambBefore = await p.evaluate(() => localStorage.getItem('ambience.mode'));
@@ -69,10 +69,10 @@ await p.waitForTimeout(250);
 const ambAfter = await p.evaluate(() => localStorage.getItem('ambience.mode'));
 ok('B6 氛围开关回归页脚单控且正常', ambAfter === 'rain' && ambAfter !== ambBefore, { before: ambBefore, after: ambAfter });
 
-// 返回 + 键盘进入 + 深链
-await p.click('#rp-back');
+// 史蒂夫双向切换 + 键盘进入 + 深链
+await p.click('#steve-replay');
 await p.waitForTimeout(500);
-ok('B7 返回按钮回到游戏时长', await p.evaluate(() => location.hash) === '#/lifetime');
+ok('B7 史蒂夫头像从玩了什么返回游戏时长', await p.evaluate(() => location.hash) === '#/lifetime');
 await p.focus('#steve-replay');
 await p.keyboard.press('Enter');
 await p.waitForTimeout(500);
