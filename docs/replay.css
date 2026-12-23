@@ -1,8 +1,8 @@
 /* ============================================================
-   玩了什么 · 三栏并列汇总展示（第 253 轮）
+   玩了什么 · 三栏并列汇总展示（第 253 轮建立，第 256 轮全面排版优化）
    最近游玩（点阵）/ 游戏时间轴 / 数据 三块并列，仅做展示、不承载点击；
-   去除面板背景填充，放大字体，优化排版。
-   独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块。
+   去除面板背景填充，放大字体，统一字阶、留白与三栏内容密度。
+   独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块与冻结几何守卫。
    ============================================================ */
 
 .rp-root {
@@ -14,7 +14,7 @@
 .rp-summary-head {
   padding: 8px 0 18px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .rp-kicker {
   font-size: 13px;
@@ -36,7 +36,7 @@
 .rp-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   align-items: start;
 }
 .rp-block { min-width: 0; }
@@ -45,8 +45,8 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 .rp-block-title {
@@ -54,8 +54,9 @@
   font-weight: 500;
   color: var(--text-strong);
   margin: 0;
+  letter-spacing: -.01em;
 }
-.rp-block-sub { font-size: 13px; color: var(--text-faint); white-space: nowrap; }
+.rp-block-sub { font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
 
 /* ---- 去除背景填充：面板透明、无边框无阴影 ---- */
 .rp-root .panel,
@@ -68,40 +69,72 @@
   margin: 0 !important;
   border-radius: 0 !important;
 }
-.rp-root .panel-head { padding: 0 0 10px; margin: 0 0 8px; }
-.rp-root .panel-head h2 { font-size: 18px; margin: 0; }
+.rp-root .panel-head { padding: 0 0 10px; margin: 0 0 10px; }
+.rp-root .panel-head h2 { font-size: 17px; font-weight: 500; margin: 0; color: var(--text-dim); }
 
-/* ---- 放大字体 & 纯展示细节 ---- */
-.rp-root .hx-sum { font-size: 14px; line-height: 1.5; margin: 0; }
-.rp-root .hx-ml,
-.rp-root .hx-dow span,
-.rp-root .hx-legend { font-size: 12.5px; }
+/* ---- 左栏：点阵 ---- */
+.rp-root .hx-sum { font-size: 14px; line-height: 1.6; margin: 0; color: var(--text-dim); }
+.rp-root .hx-sum b { color: var(--text-strong); }
+.rp-root .hx-months,
+.rp-root .hx-ml { font-size: 11px; }
+.rp-root .hx-dow span { font-size: 12px; }
+.rp-root .hx-legend { font-size: 12px; }
+.rp-root .hx-foot { margin-top: 10px; }
 .rp-root .hx-c { cursor: default; }
 .rp-root .hx-c:hover { outline: none !important; }
 
-.rp-root .tl-item { grid-template-columns: 94px 34px 1fr; }
-.rp-root .tl-month { font-size: 25px; }
-.rp-root .tl-range,
-.rp-root .tl-hours,
-.rp-root .tl-cap-hours { font-size: 13px; }
+/* ---- 中栏：时间轴（第 256 轮：按窄列重定卡片尺寸与字阶，避免单栏被撑到 15000px+）---- */
+.rp-root .timeline { padding-top: 2px; }
+.rp-root .tl-item { grid-template-columns: 76px 22px 1fr; }
+.rp-root .tl-left { padding: 2px 4px 0 0; }
+.rp-root .tl-month { font-size: 19px; font-weight: 500; letter-spacing: 0; }
+.rp-root .tl-month-ph { min-height: 23px; }
+.rp-root .tl-week { font-size: 11.5px; margin-top: 2px; }
+.rp-root .tl-week-total { font-size: 18px; font-weight: 500; margin-top: 2px; letter-spacing: 0; }
+.rp-root .tl-node { min-height: 44px; }
+.rp-root .tl-dot { top: 10px; width: 9px; height: 9px; box-shadow: 0 0 0 2px var(--ring); }
+.rp-root .tl-item:first-child .tl-node::before { top: 14px; }
+.rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 14px); }
+.rp-root .tl-body { padding: 0 0 14px 2px; }
+.rp-root .tl-games { gap: 6px; }
+.rp-root .tl-game { border-radius: 6px; box-shadow: none; }
+.rp-root .tl-game.lg { width: 104px; height: 48px; }
+.rp-root .tl-game.md { width: 80px; height: 37px; }
+.rp-root .tl-game.sm { width: 62px; height: 29px; }
+.rp-root .tl-game.is-icon img { width: 26px; height: 26px; }
+.rp-root .tl-badge { font-size: 10px; padding: 0 4px; border-radius: 4px; right: 3px; bottom: 3px; }
+.rp-root .tl-milestone { margin-top: 7px; font-size: 12px; padding: 4px 10px; }
+.rp-root .tl-milestone b { font-size: 13px; }
 
-.rp-root .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+/* ---- 右栏：数据 ---- */
+.rp-root .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
 .rp-root .rp-cell {
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
-  padding: 10px 0;
+  padding: 12px 0;
 }
-.rp-root .rp-label { font-size: 13.5px; }
-.rp-root .rp-value { font-size: 24px; margin-top: 2px; }
-.rp-root .rp-sub { font-size: 13px; }
+.rp-root .rp-label { font-size: 13px; }
+.rp-root .rp-value { font-size: 25px; margin-top: 3px; }
+.rp-root .rp-sub { font-size: 12.5px; }
 .rp-root .pace,
 .rp-root .about,
 .rp-root .health { font-size: 13.5px; line-height: 1.65; }
+.rp-root .about { margin-top: 18px; }
+.rp-root .about ul { grid-template-columns: 1fr; gap: 8px; }
 .rp-root .pie-wrap-compact .pie-name,
-.rp-root .pie-wrap-compact .pie-val { font-size: 13px; }
+.rp-root .pie-wrap-compact .pie-val { font-size: 12.5px; }
 
 @media (max-width: 1100px) {
-  .rp-cols { grid-template-columns: 1fr; gap: 28px; }
+  .rp-cols { grid-template-columns: 1fr; gap: 30px; }
+  .rp-root .tl-item { grid-template-columns: 96px 34px 1fr; }
+  .rp-root .tl-month { font-size: 23px; }
+  .rp-root .tl-week { font-size: 13.5px; }
+  .rp-root .tl-week-total { font-size: 22px; }
+  .rp-root .tl-node { min-height: 58px; }
+  .rp-root .tl-game.lg { width: 148px; height: 69px; }
+  .rp-root .tl-game.md { width: 104px; height: 48px; }
+  .rp-root .tl-game.sm { width: 76px; height: 36px; }
+  .rp-root .tl-badge { font-size: 12px; padding: 0 6px; }
 }

@@ -1954,3 +1954,20 @@ body.gd-lock { overflow: hidden; }
   color: var(--text-dim);
   margin-left: 8px;
 }
+
+/* ============================================================
+   第 256 轮：GameTime 全面排版优化（不改上方冻结几何守卫）
+   · 榜单字阶抬一档：序号/游戏名 16→17px、前三名 22→24px、时长 14.5→15.5px；
+     列宽、行高、.panel 18px padding 与 6.73em 标题全部不动。
+   · 移动端 ≤480px 页眉紧凑化：图标 88→62px、标题 44→30px，
+     「My Game Time」一行放下，页眉高度从 239px 降到约 90px。
+   ============================================================ */
+#lt-list .rank-no { font-size: 17px; }
+#lt-list .rank-no.r1, #lt-list .rank-no.r2, #lt-list .rank-no.r3 { font-size: 24px; }
+#lt-list .rank-name-t { font-size: 17px; }
+#lt-list .rank-min { font-size: 15.5px; }
+@media (max-width: 480px) {
+  .site-header { padding: 12px 14px; gap: 8px; }
+  .logo, .header-avatar { width: 62px; height: 62px; }
+  .site-title { font-size: 30px; }
+}

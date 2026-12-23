@@ -27,7 +27,7 @@ ok('A2 v2c-hero 字体关系（500 / -0.02em / 三层结构 / 无逗号）',
   /\.lh-value \.lv-m \{[^}]*font-weight: 500;[^}]*letter-spacing: 0;[^}]*color: var\(--text-strong\);/.test(style) &&
   /\.lh-value \.lv-u \{[^}]*letter-spacing: \.14em;/.test(style) &&
   /function hmHero\(m\)[\s\S]{0,420}`<b class="lv-h">\$\{h\}<\/b><span class="lv-u">h<\/span>`/.test(app));
-ok('A3 版本串 style.css v210', /href="style\.css\?v=211"/.test(html) && !/style\.css\?v=209/.test(html));
+ok('A3 版本串 style.css v210', /href="style\.css\?v=212"/.test(html) && !/style\.css\?v=209/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
