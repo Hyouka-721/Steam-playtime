@@ -28,7 +28,7 @@ ok('A3 详情柱列改用 data 属性 + 自定义气泡，不再原生 title',
   /function gdTipShow\(/.test(js) && /gdTipShow\(col\)/.test(js) &&
   /class="gd-bar-col\$\{hot\}" data-start="\$\{w\.start\}" data-min="\$\{w\.minutes\}"/.test(js) &&
   !/class="gd-bar-col\$\{hot\}" title=/.test(js) && /id="gd-tip"/.test(js));
-ok('A4 版本串 style 219 / app 192', /style\.css\?v=221/.test(html) && /app\.js\?v=194/.test(html));
+ok('A4 版本串 style 219 / app 192', /style\.css\?v=222/.test(html) && /app\.js\?v=195/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

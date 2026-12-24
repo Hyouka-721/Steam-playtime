@@ -59,12 +59,12 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
   font-display: block;
 }
 </style>
-<link rel="stylesheet" href="style.css?v=221">
+<link rel="stylesheet" href="style.css?v=222">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=14">
+<link rel="stylesheet" href="replay.css?v=15">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -124,38 +124,10 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
              第 271 轮：不再初始 hidden —— 空容器先占住柱图区高度，数据到达填充时不推动下方榜单（CLS） -->
         <div class="lh-weeks" id="lh-weeks"></div>
       </div>
-      <!-- 第 272 轮：桌面榜单工具条（筛选全部 / 在玩 / 未启动 + 名称搜索） -->
-      <div class="rank-tools" id="rank-tools">
-        <div class="rt-tabs" role="group" aria-label="筛选榜单">
-          <button type="button" data-rf="all" class="on" aria-pressed="true">全部</button>
-          <button type="button" data-rf="playing" aria-pressed="false">在玩</button>
-          <button type="button" data-rf="idle" aria-pressed="false">未启动</button>
-        </div>
-        <label class="rt-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5"/></svg>
-          <input type="search" id="rank-search" placeholder="搜索游戏名称…" aria-label="搜索游戏名称" autocomplete="off" spellcheck="false">
-        </label>
-      </div>
       <div id="lt-list" class="rank-list">
         <!-- 骨架屏（2026-10-18 首屏优化）：直接写在 HTML 里，随首个字节就显示，
              不必等 app.js 下载执行（GitHub Pages 每次请求 TTFB 300~580ms，
              等脚本到位再铺骨架等于白等）。数据渲染时整块替换，形状与真实行一致。 -->
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
-        <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
         <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
         <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
         <div class="sk-row"><span class="sk-block sk-no"></span><span class="sk-block sk-cap"></span><span class="sk-block sk-line"></span><span class="sk-block sk-bar"></span><span class="sk-block sk-min"></span><span class="sk-block sk-date"></span></div>
@@ -323,7 +295,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=194" onerror="__appFail()"></script>
+<script src="app.js?v=195" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。
@@ -360,7 +332,6 @@ if ('serviceWorker' in navigator) {
       <div class="gd-title">
         <h3 class="gd-name" id="gd-name">—</h3>
         <div class="gd-sub" id="gd-sub"></div>
-        <div class="gd-rank" id="gd-rank"></div>
       </div>
     </div>
     <div class="gd-kpis" id="gd-kpis"></div>

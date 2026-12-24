@@ -26,7 +26,7 @@ ok('A2 取消背景填充、左对齐、Black Rose 艺术字与渐变字色',
   /\.lh-value \{[\s\S]*?font-family: 'Black Rose'/.test(style) &&
   /\.lh-value \.lv-h \{[\s\S]*?background: linear-gradient\(150deg, var\(--accent-2\), var\(--accent\) 55%, #e9a24c\);/.test(style) &&
   /-webkit-background-clip: text;/.test(style) && /filter: drop-shadow\(/.test(style));
-ok('A3 版本串 style.css v221', /href="style\.css\?v=221"/.test(html) && !/style\.css\?v=210/.test(html));
+ok('A3 版本串 style.css v222', /href="style\.css\?v=222"/.test(html) && !/style\.css\?v=210/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -62,8 +62,7 @@ const r = await p.evaluate(() => {
 ok('B1 与游戏详情同栏、居左对齐、无底色、花体艺术字生效',
   r.inPanel && r.kickerText === '' && r.bg === 'none' && r.align === 'left' &&
   r.font.includes('Black Rose') && r.size >= 150 &&
-  r.heroLeft === r.firstLeft && r.toolsTop >= r.heroBottom - 2 && r.firstTop > r.toolsBottom &&
-  r.firstTop - r.heroBottom < 110, r);
+  r.heroLeft === r.firstLeft && r.firstTop > r.heroBottom && r.firstTop - r.heroBottom < 40, r);
 ok('B2 57 行榜单、无逗号、零溢出零异常',
   r.text && !r.text.includes(',') && r.rows > 30 && r.overflowX === 0 && errs.length === 0,
   { text: r.text, rows: r.rows, errs: errs.slice(0, 2) });

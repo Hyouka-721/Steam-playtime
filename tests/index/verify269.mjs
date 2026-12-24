@@ -29,8 +29,8 @@ ok('A3 渲染函数与样式齐全',
   /function renderReplayFan\(\)/.test(js) && /renderReplayFan\(\);/.test(js) &&
   /\.rp-fan \{[\s\S]*?display: flex/.test(rcss) && /\.rp-fan img:nth-child\(4\)/.test(rcss) &&
   /@media \(max-width: 860px\) \{\s*\.rp-fan \{ display: none; \}/.test(rcss));
-ok('A4 版本串 style 221 / replay 14 / app 194',
-  /style\.css\?v=221/.test(html) && /replay\.css\?v=14/.test(html) && /app\.js\?v=194/.test(html));
+ok('A4 版本串 style 222 / replay 15 / app 195',
+  /style\.css\?v=222/.test(html) && /replay\.css\?v=15/.test(html) && /app\.js\?v=195/.test(html));
 
 // 期望：按 last_played 倒序（同日按累计时长倒序）取前 4 款已玩游戏
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));

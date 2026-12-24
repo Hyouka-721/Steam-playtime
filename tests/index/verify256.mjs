@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=221"/.test(html) && /href="replay\.css\?v=14"/.test(html) &&
+  /href="style\.css\?v=222"/.test(html) && /href="replay\.css\?v=15"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
@@ -48,9 +48,8 @@ const home = await p.evaluate(() => ({
   rows: document.querySelectorAll('.rank-item').length,
   overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
 }));
-// 第 272 轮：桌面 ≥1200 改两列紧凑榜单，字阶收紧为 14 / 15 / 13px（单列宽屏仍 17/17/15.5）
-ok('B1 两列榜单字阶 14/15/13px、57 行、零溢出',
-  home.no === 14 && home.name === 15 && home.min === 13 && home.rows > 30 && home.overflowX === 0, home);
+ok('B1 榜单字阶 17/17/15.5px、57 行、零溢出',
+  home.no === 17 && home.name === 17 && home.min === 15.5 && home.rows > 30 && home.overflowX === 0, home);
 await p.click('#steve-replay');
 await p.waitForTimeout(1100);
 const rp = await p.evaluate(() => {

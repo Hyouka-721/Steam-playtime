@@ -199,16 +199,57 @@
   .rp-root .tl-badge { font-size: 12px; padding: 0 6px; }
 }
 
-/* ---- 第 272 轮：桌面端「玩了什么」优化 ----
-   1) 左列（点阵 + 数据小卡）滚动时吸顶，填掉时间轴右侧 6000px 滚动时的左侧空白；
-   2) 六张数据小卡改 3 列 × 2 行，日期与时长不再折行；
-   3) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题。 */
-@media (min-width: 1101px) {
-  .rp-stack { position: sticky; top: 188px; }   /* 让开 172px 吸顶页眉 */
-}
+/* ---- 第 272/273 轮：桌面端「玩了什么」优化 ----
+   1) 数据小卡改 3 列 × 2 行，日期与时长不再折行；
+   2) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题；
+   3) 第 273 轮：整个视图锁定在视口内 —— 标题+扇形（.rp-summary-head）与左列（点阵+数据卡）
+      固定不动，只有右列时间轴（#rp-sec-timeline）在自身容器内滚动。 */
 .rp-root .health { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .rp-root .h-value { white-space: nowrap; }
 @media (max-width: 860px) {
   .rp-root .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .rp-fan { padding: 4px 10px 4px 0; }
+
+@media (min-width: 1101px) {
+  /* 视口高度 = 吸顶页眉 172 + 视图 + 页脚 74，页面本身不再滚动（无整页滚动条） */
+  #view-replay.active {
+    height: calc(100vh - 172px - 74px);
+    padding: 8px 28px 0;
+    overflow: hidden;
+  }
+  #view-replay .rp-root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 21px;
+  }
+  #view-replay .rp-summary-head {
+    flex: none;
+    padding: 2px 0 10px;
+    margin-bottom: 10px;
+  }
+  #view-replay .rp-cols {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  /* 左列自然高度收敛在 1440×900 的可用高度内（约 529px）；更矮的笔记本屏退回自身滚动，不致裁切 */
+  #view-replay .rp-stack {
+    position: static;
+    min-height: 0;
+    gap: 20px;
+    overflow-y: auto;
+  }
+  #view-replay .rp-root .health { margin-bottom: 0; }
+  #view-replay #rp-sec-data .h-item { padding: 7px 12px; }
+  #view-replay #rp-sec-timeline {
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+  }
+  #view-replay #rp-sec-timeline .timeline { padding-bottom: 18px; }
+}
