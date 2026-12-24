@@ -137,12 +137,18 @@
 
 /* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
 .rp-root .timeline { padding-top: 2px; }
-.rp-root .tl-item { grid-template-columns: 88px 26px 1fr; }
+.rp-root .tl-item { grid-template-columns: 88px 26px 1fr; position: relative; }
 .rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) {
   /* 第 275 轮：按用户要求删除月份之间的分隔横线，只保留月份字的呼吸间距 */
   padding-top: 18px;
 }
-.rp-root .tl-left { padding: 2px 4px 0 0; }
+/* 第 277 轮：左列（月份占位 + 周区间 + 周总时长）不参与行高计算 ——
+   否则左列比其他列矮/高会吞掉或撑大周间距，右列卡片之间无法统一到 12px。
+   内容溢出可见，排在下一行左列开头（月份占位留白）之上不会重叠。 */
+.rp-root .tl-left { padding: 2px 4px 0 0; height: 0; }
+/* 跨月时上一周左列文字会溢出到本月顶部间距里；把月份标题及周日期整体下移 8px，
+   与上一周周时长留出呼吸空间（右列卡片间距仍严格 18px） */
+.rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) .tl-left { padding-top: 10px; }
 .rp-root .tl-month { font-size: 24px; font-weight: 500; letter-spacing: 0; color: var(--accent-2); }
 .rp-root .tl-month-ph { min-height: 28px; }
 .rp-root .tl-week { font-size: 12px; margin-top: 2px; }
@@ -151,7 +157,7 @@
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
 .rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 15px); }
-.rp-root .tl-body { padding: 0 0 16px 2px; }
+.rp-root .tl-body { padding: 0 0 12px 2px; }
 .rp-root .tl-games { gap: 8px; }
 .rp-root .tl-game { border-radius: 7px; box-shadow: none; }
 .rp-root .tl-game.lg { width: 132px; height: 61px; }
@@ -161,8 +167,10 @@
 .rp-root .tl-badge { font-size: 11px; padding: 0 5px; border-radius: 4px; right: 3px; bottom: 3px; }
 .rp-root .tl-milestone { margin-top: 8px; font-size: 12.5px; padding: 4px 12px; }
 .rp-root .tl-milestone b { font-size: 14px; }
-/* 第 276 轮：里程碑所在周的底部留白收小（16px → 6px），避免「游戏时长突破 Xh」下方显空 */
-.rp-root .tl-item:has(.tl-milestone) .tl-body { padding-bottom: 6px; }
+/* 第 276/277 轮：里程碑所在周底部留白 2px；跨月时下一周只保留 18px 顶部间距（这里清零） */
+.rp-root .tl-item:has(.tl-milestone) .tl-body { padding-bottom: 2px; }
+.rp-root .tl-item:has(+ .tl-item .tl-month:not(.tl-month-ph)) .tl-body { padding-bottom: 0; }
+.rp-root .tl-item:last-child .tl-body { padding-bottom: 0; }
 
 /* ---- 右栏：数据 ---- */
 .rp-root .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }

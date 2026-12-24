@@ -23,10 +23,11 @@ ok('A1 抽屉 × 关闭键已从 HTML / CSS / JS 移除',
   !/\.gd-close/.test(rcssNoCmt) && /tabindex="-1"/.test(html.slice(html.indexOf('<aside class="gd"'))));
 ok('A2 抽屉头部不再为关闭键留右侧空档',
   /\.gd-head \{[^}]*display: flex;[^}]*padding-right: 0;|\.gd-head \{ display: flex; gap: 12px; align-items: flex-start; \}/.test(css));
-ok('A3 里程碑所在周底部留白收小到 6px',
-  /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 6px; \}/.test(rcss));
-ok('A4 版本串 style 224 / replay 17 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=17/.test(html) && /app\.js\?v=198/.test(html));
+ok('A3 里程碑所在周底部留白 2px、跨月前一周清零（仅保留 18px）',
+  /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
+  /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss));
+ok('A4 版本串 style 224 / replay 18 / app 198',
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=18/.test(html) && /app\.js\?v=198/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -74,11 +75,11 @@ const ms = await p.evaluate(() => [...document.querySelectorAll('.tl-milestone')
   return {
     text: m.innerText.trim(),
     padBottom: getComputedStyle(body).paddingBottom,
-    gapToNext: next ? Math.round(next.getBoundingClientRect().top - m.getBoundingClientRect().bottom) : null,
+    gapToNext: next ? Math.round(next.querySelector('.tl-body').firstElementChild.getBoundingClientRect().top - m.getBoundingClientRect().bottom) : null,
   };
 }));
-ok('B4 每个里程碑所在周底部留白 6px，下方紧接下一周',
-  ms.length >= 3 && ms.every((x) => x.padBottom === '6px' && x.gapToNext === 6), ms);
+ok('B4 每个里程碑所在周底部留白 2px（跨月那一周为 18px 月份间距）',
+  ms.length >= 3 && ms.every((x) => x.padBottom === (x.gapToNext === 18 ? '0px' : '2px') && (x.gapToNext === 2 || x.gapToNext === 18)), ms);
 ok('B5 零异常零横向溢出', errs.length === 0 && open1.overflowX === 0, errs);
 
 await browser.close();

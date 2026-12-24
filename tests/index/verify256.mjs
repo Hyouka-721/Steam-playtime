@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=17"/.test(html) &&
+  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=18"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
@@ -28,7 +28,7 @@ ok('A2 榜单字阶与移动端页眉紧凑化',
   /@media \(max-width: 480px\) \{[\s\S]*?\.logo, \.header-avatar \{ width: 62px; height: 62px; \}[\s\S]*?\.site-title \{ font-size: 30px; \}/.test(style));
 ok('A3 两列布局与时间轴字阶',
   /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
-  /\.rp-root \.tl-item \{ grid-template-columns: 88px 26px 1fr; \}/.test(css) &&
+  /\.rp-root \.tl-item \{ grid-template-columns: 88px 26px 1fr;[^}]*\}/.test(css) &&
   /\.rp-root \.rp-value \{ font-size: 30px;/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css));
 
