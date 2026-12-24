@@ -19,7 +19,7 @@ console.log('== A 静态 ==');
 ok('A1 三个选项文案与 meta.json 链接齐全',
   /下载每日时长 CSV/.test(html) && /下载游戏累计 CSV/.test(html) &&
   /id="corner-meta"[^>]*href="data\/meta\.json"|href="data\/meta\.json"[^>]*id="corner-meta"/.test(html));
-ok('A2 版本资源已 bump', /style\.css\?v=218/.test(html) && /app\.js\?v=191/.test(html));
+ok('A2 版本资源已 bump', /style\.css\?v=219/.test(html) && /app\.js\?v=192/.test(html));
 ok('A3 CSV 导出绑定复用已有函数',
   /cornerDaily\.addEventListener\('click', \(\) => download\('daily-minutes\.csv', csvDaily\(\)\)\)/.test(js) &&
   /cornerLifetime\.addEventListener\('click', \(\) => download\('games-lifetime\.csv', csvLifetime\(\)\)\)/.test(js));

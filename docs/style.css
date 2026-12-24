@@ -1515,18 +1515,21 @@ select:hover { border-color: var(--border-hi); }
 .hx-legend { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-faint); }
 .hx-legend .hx-c { width: 11px; height: 11px; border-radius: 3px; }
 
-/* 悬停气泡：与插件同款「深色小卡 + 两行」，两套主题共用（浅色下也是深卡，读得清） */
+/* 悬停气泡：第 270 轮由「深色小卡」改为与全站一致的暖阳米色卡片
+   （奶油底 + 暖棕描边 + 深墨主文字 + 浅棕次文字，与主界面柱状图 .lw-tip 同款） */
 .hx-tip {
   /* 默认落在格子**下方** 9px：点阵只有 7 行高，往上弹会压到面板标题。
      最后一两行（周五~周日）由 JS 换成向上弹。 */
   position: absolute; z-index: 30; transform: translate(-50%, 0);
-  padding: 7px 10px; border-radius: 8px; background: #14141a; color: #f5f5f8;
+  padding: 7px 11px; border-radius: 8px;
+  background: var(--panel-hi); color: var(--text-strong);
+  border: 1px solid var(--border-hi);
   font-size: 12px; line-height: 1.55; white-space: nowrap; pointer-events: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  box-shadow: 0 8px 22px rgba(120, 80, 40, .16), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 .hx-tip.is-up { transform: translate(-50%, -100%); }
-.hx-tip b { display: block; font-weight: 600; }
-.hx-tip span { color: rgba(245, 245, 248, .74); }
+.hx-tip b { display: block; font-weight: 600; color: var(--text-strong); }
+.hx-tip span { color: var(--text-faint); }
 
 /* 点击某天 → 点阵下方的当日明细 */
 .hx-day { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel-hi); border: 1px solid var(--border); overflow: hidden; }
@@ -2050,3 +2053,30 @@ body.gd-lock { overflow: hidden; }
   .lh-weeks { width: 100%; height: 76px; gap: 5px; padding: 6px 0 10px; }
   .lw-bar { border-radius: 4px 4px 2px 2px; }
 }
+
+/* ============================================================
+   第 270 轮：单游戏详情柱状图的自定义悬停气泡（替代原生 title）
+   样式与点阵 .hx-tip、主界面 .lw-tip 同一套暖阳米色卡片；
+   位置固定在柱图上方，水平跟随柱子并做左右钳制，避免贴边被裁。
+   ============================================================ */
+.gd-bars { position: relative; }
+.gd-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 30;
+  transform: translateX(-50%);
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--panel-hi);
+  color: var(--text-strong);
+  border: 1px solid var(--border-hi);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 22px rgba(120, 80, 40, .16), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+.gd-tip[hidden] { display: none; }
+.gd-tip b { display: block; font-weight: 600; color: var(--text-strong); }
+.gd-tip span { color: var(--text-faint); }

@@ -1659,6 +1659,26 @@
     });
   }
 
+  /** 第 270 轮：单游戏详情柱状图的自定义悬停气泡（替代原生 title，米色卡片与全站气泡一致） */
+  function gdTipShow(col) {
+    const box = $('gd-bars');
+    const tip = $('gd-tip');
+    if (!box || !tip || !col) return;
+    if (!tip.hidden && tip.dataset.start === col.dataset.start) return;
+    const min = Number(col.dataset.min) || 0;
+    tip.dataset.start = col.dataset.start;
+    tip.innerHTML = `<b>${min ? hm(min) : '无记录'}</b><span>${col.dataset.start} 起那一周</span>`;
+    tip.hidden = false;
+    const r = col.getBoundingClientRect();
+    const rr = box.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left - rr.left + r.width / 2, 72), Math.max(72, rr.width - 72));
+    tip.style.left = `${x.toFixed(1)}px`;
+  }
+  function gdTipHide() {
+    const tip = $('gd-tip');
+    if (tip) tip.hidden = true;
+  }
+
   function openGameDrawer(appid) {
     const meta = state.meta?.games_lifetime?.[appid];
     const box = $('gd');
@@ -1702,24 +1722,23 @@
 
     const weeks = gdWeeks(appid, 12);
     const max = Math.max(1, ...weeks.map((w) => w.minutes));
+    /* 第 270 轮：原生 title 提示改为自定义米色气泡（gdTipShow），柱列上挂 data 属性 */
     $('gd-bars').innerHTML = weeks
       .map((w, i) => {
         const h = w.minutes ? Math.max(3, Math.round((w.minutes / max) * 100)) : 0;
         const hot = max > 0 && w.minutes === max ? ' hot' : '';
         const mon = w.start.slice(5).replace('-', '/');
-        const tip = w.minutes
-          ? `${w.start} 起那一周 · ${hm(w.minutes)}`
-          : `${w.start} 起那一周 · 无记录`;
         /* 460px 宽下每列只有约 29px，「09/21」正好占满，12 个标签会连成一串。
            改为隔一个标一次（从右往左数偶数位），末周永远显示 —— 6~7 个标签才读得开。 */
         const showX = (weeks.length - 1 - i) % 2 === 0;
         return (
-          `<div class="gd-bar-col${hot}" title="${tip}">` +
+          `<div class="gd-bar-col${hot}" data-start="${w.start}" data-min="${w.minutes}">` +
           `<div class="gd-bar" style="height:${h}%"></div>` +
           `<div class="gd-bar-x">${showX ? mon : ''}</div></div>`
         );
       })
-      .join('');
+      .join('') +
+      '<div class="gd-tip" id="gd-tip" role="tooltip" hidden></div>';
     $('gd-week-note').textContent = weeks.length ? `合计 ${hm(tracked)}` : '';
 
     const achBox = $('gd-ach'), achNote = $('gd-ach-note');
@@ -1774,6 +1793,7 @@
   function closeGameDrawer() {
     const box = $('gd');
     if (!box || !box.classList.contains('is-open')) return;
+    gdTipHide();
     gdAppid = null;
     box.classList.remove('is-open');
     $('gd-scrim').classList.remove('is-open');
@@ -1853,8 +1873,18 @@
       if (e.key === 'Escape') {
         hxTipHide();
         lwTipHide();
+        gdTipHide();
         if (state.drill.sel) { state.drill.sel = null; renderDrill(); }
       }
+    });
+
+    // 第 270 轮：单游戏详情柱状图悬停气泡（#gd 在 app.js 之后才解析，故委托到 document；
+    // 内容在 renderGd 中整块重绘，柱列本身每次重建，委托也省去重复绑定）
+    document.addEventListener('mouseover', (e) => {
+      const col = e.target.closest ? e.target.closest('#gd-bars .gd-bar-col') : null;
+      if (col) { gdTipShow(col); return; }
+      const tip = $('gd-tip');
+      if (tip && !tip.hidden) tip.hidden = true;
     });
 
     // 第 268 轮：近 12 周柱状图 —— 悬停 / 聚焦柱子显示当周总时长（内容在 renderWeeks 中整块重绘，故走委托）
