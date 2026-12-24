@@ -32,7 +32,7 @@ ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 ok('A4 版本串与导航',
-  /src="app\.js\?v=187"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=12"/.test(html) &&
+  /src="app\.js\?v=188"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=12"/.test(html) &&
   (html.match(/data-view="replay"/g) || []).length === 1);
 
 console.log('== B 运行时 ==');

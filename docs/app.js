@@ -1319,10 +1319,10 @@
     const best = s.best_day;
     const items = [
       ['最新快照日', state.meta.last_snapshot_date ?? '—', ''],
-      ['每日记录天数', s.tracked_days ?? 0, ''],
-      ['漏采合并天数', h.gap_days ?? 0, (h.gap_days ?? 0) > 0 ? 'warn' : 'ok'],
-      /* 第 264 轮：「低置信度天数」改为「数据更新时间」（北京时间小时:分钟） */
+      /* 第 265 轮：数据更新时间与每日记录天数对调位置 */
       ['数据更新时间', dataUpdateHM(state.meta.generated_at), ''],
+      ['漏采合并天数', h.gap_days ?? 0, (h.gap_days ?? 0) > 0 ? 'warn' : 'ok'],
+      ['每日记录天数', s.tracked_days ?? 0, ''],
       /* 第 262 轮：末两栏由「手动修正天数 / 中文名覆盖」改为最佳单日与最长时长 */
       ['最佳单日', best ? best.date : '—', ''],
       ['最长时长', best ? hm(best.minutes) : '—', ''],

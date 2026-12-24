@@ -54,7 +54,7 @@ for (const w of [1440, 390]) {
   });
   ok('B ' + w + 'px 说明/饼图清空、更新时间 HH:MM、可视化完整',
     r.about === 0 && r.pie === 0 && r.export === 0 && !r.hasForbidden &&
-    r.items.length === 6 && r.items[3][0] === '数据更新时间' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.items[3][1]) &&
+    r.items.length === 6 && r.items[1][0] === '数据更新时间' && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.items[1][1]) &&
     r.sameFont && r.hxCells === 365 && r.timeline > 50 && r.overflowX === 0, r);
   await ctx.close();
 }
