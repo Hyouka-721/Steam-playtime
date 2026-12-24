@@ -23,19 +23,20 @@
   border-bottom: 1px solid var(--border);
   margin-bottom: 22px;
 }
-/* 第 280 轮：「STEAM REPLAY · 年度汇总」「玩了什么」改为艺术字 ——
-   英文沿用站内花体 'Black Rose' 笔触，中文配楷体书法字族 + 暖金渐变填字，
-   轻微手写倾斜与手绘笔刷下划线，保持米色主题的克制气质。 */
+/* 第 280/281 轮：「STEAM REPLAY」「玩了什么」艺术字 ——
+   第 281 轮：眉标精简为仅「STEAM REPLAY」，花体 Black Rose 换为优雅衬线斜体
+   （与下方楷体书法的手绘气质呼应、可读性更好）；主标题仍为楷体渐变 + 笔刷下划线。 */
 .rp-kicker {
-  font-family: 'Black Rose', 'STKaiti', 'KaiTi', 'STFangsong', serif;
+  font-family: Georgia, 'Times New Roman', 'STSong', serif;
+  font-style: italic;
   display: block;
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2;
-  letter-spacing: .06em;
+  letter-spacing: .14em;
   color: var(--accent);
   font-weight: 400;
   margin: 0 0 2px;
-  transform: rotate(-1.5deg);
+  transform: rotate(-1deg);
   transform-origin: left center;
   text-shadow: 0 1px 0 rgba(255, 253, 248, .85);
 }

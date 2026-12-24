@@ -16,7 +16,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 顶部 kicker 不再与大标题重复',
-  /STEAM REPLAY · 年度汇总/.test(html) && /<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
+  /STEAM REPLAY/.test(html) && /<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
   !/STEAM REPLAY · 玩了什么/.test(html));
 ok('A2 两列竖分隔、月份分节（无分隔横线）、数据区字阶放大',
   /\.rp-cols > \.rp-block \{\s*border-left: 1px solid var\(--border\);\s*padding-left: 30px;/.test(css) &&
@@ -53,7 +53,7 @@ const r = await p.evaluate(() => {
   };
 });
 ok('B1 整体层次：竖分隔线、月份分节无横线、数据值 20px、无面板底色',
-  r.kicker === 'STEAM REPLAY · 年度汇总' && r.title === '玩了什么' &&
+  r.kicker === 'STEAM REPLAY' && r.title === '玩了什么' &&
   r.borderLeft === '1px' && r.paddingLeft === '30px' && r.monthBorder === '0px' &&
   r.monthSize === 24 && r.valueSize === 20 && r.panelBg === 'rgba(0, 0, 0, 0)' && r.overflowX === 0, r);
 ok('B2 零异常', errs.length === 0, { errs: errs.slice(0, 2) });
