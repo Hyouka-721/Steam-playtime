@@ -927,13 +927,7 @@
     /* ③ 两段共用同一套格子/间距变量，按实测宽度反解尺寸铺满 */
     hxFit(maxCols, maxSpaces);
 
-    /* ⑦ 概览 + 年份选择器 */
-    const sumText = tracked
-      ? `${year} 年 · ${active} 天有记录 · 峰值 ${hm(peak)} · 合计 ${hm(sum)}`
-      : `${year} 年 · 暂无记录`;
-    const sumEl = $('hx-sum');
-    if (sumEl) sumEl.textContent = sumText;
-
+    /* ⑦ 年份选择器（第 261 轮：概览文字「2026 年 · 70 天有记录 · …」按用户要求删除） */
     const sel = $('hx-year');
     if (sel) {
       const ys = hxYears();
@@ -1454,8 +1448,6 @@
     const cur = weekMinutes(0);
     const prev = weekMinutes(-1);
     const ratio = prev > 0 ? cur / prev : 0;
-    const delta = prev > 0 ? Math.round(((cur - prev) / prev) * 100) : null;
-    const deltaTxt = delta === null ? '上周没有记录' : delta >= 0 ? `比上周多 ${delta}%` : `比上周少 ${-delta}%`;
     /* 第 173 轮：用户要求删掉周目标，环改成「本周 / 上周」的比值；
        超过 1 倍时多画一圈（最多 3 圈），内圈用不同颜色区分。 */
     const radii = [26, 18, 10];
@@ -1473,14 +1465,11 @@
     }
     if (!rings) rings = '<circle cx="32" cy="32" r="26" class="pr-track"></circle>';
     const center = prev > 0 ? `${Math.round(ratio * 100)}%` : '—';
+    /* 第 261 轮：按用户要求删掉「本周 x h x min / 比上周少 x%」文案，只留圆环 */
     box.innerHTML = `
       <div class="pace-ring">
         <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${rings}</svg>
         <div class="pace-num">${center}</div>
-      </div>
-      <div class="pace-txt">
-        <div class="pace-main">本周 ${hm(cur)}</div>
-        <div class="pace-sub">${deltaTxt}</div>
       </div>`;
   }
 
@@ -1495,10 +1484,9 @@
       `<div class="rp-cell"><div class="rp-label">${label}</div><div class="rp-value">${value}</div>` +
       (sub ? `<div class="rp-sub">${sub}</div>` : '') + '</div>';
     const trackedDays = s.tracked_days ?? dates.length;
+    /* 第 261 轮：按用户要求删掉「期内总时长」「最长连续」两项 */
     box.innerHTML =
       cell('追踪天数', `${trackedDays} 天`, `${s.active_days ?? 0} 天有记录`) +
-      cell('期内总时长', hm(s.total_minutes ?? 0), `日均 ${hm(Math.round((s.total_minutes ?? 0) / Math.max(1, trackedDays)))}`) +
-      cell('最长连续', `${s.longest_streak ?? 0} 天`, `当前 ${s.current_streak ?? 0} 天`) +
       cell('最佳单日', best ? hm(best.minutes) : '—', best ? best.date : '');
     renderPace();
   }

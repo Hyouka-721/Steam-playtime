@@ -65,7 +65,7 @@ const rp = await p.evaluate(() => {
 });
 ok('B2 左列上下叠 + 右列独立、时间轴 132×61 且 < 7000px、内容齐全',
   rp.b1.x === rp.b3.x && rp.b3.y > rp.b1.y && rp.b2.x > rp.b1.x && rp.b2.y === rp.b1.y &&
-  rp.lgW === 132 && rp.lgH === 61 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 4 && rp.overflowX === 0, rp);
+  rp.lgW === 132 && rp.lgH === 61 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 2 && rp.overflowX === 0, rp);
 await ctx.close();
 
 console.log('== C 运行时 390×844 ==');

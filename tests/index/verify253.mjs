@@ -32,7 +32,7 @@ ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 ok('A4 版本串与导航',
-  /src="app\.js\?v=184"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=10"/.test(html) &&
+  /src="app\.js\?v=185"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=10"/.test(html) &&
   (html.match(/data-view="replay"/g) || []).length === 1);
 
 console.log('== B 运行时 ==');
@@ -72,7 +72,7 @@ const rp = await p.evaluate(() => {
     cols,
     panelBg: panel ? getComputedStyle(panel).backgroundColor : null,
     panelBorder: panel ? getComputedStyle(panel).borderTopWidth : null,
-    titleFont: parseFloat(getComputedStyle(document.querySelector('.rp-block-title')).fontSize),
+    titleFont: parseFloat(getComputedStyle(document.querySelector('.rp-title')).fontSize),
     hxCells: document.querySelectorAll('#hx-root .hx-c').length,
     hxClickable: document.querySelectorAll('#hx-root .hx-c[role="button"]').length,
     hxOverflow: document.querySelector('#hx-root').scrollWidth - document.querySelector('#hx-root').clientWidth,
@@ -91,7 +91,7 @@ ok('B3 面板去背景填充、字号放大、点阵不溢出',
   rp.panelBg === 'rgba(0, 0, 0, 0)' && rp.panelBorder === '0px' &&
   rp.titleFont >= 20 && rp.hxOverflow === 0, { panelBg: rp.panelBg, panelBorder: rp.panelBorder, titleFont: rp.titleFont, hxOverflow: rp.hxOverflow });
 ok('B4 三块内容齐全、纯展示无点击控件',
-  rp.hxCells > 300 && rp.timeline > 50 && rp.report === 4 && rp.hxClickable === 0 && rp.controls === 0,
+  rp.hxCells > 300 && rp.timeline > 50 && rp.report === 2 && rp.hxClickable === 0 && rp.controls === 0,
   { hxCells: rp.hxCells, timeline: rp.timeline, report: rp.report, hxClickable: rp.hxClickable, controls: rp.controls });
 
 // 点格子不选中、不展开

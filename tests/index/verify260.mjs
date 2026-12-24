@@ -56,7 +56,7 @@ for (const w of WIDTHS) {
   ok('B ' + w + 'px 两界面左右严格对齐',
     home.left === want && home.firstLeft === want && rp.left === want && rp.stackLeft === want &&
     (w - home.right) === want && (w - rp.right) === want &&
-    rp.cells === 365 && rp.rep === 4 && rp.tl > 40 && rp.overflowX === 0,
+    rp.cells === 365 && rp.rep === 2 && rp.tl > 40 && rp.overflowX === 0,
     results[results.length - 1]);
   await ctx.close();
 }
