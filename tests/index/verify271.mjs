@@ -37,8 +37,8 @@ ok('A5 封面淡入 / 抽屉骨架 / 占位 / CLS 预留样式与脚本齐全',
   /\.rank-capsule\.is-loaded/.test(css) && /\.gd-ach-sk \{/.test(css) && /\.gd-ach-row \{ content-visibility: auto/.test(css) &&
   /\.lh-value\.sk-value \{ min-height: calc\(clamp\(88px, 12vw, 176px\) \* 1\.1\); \}/.test(css) &&
   /function initCoverFade/.test(js) && /gd-ach-sk/.test(js) && /achHoverT/.test(js) && /ensureAchDetail\(\)/.test(js));
-ok('A6 版本串 style 224 / replay 18 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=18/.test(html) && /app\.js\?v=198/.test(html));
+ok('A6 版本串 style 224 / replay 19 / app 198',
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=19/.test(html) && /app\.js\?v=198/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

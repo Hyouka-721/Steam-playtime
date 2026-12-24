@@ -157,7 +157,7 @@
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
 .rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 15px); }
-.rp-root .tl-body { padding: 0 0 12px 2px; }
+.rp-root .tl-body { padding: 0 0 14px 2px; }
 .rp-root .tl-games { gap: 8px; }
 .rp-root .tl-game { border-radius: 7px; box-shadow: none; }
 .rp-root .tl-game.lg { width: 132px; height: 61px; }

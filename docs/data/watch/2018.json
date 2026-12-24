@@ -82,11 +82,11 @@
       "kind": "series",
       "watched_at": "2018-02-20",
       "added_at": "2026-12-24T21:28:29+08:00",
-      "poster": "blob:https://hyouka-721.github.io/40a40955-074e-4fce-ad63-6889231f51f7",
+      "poster": "img/watch/nirvana-in-fire-2-70a36e8e.webp",
       "poster_w": 640,
       "poster_h": 900,
-      "poster_320": "blob:https://hyouka-721.github.io/4912b18c-9750-4cee-9c82-037c57a773ca",
-      "poster_480": "blob:https://hyouka-721.github.io/5956ce4a-7383-4a92-840a-f5b6407b3e66",
+      "poster_320": "img/watch/nirvana-in-fire-2-70a36e8e-320.webp",
+      "poster_480": "img/watch/nirvana-in-fire-2-70a36e8e-480.webp",
       "title_en": "Nirvana in Fire 2",
       "year": 2017,
       "rating": 7.5,
@@ -97,10 +97,7 @@
       "tags": [
         "历史"
       ],
-      "note": "长歌起 风转回廊 巍巍锦绣明堂",
-      "__posterPath": "img/watch/nirvana-in-fire-2-70a36e8e.webp",
-      "__poster320Path": "img/watch/nirvana-in-fire-2-70a36e8e-320.webp",
-      "__poster480Path": "img/watch/nirvana-in-fire-2-70a36e8e-480.webp"
+      "note": "长歌起 风转回廊 巍巍锦绣明堂"
     },
     {
       "id": "2018-02-12-legend-of-the-demon-cat",
