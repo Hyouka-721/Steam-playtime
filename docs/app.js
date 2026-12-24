@@ -1712,7 +1712,9 @@
     if (!tip.hidden && tip.dataset.start === col.dataset.start) return;
     const min = Number(col.dataset.min) || 0;
     tip.dataset.start = col.dataset.start;
-    tip.innerHTML = `<b>${min ? hm(min) : '无记录'}</b><span>${col.dataset.start} 起那一周</span>`;
+    /* 第 275 轮：与主界面 .lw-tip 同款时间段格式（MM-DD ~ MM-DD，不显示年份） */
+    const endDay = addDaysStr(col.dataset.start, 6);
+    tip.innerHTML = `<b>${min ? hm(min) : '无记录'}</b><span>${col.dataset.start.slice(5)} ~ ${endDay.slice(5)}</span>`;
     tip.hidden = false;
     const r = col.getBoundingClientRect();
     const rr = box.getBoundingClientRect();

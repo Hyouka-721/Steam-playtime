@@ -28,7 +28,7 @@ ok('A3 详情柱列改用 data 属性 + 自定义气泡，不再原生 title',
   /function gdTipShow\(/.test(js) && /gdTipShow\(col\)/.test(js) &&
   /class="\$\{cls\}" data-start="\$\{w\.start\}" data-min="\$\{w\.minutes\}"/.test(js) &&
   !/class="[^"]*" title=/.test(js.slice(js.indexOf("$('gd-bars').innerHTML"), js.indexOf("$('gd-bars').innerHTML") + 900)) && /id="gd-tip"/.test(js));
-ok('A4 版本串 style 219 / app 192', /style\.css\?v=223/.test(html) && /app\.js\?v=196/.test(html));
+ok('A4 版本串 style 219 / app 192', /style\.css\?v=223/.test(html) && /app\.js\?v=197/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -71,7 +71,9 @@ for (const w of [1440, 390]) {
   const hmFmt = (m) => m <= 0 ? '无记录' : m < 60 ? `${m} min` : (m % 60 === 0 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 60)} h ${m % 60} min`);
   ok('B ' + w + 'px 详情柱状图气泡为米色卡片并显示当周该游戏时长',
     !gdTip.hidden && gdTip.bg === 'rgb(255, 248, 238)' && gdTip.bgLum >= 230 && gdTip.fgLum <= 110 &&
-    gdTip.b === hmFmt(colInfo.min) && gdTip.s === `${colInfo.start} 起那一周` && gdTip.above && gdTip.overflowX === 0, gdTip);
+    gdTip.b === hmFmt(colInfo.min) &&
+    gdTip.s === `${colInfo.start.slice(5)} ~ ${new Date(Date.parse(colInfo.start + 'T12:00:00Z') + 6 * 86400000).toISOString().slice(5, 10)}` &&
+    gdTip.above && gdTip.overflowX === 0, gdTip);
 
   await p.hover('#gd-close');
   await p.waitForTimeout(200);

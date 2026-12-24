@@ -139,7 +139,7 @@
 .rp-root .timeline { padding-top: 2px; }
 .rp-root .tl-item { grid-template-columns: 88px 26px 1fr; }
 .rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) {
-  border-top: 1px solid var(--border);
+  /* 第 275 轮：按用户要求删除月份之间的分隔横线，只保留月份字的呼吸间距 */
   padding-top: 18px;
 }
 .rp-root .tl-left { padding: 2px 4px 0 0; }
