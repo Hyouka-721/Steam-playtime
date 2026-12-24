@@ -21,13 +21,16 @@ ok('A2 里程碑周 2px、跨月前一周 0px（仅保留 18px）',
   /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss));
-ok('A3 左列不参与行高计算且月份行左列顶部内边距 5px',
+ok('A3 左列不参与行高计算且月份行左列顶部内边距 3px',
   /\.rp-root \.tl-left \{[^}]*height: 0;/.test(rcss) &&
-  /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \.tl-left \{ padding-top: 5px; \}/.test(rcss));
+  /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \.tl-left \{ padding-top: 3px; \}/.test(rcss));
 ok('A3b 方案二：左列顶部内边距 0、周时长 margin-top 0 / line-height 1.05',
   /\.rp-root \.tl-left \{ padding: 0 4px 0 0; height: 0; \}/.test(rcss) &&
   /\.rp-root \.tl-week-total \{[^}]*margin-top: 0; line-height: 1\.05;/.test(rcss));
-ok('A4 版本串 replay 21', /replay\.css\?v=21/.test(html));
+ok('A3c 无月份标题的周隐藏占位并把周区间上移到圆点水平线',
+  /\.rp-root \.tl-month-ph \{ display: none; \}/.test(rcss) &&
+  /\.rp-root \.tl-month-ph \+ \.tl-week \{ margin-top: 6px; \}/.test(rcss));
+ok('A4 版本串 replay 22', /replay\.css\?v=22/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -64,13 +67,22 @@ for (const w of [1440, 390]) {
       const space = +(nextTitle.top - prevTotal.bottom).toFixed(1);
       if (space < 4) tight.push({ i: i + 1, space });
     }
+    let noMonthMaxDelta = 0;
+    for (const it of items) {
+      if (it.querySelector('.tl-month:not(.tl-month-ph)')) continue;
+      const wk = it.querySelector('.tl-week').getBoundingClientRect();
+      const dot = it.querySelector('.tl-dot').getBoundingClientRect();
+      const d = Math.abs((wk.top + wk.bottom) / 2 - (dot.top + dot.bottom) / 2);
+      if (d > noMonthMaxDelta) noMonthMaxDelta = d;
+    }
     return {
-      rows: items.length, bad, tight, freq,
+      rows: items.length, bad, tight, freq, noMonthMaxDelta: +noMonthMaxDelta.toFixed(1),
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
   ok(`B ${w}px 全部 ${r.rows} 周：常规 14 / 跨月 18 / 里程碑 2`, r.bad.length === 0, { freq: r.freq, bad: r.bad.slice(0, 5) });
   ok(`B ${w}px 左列文字无贴紧或重叠`, r.tight.length === 0, r.tight.slice(0, 5));
+  ok(`B ${w}px 无月份周的周区间与圆点中心对齐（偏差 <= 1px）`, r.noMonthMaxDelta <= 1, { maxDelta: r.noMonthMaxDelta });
   ok(`B ${w}px 零横向溢出`, r.overflowX === 0, { overflowX: r.overflowX });
   await ctx.close();
 }

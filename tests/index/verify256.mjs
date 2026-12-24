@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=21"/.test(html) &&
+  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=22"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
