@@ -28,7 +28,7 @@ ok('A3 详情柱列改用 data 属性 + 自定义气泡，不再原生 title',
   /function gdTipShow\(/.test(js) && /gdTipShow\(col\)/.test(js) &&
   /class="\$\{cls\}" data-start="\$\{w\.start\}" data-min="\$\{w\.minutes\}"/.test(js) &&
   !/class="[^"]*" title=/.test(js.slice(js.indexOf("$('gd-bars').innerHTML"), js.indexOf("$('gd-bars').innerHTML") + 900)) && /id="gd-tip"/.test(js));
-ok('A4 版本串 style 219 / app 192', /style\.css\?v=223/.test(html) && /app\.js\?v=197/.test(html));
+ok('A4 版本串 style 219 / app 192', /style\.css\?v=224/.test(html) && /app\.js\?v=198/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -75,7 +75,7 @@ for (const w of [1440, 390]) {
     gdTip.s === `${colInfo.start.slice(5)} ~ ${new Date(Date.parse(colInfo.start + 'T12:00:00Z') + 6 * 86400000).toISOString().slice(5, 10)}` &&
     gdTip.above && gdTip.overflowX === 0, gdTip);
 
-  await p.hover('#gd-close');
+  await p.mouse.move(5, 5);
   await p.waitForTimeout(200);
   const gdHidden = await p.evaluate(() => document.getElementById('gd-tip').hidden);
   ok('B ' + w + 'px 移出柱列后详情气泡隐藏', gdHidden === true, { gdHidden });

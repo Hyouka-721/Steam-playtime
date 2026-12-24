@@ -161,6 +161,8 @@
 .rp-root .tl-badge { font-size: 11px; padding: 0 5px; border-radius: 4px; right: 3px; bottom: 3px; }
 .rp-root .tl-milestone { margin-top: 8px; font-size: 12.5px; padding: 4px 12px; }
 .rp-root .tl-milestone b { font-size: 14px; }
+/* 第 276 轮：里程碑所在周的底部留白收小（16px → 6px），避免「游戏时长突破 Xh」下方显空 */
+.rp-root .tl-item:has(.tl-milestone) .tl-body { padding-bottom: 6px; }
 
 /* ---- 右栏：数据 ---- */
 .rp-root .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }

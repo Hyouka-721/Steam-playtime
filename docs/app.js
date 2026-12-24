@@ -1656,9 +1656,9 @@
       });
       list.addEventListener('mouseleave', () => clearTimeout(achHoverT));
     }
-    const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
+    /* 第 276 轮：抽屉右上角 × 关闭键已按用户要求移除；点遮罩与 Esc 仍可关闭 */
+    const gdScrim = $('gd-scrim');
     if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
-    if (gdClose) gdClose.addEventListener('click', closeGameDrawer);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeGameDrawer();
     });
@@ -1838,7 +1838,7 @@
     document.body.classList.add('gd-lock');
     const sc = box.querySelector('.gd-scroll');
     if (sc) sc.scrollTop = 0;
-    $('gd-close').focus({ preventScroll: true });
+    box.focus({ preventScroll: true });   // 第 276 轮：× 键移除后焦点落到抽屉本体（tabindex="-1"）
   }
 
   function closeGameDrawer() {
