@@ -87,6 +87,10 @@
     achReady: false,  // 成就**明细**（games / achievements）是否已加载
     achLoading: null, // 明细加载中的 Promise（并发去重）
     achFilter: null,  // 成就页游戏筛选
+    achGames: new Map(),      // 第 272 轮：按 appid 单独拉取的成就缓存（单游戏抽屉用）
+    achGameLoading: new Map(), // 同 appid 并发去重
+    rankFilter: 'all',        // 第 272 轮：榜单筛选 all / playing / idle
+    rankQ: '',                // 第 272 轮：榜单名称搜索词
     days: new Map(),  // 'YYYY-MM-DD' -> day（全量；日历二级界面按日期直接取用）
     allDates: [],     // 有记录的日期索引（升序）
     view: 'lifetime',
@@ -323,6 +327,32 @@
     return state.achLoading;
   }
 
+  /* 第 272 轮：单游戏抽屉按 appid 拉成就明细（data/achievements/{appid}.json，几 KB~几十 KB），
+     不再为一个游戏下载整包 400KB；老快照没有拆分文件时回退整包 ensureAchDetail。 */
+  function ensureAchGame(appid) {
+    const key = String(appid);
+    if (state.achGames.has(key)) return Promise.resolve(state.achGames.get(key));
+    if (state.achGameLoading.has(key)) return state.achGameLoading.get(key);
+    const p = (async () => {
+      try {
+        const rec = await jget(`data/achievements/${key}.json`, 2);
+        if (rec && (Array.isArray(rec.achievements) || rec.total != null)) {
+          state.achGames.set(key, rec);
+          return rec;
+        }
+      } catch (e) {
+        // 404 / 老快照：退回整包
+      }
+      await ensureAchDetail();
+      const rec = state.ach?.games?.[key] ?? null;
+      if (rec) state.achGames.set(key, rec);
+      return rec;
+    })();
+    const track = p.finally(() => { state.achGameLoading.delete(key); });
+    state.achGameLoading.set(key, track);
+    return p;
+  }
+
   // ---------- 概览卡片 ----------
   function lastNDaysTotal(n) {
     if (!state.allDates.length) return { minutes: 0, start: null, end: null };
@@ -526,9 +556,18 @@
     // 0 时长的「从未游玩」游戏不参与竞争，收进折叠区，避免占据半屏视觉空间
     const played = list.filter((g) => g.lifetime_minutes > 0);
     const idle = list.filter((g) => g.lifetime_minutes === 0);
+    /* 第 272 轮：筛选（全部 / 在玩 / 未启动）+ 名称搜索。名次始终按完整累计榜计算。 */
+    const rankOf = new Map(list.map((g, i) => [String(g.appid), i]));
+    const mode = state.rankFilter || 'all';
+    const q = (state.rankQ || '').trim().toLowerCase();
+    const scope = mode === 'playing' ? played.filter((g) => (recent.get(g.appid) ?? 0) > 0)
+      : mode === 'idle' ? idle
+      : played;
+    const shown = q ? scope.filter((g) => String(g.name).toLowerCase().includes(q)) : scope;
+    const filtering = mode !== 'all' || !!q;
 
     const max = Math.max(...played.map((g) => g.lifetime_minutes), 1);
-    const totalShown = played.reduce((a, g) => a + g.lifetime_minutes, 0);
+    const totalShown = shown.reduce((a, g) => a + g.lifetime_minutes, 0);
     /* 色阶的归一基准：已玩游戏里「距上次游玩最久」的天数。
        注意 getTime 用 UTC 零点对齐，避免时区把 1 天算成 0 天。 */
     const snapMs = Date.parse(`${state.meta?.last_snapshot_date}T00:00:00Z`);
@@ -544,6 +583,8 @@
 
     const rowHtml = (g, i) => {
       const icon = ICON(g.appid, g.img_icon_url);
+      // 显示的序号用完整累计榜名次（筛选后不重排）
+      const rankIdx = rankOf.has(String(g.appid)) ? rankOf.get(String(g.appid)) : i;
       const pct = Math.max(g.lifetime_minutes > 0 ? 1.5 : 0, (g.lifetime_minutes / max) * 100);
       const playing = (recent.get(g.appid) ?? 0) > 0;
       /* 2026-11-03（第 102 轮回退后）：日期下面那行相对时间（「9 天前」）已按用户要求删除。
@@ -575,7 +616,7 @@
       const daysAgo = daysAgoOf(g);
       const t = rankT(daysAgo, maxDays);
       return `<div class="rank-item${g.lifetime_minutes === 0 ? ' zero' : ''}" data-appid="${g.appid}"${clickable ? ' role="button" tabindex="0"' : ''}>
-          <span class="rank-no${noCls(i)}">${i + 1}</span>
+          <span class="rank-no${noCls(rankIdx)}">${rankIdx + 1}</span>
           ${capsuleHtml(g.appid, { perfect: isPerfect, eager, icon })}
           <span class="rank-name"><span class="rank-name-t">${escapeHtml(g.name)}</span>${playing ? '<span class="tag playing">在玩</span>' : ''}</span>
           <span class="rank-bar"><span data-t="${t.toFixed(3)}" title="${daysAgo == null ? '无游玩记录' : `上次 ${g.last_played} · ${daysAgo} 天前`}" style="${barStyle(pct)}"></span></span>
@@ -584,8 +625,8 @@
         </div>`;
     };
 
-    let html = played.map((g, i) => rowHtml(g, i)).join('');
-    if (idle.length) {
+    let html = shown.map((g, i) => rowHtml(g, i)).join('');
+    if (idle.length && mode === 'all' && !q) {
       html +=
         `<div class="idle-toggle" id="idle-toggle" role="button" tabindex="0" aria-expanded="false">` +
         `<span class="idle-caret">▸</span>` +
@@ -593,16 +634,21 @@
         `</div>` +
         `<div id="idle-list" class="rank-list" hidden>${idle.map((g, i) => rowHtml(g, played.length + i)).join('')}</div>`;
     }
-    html +=
-      `<p class="list-foot">共 ${played.length} 款已游玩游戏 · 合计 ${hm(totalShown)}` +
-      `　<span class="list-foot-dim">条长 = 累计时长 · 颜色 = 距上次游玩越久越冷</span>` +
-      (idle.length ? `　<span class="list-foot-dim">另有 ${idle.length} 款从未启动</span>` : '') +
-      `</p>`;
+    html += filtering
+      ? `<p class="list-foot">符合条件 ${shown.length} 款 · 合计 ${hm(totalShown)}` +
+        `　<span class="list-foot-dim">名次按完整累计榜</span></p>`
+      : `<p class="list-foot">共 ${played.length} 款已游玩游戏 · 合计 ${hm(totalShown)}` +
+        `　<span class="list-foot-dim">条长 = 累计时长 · 颜色 = 距上次游玩越久越冷</span>` +
+        (idle.length ? `　<span class="list-foot-dim">另有 ${idle.length} 款从未启动</span>` : '') +
+        `</p>`;
+    if (!shown.length) {
+      html = `<p class="empty">没有符合条件的游戏。</p>` + html.slice(html.indexOf('<p class="list-foot">'));
+    }
 
     box.innerHTML = html;
     paintRankColors();   // 第 203 轮：按当前主题给色阶上色（必须在 innerHTML 之后）
     observeCapsules(box); // 登记新渲染出的胶囊图（视口临近才真正下载）
-    if (idle.length) bindIdleToggle(idle.length);
+    if (idle.length && $('idle-toggle')) bindIdleToggle(idle.length);   // 第 272 轮：筛选态不渲染折叠区，避免空引用
     fitRankRows();
     savePaintSnapshot(); // 第148轮：渲染完成即存首屏快照，下次刷新先恢复再更新
   }
@@ -625,6 +671,11 @@
     if (!list || !list.querySelector('.rank-item, .sk-row')) return;
     /* 窄屏是「序号+封面占前两列、进度条换行」的两行式布局，撑高会散架 → 不参与 */
     if (window.matchMedia('(max-width: 860px)').matches || state.view !== 'lifetime') {
+      list.style.removeProperty('--rank-row-h');
+      return;
+    }
+    /* 第 272 轮：≥1200px 桌面两列榜单用固定行高（52px），不参与「首屏恰好 N 行」反解 */
+    if (window.matchMedia('(min-width: 1200px)').matches) {
       list.style.removeProperty('--rank-row-h');
       return;
     }
@@ -1400,8 +1451,22 @@
     if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = list.map((g) =>
-      `<img src="${CAPSULE(g.appid)}" srcset="${CAPSULE_SET(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="lazy" decoding="async">`
+      `<img src="${CAPSULE(g.appid)}" srcset="${CAPSULE_SET(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="eager" decoding="async">`
     ).join('');
+    /* 第 272 轮：4 张封面等全部就绪后再一起淡入，避免逐张出现、右缘已左修正对齐 */
+    const imgs = [...box.querySelectorAll('img')];
+    let left = imgs.length;
+    const ready = () => {
+      if (--left > 0) return;
+      imgs.forEach((im) => im.classList.add('is-loaded'));
+    };
+    imgs.forEach((im) => {
+      if (im.complete && im.naturalWidth > 1) ready();
+      else {
+        im.addEventListener('load', ready, { once: true });
+        im.addEventListener('error', ready, { once: true });
+      }
+    });
   }
 
   function download(name, content) {
@@ -1606,13 +1671,36 @@
       let achHoverT = 0;
       list.addEventListener('mouseover', (e) => {
         const row = e.target.closest('.rank-item[role="button"]');
-        if (!row || state.achReady || state.achLoading) return;
+        if (!row || state.achGames.has(String(row.dataset.appid))) return;
         clearTimeout(achHoverT);
         achHoverT = setTimeout(() => {
-          if (!state.achReady && !state.achLoading) ensureAchDetail();
+          ensureAchGame(row.dataset.appid);
         }, 150);
       });
       list.addEventListener('mouseleave', () => clearTimeout(achHoverT));
+    }
+    /* 第 272 轮：榜单筛选（全部 / 在玩 / 未启动）与名称搜索 */
+    const tools = $('rank-tools');
+    if (tools) {
+      tools.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-rf]');
+        if (!b) return;
+        state.rankFilter = b.dataset.rf || 'all';
+        tools.querySelectorAll('button[data-rf]').forEach((x) => {
+          const on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', String(on));
+        });
+        renderLifetime();
+      });
+    }
+    const qInput = $('rank-search');
+    if (qInput) {
+      let qT = 0;
+      qInput.addEventListener('input', () => {
+        clearTimeout(qT);
+        qT = setTimeout(() => { state.rankQ = qInput.value; renderLifetime(); }, 80);
+      });
     }
     const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
     if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
@@ -1697,6 +1785,23 @@
     $('gd-sub').textContent = daily.length
       ? `${daily.length} 天有记录 · 记录内 ${hm(tracked)}`
       : '快照窗口内没有游玩记录';
+    /* 第 272 轮：全站排名 / 占已玩时长比例 / 距上一名差距 */
+    const ranked = Object.values(state.meta.games_lifetime ?? {})
+      .filter((g) => (g.lifetime_minutes ?? 0) > 0)
+      .sort((a, b) => b.lifetime_minutes - a.lifetime_minutes);
+    const rankIdx = ranked.findIndex((g) => String(g.appid) === String(appid));
+    const grand = ranked.reduce((a, g) => a + (g.lifetime_minutes ?? 0), 0) || 1;
+    let rankLine = '';
+    if (rankIdx >= 0) {
+      const pct = ((meta.lifetime_minutes || 0) / grand * 100).toFixed(1);
+      rankLine = `全站第 ${rankIdx + 1} / ${ranked.length} · 占已玩时长 ${pct}%`;
+      if (rankIdx > 0) {
+        const gap = (ranked[rankIdx - 1].lifetime_minutes || 0) - (meta.lifetime_minutes || 0);
+        rankLine += ` · 距上一名 ${hm(gap)}`;
+      }
+    }
+    const rankEl = $('gd-rank');
+    if (rankEl) rankEl.textContent = rankLine;
 
     /* 封面：先取站内 480/320 webp，失败退 Steam CDN，再失败留空底 */
     const cap = $('gd-cap');
@@ -1705,6 +1810,8 @@
       if (!cap.dataset.fb) { cap.dataset.fb = '1'; cap.src = CAPSULE_CDN(appid); }
       else { cap.onerror = null; cap.removeAttribute('src'); }
     };
+    cap.classList.remove('is-loaded');
+    cap.onload = () => cap.classList.add('is-loaded');
     cap.src = CAPSULE(appid);
 
     const kpi = (k, v, x) =>
@@ -1745,12 +1852,11 @@
     $('gd-week-note').textContent = weeks.length ? `合计 ${hm(tracked)}` : '';
 
     const achBox = $('gd-ach'), achNote = $('gd-ach-note');
-    /* 第 271 轮：读取中改用与成就行等高的骨架占位（不再出现「读取中…」文字跳动） */
-    achBox.innerHTML = '<div class="gd-ach-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+    /* 第 272 轮：加载中提示文字 + 骨架（骨架等高防跳动），成就明细按 appid 单独加载 */
+    achBox.innerHTML = '<p class="gd-ach-loading">正在读取成就…</p><div class="gd-ach-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
     achNote.textContent = '';
-    ensureAchDetail().then(() => {
+    ensureAchGame(appid).then((rec) => {
       if (gdAppid !== String(appid)) return;   // 期间用户又点了别的游戏
-      const rec = state.ach?.games?.[appid];
       const raw = rec?.achievements ?? [];
       const list = raw.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
       if (!list.length) {
@@ -1938,7 +2044,7 @@
        · document 捕获阶段的 load / error 覆盖懒加载与 data-src 后置图片；
        · MutationObserver 处理缓存命中、插入时已 complete 的图片。 */
     (function initCoverFade() {
-      const SEL = 'img.rank-capsule, .tl-game img, .rp-fan img, #gd-cap';
+      const SEL = 'img.rank-capsule, .tl-game img, #gd-cap';   // 第 272 轮：扇形封面由 renderReplayFan 统一同步淡入
       const isCover = (n) => !!(n && n.nodeType === 1 && n.tagName === 'IMG' && n.matches && n.matches(SEL));
       const scan = (root) => {
         if (!root || root.nodeType !== 1) return;

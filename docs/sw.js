@@ -37,7 +37,7 @@ var APP_DATA_RE = /\/data\/(?:meta\.json|daily\/\d{4}-\d{2}\.json)$/;
 // 它不需要「绝对不吃旧值」—— 每晚 23:30 才更新一次，而且页面上显示的是摘要
 // （来自内联 meta），明细晚一版没有任何影响。所以给它 stale-while-revalidate：
 // 有缓存就立刻给（实测第二次从 5.5s 降到几十毫秒），后台再悄悄更新。
-var ACH_RE = /\/data\/achievements\.json$/;
+var ACH_RE = /\/data\/(?:achievements\.json|achievements\/\d+\.json)$/;   // 第 272 轮：兼容按 appid 拆分的小文件
 // 带版本号的静态资源（css / js / 字体 / 图标 / manifest）
 var ASSET_RE = /\.(?:css|js|woff2?|png|webmanifest)$/;
 

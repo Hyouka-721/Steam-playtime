@@ -212,7 +212,21 @@ function buildAchievementsDoc(nameOverrides) {
     games,
   };
   fs.writeFileSync(OUT_ACH, JSON.stringify(doc, null, 2) + '\n', 'utf8');
-  log(`已生成 docs/data/achievements.json（${unlockedTotal}/${totalTotal}，${doc.stats.pct}%，${doc.stats.games} 款游戏，其中 ${perfect.length} 款已全解锁）`);
+  /* 第 272 轮：单游戏抽屉只需当前游戏 —— 另按 appid 拆出小文件，
+     避免打开一个游戏就下载整包 400KB（实测首开等 4s）。整包保留兼容旧逻辑。 */
+  const OUT_ACH_DIR = path.join(OUT_DIR, 'achievements');
+  fs.mkdirSync(OUT_ACH_DIR, { recursive: true });
+  for (const [appid, rec] of Object.entries(games)) {
+    const one = {
+      schema: 1,
+      ready: true,
+      generated_at: doc.generated_at,
+      snapshot_date: doc.snapshot_date,
+      ...rec,
+    };
+    fs.writeFileSync(path.join(OUT_ACH_DIR, `${appid}.json`), JSON.stringify(one) + '\n', 'utf8');
+  }
+  log(`已生成 docs/data/achievements.json（${unlockedTotal}/${totalTotal}，${doc.stats.pct}%，${doc.stats.games} 款游戏，其中 ${perfect.length} 款已全解锁）+ 按游戏拆分的 achievements/{appid}.json`);
   return { stats: doc.stats, perfect }; // 摘要与全解锁列表写进 meta，供首屏直接使用
 }
 

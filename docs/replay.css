@@ -198,3 +198,17 @@
   .rp-root .tl-game.sm { width: 76px; height: 36px; }
   .rp-root .tl-badge { font-size: 12px; padding: 0 6px; }
 }
+
+/* ---- 第 272 轮：桌面端「玩了什么」优化 ----
+   1) 左列（点阵 + 数据小卡）滚动时吸顶，填掉时间轴右侧 6000px 滚动时的左侧空白；
+   2) 六张数据小卡改 3 列 × 2 行，日期与时长不再折行；
+   3) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题。 */
+@media (min-width: 1101px) {
+  .rp-stack { position: sticky; top: 188px; }   /* 让开 172px 吸顶页眉 */
+}
+.rp-root .health { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rp-root .h-value { white-space: nowrap; }
+@media (max-width: 860px) {
+  .rp-root .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.rp-fan { padding: 4px 10px 4px 0; }

@@ -37,8 +37,8 @@ ok('A5 封面淡入 / 抽屉骨架 / 占位 / CLS 预留样式与脚本齐全',
   /\.rank-capsule\.is-loaded/.test(css) && /\.gd-ach-sk \{/.test(css) && /\.gd-ach-row \{ content-visibility: auto/.test(css) &&
   /\.lh-value\.sk-value \{ min-height: calc\(clamp\(88px, 12vw, 176px\) \* 1\.1\); \}/.test(css) &&
   /function initCoverFade/.test(js) && /gd-ach-sk/.test(js) && /achHoverT/.test(js) && /ensureAchDetail\(\)/.test(js));
-ok('A6 版本串 style 220 / replay 13 / app 193',
-  /style\.css\?v=220/.test(html) && /replay\.css\?v=13/.test(html) && /app\.js\?v=193/.test(html));
+ok('A6 版本串 style 221 / replay 14 / app 194',
+  /style\.css\?v=221/.test(html) && /replay\.css\?v=14/.test(html) && /app\.js\?v=194/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -82,7 +82,7 @@ for (const w of [1440, 390]) {
   // 悬停榜单行 → 预取成就；点开抽屉 → 成就直接渲染（不再长期「读取中」）
   await p.hover('#lt-list .rank-item[role="button"]');
   await p.waitForTimeout(450);
-  const prefetched = await p.evaluate(() => performance.getEntriesByType('resource').some(x => /data\/achievements\.json/.test(x.name)));
+  const prefetched = await p.evaluate(() => performance.getEntriesByType('resource').some(x => /data\/achievements\/\d+\.json/.test(x.name)));
   await p.click('#lt-list .rank-item[role="button"]');
   await p.waitForTimeout(1200);
   const gd = await p.evaluate(() => {
