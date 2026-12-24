@@ -24,7 +24,10 @@ ok('A2 里程碑周 2px、跨月前一周 0px（仅保留 18px）',
 ok('A3 左列不参与行高计算且月份行左列顶部内边距 5px',
   /\.rp-root \.tl-left \{[^}]*height: 0;/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \.tl-left \{ padding-top: 5px; \}/.test(rcss));
-ok('A4 版本串 replay 19', /replay\.css\?v=20/.test(html));
+ok('A3b 方案二：左列顶部内边距 0、周时长 margin-top 0 / line-height 1.05',
+  /\.rp-root \.tl-left \{ padding: 0 4px 0 0; height: 0; \}/.test(rcss) &&
+  /\.rp-root \.tl-week-total \{[^}]*margin-top: 0; line-height: 1\.05;/.test(rcss));
+ok('A4 版本串 replay 21', /replay\.css\?v=21/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
