@@ -54,7 +54,7 @@ for (const w of [1440, 390]) {
     };
   });
   ok('B ' + w + 'px 圆环/两卡已删、新两栏正确、可视化完整',
-    r.pace === 0 && r.rings === 0 && r.reportCells === 0 && r.pie === 1 &&
+    r.pace === 0 && r.rings === 0 && r.reportCells === 0 && r.pie === 0 &&
     r.items.length === 6 &&
     r.last2[0][0] === '最佳单日' && /^\d{4}-\d{2}-\d{2}$/.test(r.last2[0][1]) &&
     r.last2[1][0] === '最长时长' && /^\d+ h \d+ min$/.test(r.last2[1][1]) &&

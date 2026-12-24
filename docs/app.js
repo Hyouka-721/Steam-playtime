@@ -1303,6 +1303,16 @@
       `<div class="pie-legend">${legend}</div>`;
   }
 
+  /** 第 264 轮：从 meta.generated_at（UTC ISO）取北京时间「小时:分钟」 */
+  function dataUpdateHM(iso) {
+    if (!iso) return '—';
+    const t = Date.parse(iso);
+    if (!Number.isFinite(t)) return '—';
+    const d = new Date(t + 8 * 3600 * 1000);
+    const p = (n) => String(n).padStart(2, '0');
+    return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  }
+
   function renderHealth() {
     const h = state.meta.health ?? {};
     const s = state.meta.stats ?? {};
@@ -1311,7 +1321,8 @@
       ['最新快照日', state.meta.last_snapshot_date ?? '—', ''],
       ['每日记录天数', s.tracked_days ?? 0, ''],
       ['漏采合并天数', h.gap_days ?? 0, (h.gap_days ?? 0) > 0 ? 'warn' : 'ok'],
-      ['低置信度天数', h.low_confidence_days ?? 0, (h.low_confidence_days ?? 0) > 0 ? 'warn' : 'ok'],
+      /* 第 264 轮：「低置信度天数」改为「数据更新时间」（北京时间小时:分钟） */
+      ['数据更新时间', dataUpdateHM(state.meta.generated_at), ''],
       /* 第 262 轮：末两栏由「手动修正天数 / 中文名覆盖」改为最佳单日与最长时长 */
       ['最佳单日', best ? best.date : '—', ''],
       ['最长时长', best ? hm(best.minutes) : '—', ''],

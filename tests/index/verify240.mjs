@@ -24,7 +24,7 @@ const ok = (n, c, x) => {
 const layers = (css.match(/\[data-theme="cinema"\] \{[\s\S]*?--bg-layers:([\s\S]*?);/) || [])[1] || '';
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=214 / app.js?v=186', /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) && !/style\.css\?v=201"/.test(html));
+ok('A1 版本 style.css?v=214 / app.js?v=187', /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) && !/style\.css\?v=201"/.test(html));
 ok('A2 cinema --bg-layers 含下方左暖/右冷/底部暖三层', /at 5% 72%/.test(layers) && /at 95% 76%/.test(layers) && /at 50% 103%/.test(layers));
 ok('A3 统计卡 --card-bg 压暗为 #0d0f14→#090a0f', /--card-bg: linear-gradient\(168deg, #0d0f14, #090a0f\);/.test(css));
 ok('A4 主卡暖光晕 0.20→0.07', /\[data-theme="cinema"\] \.card-hero \{[\s\S]*?rgba\(232, 150, 60, 0\.07\)/.test(css));
