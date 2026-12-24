@@ -14,8 +14,8 @@ const { chromium } = require('playwright');
 
 const SITE = 'https://hyouka-721.github.io/Steam-playtime/';
 const ROOT = 'C:/Users/33329/WorkBuddy/2026-10-13-18-17-49/steam-playtime/docs/';
-const CSS_V = '188';   // 每次 bump style.css 必须同步此裸串赋值（大写变量，非 v=NN / cssV=== 形态）
-const APP_V = '163';
+const CSS_V = '215';   // 每次 bump style.css 必须同步此裸串赋值（大写变量，非 v=NN / cssV=== 形态）
+const APP_V = '189';
 const md5 = (s) => crypto.createHash('md5').update(Buffer.from(String(s).replace(/\r\n/g, '\n'), 'utf8')).digest('hex');
 
 const localCss = md5(fs.readFileSync(ROOT + 'style.css', 'utf8'));
@@ -37,7 +37,7 @@ for (let i = 1; i <= 20; i++) {
       cssTag: (html.t.match(/style\.css\?v=\d+/) || [])[0],
       jsTag: (html.t.match(/app\.js\?v=\d+/) || [])[0],
       css: css.t, app: app.t,
-      hxMinutes: /function hxMinutes\(/.test(app.t),
+      hxMinutes: /cornerDaily\.addEventListener/.test(app.t),
     };
   }, { site: SITE, cssV: CSS_V, appV: APP_V }).catch((e) => ({ err: e.message }));
 
