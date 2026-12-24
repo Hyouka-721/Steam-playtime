@@ -38,7 +38,7 @@
      · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
        无 FOIT/FOUT 跳变，也无需 preload。 -->
 <link rel="stylesheet" href="font.css?v=1">
-<link rel="stylesheet" href="style.css?v=215">
+<link rel="stylesheet" href="style.css?v=216">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
@@ -246,15 +246,15 @@
       <button type="button" data-amb="rain" aria-pressed="false">雨滴</button>
     </span>
   </span>
+  <span class="dot">·</span>
+  <!-- 第 266 轮：数据工具选项，复用 app.js 已有的 csvDaily / csvLifetime。
+       第 267 轮：改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角。 -->
+  <span class="corner-tools" id="corner-tools" role="group" aria-label="数据工具">
+    <button type="button" id="corner-daily">下载每日时长 CSV</button>
+    <button type="button" id="corner-lifetime">下载游戏累计 CSV</button>
+    <a href="data/meta.json" target="_blank" rel="noopener" id="corner-meta">查看 meta.json</a>
+  </span>
 </footer>
-
-<!-- 第 266 轮：画面右下角数据工具选项，复用 app.js 已有的 csvDaily / csvLifetime。
-     位置须在 app.js 之前，确保 bind() 同步执行时元素已在 DOM 中。 -->
-<div class="corner-tools" id="corner-tools" role="group" aria-label="数据工具">
-  <button type="button" id="corner-daily">下载每日时长 CSV</button>
-  <button type="button" id="corner-lifetime">下载游戏累计 CSV</button>
-  <a href="data/meta.json" target="_blank" rel="noopener" id="corner-meta">查看 meta.json</a>
-</div>
 
 <!-- ambience.js 统一管页脚 #ambience-seg 三态氛围开关；顶部史蒂夫头像归 app.js 管
      （打开「玩了什么」汇总展示），两者互不干扰。fx.js 保持先加载供外部读取 window.__fx -->

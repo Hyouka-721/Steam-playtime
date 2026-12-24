@@ -1,6 +1,7 @@
-/* 第 266 轮：画面右下角加入三个数据选项
- * 静态：三项文案 / data/meta.json 链接 / app.js v189 / style.css v215 / CSV 导出绑定
- * 运行时(1440/390)：三项可见且固定在右下角、两次下载触发并产出正确 CSV、meta.json 可访问、零溢出零异常
+/* 第 266 轮：加入三个数据选项（下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json）
+ * 第 267 轮：选项改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角
+ * 静态：三项文案 / data/meta.json 链接 / app.js v189 / style.css v216 / CSV 导出绑定 / 非 fixed
+ * 运行时(1440/390)：三项在 footer 内且与页脚文字同字号同色、两次下载触发并产出正确 CSV、meta.json 可访问、零溢出零异常
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -18,11 +19,14 @@ console.log('== A 静态 ==');
 ok('A1 三个选项文案与 meta.json 链接齐全',
   /下载每日时长 CSV/.test(html) && /下载游戏累计 CSV/.test(html) &&
   /id="corner-meta"[^>]*href="data\/meta\.json"|href="data\/meta\.json"[^>]*id="corner-meta"/.test(html));
-ok('A2 版本资源已 bump', /style\.css\?v=215/.test(html) && /app\.js\?v=189/.test(html));
+ok('A2 版本资源已 bump', /style\.css\?v=216/.test(html) && /app\.js\?v=189/.test(html));
 ok('A3 CSV 导出绑定复用已有函数',
   /cornerDaily\.addEventListener\('click', \(\) => download\('daily-minutes\.csv', csvDaily\(\)\)\)/.test(js) &&
   /cornerLifetime\.addEventListener\('click', \(\) => download\('games-lifetime\.csv', csvLifetime\(\)\)\)/.test(js));
-ok('A4 角标样式固定右下角且不碰冻结几何', /\.corner-tools \{[\s\S]*?position: fixed; right: 18px; bottom: 18px/.test(css));
+ok('A4 选项在页脚内且样式不再固定悬浮',
+  /<footer class="site-footer">[\s\S]*?id="corner-tools"[\s\S]*?<\/footer>/.test(html) &&
+  /\.corner-tools \{[\s\S]*?display: inline-flex/.test(css) &&
+  !/\.corner-tools \{[\s\S]*?position: fixed/.test(css));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -37,22 +41,31 @@ for (const w of [1440, 390]) {
 
   const r = await p.evaluate(() => {
     const box = document.getElementById('corner-tools');
+    const footer = document.querySelector('.site-footer');
+    const base = footer.querySelector('span'); // 页脚基准文字「数据每日 23:30（北京时间）自动更新」
     const st = getComputedStyle(box);
+    const bst = getComputedStyle(base);
+    const item = box.querySelector('button, a');
+    const ist = getComputedStyle(item);
     const rc = box.getBoundingClientRect();
     return {
       texts: [...box.querySelectorAll('button, a')].map(e => e.textContent.trim()),
       metaHref: document.getElementById('corner-meta').getAttribute('href'),
+      inFooter: box.closest('footer') === footer,
       position: st.position,
-      rightGap: Math.round(innerWidth - rc.right),
-      bottomGap: Math.round(innerHeight - rc.bottom),
+      fixedAny: [...document.querySelectorAll('.corner-tools')].some(e => getComputedStyle(e).position === 'fixed'),
       visible: rc.width > 0 && rc.height > 0 && st.visibility === 'visible',
+      sameFont: ist.fontSize === bst.fontSize,
+      sameColor: ist.color === bst.color,
+      footerColor: bst.color,
+      itemColor: ist.color,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B ' + w + 'px 三项可见且固定右下角',
+  ok('B ' + w + 'px 三项位于页脚、与页脚文字同款、非固定悬浮',
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json' &&
-    r.metaHref === 'data/meta.json' && r.position === 'fixed' && r.visible &&
-    r.rightGap >= 8 && r.rightGap <= 22 && r.overflowX === 0, r);
+    r.metaHref === 'data/meta.json' && r.inFooter && r.position !== 'fixed' && !r.fixedAny &&
+    r.visible && r.sameFont && r.sameColor && r.overflowX === 0, r);
 
   const d1 = p.waitForEvent('download', { timeout: 10000 });
   await p.click('#corner-daily');
