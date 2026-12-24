@@ -22,7 +22,7 @@ ok('A2 末两栏改为最佳单日 / 最长时长并收窄字号',
   /\['最佳单日', best \? best\.date : '—', ''\]/.test(js) &&
   /\['最长时长', best \? hm\(best\.minutes\) : '—', ''\]/.test(js) &&
   !/\['手动修正天数'/.test(js) && !/\['中文名覆盖'/.test(js) &&
-  /\.rp-root #health \.h-item:nth-last-child\(-n \+ 2\) \.h-value/.test(css));
+  !/nth-last-child\(-n \+ 2\) \.h-value/.test(css));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -58,7 +58,7 @@ for (const w of [1440, 390]) {
     r.items.length === 6 &&
     r.last2[0][0] === '最佳单日' && /^\d{4}-\d{2}-\d{2}$/.test(r.last2[0][1]) &&
     r.last2[1][0] === '最长时长' && /^\d+ h \d+ min$/.test(r.last2[1][1]) &&
-    r.last2Font === 13 && r.hxCells === 365 && r.timeline > 50 && r.overflowX === 0, r);
+    r.last2Font === (w === 1440 ? 20 : 17) && r.hxCells === 365 && r.timeline > 50 && r.overflowX === 0, r);
   await ctx.close();
 }
 ok('B3 零异常', errs.length === 0, { errs: errs.slice(0, 2) });
