@@ -370,6 +370,8 @@
 
     // 第 253 轮：四张统计卡废除，首页只留超大总游玩时长（hmHero 结构化大数字）
     countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true, state.meta.generated_at);
+    // 第 268 轮：总时长右侧近 12 周节奏柱状图
+    renderWeeks();
 
     const dr = $('data-range');
     if (dr) {
@@ -377,6 +379,58 @@
         ? `数据截至 ${asOf}` + (state.meta.tracking_since ? ` · 每日记录自 ${state.meta.tracking_since}` : '')
         : '等待首次采集';
     }
+  }
+
+  /* 第 268 轮：主界面总时长右侧的近 12 周节奏柱状图。
+     · 不显示标题/刻度/坐标轴，只有 12 根柱子（本周为最右一根，实心强调色）；
+     · 口径与全站一致：周一为一周起点，周总时长 = 该周每日 total_minutes 之和
+       （与点阵热力图、CSV 同口径，不含仅用于时间轴的历史补录）；
+     · 悬停/键盘聚焦任意柱子 → 气泡显示当周游玩总时长与日期范围。 */
+  function renderWeeks() {
+    const box = $('lh-weeks');
+    if (!box) return;
+    if (!state.allDates.length) { box.hidden = true; box.innerHTML = ''; return; }
+    const last = state.allDates[state.allDates.length - 1];
+    const curWeek = weekStart(last);
+    const items = [];
+    for (let i = 11; i >= 0; i--) {
+      const start = addDaysStr(curWeek, -7 * i);
+      const end = addDaysStr(start, 6);
+      let total = 0;
+      for (let k = 0; k < 7; k++) total += state.days.get(addDaysStr(start, k))?.total_minutes ?? 0;
+      items.push({ start, end, total });
+    }
+    const max = Math.max(...items.map((w) => w.total), 1);
+    box.hidden = false;
+    box.innerHTML = items.map((w, i) => {
+      const zero = w.total <= 0;
+      const h = zero ? 0 : Math.round((0.16 + 0.84 * w.total / max) * 100);
+      const cls = 'lw-bar' + (i === items.length - 1 ? ' is-cur' : '') + (zero ? ' is-zero' : '');
+      const range = `${w.start} ~ ${w.end}`;
+      return `<button type="button" class="${cls}" data-total="${w.total}" data-start="${w.start}" data-end="${w.end}"` +
+        (zero ? '' : ` style="--h:${h}%"`) +
+        ` aria-label="${range}，游玩 ${hm(w.total)}"></button>`;
+    }).join('') + '<div class="lw-tip" id="lw-tip" role="tooltip" hidden></div>';
+  }
+
+  /** 柱状图气泡：当周游玩总时长 + 日期范围；固定出现在柱图上方、水平跟随柱子 */
+  function lwTipShow(bar) {
+    const box = $('lh-weeks');
+    const tip = $('lw-tip');
+    if (!box || !tip || !bar) return;
+    if (!tip.hidden && tip.dataset.start === bar.dataset.start) return;
+    tip.dataset.start = bar.dataset.start;
+    const total = Number(bar.dataset.total) || 0;
+    tip.innerHTML = `<b>${hm(total)}</b><span>${bar.dataset.start.slice(5)} ~ ${bar.dataset.end.slice(5)}</span>`;
+    tip.hidden = false;
+    const r = bar.getBoundingClientRect();
+    const rr = box.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left - rr.left + r.width / 2, 72), Math.max(72, rr.width - 72));
+    tip.style.left = `${x.toFixed(1)}px`;
+  }
+  function lwTipHide() {
+    const tip = $('lw-tip');
+    if (tip) tip.hidden = true;
   }
 
   /* 第 148 轮：首屏快照。用户要的是“刷新只更新数字”，而不是整页先空再重建。
@@ -1780,9 +1834,23 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         hxTipHide();
+        lwTipHide();
         if (state.drill.sel) { state.drill.sel = null; renderDrill(); }
       }
     });
+
+    // 第 268 轮：近 12 周柱状图 —— 悬停 / 聚焦柱子显示当周总时长（内容在 renderWeeks 中整块重绘，故走委托）
+    const lwBox = $('lh-weeks');
+    if (lwBox) {
+      const lwOnBar = (e) => {
+        const b = e.target.closest ? e.target.closest('.lw-bar') : null;
+        if (b) lwTipShow(b); else lwTipHide();
+      };
+      lwBox.addEventListener('mouseover', lwOnBar);
+      lwBox.addEventListener('mouseleave', lwTipHide);
+      lwBox.addEventListener('focusin', lwOnBar);
+      lwBox.addEventListener('focusout', lwTipHide);
+    }
 
     // 网站名：点击返回顶部（键盘 Enter / 空格同样支持）
     const titleHome = $('site-title');
