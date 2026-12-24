@@ -1966,3 +1966,34 @@ body.gd-lock { overflow: hidden; }
   .logo, .header-avatar { width: 62px; height: 62px; }
   .site-title { font-size: 30px; }
 }
+
+/* ============================================================
+   第 266 轮：画面右下角数据工具选项（下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json）
+   固定视口右下角，不占内容宽度，不改主界面与「玩了什么」左右严格对齐；
+   半透明奶油底 + 轻量边框，最小化对画面的遮挡。
+   ============================================================ */
+.corner-tools {
+  position: fixed; right: 18px; bottom: 18px; z-index: 55;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  padding: 8px 10px; border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+}
+.corner-tools button,
+.corner-tools a {
+  appearance: none; border: 0; background: transparent; padding: 3px 4px;
+  font: inherit; font-size: 12px; line-height: 1.5; letter-spacing: .01em;
+  color: var(--text-dim); text-decoration: none; cursor: pointer;
+  border-radius: 5px; white-space: nowrap;
+  transition: color var(--t-1), background var(--t-1);
+}
+.corner-tools button:hover,
+.corner-tools a:hover { color: var(--accent); background: var(--tint-2); }
+.corner-tools button:focus-visible,
+.corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) {
+  .corner-tools { right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); padding: 6px 8px; }
+  .corner-tools button, .corner-tools a { font-size: 11.5px; }
+}

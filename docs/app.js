@@ -1338,8 +1338,11 @@
     const a = document.createElement('a');
     a.href = url;
     a.download = name;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // 第 266 轮：click 后立刻 revoke 会让浏览器来不及取走 blob，改为延迟释放
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
   function csvDaily() {
@@ -1806,6 +1809,11 @@
     // 第 111 轮：月份翻页（‹ ›）已随「两月并排日历」一起移除，
     // 现在由点阵上方的年份选择器切换范围。
 
+    // 第 266 轮：画面右下角三个数据选项（复用已有 csvDaily / csvLifetime；meta.json 走普通链接）
+    const cornerDaily = $('corner-daily');
+    if (cornerDaily) cornerDaily.addEventListener('click', () => download('daily-minutes.csv', csvDaily()));
+    const cornerLifetime = $('corner-lifetime');
+    if (cornerLifetime) cornerLifetime.addEventListener('click', () => download('games-lifetime.csv', csvLifetime()));
   }
 
   (async function init() {
