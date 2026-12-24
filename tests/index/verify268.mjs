@@ -19,13 +19,13 @@ console.log('== A 静态 ==');
 const heroHtml = (html.match(/<div class="lh-hero"[\s\S]*?<div id="lt-list"/) || [''])[0];
 const jsNoCmt = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 ok('A1 柱状图区域与脚本无「近 12 周」标题文字', !/近\s*12\s*周/.test(heroHtml.replace(/<!--[\s\S]*?-->/g, '')) && !/近\s*12\s*周/.test(jsNoCmt));
-ok('A2 #lh-weeks 位于 #lh-hero 内且初始隐藏',
-  /<div class="lh-hero" id="lh-hero">[\s\S]*?<div class="lh-weeks" id="lh-weeks" hidden><\/div>[\s\S]*?<\/div>/.test(html));
+ok('A2 #lh-weeks 位于 #lh-hero 内且不初始隐藏（占位防 CLS）',
+  /<div class="lh-hero" id="lh-hero">[\s\S]*?<div class="lh-weeks" id="lh-weeks"><\/div>[\s\S]*?<\/div>/.test(html));
 ok('A3 渲染与气泡函数存在', /function renderWeeks\(\)/.test(js) && /function lwTipShow\(/.test(js) &&
   /renderWeeks\(\);/.test(js.slice(js.indexOf('function renderCards'), js.indexOf('function renderWeeks'))));
 ok('A4 版本串与样式',
-  /style\.css\?v=219/.test(html) && /app\.js\?v=192/.test(html) &&
-  /\.lh-weeks \{[\s\S]*?display: flex/.test(css) && /\.lw-bar\.is-cur \{/.test(css) && /\.lw-tip \{[\s\S]*?bottom: calc\(100% \+ 6px\)/.test(css));
+  /style\.css\?v=220/.test(html) && /app\.js\?v=193/.test(html) &&
+  /\.lh-weeks \{[\s\S]*?display: flex/.test(css) && /\.lw-bar\.is-cur \{/.test(css) && /\.lw-tip \{[\s\S]*?top: 4px/.test(css));
 
 // 用本地 daily 计算期望的近 12 周（周一为一周起点，与 app.js 的 weekStart 一致）
 const days = {};
@@ -99,12 +99,13 @@ for (const w of [1440, 390]) {
     return {
       hidden: t.hidden, text: t.innerText.replace(/\s+/g, ' ').trim(),
       b: t.querySelector('b')?.textContent, s: t.querySelector('span')?.textContent,
-      above: tr.bottom <= box.top + 2, inViewport: tr.left >= 0 && tr.right <= innerWidth
+      insideTop: tr.top >= box.top - 2 && tr.top < box.bottom && tr.bottom <= box.bottom + 2,
+      inViewport: tr.left >= 0 && tr.right <= innerWidth
     };
   });
   ok('B ' + w + 'px 悬停显示当周总时长气泡',
     !tip.hidden && tip.b === hmFmt(target[1]) && tip.s === `${target[0].slice(5)} ~ ${addD(target[0], 6).slice(5)}` &&
-    tip.text.includes(hmFmt(target[1])) && tip.above && tip.inViewport, { tip, expect: [target[0], target[1], hmFmt(target[1])] });
+    tip.text.includes(hmFmt(target[1])) && tip.insideTop && tip.inViewport, { tip, expect: [target[0], target[1], hmFmt(target[1])] });
 
   await p.mouse.move(5, 5);
   await p.waitForTimeout(200);

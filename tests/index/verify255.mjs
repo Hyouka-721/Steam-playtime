@@ -26,7 +26,7 @@ ok('A2 取消背景填充、左对齐、Black Rose 艺术字与渐变字色',
   /\.lh-value \{[\s\S]*?font-family: 'Black Rose'/.test(style) &&
   /\.lh-value \.lv-h \{[\s\S]*?background: linear-gradient\(150deg, var\(--accent-2\), var\(--accent\) 55%, #e9a24c\);/.test(style) &&
   /-webkit-background-clip: text;/.test(style) && /filter: drop-shadow\(/.test(style));
-ok('A3 版本串 style.css v219', /href="style\.css\?v=219"/.test(html) && !/style\.css\?v=210/.test(html));
+ok('A3 版本串 style.css v220', /href="style\.css\?v=220"/.test(html) && !/style\.css\?v=210/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

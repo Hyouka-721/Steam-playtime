@@ -1849,55 +1849,18 @@ body.gd-lock { overflow: hidden; }
 /* ============================================================
    第 203 轮（2026-12-11）：移动端独立布局（用户：第四项）
    ------------------------------------------------------------
-   之前 ≤860 只是「把桌面压小」：五张卡变成 2×2、字号缩一档，
-   导航仍然靠顶部卡片 —— 那在手机上要滚到顶部才能切栏目，
-   而卡片本身又占掉近 200px 的首屏高度。
-
-   现在手机上换一套骨架：
-   · 底部固定 tab 栏（5 个视图），拇指可达，带 safe-area 内边距
-   · 顶部五张卡只保留「累计时长」主卡，其余四张隐藏 —— 它们的功能
-     就是导航，已被 tab 栏完整替代，留着只是重复
-   · body 底部留出 tab 栏高度，避免内容被盖住
-   · 桌面端完全不受影响（.mtabs 默认 display:none）
+   第 271 轮：底部 tab 栏（.mtabs 全部规则 + body 底部留白）已按用户要求整体删除 ——
+   移动端与桌面端保持一致，统一用页眉右上角史蒂夫头像切换「时长 / 玩了什么」。
+   以下保留移动端其余排版规则：卡片区只留主卡、抽屉底部安全区、窄屏进度条两行布局等。
    ============================================================ */
 
-.mtabs { display: none; }
-
 @media (max-width: 860px) {
-  .mtabs {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
-    background: color-mix(in srgb, var(--panel) 92%, transparent);
-    backdrop-filter: blur(18px) saturate(1.4);
-    border-top: 1px solid var(--border);
-    box-shadow: 0 -1px 0 var(--border-hi), 0 -8px 24px rgba(0, 0, 0, 0.10);
-  }
-  .mtabs button {
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 5px 2px; border: 0; background: transparent; cursor: pointer;
-    font: inherit; font-size: 10.5px; letter-spacing: .02em;
-    color: var(--text-dim); border-radius: 10px;
-    transition: color .16s, background .16s;
-  }
-  .mtabs button svg {
-    width: 21px; height: 21px; fill: none;
-    stroke: currentColor; stroke-width: 1.6;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .mtabs button.on { color: var(--accent); }
-  .mtabs button.on svg { stroke-width: 2; }
-  .mtabs button:active { background: var(--tint-2); }
-
-  /* 内容别被 tab 栏压住 */
-  body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
-
   /* 卡片区：只留主卡（累计时长），其余是导航的重复表达 */
   .cards { grid-template-columns: 1fr !important; padding: 18px 16px 6px; }
   .cards .card-nav:not(#card-lifetime) { display: none; }
   #card-lifetime { grid-column: auto !important; }
 
-  /* 档案抽屉要压在 tab 栏之上（z 121 > 60，但宽度 100vw 会盖住，需让出底边） */
+  /* 档案抽屉在带刘海的机型上让出底部安全区 */
   .gd { padding-bottom: env(safe-area-inset-bottom, 0px); }
 
   /* 手机上进度条已落到第二行（见既有 .rank-bar 分行规则），
@@ -2007,7 +1970,10 @@ body.gd-lock { overflow: hidden; }
   align-items: flex-end;
   gap: 8px;
   width: min(430px, 38vw);
-  height: 122px;
+  /* 第 271 轮：高度不再固定 122px —— align-self: stretch 让柱图区与左侧大数字等高，
+     右侧更饱满、与数字底对齐；高度由 flex 行决定，首屏占位稳定（不产生 CLS）。 */
+  align-self: stretch;
+  height: auto;
   padding: 8px 0 12px;
 }
 .lh-weeks[hidden] { display: none; }
@@ -2030,7 +1996,8 @@ body.gd-lock { overflow: hidden; }
 .lw-tip {
   position: absolute;
   left: 0;
-  bottom: calc(100% + 6px);
+  /* 第 271 轮：柱图区与数字等高后，气泡改落在容器顶部内侧，避免弹到面板外 */
+  top: 4px;
   z-index: 30;
   transform: translateX(-50%);
   padding: 7px 11px;
@@ -2080,3 +2047,31 @@ body.gd-lock { overflow: hidden; }
 .gd-tip[hidden] { display: none; }
 .gd-tip b { display: block; font-weight: 600; color: var(--text-strong); }
 .gd-tip span { color: var(--text-faint); }
+
+/* ============================================================
+   第 271 轮：流畅度与占位一组改进
+   · 首屏数字占位：骨架态 .lh-value 预留最终大数字高度，榜单不再被撑开的 hero 下推（降 CLS）
+   · 封面图占位 + 160ms 淡入：真实图加载完成由 app.js 挂 .is-loaded（排除透明占位 gif）
+   · 单游戏抽屉成就列表：屏外行跳过渲染（content-visibility），读取中骨架占位
+   ============================================================ */
+.lh-value.sk-value { min-height: calc(clamp(88px, 12vw, 176px) * 1.1); }
+
+.rank-capsule, .tl-game img, .rp-fan img, #gd-cap { opacity: 0; transition: opacity .16s linear; }
+.rank-capsule.is-loaded, .tl-game img.is-loaded, .rp-fan img.is-loaded, #gd-cap.is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .rank-capsule, .tl-game img, .rp-fan img, #gd-cap { transition: none; }
+}
+
+.gd-ach-row { content-visibility: auto; contain-intrinsic-size: auto 37px; }
+.gd-ach-sk { display: flex; flex-direction: column; gap: 1px; }
+.gd-ach-sk i {
+  display: block; height: 37px;
+  background: linear-gradient(90deg, var(--track) 0%, var(--sunken) 40%, var(--track) 80%);
+  background-size: 200% 100%;
+  border-bottom: 1px solid var(--border);
+  animation: sk-shimmer 1.8s ease-in-out .25s infinite;
+}
+.gd-ach-sk i:last-child { border-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .gd-ach-sk i { animation: none; }
+}

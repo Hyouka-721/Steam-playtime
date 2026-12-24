@@ -1601,15 +1601,18 @@
         e.preventDefault();
         openGameDrawer(row.dataset.appid);
       });
-    }
-    /* 第 203 轮：移动端底部 tab —— 只调已有的 switchView，不新开一套路由 */
-    const mtabs = $('mtabs');
-    if (mtabs) {
-      mtabs.addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-view]');
-        if (!b) return;
-        switchView(b.dataset.view);
+      /* 第 271 轮：悬停榜单行停留 150ms 再预取成就明细（避免只是划过就白下 395KB）；
+         ensureAchDetail 幂等，点开抽屉时数据多半已就绪，不再等「读取中」 */
+      let achHoverT = 0;
+      list.addEventListener('mouseover', (e) => {
+        const row = e.target.closest('.rank-item[role="button"]');
+        if (!row || state.achReady || state.achLoading) return;
+        clearTimeout(achHoverT);
+        achHoverT = setTimeout(() => {
+          if (!state.achReady && !state.achLoading) ensureAchDetail();
+        }, 150);
       });
+      list.addEventListener('mouseleave', () => clearTimeout(achHoverT));
     }
     const gdScrim = $('gd-scrim'), gdClose = $('gd-close');
     if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
@@ -1742,7 +1745,8 @@
     $('gd-week-note').textContent = weeks.length ? `合计 ${hm(tracked)}` : '';
 
     const achBox = $('gd-ach'), achNote = $('gd-ach-note');
-    achBox.innerHTML = '<p class="gd-empty">读取中…</p>';
+    /* 第 271 轮：读取中改用与成就行等高的骨架占位（不再出现「读取中…」文字跳动） */
+    achBox.innerHTML = '<div class="gd-ach-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
     achNote.textContent = '';
     ensureAchDetail().then(() => {
       if (gdAppid !== String(appid)) return;   // 期间用户又点了别的游戏
@@ -1818,8 +1822,6 @@
       rpSyncSteve();
       document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
-      /* 第 203 轮：移动端底部 tab 与顶部卡片共用同一状态，切哪个都要同步 */
-      document.querySelectorAll('#mtabs button[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
       if (v === 'lifetime') fitRankRows();
       if (v === 'replay') {
         // 第 252 轮：汇总视图，三块一起渲染（点阵图 / 游戏时间轴 / 数据报告）
@@ -1930,6 +1932,35 @@
     if (cornerDaily) cornerDaily.addEventListener('click', () => download('daily-minutes.csv', csvDaily()));
     const cornerLifetime = $('corner-lifetime');
     if (cornerLifetime) cornerLifetime.addEventListener('click', () => download('games-lifetime.csv', csvLifetime()));
+
+    /* 第 271 轮：封面图加载完成后淡入（.is-loaded），占位底色来自各容器 background。
+       · 榜单封面先放透明占位 gif（naturalWidth=1），只对真实封面（naturalWidth>1）加类；
+       · document 捕获阶段的 load / error 覆盖懒加载与 data-src 后置图片；
+       · MutationObserver 处理缓存命中、插入时已 complete 的图片。 */
+    (function initCoverFade() {
+      const SEL = 'img.rank-capsule, .tl-game img, .rp-fan img, #gd-cap';
+      const isCover = (n) => !!(n && n.nodeType === 1 && n.tagName === 'IMG' && n.matches && n.matches(SEL));
+      const scan = (root) => {
+        if (!root || root.nodeType !== 1) return;
+        if (isCover(root)) {
+          if (root.complete && root.naturalWidth > 1) root.classList.add('is-loaded');
+          return;
+        }
+        if (root.querySelectorAll) root.querySelectorAll(SEL).forEach((img) => {
+          if (img.complete && img.naturalWidth > 1) img.classList.add('is-loaded');
+        });
+      };
+      document.addEventListener('load', (e) => {
+        if (isCover(e.target) && e.target.naturalWidth > 1) e.target.classList.add('is-loaded');
+      }, true);
+      document.addEventListener('error', (e) => {
+        if (isCover(e.target)) e.target.classList.add('is-loaded');
+      }, true);
+      const mo = new MutationObserver((muts) => {
+        for (const m of muts) for (const n of m.addedNodes) scan(n);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    })();
   }
 
   (async function init() {
