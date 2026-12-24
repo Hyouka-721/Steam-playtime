@@ -41,8 +41,8 @@ ok('A4 玩了什么固定布局样式齐全（页高锁视口、仅时间轴可�
   /#view-replay \.rp-summary-head \{[\s\S]*?flex: none;/.test(rcssNoCmt) &&
   /#view-replay #rp-sec-timeline \{[\s\S]*?overflow-y: auto;/.test(rcssNoCmt) &&
   !/\.rp-stack \{ position: sticky/.test(rcssNoCmt));
-ok('A5 版本串 style 224 / replay 19 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=19/.test(html) && /app\.js\?v=198/.test(html));
+ok('A5 版本串 style 224 / replay 20 / app 198',
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=20/.test(html) && /app\.js\?v=198/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});

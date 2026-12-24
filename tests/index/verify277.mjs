@@ -21,10 +21,10 @@ ok('A2 里程碑周 2px、跨月前一周 0px（仅保留 18px）',
   /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss));
-ok('A3 左列不参与行高计算且月份行左列下移 8px',
+ok('A3 左列不参与行高计算且月份行左列顶部内边距 5px',
   /\.rp-root \.tl-left \{[^}]*height: 0;/.test(rcss) &&
-  /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \.tl-left \{ padding-top: 10px; \}/.test(rcss));
-ok('A4 版本串 replay 19', /replay\.css\?v=19/.test(html));
+  /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \.tl-left \{ padding-top: 5px; \}/.test(rcss));
+ok('A4 版本串 replay 19', /replay\.css\?v=20/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

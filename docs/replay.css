@@ -146,9 +146,9 @@
    否则左列比其他列矮/高会吞掉或撑大周间距，右列卡片之间无法统一到 12px。
    内容溢出可见，排在下一行左列开头（月份占位留白）之上不会重叠。 */
 .rp-root .tl-left { padding: 2px 4px 0 0; height: 0; }
-/* 跨月时上一周左列文字会溢出到本月顶部间距里；把月份标题及周日期整体下移 8px，
-   与上一周周时长留出呼吸空间（右列卡片间距仍严格 18px） */
-.rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) .tl-left { padding-top: 10px; }
+/* 跨月时上一周左列文字会溢出到本月顶部间距里；把月份标题及周日期下移（相对卡片顶部 5px），
+   既让「2026.12 / 周区间 / 周时长」整块上移 5px 避开下一周图标，也与上一周周时长保持呼吸空间（右列卡片间距仍严格 18px） */
+.rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) .tl-left { padding-top: 5px; }
 .rp-root .tl-month { font-size: 24px; font-weight: 500; letter-spacing: 0; color: var(--accent-2); }
 .rp-root .tl-month-ph { min-height: 28px; }
 .rp-root .tl-week { font-size: 12px; margin-top: 2px; }
