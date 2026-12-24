@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:24:32+08:00",
+  "updated_at": "2026-12-24T21:28:29+08:00",
   "items": [
     {
       "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
@@ -3283,6 +3283,29 @@
       "countries": [
         "美国"
       ]
+    },
+    {
+      "id": "2018-02-20-nirvana-in-fire-2",
+      "title": "琅琊榜之风起长林",
+      "kind": "series",
+      "watched_at": "2018-02-20",
+      "added_at": "2026-12-24T21:28:29+08:00",
+      "poster": "img/watch/nirvana-in-fire-2-70a36e8e.webp",
+      "poster_w": 640,
+      "poster_h": 900,
+      "poster_320": "img/watch/nirvana-in-fire-2-70a36e8e-320.webp",
+      "poster_480": "img/watch/nirvana-in-fire-2-70a36e8e-480.webp",
+      "title_en": "Nirvana in Fire 2",
+      "year": 2017,
+      "rating": 7.5,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "历史"
+      ],
+      "note": "长歌起 风转回廊 巍巍锦绣明堂"
     },
     {
       "id": "2018-02-12-legend-of-the-demon-cat",
