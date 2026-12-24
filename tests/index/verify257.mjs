@@ -27,7 +27,7 @@ ok('A1 左列上下叠「最近游玩 + 数据」、右列独立「游戏时间�
 ok('A2 两列宽度下时间轴与数据栏排版、版本 replay.css v7',
   /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css) &&
-  /href="replay\.css\?v=10"/.test(html) && !/replay\.css\?v=6/.test(html));
+  /href="replay\.css\?v=11"/.test(html) && !/replay\.css\?v=6/.test(html));
 ok('A3 纯展示不承载点击功能',
   !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/btn-csv-daily/.test(html) &&
   !/rpJump/.test(rd('docs/app.js')));
@@ -62,7 +62,7 @@ const d = await snap(1440, 900);
 ok('B1 1440 左列上下叠（数据紧接最近游玩）、右列时间轴独立',
   d.b1.x === d.b3.x && d.b3.y > d.b1.y && Math.abs(d.b3.y - (d.b1.y + d.b1.h) - 32) <= 2 &&
   d.b2.x > d.b1.x && d.b2.y === d.b1.y && d.b1.w === d.b2.w &&
-  d.lgW === 132 && d.lgH === 61 && d.hx > 300 && d.rep === 2 && d.overflowX === 0, d);
+  d.lgW === 132 && d.lgH === 61 && d.hx > 300 && d.rep === 0 && d.overflowX === 0, d);
 const m = await snap(1024, 768);
 ok('B2 1024 单列回退：顺序 最近游玩 → 数据 → 游戏时间轴、零溢出',
   m.b1.y < m.b3.y && m.b3.y < m.b2.y && m.b1.x === m.b3.x && m.b3.x === m.b2.x && m.overflowX === 0, m);

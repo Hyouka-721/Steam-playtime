@@ -1306,13 +1306,15 @@
   function renderHealth() {
     const h = state.meta.health ?? {};
     const s = state.meta.stats ?? {};
+    const best = s.best_day;
     const items = [
       ['最新快照日', state.meta.last_snapshot_date ?? '—', ''],
       ['每日记录天数', s.tracked_days ?? 0, ''],
       ['漏采合并天数', h.gap_days ?? 0, (h.gap_days ?? 0) > 0 ? 'warn' : 'ok'],
       ['低置信度天数', h.low_confidence_days ?? 0, (h.low_confidence_days ?? 0) > 0 ? 'warn' : 'ok'],
-      ['手动修正天数', h.manual_days ?? 0, ''],
-      ['中文名覆盖', h.name_overrides ?? 0, ''],
+      /* 第 262 轮：末两栏由「手动修正天数 / 中文名覆盖」改为最佳单日与最长时长 */
+      ['最佳单日', best ? best.date : '—', ''],
+      ['最长时长', best ? hm(best.minutes) : '—', ''],
     ];
     $('health').innerHTML = items
       .map(([l, v, cls]) => `<div class="h-item"><div class="h-label">${l}</div><div class="h-value ${cls}">${v}</div></div>`)
@@ -1434,61 +1436,14 @@
     observeCapsules(box);
   }
 
-  /* ---------- #21 周目标与节奏 ---------- */
-  function weekMinutes(offset) {
-    const start = addDaysStr(weekStart(todayStr()), offset * 7);
-    let sum = 0;
-    for (let i = 0; i < 7; i++) sum += state.days.get(addDaysStr(start, i))?.total_minutes ?? 0;
-    return sum;
-  }
-
-  function renderPace() {
-    const box = $('pace');
-    if (!box) return;
-    const cur = weekMinutes(0);
-    const prev = weekMinutes(-1);
-    const ratio = prev > 0 ? cur / prev : 0;
-    /* 第 173 轮：用户要求删掉周目标，环改成「本周 / 上周」的比值；
-       超过 1 倍时多画一圈（最多 3 圈），内圈用不同颜色区分。 */
-    const radii = [26, 18, 10];
-    let left = ratio;
-    let rings = '';
-    for (let i = 0; i < radii.length && left > 0; i++) {
-      const r = radii[i];
-      const C = 2 * Math.PI * r;
-      const frac = Math.min(1, left);
-      const cls = i === 0 ? 'pr-fill' : `pr-fill pr-fill-${i + 1}`;
-      rings += `<circle cx="32" cy="32" r="${r}" class="pr-track"></circle>` +
-        `<circle cx="32" cy="32" r="${r}" class="${cls}" stroke-dasharray="${C.toFixed(1)}"` +
-        ` stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"></circle>`;
-      left -= 1;
-    }
-    if (!rings) rings = '<circle cx="32" cy="32" r="26" class="pr-track"></circle>';
-    const center = prev > 0 ? `${Math.round(ratio * 100)}%` : '—';
-    /* 第 261 轮：按用户要求删掉「本周 x h x min / 比上周少 x%」文案，只留圆环 */
-    box.innerHTML = `
-      <div class="pace-ring">
-        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">${rings}</svg>
-        <div class="pace-num">${center}</div>
-      </div>`;
-  }
+  /* 第 262 轮：周目标与环比节奏模块（weekMinutes / renderPace）随圆环一并退役 */
 
   /* ---------- #15 阶段报告 ---------- */
   function renderReport() {
+    /* 第 262 轮：按用户要求清空 #report（追踪天数/最佳单日两卡）与 51% 周环比圆环；
+       最佳单日与最长时长改在 #health 末两栏展示，避免重复。 */
     const box = $('report');
-    if (!box) return;
-    const s = state.meta?.stats ?? {};
-    const dates = state.allDates;
-    const best = s.best_day;
-    const cell = (label, value, sub) =>
-      `<div class="rp-cell"><div class="rp-label">${label}</div><div class="rp-value">${value}</div>` +
-      (sub ? `<div class="rp-sub">${sub}</div>` : '') + '</div>';
-    const trackedDays = s.tracked_days ?? dates.length;
-    /* 第 261 轮：按用户要求删掉「期内总时长」「最长连续」两项 */
-    box.innerHTML =
-      cell('追踪天数', `${trackedDays} 天`, `${s.active_days ?? 0} 天有记录`) +
-      cell('最佳单日', best ? hm(best.minutes) : '—', best ? best.date : '');
-    renderPace();
+    if (box) box.innerHTML = '';
   }
 
   /* ---------- #19 深链 ---------- */

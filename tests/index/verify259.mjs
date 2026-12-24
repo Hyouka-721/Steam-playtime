@@ -46,7 +46,7 @@ const r = await p.evaluate(() => {
     paddingLeft: cs.paddingLeft,
     monthBorder: monthRow ? getComputedStyle(monthRow).borderTopWidth : '',
     monthSize: parseFloat(getComputedStyle(document.querySelector('.tl-month')).fontSize),
-    valueSize: parseFloat(getComputedStyle(document.querySelector('.rp-value')).fontSize),
+    valueSize: parseFloat(getComputedStyle(document.querySelector('#health .h-item:last-child .h-value')).fontSize),
     panelBg: getComputedStyle(document.querySelector('#rp-root .panel')).backgroundColor,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
@@ -54,7 +54,7 @@ const r = await p.evaluate(() => {
 ok('B1 整体层次：竖分隔线、月份分隔、数据值 30px、无面板底色',
   r.kicker === 'STEAM REPLAY · 年度汇总' && r.title === '玩了什么' &&
   r.borderLeft === '1px' && r.paddingLeft === '30px' && r.monthBorder === '1px' &&
-  r.monthSize === 24 && r.valueSize === 30 && r.panelBg === 'rgba(0, 0, 0, 0)' && r.overflowX === 0, r);
+  r.monthSize === 24 && r.valueSize === 13 && r.panelBg === 'rgba(0, 0, 0, 0)' && r.overflowX === 0, r);
 ok('B2 零异常', errs.length === 0, { errs: errs.slice(0, 2) });
 await browser.close();
 console.log('\n结果: ' + pass + ' PASS / ' + fail + ' FAIL');

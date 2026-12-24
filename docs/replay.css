@@ -161,3 +161,10 @@
   .rp-root .tl-game.sm { width: 76px; height: 36px; }
   .rp-root .tl-badge { font-size: 12px; padding: 0 6px; }
 }
+
+/* 第 262 轮：末两栏「最佳单日 / 最长时长」为日期与时长，缩小字号使一行放下 */
+.rp-root #health .h-item:nth-last-child(-n + 2) .h-value {
+  font-size: 13px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}

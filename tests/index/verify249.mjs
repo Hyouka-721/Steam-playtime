@@ -18,7 +18,7 @@ const app = rd('docs/app.js');
 const css = rd('docs/replay.css');
 ok('A1 返回按钮与月份按钮列表已移除', !/id="rp-back"/.test(html) && !/rp-back/.test(app) && !/rp-month\b/.test(app) && !/\.rp-month\b/.test(css));
 ok('A2 左右箭头与气泡样式存在', /id="rp-prev"/.test(app) && /id="rp-next"/.test(app) && /\.rp-tip\b/.test(css) && /\$\('rp-tip'\)/.test(app));
-ok('A3 版本串', /src="app\.js\?v=185"/.test(html) && /href="replay\.css\?v=10"/.test(html));
+ok('A3 版本串', /src="app\.js\?v=186"/.test(html) && /href="replay\.css\?v=11"/.test(html));
 ok('A4 史蒂夫双向切换绑定', /state\.view === 'replay' \? 'lifetime' : 'replay'/.test(app) && /rpSyncSteve\(\)/.test(app));
 
 console.log('== B 运行时 ==');

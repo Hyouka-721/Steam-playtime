@@ -50,9 +50,10 @@ for (const w of [1440, 390]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
+  /* 第 262 轮同步：圆环与 #report 两卡亦按用户要求删除，末两栏改为最佳单日/最长时长 */
   ok('B ' + w + 'px 指定文字全删、可视化完整',
-    r.heads === 0 && r.hxsum === 0 && r.paceTxt === 0 && r.paceRing === 1 &&
-    r.labels.join(',') === '追踪天数,最佳单日' && r.cells === 2 && !r.hasForbidden &&
+    r.heads === 0 && r.hxsum === 0 && r.paceTxt === 0 && r.paceRing === 0 &&
+    r.labels.length === 0 && r.cells === 0 && !r.hasForbidden &&
     r.hxCells === 365 && r.timeline > 50 && r.overflowX === 0, r);
   await ctx.close();
 }
