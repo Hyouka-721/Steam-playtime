@@ -1774,19 +1774,16 @@
 
     const weeks = gdWeeks(appid, 12);
     const max = Math.max(1, ...weeks.map((w) => w.minutes));
-    /* 第 270 轮：原生 title 提示改为自定义米色气泡（gdTipShow），柱列上挂 data 属性 */
+    /* 第 274 轮：柱状图与主界面 .lw-bar 同款（暖金渐变 + 右侧本周实心强调），
+       去掉柱下日期标注，所有柱子从同一底线生长；悬停气泡 gdTipShow 仍走 data 属性 */
     $('gd-bars').innerHTML = weeks
       .map((w, i) => {
-        const h = w.minutes ? Math.max(3, Math.round((w.minutes / max) * 100)) : 0;
-        const hot = max > 0 && w.minutes === max ? ' hot' : '';
-        const mon = w.start.slice(5).replace('-', '/');
-        /* 460px 宽下每列只有约 29px，「09/21」正好占满，12 个标签会连成一串。
-           改为隔一个标一次（从右往左数偶数位），末周永远显示 —— 6~7 个标签才读得开。 */
-        const showX = (weeks.length - 1 - i) % 2 === 0;
+        const zero = w.minutes <= 0;
+        const h = zero ? 0 : Math.round((0.16 + 0.84 * w.minutes / max) * 100);
+        const cls = 'gd-bar-col' + (i === weeks.length - 1 ? ' is-cur' : '') + (zero ? ' is-zero' : '');
         return (
-          `<div class="gd-bar-col${hot}" data-start="${w.start}" data-min="${w.minutes}">` +
-          `<div class="gd-bar" style="height:${h}%"></div>` +
-          `<div class="gd-bar-x">${showX ? mon : ''}</div></div>`
+          `<div class="${cls}" data-start="${w.start}" data-min="${w.minutes}">` +
+          `<div class="gd-bar"${zero ? '' : ` style="--h:${h}%"`}></div></div>`
         );
       })
       .join('') +
@@ -1953,7 +1950,15 @@
     // 网站名：点击返回顶部（键盘 Enter / 空格同样支持）
     const titleHome = $('site-title');
     if (titleHome) {
-      const backTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      /* 第 274 轮：「玩了什么」桌面固定布局下页面不滚动、时间轴内部滚动 —— 点击站名时
+         同时把时间轴（及左列）滚回顶部，仍能一键回到最顶端。 */
+      const backTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const tl = $('rp-sec-timeline');
+        if (tl && tl.scrollTop) tl.scrollTo({ top: 0, behavior: 'smooth' });
+        const st = document.querySelector('.rp-stack');
+        if (st && st.scrollTop) st.scrollTo({ top: 0, behavior: 'smooth' });
+      };
       titleHome.addEventListener('click', backTop);
       titleHome.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {

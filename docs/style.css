@@ -1787,17 +1787,22 @@ select:hover { border-color: var(--border-hi); }
 }
 .gd-sec-t span { font-weight: 400; color: var(--text-faint); font-size: 11.5px; }
 
-.gd-bars { display: flex; align-items: flex-end; gap: 5px; height: 96px; }
-.gd-bar-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+/* 第 274 轮：抽屉柱状图与主界面 .lw-bar 同款 —— 暖金半透明渐变、右侧本周实心强调，
+   去掉柱下日期标注，所有柱子统一贴着同一底线生长（零时长周为 3px 极矮基线）。 */
+.gd-bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 104px; }
+.gd-bar-col {
+  flex: 1 1 0; min-width: 0; height: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+}
 .gd-bar {
-  width: 100%; min-height: 2px; border-radius: 2px 2px 0 0;
-  background: var(--accent); opacity: .82;
+  width: 100%; height: var(--h, 0%);
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(180deg, rgba(233, 162, 76, .62), rgba(217, 118, 47, .30));
+  transition: filter var(--t-1);
 }
-.gd-bar-col.hot .gd-bar { opacity: 1; }
-.gd-bar-x {
-  margin-top: 6px; font-size: 9.5px; color: var(--text-faint);
-  text-align: center; font-variant-numeric: tabular-nums;
-}
+.gd-bar-col.is-cur .gd-bar { background: linear-gradient(180deg, var(--accent-2), var(--accent)); }
+.gd-bar-col.is-zero .gd-bar { height: 3px; opacity: .45; }
+.gd-bar-col:hover .gd-bar { filter: brightness(1.08); }
 
 .gd-ach { display: flex; flex-direction: column; gap: 1px; }
 .gd-ach-row {
