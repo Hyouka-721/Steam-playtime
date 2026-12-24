@@ -15,6 +15,10 @@
   color: var(--text);
 }
 .rp-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   padding: 4px 0 16px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 22px;
@@ -33,6 +37,39 @@
   margin: 0;
   color: var(--text-strong);
   font-weight: 500;
+}
+.rp-summary-titles { min-width: 0; }
+
+/* ---- 第 269 轮：标题区右侧「最近玩过」封面扇形叠放（方案 D）----
+   4 张封面略微旋转、错位叠放，白边 + 暖色阴影，像一叠手账贴纸；纯装饰不承载点击。
+   由 app.js 的 renderReplayFan() 按最近游玩时间填充，≤860px 隐藏以免挤压标题。 */
+.rp-fan {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 4px 4px 0;
+}
+.rp-fan[hidden] { display: none; }
+.rp-fan img {
+  flex: none;
+  width: 150px;
+  height: 70px;
+  object-fit: cover;
+  margin-left: -34px;
+  border-radius: 9px;
+  border: 3px solid #fffdf8;
+  background: var(--panel-hi);
+  box-shadow: 0 6px 16px rgba(120, 80, 40, .18);
+  transform-origin: 50% 120%;
+}
+.rp-fan img:first-child { margin-left: 0; }
+.rp-fan img:nth-child(1) { transform: rotate(-11deg) translateY(5px); }
+.rp-fan img:nth-child(2) { transform: rotate(-4deg); }
+.rp-fan img:nth-child(3) { transform: rotate(3deg) translateY(2px); }
+.rp-fan img:nth-child(4) { transform: rotate(9deg) translateY(7px); }
+@media (max-width: 860px) {
+  .rp-fan { display: none; }
 }
 
 /* ---- 两列布局（第 257 轮建立，第 259 轮加竖分隔线区分「汇总 / 编年」）---- */

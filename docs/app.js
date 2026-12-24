@@ -1386,6 +1386,24 @@
       .join('');
   }
 
+  /* 第 269 轮：「玩了什么」标题右侧的「最近玩过」封面扇形叠放（方案 D）。
+     取最近游玩日期最晚的至多 4 款已玩游戏，封面用已本地化的 CAPSULE 资源；
+     纯装饰、不承载点击；图片懒加载 —— 「玩了什么」视图默认隐藏，切过去才真正请求封面。 */
+  function renderReplayFan() {
+    const box = $('rp-fan');
+    if (!box) return;
+    const list = Object.values(state.meta.games_lifetime ?? {})
+      .filter((g) => g && g.appid && g.name && (g.lifetime_minutes ?? 0) > 0)
+      .sort((a, b) => String(b.last_played ?? '').localeCompare(String(a.last_played ?? '')) ||
+        ((b.lifetime_minutes ?? 0) - (a.lifetime_minutes ?? 0)))
+      .slice(0, 4);
+    if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = list.map((g) =>
+      `<img src="${CAPSULE(g.appid)}" srcset="${CAPSULE_SET(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="lazy" decoding="async">`
+    ).join('');
+  }
+
   function download(name, content) {
     const blob = new Blob(['\ufeff' + content], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -1905,6 +1923,7 @@
       // 不必等成就明细——这正是"首屏不再等 285KB"的关键
       renderLifetime();
       renderHealth();
+      renderReplayFan();  // 第 269 轮：「玩了什么」标题右侧最近玩过封面扇形叠放
       renderGameShare();  // 第 173 轮：前 5 名 + Others 时长占比饼图
       bindMore();
       renderReport();

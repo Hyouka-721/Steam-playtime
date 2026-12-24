@@ -38,12 +38,12 @@
      · 花体字 base64 抽成两页共享的 font.css?v=1，随 CSS 解析即可用，
        无 FOIT/FOUT 跳变，也无需 preload。 -->
 <link rel="stylesheet" href="font.css?v=1">
-<link rel="stylesheet" href="style.css?v=217">
+<link rel="stylesheet" href="style.css?v=218">
 <link rel="stylesheet" href="rain.css?v=9">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=12">
+<link rel="stylesheet" href="replay.css?v=13">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -181,8 +181,12 @@
 <section class="view" id="view-replay" aria-label="玩了什么 · 汇总展示">
   <div id="rp-root" class="rp-root">
     <div class="rp-summary-head">
-      <p class="rp-kicker">STEAM REPLAY · 年度汇总</p>
-      <h2 class="rp-title">玩了什么</h2>
+      <div class="rp-summary-titles">
+        <p class="rp-kicker">STEAM REPLAY · 年度汇总</p>
+        <h2 class="rp-title">玩了什么</h2>
+      </div>
+      <!-- 第 269 轮：标题区右侧「最近玩过」封面扇形叠放（方案 D），由 app.js 按最近游玩时间填充，纯装饰 -->
+      <div class="rp-fan" id="rp-fan" aria-hidden="true" hidden></div>
     </div>
 
     <!-- 第 257 轮：左列上下叠「最近游玩 + 数据」，右列独立「游戏时间轴」；
@@ -269,7 +273,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=190" onerror="__appFail()"></script>
+<script src="app.js?v=191" onerror="__appFail()"></script>
 <!-- 第 93 轮：背景流星（纯装饰、不参与首屏渲染）降到最低下载优先级，且**排在 app.js
      之后** —— 只写 fetchpriority="low" 时浏览器仍会先于 app.js 发起 fx.js 的请求
      （标签在文档里更靠前），实测请求顺序是 fx.js → app.js。调换位置后才真正让路。
