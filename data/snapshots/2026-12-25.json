@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-25",
   "data_date": "2026-12-25",
-  "captured_at": "2026-12-25T10:00:54.758Z",
-  "captured_at_local": "25/12/2026 18:00:54",
+  "captured_at": "2026-12-25T13:00:52.740Z",
+  "captured_at_local": "25/12/2026 21:00:52",
   "source": "github-actions",
-  "run_id": "51767055200",
+  "run_id": "51788977780",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 40,
@@ -205,7 +205,7 @@
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
       "playtime_forever": 3610,
-      "playtime_2weeks": 26,
+      "playtime_2weeks": 13,
       "rtime_last_played": 1797661541,
       "origin": "owned"
     },
@@ -213,9 +213,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 563,
-      "playtime_2weeks": 483,
-      "rtime_last_played": 1798116034,
+      "playtime_forever": 599,
+      "playtime_2weeks": 520,
+      "rtime_last_played": 1798198181,
       "origin": "owned"
     },
     "489830": {
@@ -285,9 +285,9 @@
       "appid": "646570",
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
-      "playtime_forever": 32860,
-      "playtime_2weeks": 855,
-      "rtime_last_played": 1798032987,
+      "playtime_forever": 32903,
+      "playtime_2weeks": 843,
+      "rtime_last_played": 1798203496,
       "origin": "owned"
     },
     "683320": {
