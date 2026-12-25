@@ -17,7 +17,7 @@ ok('A1 眉标仅 STEAM REPLAY，无「年度汇总」残留',
 ok('A2 眉标改用楷体加粗渐变、不再使用 Black Rose / Georgia',
   /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-weight: 700;[^}]*background-clip: text;/.test(rcssNoCmt) &&
   !/\.rp-kicker \{[^}]*(Black Rose|Georgia)/.test(rcssNoCmt));
-ok('A3 版本串 replay 37', /replay\.css\?v=37/.test(html));
+ok('A3 版本串 replay 38', /replay\.css\?v=38/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

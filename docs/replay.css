@@ -177,7 +177,8 @@
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 0;
-  margin-top: 4px;
+  /* 第 297 轮：明细与点阵间距改为 12px */
+  margin-top: 12px;
   /* 第 290 轮：明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
      仅游戏列表内部滚动，点阵/数据卡/时间轴固定不动 */
   display: flex;

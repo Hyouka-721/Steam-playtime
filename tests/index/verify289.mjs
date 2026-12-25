@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 30',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=38"/.test(html));
 ok('A2 hxFit 系数 0.80、铺满与展开后重算保留',
   /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));

@@ -18,13 +18,13 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 33',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=38"/.test(html));
 ok('A2 两个滚动条外观隐藏但保留滚动',
   /#view-replay \.hx-day-list,\s*#view-replay #rp-sec-timeline \{\s*scrollbar-width: none;\s*-ms-overflow-style: none;\s*\}/.test(rcssNoCmt) &&
   /#view-replay \.hx-day-list::-webkit-scrollbar,\s*#view-replay #rp-sec-timeline::-webkit-scrollbar \{\s*display: none;\s*\}/.test(rcssNoCmt));
-/* 第 293/296 轮改判：hxDayFit 按点阵区高度计算；日期头删除后 padding 归零，仅留 margin-top 4px */
-ok('A3 明细与点阵间距 4px，hxDayFit 按点阵区计算（第 296 轮）',
-  /\.rp-root \.hx-day \{[^}]*padding: 0;\s*margin-top: 4px;/.test(rcssNoCmt) &&
+/* 第 293/296/297 轮改判：hxDayFit 按点阵区高度计算；日期头删除后 padding 归零，仅留 margin-top 12px */
+ok('A3 明细与点阵间距 12px，hxDayFit 按点阵区计算（第 297 轮）',
+  /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 12px;/.test(rcssNoCmt) &&
   /stack\.clientHeight - others - 8/.test(app));
 
 console.log('== B 运行时 1440×900（2026-11-19 有 3 款游戏）==');
@@ -67,9 +67,9 @@ ok('B1 两处滚动条均已隐藏、仍可滚动',
   r.listScrollbar === 'none' && r.listWebkit === 'none' && r.listScrollable &&
   r.timelineScrollbar === 'none' && r.timelineWebkit === 'none' && r.timelineScrollable &&
   r.stackOverflow === 0 && r.docOverflowX === 0, r);
-/* 第 296 轮改判：日期头删除后明细 padding 0，仅留 margin-top 4px */
-ok('B2 明细贴紧点阵且数据卡让位隐藏（第 296 轮）',
-  r.rows === 3 && r.dayMarginTop === '4px' && r.dayPaddingTop === '0px' &&
+/* 第 296/297 轮改判：日期头删除后明细 padding 0，margin-top 12px */
+ok('B2 明细与点阵间距 12px 且数据卡让位隐藏（第 297 轮）',
+  r.rows === 3 && r.dayMarginTop === '12px' && r.dayPaddingTop === '0px' &&
   r.dataDisplay === 'none', r);
 const after = await pos();
 await p.evaluate(() => { document.querySelector('.hx-day-list').scrollTop = 999; });
