@@ -27,7 +27,7 @@ ok('A1 左列上下叠「最近游玩 + 数据」、右列独立「游戏时间�
 ok('A2 两列宽度下时间轴与数据栏排版、版本 replay.css v7',
   /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css) &&
-  /href="replay\.css\?v=28"/.test(html) && !/replay\.css\?v=6/.test(html));
+  /href="replay\.css\?v=29"/.test(html) && !/replay\.css\?v=6/.test(html));
 /* 第 283 轮改判：恢复点阵当日明细点击，故保留 #hx-day；年份/导出/跳转仍移除 */
 ok('A3 无年份/导出/跳转控件（第 283 轮恢复点阵当日明细）',
   !/id="hx-year"/.test(html) && /id="hx-day"/.test(html) && !/btn-csv-daily/.test(html) &&
@@ -60,8 +60,9 @@ async function snap(w, h) {
   return r;
 }
 const d = await snap(1440, 900);
-ok('B1 1440 左列上下叠（数据紧接最近游玩）、右列时间轴独立',
-  d.b1.x === d.b3.x && d.b3.y > d.b1.y && Math.abs(d.b3.y - (d.b1.y + d.b1.h) - 20) <= 2 &&
+/* 第 285 轮改判：标题放大 14px 后左列 gap 20→12 补偿高度，数据卡间距随之收紧 */
+ok('B1 1440 左列上下叠（数据紧接最近游玩，gap 12）、右列时间轴独立',
+  d.b1.x === d.b3.x && d.b3.y > d.b1.y && Math.abs(d.b3.y - (d.b1.y + d.b1.h) - 12) <= 2 &&
   d.b2.x > d.b1.x && d.b2.y === d.b1.y && d.b1.w === d.b2.w &&
   d.lgW === 132 && d.lgH === 61 && d.hx > 300 && d.rep === 0 && d.overflowX === 0, d);
 const m = await snap(1024, 768);

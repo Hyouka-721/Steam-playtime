@@ -27,7 +27,7 @@ ok('A3 里程碑所在周底部留白 2px、跨月前一周清零（仅保留 18
   /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss));
 ok('A4 版本串 style 224 / replay 26 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=28/.test(html) && /app\.js\?v=199/.test(html));
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=29/.test(html) && /app\.js\?v=200/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

@@ -34,8 +34,8 @@ ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 /* 第 283 轮同步版本串（原钉 v188/v214/v12 与已移除的 data-view 导航卡，本轮已改判据故一并对齐） */
-ok('A4 版本串 app 199 / style 224 / replay 27 与史蒂夫入口',
-  /src="app\.js\?v=199"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=28"/.test(html) &&
+ok('A4 版本串 app 200 / style 224 / replay 27 与史蒂夫入口',
+  /src="app\.js\?v=200"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html) &&
   /id="steve-replay"/.test(html) && !/data-view="replay"/.test(html));
 
 console.log('== B 运行时 ==');

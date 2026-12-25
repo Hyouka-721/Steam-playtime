@@ -937,3 +937,30 @@ tests/
 **新增 `verify284` 8/0**：静态 5（版本串、行楷字族与字重 400、渐变光影原样、下方曲线原样、眉标与点阵下钻未受牵连）+ 运行时 3（1440×900 / 390×844 两档字族/光影/曲线/零溢出 + 零异常）。
 
 **验收**：`verify284` 8/0、`verify280` 9/0、`verify281` 5/0、`verify282` 6/0、`verify283` 20/0、`npm test` 76/0；第 283+284 轮一并推送上线。
+
+### 第 285 轮（2026-12-25）：放大「玩了什么」字号 + 当日明细去背景去框 + 收紧点阵列距
+
+**用户需求**：放大「玩了什么」的字体大小；修改点阵点击下钻的样式，使其更加融入、减少突兀感，去除背景填充和框；收紧点阵图的列与列之间的间距以消除下面的横向导航条。
+
+**根因（横向滚动条）**：展开 `#hx-day` 后左列 `.rp-stack` 出现竖向滚动条（Windows 传统滚动条占 10px），`#hx-root` 宽度变窄，但 `hxFit` 只在 `renderDrill()` 时按旧宽度算过一次，点阵以旧宽度铺满便顶出横向滚动条。
+
+**改法**：
+- `docs/replay.css`：`.rp-title` `font-size` `clamp(40px, 4vw, 54px)` → `clamp(48px, 5vw, 68px)`（行楷、渐变光影、下方曲线不动）；桌面端补偿标题增加的高度 —— `.rp-summary-head` padding-bottom 7→4 / margin-bottom 10→4、`.rp-stack` gap 20→12、`.hx-half + .hx-half` margin-top 26→18、`.hx-foot` margin-top 14→8，默认态数据卡仍完整可见（`stackFits`）；`.rp-root .hx-day` 改透明 + 零边框/圆角/阴影，`.hx-dow-tag` 去胶囊底色，仅留日期头下一条细分隔线。
+- `docs/app.js`：`hxFit` 间距系数 `0.45→0.30`、格子上限 `18→24`（仅宽容器单列布局受影响，收紧列间距）；`renderHxDay()` 展开/收起后按 `dataset.geo` 重算 `hxFit`，消除展开后的横向滚动条。
+- bump `app.js` 199→200、`replay.css` 28→29（`style.css` 保持 224）。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify257` B1（左列 gap 20→12）、`verify258` A2（`Math.min(18)`→`Math.min(24)`）、`verify283` B（当日明细米色卡片→透明无框，并新增 border 断言）；21 个套件版本串与 `pages-poll.mjs` 的 `APP_V` 同步到 200/29。
+
+**新增 `verify285` 9/0**：静态 4（版本串、标题放大与光影曲线保留、明细去背景去框、列距收紧与重算）+ 运行时 5（1440×900 与 1080×600 且注入 10px 传统滚动条两档：标题字号与默认态零溢出、展开明细透明无框/有游戏行/零横向滚动条、零异常）。
+
+**验收**：`verify285` 9/0、受影响 20 个套件全绿、`npm test` 76/0。**未推送**（用户本轮未说上线）。
+
+### 第 286 轮（2026-12-25）：appid 292030 名称「巫师3：狂猎 — 重制版」→「巫师3：狂猎」
+
+**用户需求**：巫师3：狂猎 — 重制版的名字改成巫师3：狂猎。一起上线。
+
+**改法**：权威覆盖表 `data/overrides/game-names.json` 的 `"292030"` 改为「巫师3：狂猎」，`data/overrides/timeline-extra.json` 的 4 条时间轴补录同步；`npm run build` 验证产物一致性后，按铁律把全量 build 刷新的 `generated_at` 时间戳还原到 HEAD 值（只保留名字改动），覆盖 `docs/data/meta.json`（5 处）、`docs/data/achievements.json`（1 处）、`docs/data/achievements/292030.json`（1 处）、`docs/index.html` BOOT_DATA 内联块（5 处）。纯数据改名，**未 bump 版本串**（仍为 app.js?v=200 / replay.css?v=29）。
+
+**新增 `verify286` 6/0**：静态 4（六文件零旧名 / 均含新名 / 覆盖表与成就拆分文件精确相等 / meta 终身榜与时间轴补录一致）+ 运行时 2（榜单显示新名且零旧名、汇总页零旧名零异常）。
+
+**验收**：`verify286` 6/0、受影响 8 个套件全绿、`npm test` 76/0；与第 285 轮一并上线。

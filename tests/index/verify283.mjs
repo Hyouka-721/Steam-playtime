@@ -19,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 199 / replay 27',
-  /src="app\.js\?v=199"/.test(html) && /href="replay\.css\?v=28"/.test(html));
+ok('A1 版本串 app 200 / replay 27',
+  /src="app\.js\?v=200"/.test(html) && /href="replay\.css\?v=29"/.test(html));
 ok('A2 当日明细容器与点击/键盘/收起绑定齐全',
   /id="hx-day"/.test(html) && /hxGrid\.addEventListener\('click'/.test(app) &&
   /hxGrid\.addEventListener\('keydown'/.test(app) && /#hx-day-x/.test(app) &&
@@ -85,12 +85,15 @@ for (const w of [1440, 390]) {
       rows: box.querySelectorAll('.hx-row').length,
       names: [...box.querySelectorAll('.hx-nm')].map((e) => e.textContent.trim()).slice(0, 3),
       bg: cs.backgroundColor,
+      border: cs.borderTopWidth,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(`B ${w}px 点击展开当天所玩的游戏`,
+  /* 第 285 轮改判：当日明细去背景填充与外框，融入页面（透明背景 + 零边框） */
+  ok(`B ${w}px 点击展开当天所玩的游戏（第 285 轮去背景与框）`,
     !opened.hidden && opened.sel === 1 && opened.rows > 0 &&
-    /款 · 合计/.test(opened.sum || '') && opened.bg === 'rgb(255, 248, 238)' && opened.overflowX === 0, opened);
+    /款 · 合计/.test(opened.sum || '') && opened.bg === 'rgba(0, 0, 0, 0)' &&
+    opened.border === '0px' && opened.overflowX === 0, opened);
 
   // 再点同一天收起
   await cell.click();

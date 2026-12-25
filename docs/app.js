@@ -854,6 +854,14 @@
        新插入的行必须重新挂一次，否则永远是透明占位块。 */
     observeCapsules(box);
 
+    /* 第 285 轮：展开/收起明细会改变左列高度，可能带出（或收掉）竖向滚动条，
+       使 #hx-root 可用宽度变化；按当前容器宽度重算格子与列间距，消除横向滚动条。 */
+    const geo = $('hx-root')?.dataset.geo;
+    if (geo) {
+      const [c, s] = geo.split('|').map(Number);
+      if (c > 0) hxFit(c, s);
+    }
+
     /* 切日期动画：内容上面已经同步换好，这里只补视觉过渡。
        - 容器高度 old→new 做 220ms 过渡，行数不同也不会瞬间弹动；
        - 列表淡入并上移 5px，让「换了日期」看得出来但不闪。
@@ -893,8 +901,11 @@
        剩下的宽度全摊给列间距；这样既铺满，又不会变成一排大方块。 */
     /* 第 259 轮：拆成上下半年两段后列数减半，收紧间距系数并把上限提到 18px，
        让每格较全年单段显著放大（1440 下约 15px、390 下约 7.5px） */
-    const denom = cols + 0.7 * spaces + 0.45 * (total - 1);
-    const c = Math.max(4, Math.min(18, W / denom));
+    /* 第 285 轮：列间距再收紧（0.45→0.30）、格子上限 18→24（仅宽容器单列布局受影响），
+       让格子更大、列间空隙更紧凑；展开当日明细后若左列出现竖向滚动条，
+       renderHxDay 会按新宽度重算本函数，避免旧宽度顶出横向滚动条。 */
+    const denom = cols + 0.7 * spaces + 0.30 * (total - 1);
+    const c = Math.max(4, Math.min(24, W / denom));
     const usedByDots = c * cols + 0.7 * c * spaces;
     const gap = Math.max(2, (W - usedByDots) / (total - 1));
     const mgap = c * 0.7;
