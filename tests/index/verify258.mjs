@@ -26,10 +26,11 @@ ok('A1 删除星期列、点阵拆成上下半年两段独立网格',
 ok('A2 hxFit 按半年列数放大格子、月份刻度对齐各自起点',
   /const W = Math\.max\(220, root\.clientWidth\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&
+  /const denom = cols \+ 0\.7 \* spaces \+ 0\.55 \* \(total - 1\);/.test(app) &&
   /marks\.push\(`<span class="hx-ml" style="grid-column:\$\{col\}">\$\{m\}月<\/span>`\)/.test(app) &&
   /\.rp-root \.hx-ml \{ font-size: 12\.5px; \}/.test(css));
 ok('A3 版本串 app.js v184 / style.css v214 / replay.css v9',
-  /src="app\.js\?v=200"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html) &&
+  /src="app\.js\?v=201"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html) &&
   !/app\.js\?v=183/.test(html) && !/style\.css\?v=213/.test(html) && !/replay\.css\?v=8/.test(html));
 
 console.log('== B 运行时 ==');
