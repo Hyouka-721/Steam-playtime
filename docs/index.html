@@ -64,7 +64,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=34">
+<link rel="stylesheet" href="replay.css?v=35">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -244,7 +244,8 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
         </div>
       </section>
 
-      <!-- ② 数据报告（第 264 轮：删除饼图/图例与全部说明文字，只留六栏小卡） -->
+      <!-- ② 数据报告（第 294 轮：六栏小卡全部退役，仅留最新快照日与数据更新时间的数字
+             合并到页脚「数据更新于MM-DD HH:MM」；本容器留空并由 :has(#health:empty) 自动隐藏） -->
       <section class="rp-block" id="rp-sec-data" aria-label="数据报告">
         <div class="panel panel-lo" id="panel-about">
           <div id="health" class="health"></div>
@@ -263,7 +264,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 </section>
 
 <footer class="site-footer">
-  <span>数据每日 23:30（北京时间）自动更新</span>
+  <span id="footer-updated">数据更新于12-25 18:01</span>
   <span class="dot">·</span>
   <!-- 观影记录入口（2026-10-24 起全站唯一入口：header 里的三连挂小黄人已按用户要求移除） -->
   <a class="footer-watch" href="watch.html">观影记录 →</a>
@@ -298,7 +299,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=206" onerror="__appFail()"></script>
+<script src="app.js?v=207" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。

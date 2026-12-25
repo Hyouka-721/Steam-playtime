@@ -1060,3 +1060,19 @@ tests/
 **新增 `verify293` 9/0**：静态 3（版本串、数据卡让位与头下边距、hxDayFit 新公式）+ 运行时 6（单款游戏完整显示一行、标题/点阵/时间轴位置不变、三款游戏至少 2 行且可滚无滚动条、滚到底仍固定、收起后数据卡恢复、零异常）。
 
 **验收**：`verify293` 9/0、受影响 27 个套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 294 轮（2026-12-25）：六栏数据卡退役，最新快照日与时间数字并入页脚
+
+**用户需求**：六栏中删除漏采合并天数、最佳单日、最长时长、每日记录天数；最新快照日和数据更新时间移到页脚，仅保留数字，格式改为「数据更新于12-25 18:01」，取代替换「数据每日 23:30（北京时间）自动更新」；推送。
+
+**改法**：
+- `docs/app.js`：`renderHealth()` 不再渲染六栏 `.h-item`，改为按 `meta.last_snapshot_date`（取 MM-DD）与 `dataUpdateHM(meta.generated_at)`（北京时间 HH:MM）写入页脚 `#footer-updated` 的 `数据更新于MM-DD HH:MM`；同步清理 `renderReport()` 过时注释。
+- `docs/index.html`：页脚固定文案替换为 `<span id="footer-updated">数据更新于12-25 18:01</span>`（首屏兜底，由 app.js 用真实 meta 同步）；`#rp-sec-data` 容器留空作布局/测试锚点。
+- `docs/replay.css`：新增 `#view-replay #rp-sec-data:has(#health:empty) { display: none; }`，空壳自动隐藏不占 flex gap。
+- bump `app.js` 206→207、`replay.css` 34→35。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify253` B2、`verify256` B2、`verify257` B1/B2/B3、`verify259` B1、`verify272` B5/C1、`verify289` A4/B、`verify293` A2/B5 共 10 个活跃套件；29 个套件版本串同步 207/35。历史套件 verify262~265 钉六栏内容，按纪律属预期假红。
+
+**新增 `verify294` 6/0**：静态 3（版本串、页脚新文案与旧文案移除、六栏渲染移除与空壳隐藏）+ 运行时 3（1440×900 与 390×844：页脚 `数据更新于12-25 18:01`、`.h-item` 为 0、空壳隐藏、点阵 365 格零溢出、零异常）。
+
+**验收**：`verify294` 6/0、32 个活跃套件全绿、`npm test` 76/0；已推送上线。

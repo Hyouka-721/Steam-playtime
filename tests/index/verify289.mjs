@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 206 / style 224 / replay 30',
-  /src="app\.js\?v=206"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html));
+ok('A1 版本串 app 207 / style 224 / replay 30',
+  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html));
 ok('A2 hxFit 系数 0.80、铺满与展开后重算保留',
   /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));
@@ -26,10 +26,11 @@ ok('A3 行距/月份下边距/两段间距收紧',
   /\.rp-root \.hx \{ --hx-rowgap: calc\(var\(--hx-gap\) \* 0\.25\); \}/.test(rcssNoCmt) &&
   /\.rp-root \.hx-months \{ margin-bottom: 3px; \}/.test(rcssNoCmt) &&
   /\.rp-root \.hx-half \+ \.hx-half \{ margin-top: 12px; \}/.test(rcssNoCmt));
-ok('A4 六栏数据卡恢复一行并适配字号/内边距',
-  /\.rp-root \.health \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\); gap: 6px; \}/.test(rcssNoCmt) &&
-  /#view-replay #rp-sec-data \.h-item \{ padding: 7px 6px; \}/.test(rcssNoCmt) &&
-  /#view-replay #rp-sec-data \.h-value \{ font-size: 16px; \}/.test(rcssNoCmt));
+/* 第 294 轮改判：六栏数据卡退役，信息合并到页脚，空壳自动隐藏 */
+ok('A4 六栏数据卡退役、空壳隐藏、页脚更新时间就位（第 294 轮）',
+  /#view-replay #rp-sec-data:has\(#health:empty\) \{ display: none; \}/.test(rcssNoCmt) &&
+  /id="footer-updated"/.test(html) &&
+  /数据更新于12-25 18:01/.test(html));
 
 console.log('== B 运行时 1440×900 与 1080×600 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -67,10 +68,10 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
       docOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(`B ${w}px 系数 0.80、行距收紧、六栏一行零溢出`,
+  ok(`B ${w}px 系数 0.80、行距收紧、六栏退役零溢出（第 294 轮）`,
     r.hx >= (w === 1440 ? 11 : 17) && r.hx <= (w === 1440 ? 13 : 19) &&
     r.rowgap < r.gap * 0.4 && r.halfGap <= 12 && r.monthsMb <= 3 &&
-    r.healthCols === 6 && r.itemCount === 6 && r.sameRow && r.allNoOverflow &&
+    r.itemCount === 0 &&
     r.rootOverflow === 0 && r.stackOverflow === 0 && r.docOverflowX === 0 && r.stackFits, r);
 
   const target = await p.evaluate(() => {

@@ -1433,23 +1433,15 @@
     return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
   }
 
+  /* 第 294 轮：六栏数据卡全部退役，仅保留「最新快照日 + 数据更新时间」的数字，
+     合并成页脚一句「数据更新于MM-DD HH:MM」，取代原固定文案「数据每日 23:30…」。 */
   function renderHealth() {
-    const h = state.meta.health ?? {};
-    const s = state.meta.stats ?? {};
-    const best = s.best_day;
-    const items = [
-      ['最新快照日', state.meta.last_snapshot_date ?? '—', ''],
-      /* 第 265 轮：数据更新时间与每日记录天数对调位置 */
-      ['数据更新时间', dataUpdateHM(state.meta.generated_at), ''],
-      ['漏采合并天数', h.gap_days ?? 0, (h.gap_days ?? 0) > 0 ? 'warn' : 'ok'],
-      ['每日记录天数', s.tracked_days ?? 0, ''],
-      /* 第 262 轮：末两栏由「手动修正天数 / 中文名覆盖」改为最佳单日与最长时长 */
-      ['最佳单日', best ? best.date : '—', ''],
-      ['最长时长', best ? hm(best.minutes) : '—', ''],
-    ];
-    $('health').innerHTML = items
-      .map(([l, v, cls]) => `<div class="h-item"><div class="h-label">${l}</div><div class="h-value ${cls}">${v}</div></div>`)
-      .join('');
+    const el = $('footer-updated');
+    const date = String(state.meta?.last_snapshot_date ?? '').slice(5);
+    const time = dataUpdateHM(state.meta?.generated_at);
+    if (el && /^\d{2}-\d{2}$/.test(date) && /^\d{2}:\d{2}$/.test(time)) {
+      el.textContent = `数据更新于${date} ${time}`;
+    }
   }
 
   /* 第 269 轮：「玩了什么」标题右侧的「最近玩过」封面扇形叠放（方案 D）。
@@ -1606,8 +1598,8 @@
 
   /* ---------- #15 阶段报告 ---------- */
   function renderReport() {
-    /* 第 262 轮：按用户要求清空 #report（追踪天数/最佳单日两卡）与 51% 周环比圆环；
-       最佳单日与最长时长改在 #health 末两栏展示，避免重复。 */
+    /* 第 262 轮清空 #report 与 51% 周环比圆环；第 294 轮六栏数据卡全部退役，
+       仅保留最新快照日与更新时间数字合并到页脚，故 #report 继续留空。 */
     const box = $('report');
     if (box) box.innerHTML = '';
   }

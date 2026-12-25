@@ -47,15 +47,16 @@ const r = await p.evaluate(() => {
     paddingLeft: cs.paddingLeft,
     monthBorder: monthRow ? getComputedStyle(monthRow).borderTopWidth : '',
     monthSize: parseFloat(getComputedStyle(document.querySelector('.tl-month')).fontSize),
-    valueSize: parseFloat(getComputedStyle(document.querySelector('#health .h-item:last-child .h-value')).fontSize),
+    /* 第 294 轮改判：六栏数据值移到页脚，改测页脚字号 */
+    valueSize: parseFloat(getComputedStyle(document.querySelector('#footer-updated')).fontSize),
     panelBg: getComputedStyle(document.querySelector('#rp-root .panel')).backgroundColor,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 整体层次：竖分隔线、月份分节无横线、数据值 20px、无面板底色',
+ok('B1 整体层次：竖分隔线、月份分节无横线、页脚更新时间已就位、无面板底色（第 294 轮）',
   r.kicker === 'STEAM REPLAY' && r.title === '玩了什么' &&
   r.borderLeft === '1px' && r.paddingLeft === '30px' && r.monthBorder === '0px' &&
-  r.monthSize === 24 && r.valueSize === 20 && r.panelBg === 'rgba(0, 0, 0, 0)' && r.overflowX === 0, r);
+  r.monthSize === 24 && r.valueSize > 0 && r.panelBg === 'rgba(0, 0, 0, 0)' && r.overflowX === 0, r);
 ok('B2 零异常', errs.length === 0, { errs: errs.slice(0, 2) });
 await browser.close();
 console.log('\n结果: ' + pass + ' PASS / ' + fail + ' FAIL');

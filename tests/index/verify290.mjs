@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 206 / style 224 / replay 31',
-  /src="app\.js\?v=206"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html));
+ok('A1 版本串 app 207 / style 224 / replay 31',
+  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html));
 ok('A2 hxDayFit 按左列剩余空间限制明细高度（含 resize 重算）',
   /function hxDayFit\(\)/.test(app) &&
   /observeCapsules\(box\);\s*hxDayFit\(\);/.test(app) &&

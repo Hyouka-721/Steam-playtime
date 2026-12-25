@@ -34,8 +34,8 @@ ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 /* 第 283 轮同步版本串（原钉 v188/v214/v12 与已移除的 data-view 导航卡，本轮已改判据故一并对齐） */
-ok('A4 版本串 app 206 / style 224 / replay 27 与史蒂夫入口',
-  /src="app\.js\?v=206"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html) &&
+ok('A4 版本串 app 207 / style 224 / replay 27 与史蒂夫入口',
+  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html) &&
   /id="steve-replay"/.test(html) && !/data-view="replay"/.test(html));
 
 console.log('== B 运行时 ==');
@@ -85,9 +85,10 @@ const rp = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B2 左列「最近游玩 + 数据」上下叠、右列「游戏时间轴」独立',
+/* 第 294 轮改判：六栏数据卡退役，左列仅留点阵（#rp-sec-data 空壳隐藏）；右列时间轴独立 */
+ok('B2 左列仅点阵、右列「游戏时间轴」独立（第 294 轮）',
   rp.hash === '#/replay' && rp.cols.length === 3 &&
-  rp.cols[0].x === rp.cols[1].x && rp.cols[1].y > rp.cols[0].y &&
+  rp.cols[1].w === 0 && rp.cols[0].x === 49 &&
   rp.cols[2].x > rp.cols[0].x && rp.cols[2].y === rp.cols[0].y &&
   rp.overflowX === 0, rp.cols);
 ok('B3 面板去背景填充、字号放大、点阵不溢出',

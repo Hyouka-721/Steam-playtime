@@ -18,7 +18,7 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html) &&
+  /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html) &&
   /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
   !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
 ok('A2 榜单字阶与移动端页眉紧凑化',
@@ -63,8 +63,9 @@ const rp = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B2 左列上下叠 + 右列独立、时间轴 132×61 且 < 7000px、内容齐全',
-  rp.b1.x === rp.b3.x && rp.b3.y > rp.b1.y && rp.b2.x > rp.b1.x && rp.b2.y === rp.b1.y &&
+/* 第 294 轮改判：六栏数据卡退役（b3 空壳隐藏），左列仅点阵、右列时间轴独立 */
+ok('B2 左列仅点阵 + 右列独立、时间轴 132×61 且 < 7000px、内容齐全（第 294 轮）',
+  rp.b3.w === 0 && rp.b2.x > rp.b1.x && rp.b2.y === rp.b1.y &&
   rp.lgW === 132 && rp.lgH === 61 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 0 && rp.overflowX === 0, rp);
 await ctx.close();
 

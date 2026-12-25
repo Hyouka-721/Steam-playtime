@@ -42,7 +42,7 @@ ok('A5 扇形同步淡入且在 initCoverFade 中排除',
   /const SEL = 'img\.rank-capsule, \.tl-game img, #gd-cap';/.test(js) &&
   /imgs\.forEach\(\(im\) => im\.classList\.add\('is-loaded'\)\)/.test(js));
 ok('A6 版本串 style 224 / replay 26 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=34/.test(html) && /app\.js\?v=206/.test(html));
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=35/.test(html) && /app\.js\?v=207/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});
@@ -126,8 +126,9 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B5 数据小卡 6 列 × 1 行、六项等高且数值单行（第 289 轮）',
-    rp.cols === 6 && rp.itemHeights.length === 1 && rp.valueHeights.length === 1 && rp.itemHeights[0] <= 90,
+  /* 第 294 轮改判：六栏数据卡退役，时间数字合并到页脚 */
+  ok('B5 六栏数据卡已退役、时间信息并入页脚（第 294 轮）',
+    rp.cols === 3 && rp.itemHeights.length === 0 && rp.valueHeights.length === 0,
     { cols: rp.cols, itemHeights: rp.itemHeights, valueHeights: rp.valueHeights });
   ok('B6 扇形 4 张同时淡入到位、右缘与内容右边界严格对齐',
     rp.fanOps.every((o) => o === '1') && Math.abs(rp.fanRight - rp.contentRight) <= 2,
@@ -155,8 +156,8 @@ console.log('== C 390 冒烟 ==');
     hcols: getComputedStyle(document.querySelector('.health')).gridTemplateColumns.split(' ').filter(Boolean).length,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
-  ok('C1 390px 单列榜单、数据卡 2 列、左列不吸顶、零溢出',
-    r.cols === 1 && r.overflowX === 0 && r2.sticky !== 'sticky' && r2.hcols === 2 && r2.overflowX === 0, { ...r, ...r2 });
+  ok('C1 390px 单列榜单、六栏退役（第 294 轮）、左列不吸顶、零溢出',
+    r.cols === 1 && r.overflowX === 0 && r2.sticky !== 'sticky' && r2.overflowX === 0, { ...r, ...r2 });
   await ctx.close();
 }
 ok('C2 零 JS 异常', errs.length === 0, errs.slice(0, 3));
