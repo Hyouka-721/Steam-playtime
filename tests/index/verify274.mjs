@@ -34,7 +34,7 @@ ok('A4 站名点击同时复位时间轴容器',
   /const tl = \$\('rp-sec-timeline'\);/.test(js) && /if \(tl && tl\.scrollTop\) tl\.scrollTo\(\{ top: 0, behavior: 'smooth' \}\);/.test(js) &&
   /const backTop = \(\) => \{/.test(js));
 ok('A5 版本串 style 223 / app 196',
-  /style\.css\?v=225/.test(html) && /app\.js\?v=208/.test(html));
+  /style\.css\?v=226/.test(html) && /app\.js\?v=208/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const topId = Object.values(meta.games_lifetime ?? {}).filter((g) => g.lifetime_minutes > 0)

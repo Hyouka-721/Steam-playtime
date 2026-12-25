@@ -1961,6 +1961,11 @@ body.gd-lock { overflow: hidden; }
 .corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
 .corner-tools button:focus-visible,
 .corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+/* 第 300 轮：页脚左侧文字（更新时间 + 分隔点 + 数据工具）整体下移 8px，
+   与右侧氛围控件的视觉重心齐平；用 transform 不改变页脚高度与流式布局。 */
+.site-footer > #footer-updated,
+.site-footer > .dot,
+.site-footer > .corner-tools { transform: translateY(8px); }
 
 /* ============================================================
    第 268 轮：主界面总时长右侧近 12 周节奏柱状图（方案 B）

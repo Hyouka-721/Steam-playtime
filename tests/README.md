@@ -1142,3 +1142,13 @@ tests/
 **新增 `verify299` 7/0**：静态 3（版本串、页脚无旧入口而 header 入口在、工具顺序）+ 运行时 4（1440×900 与 390×844：工具紧接更新时间、氛围靠右、零溢出；CSV 下载仍可用、零异常）。
 
 **验收**：`verify299` 7/0、37 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 300 轮（2026-12-25）：页脚左侧文字整体下移 8px
+
+**用户需求**：这点文字整体下移 8px，推送。
+
+**改法**：`docs/style.css` 新增 `.site-footer > #footer-updated, .site-footer > .dot, .site-footer > .corner-tools { transform: translateY(8px); }`，让更新时间、分隔点与三个数据工具一起下移 8px，与右侧氛围控件视觉重心齐平；用 transform 不改变页脚高度与流式布局，氛围控件不动。bump `style.css` 225→226（HTML/JS 未动），同步 29 个套件版本串。
+
+**新增 `verify300` 5/0**：静态 2（版本串、左侧三元素 translateY(8px) 且氛围无 transform）+ 运行时 3（1440×900 与 390×844：三元素 computed transform 精确 `matrix(1,0,0,1,0,8)`、氛围 none、页脚高度与零溢出不变、零异常）。
+
+**验收**：`verify300` 5/0、38 个活跃套件全绿、`npm test` 76/0；已推送上线。

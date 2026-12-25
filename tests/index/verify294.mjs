@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 35',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=226"/.test(html) && /href="replay\.css\?v=39"/.test(html));
 ok('A2 页脚改为「数据更新于12-25 18:01」，旧固定文案移除',
   /<span id="footer-updated">数据更新于12-25 18:01<\/span>/.test(html) &&
   !html.includes('数据每日 23:30（北京时间）自动更新'));

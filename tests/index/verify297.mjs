@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 225 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=226"/.test(html) && /href="replay\.css\?v=39"/.test(html));
 /* 第 298 轮改判：明细与点阵间距 12→16px */
 ok('A2 明细与点阵间距 16px（padding 0 + margin-top 16px）',
   /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 16px;/.test(rcssNoCmt));

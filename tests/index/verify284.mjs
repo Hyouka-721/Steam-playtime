@@ -17,7 +17,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 28',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=226"/.test(html) && /href="replay\.css\?v=39"/.test(html));
 ok('A2 玩了什么改用行楷艺术字族、字重 400',
   /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;[^}]*font-weight: 400;/.test(rcssNoCmt));
 ok('A3 渐变光影原样保留',
