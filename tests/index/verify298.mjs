@@ -19,7 +19,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 225 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 大数字绘制区左右扩 .15em 并用负 margin 抵消、渐变剪裁保留',
   /\.lh-value \.lv-h \{[^}]*padding: 0 \.15em;\s*margin: 0 -\.15em;[^}]*background: linear-gradient\(150deg,[^}]*background-clip: text;/.test(scssNoCmt));
 ok('A3 明细与点阵间距 16px（padding 0 + margin-top 16px）',

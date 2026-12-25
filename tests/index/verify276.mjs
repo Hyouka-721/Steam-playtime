@@ -26,8 +26,8 @@ ok('A2 抽屉头部不再为关闭键留右侧空档',
 ok('A3 里程碑所在周底部留白 2px、跨月前一周清零（仅保留 18px）',
   /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss));
-ok('A4 版本串 style 229 / replay 26 / app 198',
-  /style\.css\?v=229/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=208/.test(html));
+ok('A4 版本串 style 230 / replay 26 / app 198',
+  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=208/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

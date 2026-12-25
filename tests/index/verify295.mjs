@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 36',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 图例 DOM 与 replay.css 覆盖规则均已删除',
   !/class="hx-foot"/.test(html) && !/class="hx-legend"/.test(html) && !/少<\/span>/.test(html) &&
   !/\.rp-root \.hx-legend/.test(rcssNoCmt) && !/\.rp-root \.hx-foot/.test(rcssNoCmt) &&

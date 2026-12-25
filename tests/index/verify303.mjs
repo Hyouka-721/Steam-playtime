@@ -17,7 +17,7 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 229 / replay 41',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 .view 桌面内边距 16px 16px 10px、窄屏 16px 16px 8px',
   /\.view \{ display: none; padding: 16px 16px 10px; \}/.test(scss) &&
   /@media \(max-width: 860px\) \{[\s\S]*?\.view \{ padding: 16px 16px 8px; \}/.test(scss));

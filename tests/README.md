@@ -1188,3 +1188,13 @@ tests/
 **新增 `verify303` 8/0**：静态 3（版本串、`.view` 桌面/窄屏 16px、`#view-replay.active` 16px）+ 运行时 5（1440×900 与 390×844：主栏距顶与左右均精确 16px、内容左缘 37px，两视图左右严格对齐，零溢出、零异常）。
 
 **验收**：`verify303` 8/0、41 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 304 轮（2026-12-25）：总时长区与榜单间距改为 12px，且总时长数字不可选定
+
+**用户需求**：改成12PX，同时「1518h34min」改成不可选定，推送。
+
+**改法**：`docs/style.css` 的 `.lh-hero` 下内边距 `6px → 0`、`.rank-list` 上内边距 `18px → 12px`，总间距 `24px → 12px`；`.lh-value` 加 `user-select: none; -webkit-user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;`（与 `.site-title` 站名同款口径，数字及子元素统一不可框选/拖拽/长按，其余页面文字不受影响）。bump `style.css` 229→230（HTML/JS/replay.css 未动），同步 33 个套件版本串。
+
+**新增 `verify304` 7/0**：静态 3（版本串、12px 间距构成、不可选定四件套）+ 运行时 4（1440×900 与 390×844：hero 底至列表 0、列表上内边距 12px、首行距 12px，数字与柱图并排/堆叠两档均精确 12px；`.lh-value` 及全部子元素 computed userSelect = none、页脚文字仍 auto；1440 拖拽框选无选区；零溢出、零异常）。
+
+**验收**：`verify304` 7/0、42 个活跃套件全绿、`npm test` 76/0；已推送上线。
