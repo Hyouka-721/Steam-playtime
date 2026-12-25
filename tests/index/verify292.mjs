@@ -1,0 +1,84 @@
+/*
+ * 第 292 轮验证：删除汇总界面两个滚动条外观 + 缩小明细与点阵间距
+ * 用法：node tests/index/verify292.mjs（需本地服务 8895）
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/')('playwright');
+let pass = 0, fail = 0;
+const ok = (n, c, x) => {
+  if (c) { pass++; console.log('PASS', n, x === undefined ? '' : '— ' + JSON.stringify(x)); }
+  else { fail++; console.log('FAIL', n, '— ' + JSON.stringify(x)); }
+};
+
+const html = fs.readFileSync('docs/index.html', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8');
+const rcss = fs.readFileSync('docs/replay.css', 'utf8');
+const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
+
+console.log('== A 静态 ==');
+ok('A1 版本串 app 205 / style 224 / replay 33',
+  /src="app\.js\?v=205"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=33"/.test(html));
+ok('A2 两个滚动条外观隐藏但保留滚动',
+  /#view-replay \.hx-day-list,\s*#view-replay #rp-sec-timeline \{\s*scrollbar-width: none;\s*-ms-overflow-style: none;\s*\}/.test(rcssNoCmt) &&
+  /#view-replay \.hx-day-list::-webkit-scrollbar,\s*#view-replay #rp-sec-timeline::-webkit-scrollbar \{\s*display: none;\s*\}/.test(rcssNoCmt));
+ok('A3 明细与点阵间距 28px→12px，hxDayFit 缓冲 16→6px',
+  /\.rp-root \.hx-day \{[^}]*padding: 8px 0 0;\s*margin-top: 4px;/.test(rcssNoCmt) &&
+  /stack\.clientHeight - others - 6/.test(app));
+
+console.log('== B 运行时 1440×900（2026-11-19 有 3 款游戏）==');
+const browser = await chromium.launch({ args: ['--no-proxy-server'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+await ctx.addInitScript(`localStorage.setItem('ambience.mode','off');`);
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
+await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+await p.waitForTimeout(1100);
+await p.click('#steve-replay');
+await p.waitForTimeout(650);
+const pos = () => p.evaluate(() => {
+  const y = (s) => Math.round(document.querySelector(s).getBoundingClientRect().y);
+  return { head: y('.rp-summary-head'), heatmap: y('#rp-sec-heatmap'), timeline: y('#rp-sec-timeline'), scrollY: window.scrollY };
+});
+const before = await pos();
+await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
+await p.waitForTimeout(400);
+const r = await p.evaluate(() => {
+  const l = document.querySelector('.hx-day-list'), tl = document.getElementById('rp-sec-timeline');
+  const d = document.getElementById('hx-day'), s = document.querySelector('.rp-stack');
+  const ls = getComputedStyle(l), ts = getComputedStyle(tl), ds = getComputedStyle(d);
+  return {
+    rows: d.querySelectorAll('.hx-row').length,
+    listScrollbar: ls.scrollbarWidth,
+    listWebkit: getComputedStyle(l, '::-webkit-scrollbar').display,
+    listScrollable: l.scrollHeight > l.clientHeight,
+    timelineScrollbar: ts.scrollbarWidth,
+    timelineWebkit: getComputedStyle(tl, '::-webkit-scrollbar').display,
+    timelineScrollable: tl.scrollHeight > tl.clientHeight,
+    dayMarginTop: ds.marginTop, dayPaddingTop: ds.paddingTop,
+    dataBottom: Math.round(document.querySelector('#rp-sec-data').getBoundingClientRect().bottom),
+    footerTop: Math.round(document.querySelector('.site-footer').getBoundingClientRect().top),
+    stackOverflow: s.scrollHeight - s.clientHeight,
+    docOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
+  };
+});
+ok('B1 两处滚动条均已隐藏、仍可滚动',
+  r.listScrollbar === 'none' && r.listWebkit === 'none' && r.listScrollable &&
+  r.timelineScrollbar === 'none' && r.timelineWebkit === 'none' && r.timelineScrollable &&
+  r.stackOverflow === 0 && r.docOverflowX === 0, r);
+ok('B2 明细与点阵间距收紧且数据卡完整可见',
+  r.rows === 3 && r.dayMarginTop === '4px' && r.dayPaddingTop === '8px' &&
+  r.dataBottom <= r.footerTop, r);
+const after = await pos();
+await p.evaluate(() => { document.querySelector('.hx-day-list').scrollTop = 999; });
+await p.waitForTimeout(120);
+const end = await pos();
+ok('B3 标题/点阵/时间轴位置不变且游戏列表仍可滚动',
+  JSON.stringify(before) === JSON.stringify(after) && JSON.stringify(before) === JSON.stringify(end) &&
+  await p.evaluate(() => document.querySelector('.hx-day-list').scrollTop > 0),
+  { before, after, end });
+ok('B 零页面异常', errs.length === 0, errs.slice(0, 3));
+
+await browser.close();
+console.log(`\n结果：${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);

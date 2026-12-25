@@ -815,7 +815,8 @@
     }
     const boxH = box.getBoundingClientRect().height;
     const others = stack.scrollHeight - boxH;   // 左列除明细外的内容高度（稳定值）
-    const avail = Math.floor(stack.clientHeight - others - 16);
+    /* 第 292 轮：明细与点阵间距收紧后，底部缓冲 16→6px，把空间让给游戏列表 */
+    const avail = Math.floor(stack.clientHeight - others - 6);
     box.style.maxHeight = Math.max(88, avail) + 'px';
   }
 

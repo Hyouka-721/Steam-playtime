@@ -178,8 +178,9 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 16px 0 0;
-  margin-top: 12px;
+  /* 第 292 轮：明细与点阵间距 28px→12px（margin-top 4 + padding-top 8） */
+  padding: 8px 0 0;
+  margin-top: 4px;
   /* 第 290 轮：明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
      仅游戏列表内部滚动，点阵/数据卡/时间轴固定不动 */
   display: flex;
@@ -187,7 +188,7 @@
 }
 .rp-root .hx-day-head {
   flex: none;
-  padding-bottom: 9px;
+  padding-bottom: 7px;
   border-bottom: 1px solid var(--border);
 }
 .rp-root .hx-day-list {
@@ -195,7 +196,16 @@
   min-height: 0;
   overflow-y: auto;
   padding-right: 6px;
-  scrollbar-width: thin;
+}
+/* 第 292 轮：隐藏汇总界面两个滚动条外观（游戏列表 + 右列时间轴），保留滚轮/触控滚动 */
+#view-replay .hx-day-list,
+#view-replay #rp-sec-timeline {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#view-replay .hx-day-list::-webkit-scrollbar,
+#view-replay #rp-sec-timeline::-webkit-scrollbar {
+  display: none;
 }
 .rp-root .hx-dow-tag {
   background: transparent;

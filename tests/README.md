@@ -1028,3 +1028,18 @@ tests/
 **新增 `verify291` 6/0**：静态 3（版本串、translateY(-12px)、行楷/渐变/曲线保留）+ 运行时 3（标题与扇形齐平且眉标完整可见/零溢出；临时移除 transform 对比证明其余界面布局位置不变；零异常）。
 
 **验收**：`verify291` 6/0、受影响 25 个套件全绿、`npm test` 76/0；与第 290 轮一并推送上线。
+
+### 第 292 轮（2026-12-25）：隐藏汇总界面两个滚动条外观 + 缩小明细与点阵间距
+
+**用户需求**：删除总结界面里的两个滚动导航条；缩小点阵图的游戏列表界面与点阵图之间的间距。
+
+**根因**：汇总界面可见的两个滚动条分别是 `.hx-day-list`（当日游戏列表，超过 2 款时出现）与 `#rp-sec-timeline`（右列游戏时间轴，长内容一直存在）。
+
+**改法**：
+- `docs/replay.css`：对 `#view-replay .hx-day-list` 与 `#view-replay #rp-sec-timeline` 设 `scrollbar-width: none; -ms-overflow-style: none;` 及 `::-webkit-scrollbar { display: none; }`，视觉上去掉两条滚动条但保留滚轮/触控滚动；`.rp-root .hx-day` 的 `margin-top 12→4px`、`padding-top 16→8px`（合计 28→12px），`.hx-day-head` padding-bottom 9→7px。
+- `docs/app.js`：`hxDayFit()` 底部缓冲 16→6px，把腾出的空间让给游戏列表（1440 下明细 141→159px、列表可见 81→109px，数据卡底边 820px 仍完整留在页脚顶 826px 之上）。
+- bump `app.js` 204→205、`replay.css` 32→33。
+
+**新增 `verify292` 7/0**：静态 3（版本串、两处滚动条隐藏规则、间距与缓冲）+ 运行时 4（2026-11-19 三款游戏：两处 `scrollbar-width: none` 且 `::-webkit-scrollbar display: none` 但仍可滚动、明细间距 4/8px 且数据卡完整可见、标题/点阵/时间轴位置不变且列表可滚到底、零异常）。
+
+**验收**：`verify292` 7/0、受影响 26 个套件全绿、`npm test` 76/0。**未推送**（用户本轮未说上线）。
