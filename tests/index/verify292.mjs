@@ -17,14 +17,15 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 205 / style 224 / replay 33',
-  /src="app\.js\?v=205"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=33"/.test(html));
+ok('A1 版本串 app 206 / style 224 / replay 33',
+  /src="app\.js\?v=206"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html));
 ok('A2 两个滚动条外观隐藏但保留滚动',
   /#view-replay \.hx-day-list,\s*#view-replay #rp-sec-timeline \{\s*scrollbar-width: none;\s*-ms-overflow-style: none;\s*\}/.test(rcssNoCmt) &&
   /#view-replay \.hx-day-list::-webkit-scrollbar,\s*#view-replay #rp-sec-timeline::-webkit-scrollbar \{\s*display: none;\s*\}/.test(rcssNoCmt));
-ok('A3 明细与点阵间距 28px→12px，hxDayFit 缓冲 16→6px',
+/* 第 293 轮改判：hxDayFit 改按点阵区高度计算、缓冲 8px、下限 120px */
+ok('A3 明细与点阵间距 28px→12px，hxDayFit 按点阵区计算（第 293 轮）',
   /\.rp-root \.hx-day \{[^}]*padding: 8px 0 0;\s*margin-top: 4px;/.test(rcssNoCmt) &&
-  /stack\.clientHeight - others - 6/.test(app));
+  /stack\.clientHeight - others - 8/.test(app));
 
 console.log('== B 运行时 1440×900（2026-11-19 有 3 款游戏）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -56,7 +57,7 @@ const r = await p.evaluate(() => {
     timelineWebkit: getComputedStyle(tl, '::-webkit-scrollbar').display,
     timelineScrollable: tl.scrollHeight > tl.clientHeight,
     dayMarginTop: ds.marginTop, dayPaddingTop: ds.paddingTop,
-    dataBottom: Math.round(document.querySelector('#rp-sec-data').getBoundingClientRect().bottom),
+    dataDisplay: getComputedStyle(document.querySelector('#rp-sec-data')).display,
     footerTop: Math.round(document.querySelector('.site-footer').getBoundingClientRect().top),
     stackOverflow: s.scrollHeight - s.clientHeight,
     docOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -66,9 +67,10 @@ ok('B1 两处滚动条均已隐藏、仍可滚动',
   r.listScrollbar === 'none' && r.listWebkit === 'none' && r.listScrollable &&
   r.timelineScrollbar === 'none' && r.timelineWebkit === 'none' && r.timelineScrollable &&
   r.stackOverflow === 0 && r.docOverflowX === 0, r);
-ok('B2 明细与点阵间距收紧且数据卡完整可见',
+/* 第 293 轮改判：明细展开时数据卡让位隐藏以腾出游戏列表高度 */
+ok('B2 明细与点阵间距收紧且数据卡让位隐藏（第 293 轮）',
   r.rows === 3 && r.dayMarginTop === '4px' && r.dayPaddingTop === '8px' &&
-  r.dataBottom <= r.footerTop, r);
+  r.dataDisplay === 'none', r);
 const after = await pos();
 await p.evaluate(() => { document.querySelector('.hx-day-list').scrollTop = 999; });
 await p.waitForTimeout(120);

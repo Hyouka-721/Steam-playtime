@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 205 / style 224 / replay 31',
-  /src="app\.js\?v=205"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=33"/.test(html));
+ok('A1 版本串 app 206 / style 224 / replay 31',
+  /src="app\.js\?v=206"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=34"/.test(html));
 ok('A2 hxDayFit 按左列剩余空间限制明细高度（含 resize 重算）',
   /function hxDayFit\(\)/.test(app) &&
   /observeCapsules\(box\);\s*hxDayFit\(\);/.test(app) &&
@@ -74,12 +74,14 @@ ok('B1 3 款游戏展开：仅游戏列表内部出现滚动',
   r.rows === 3 && r.stackOverflowY === 'hidden' && r.stackOverflow === 0 &&
   r.listOverflowY === 'auto' && r.listScroll > 0 && r.rootOverflowX === 0 &&
   r.docOverflowX === 0, r);
-/* 第 290 轮判据：标题/点阵/时间轴位置完全不变；数据卡为明细让位下移，但无整页或左列滚动，
-   且仍完整留在固定视口内（底边不越过页脚顶边）。 */
+/* 第 290 轮判据：标题/点阵/时间轴位置完全不变；第 293 轮改为明细展开时数据卡让位隐藏
+   （收起即恢复），无整页或左列滚动，明细底边不越过页脚顶边。 */
 const fixedFields = (o) => ({ head: o.head, heatmap: o.heatmap, timeline: o.timeline, scrollY: o.scrollY });
-ok('B2 标题/点阵/时间轴固定，数据卡让位后仍完整可见',
+ok('B2 标题/点阵/时间轴固定，数据卡让位隐藏（第 293 轮）',
   JSON.stringify(fixedFields(before)) === JSON.stringify(fixedFields(after)) &&
-  after.data > before.data && after.dataBottom <= after.footerTop, { before, after });
+  await p.evaluate(() => getComputedStyle(document.querySelector('#rp-sec-data')).display === 'none' &&
+    document.getElementById('hx-day').getBoundingClientRect().bottom <=
+    document.querySelector('.site-footer').getBoundingClientRect().top), { before, after });
 
 // 列表内部滚动到底，验证可滚动且其他界面仍不动
 await p.evaluate(() => { document.querySelector('.hx-day-list').scrollTop = 999; });

@@ -805,7 +805,9 @@
   }
 
   /* 第 290 轮：桌面固定布局下，按左列剩余空间给当日明细设 max-height，
-     让超出 2 款的游戏只在 .hx-day-list 内滚动，点阵/数据卡/时间轴固定不动。 */
+     让超出 2 款的游戏只在 .hx-day-list 内滚动，点阵/时间轴固定不动。
+     第 293 轮：展开时数据卡让位隐藏，avail 直接按点阵下方整段空间算，
+     下限 120px 保证至少完整容纳一行游戏（60px）加日期头。 */
   function hxDayFit() {
     const box = $('hx-day'), stack = document.querySelector('.rp-stack');
     if (!box || !stack) return;
@@ -813,11 +815,13 @@
       box.style.maxHeight = '';
       return;
     }
+    /* 明细在 #rp-sec-heatmap 内，故「点阵区高度 = heatmap 高度 - 明细高度」恒定；
+       不能直接用 stack.scrollHeight（overflow:hidden 时会被裁成 clientHeight）。 */
+    const heat = document.querySelector('#rp-sec-heatmap');
     const boxH = box.getBoundingClientRect().height;
-    const others = stack.scrollHeight - boxH;   // 左列除明细外的内容高度（稳定值）
-    /* 第 292 轮：明细与点阵间距收紧后，底部缓冲 16→6px，把空间让给游戏列表 */
-    const avail = Math.floor(stack.clientHeight - others - 6);
-    box.style.maxHeight = Math.max(88, avail) + 'px';
+    const others = (heat ? heat.getBoundingClientRect().height : boxH) - boxH;
+    const avail = Math.floor(stack.clientHeight - others - 8);
+    box.style.maxHeight = Math.max(120, avail) + 'px';
   }
 
   /** 点阵下方：某一天的明细（点击格子后展开；再点同一天 = 收起）
@@ -830,6 +834,7 @@
        内容同步替换后再把容器高度从旧值过渡到新值，避免行数变化时整块突然抽高/塌陷。 */
     const oldH = box.hidden ? 0 : box.getBoundingClientRect().height;
     const ds = state.drill.sel;
+    document.querySelector('.rp-stack')?.classList.toggle('is-day-open', !!ds);
     if (!ds) { box.hidden = true; box.innerHTML = ''; return; }
 
     const day = state.days.get(ds);

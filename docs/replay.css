@@ -188,9 +188,12 @@
 }
 .rp-root .hx-day-head {
   flex: none;
+  margin-bottom: 0;
   padding-bottom: 7px;
   border-bottom: 1px solid var(--border);
 }
+/* 第 293 轮：展开当日明细时数据卡暂时让位（收起即恢复），把整段左列空间留给游戏列表 */
+#view-replay .rp-stack.is-day-open #rp-sec-data { display: none; }
 .rp-root .hx-day-list {
   flex: 1 1 auto;
   min-height: 0;
