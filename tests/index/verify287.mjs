@@ -16,11 +16,11 @@ const app = fs.readFileSync('docs/app.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 202 / style 224 / replay 29',
-  /src="app\.js\?v=202"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html));
+ok('A1 版本串 app 203 / style 224 / replay 29',
+  /src="app\.js\?v=203"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=30"/.test(html));
 /* 第 288 轮改判：系数 0.55→0.75，点进一步缩小，区间放宽以兼容两轮 */
-ok('A2 hxFit 间距系数 0.75 缩小格子边长、保留铺满与重算',
-  /const denom = cols \+ 0\.7 \* spaces \+ 0\.75 \* \(total - 1\);/.test(app) &&
+ok('A2 hxFit 间距系数 0.80 缩小格子边长、保留铺满与重算',
+  /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));
 ok('A3 第 285/286 轮样式与名称未回退',

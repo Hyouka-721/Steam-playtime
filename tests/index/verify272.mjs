@@ -21,8 +21,9 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const build = fs.readFileSync('scripts/pipeline/build.mjs', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 数据卡 3 列 + 数值单行 + 扇形右移 6px',
-  /\.rp-root \.health \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/.test(rcss) &&
+/* 第 289 轮改判：用户要求六栏恢复一行（原 3 列 × 2 行），同步字号与内边距防折行 */
+ok('A1 数据卡 6 列一行 + 数值单行 + 扇形右移 6px（第 289 轮）',
+  /\.rp-root \.health \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\); gap: 6px; \}/.test(rcss) &&
   /\.rp-root \.h-value \{ white-space: nowrap; \}/.test(rcss) &&
   /\.rp-fan \{ padding: 4px 10px 4px 0; \}/.test(rcss));
 ok('A2 柱状图弹性撑满（max-width 760px）',
@@ -41,7 +42,7 @@ ok('A5 扇形同步淡入且在 initCoverFade 中排除',
   /const SEL = 'img\.rank-capsule, \.tl-game img, #gd-cap';/.test(js) &&
   /imgs\.forEach\(\(im\) => im\.classList\.add\('is-loaded'\)\)/.test(js));
 ok('A6 版本串 style 224 / replay 26 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=29/.test(html) && /app\.js\?v=202/.test(html));
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=30/.test(html) && /app\.js\?v=203/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});
@@ -125,8 +126,8 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B5 数据小卡 3 列 × 2 行、六项等高且数值单行',
-    rp.cols === 3 && rp.itemHeights.length === 1 && rp.valueHeights.length === 1 && rp.itemHeights[0] <= 90,
+  ok('B5 数据小卡 6 列 × 1 行、六项等高且数值单行（第 289 轮）',
+    rp.cols === 6 && rp.itemHeights.length === 1 && rp.valueHeights.length === 1 && rp.itemHeights[0] <= 90,
     { cols: rp.cols, itemHeights: rp.itemHeights, valueHeights: rp.valueHeights });
   ok('B6 扇形 4 张同时淡入到位、右缘与内容右边界严格对齐',
     rp.fanOps.every((o) => o === '1') && Math.abs(rp.fanRight - rp.contentRight) <= 2,

@@ -160,7 +160,10 @@
 /* ---- 左栏：点阵 ---- */
 .rp-root .hx-sum { font-size: 14px; line-height: 1.6; margin: 0; color: var(--text-dim); }
 .rp-root .hx-sum b { color: var(--text-strong); }
-.rp-root .hx-months { margin-bottom: 6px; }
+/* 第 289 轮：缩小行与行间距、月份标签下边距与上下半年两段间距，让下方格子整体上移 */
+.rp-root .hx { --hx-rowgap: calc(var(--hx-gap) * 0.25); }
+.rp-root .hx-months { margin-bottom: 3px; }
+.rp-root .hx-half + .hx-half { margin-top: 12px; }
 .rp-root .hx-ml { font-size: 12.5px; }
 .rp-root .hx-dow span { font-size: 12px; }
 .rp-root .hx-legend { font-size: 12px; }
@@ -267,11 +270,11 @@
 }
 
 /* ---- 第 272/273 轮：桌面端「玩了什么」优化 ----
-   1) 数据小卡改 3 列 × 2 行，日期与时长不再折行；
+   1) 第 272 轮数据小卡改 3 列 × 2 行；第 289 轮按用户要求恢复六栏一行（收紧内边距与数字字阶防折行）；
    2) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题；
    3) 第 273 轮：整个视图锁定在视口内 —— 标题+扇形（.rp-summary-head）与左列（点阵+数据卡）
       固定不动，只有右列时间轴（#rp-sec-timeline）在自身容器内滚动。 */
-.rp-root .health { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rp-root .health { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .rp-root .h-value { white-space: nowrap; }
 @media (max-width: 860px) {
   .rp-root .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -311,10 +314,10 @@
     gap: 12px;
     overflow-y: auto;
   }
-  #view-replay .rp-root .hx-half + .hx-half { margin-top: 18px; }
   #view-replay .rp-root .hx-foot { margin-top: 8px; }
   #view-replay .rp-root .health { margin-bottom: 0; }
-  #view-replay #rp-sec-data .h-item { padding: 7px 12px; }
+  #view-replay #rp-sec-data .h-item { padding: 7px 6px; }
+  #view-replay #rp-sec-data .h-value { font-size: 16px; }
   #view-replay #rp-sec-timeline {
     min-height: 0;
     height: 100%;

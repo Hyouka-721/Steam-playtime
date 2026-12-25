@@ -904,9 +904,9 @@
     /* 第 285 轮：列间距收紧（0.45→0.30）、格子上限 18→24；展开当日明细后若左列出现
        竖向滚动条，renderHxDay 会按新宽度重算本函数，避免旧宽度顶出横向滚动条。
        第 287 轮：用户反馈点偏大，间距系数 0.30→0.55 缩小格子边长；
-       第 288 轮：按用户要求再调到 0.75（1440 约 12.2px、1080 约 18.3px），
-       点阵仍铺满容器、零横向溢出。 */
-    const denom = cols + 0.7 * spaces + 0.75 * (total - 1);
+       第 288 轮：按用户要求再调到 0.75；第 289 轮：0.75→0.80
+       （1440 约 11.8px、1080 约 17.8px），点阵仍铺满容器、零横向溢出。 */
+    const denom = cols + 0.7 * spaces + 0.80 * (total - 1);
     const c = Math.max(4, Math.min(24, W / denom));
     const usedByDots = c * cols + 0.7 * c * spaces;
     const gap = Math.max(2, (W - usedByDots) / (total - 1));

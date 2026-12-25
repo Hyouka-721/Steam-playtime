@@ -15,10 +15,10 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 const app = fs.readFileSync('docs/app.js', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 202 / style 224 / replay 29',
-  /src="app\.js\?v=202"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html));
-ok('A2 hxFit 间距系数 0.75、铺满与展开后重算保留',
-  /const denom = cols \+ 0\.7 \* spaces \+ 0\.75 \* \(total - 1\);/.test(app) &&
+ok('A1 版本串 app 203 / style 224 / replay 29',
+  /src="app\.js\?v=203"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=30"/.test(html));
+ok('A2 hxFit 间距系数 0.80、铺满与展开后重算保留',
+  /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));
 
