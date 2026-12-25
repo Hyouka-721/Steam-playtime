@@ -30,7 +30,7 @@ ok('A2 hxFit 按半年列数放大格子、月份刻度对齐各自起点',
   /marks\.push\(`<span class="hx-ml" style="grid-column:\$\{col\}">\$\{m\}月<\/span>`\)/.test(app) &&
   /\.rp-root \.hx-ml \{ font-size: 12\.5px; \}/.test(css));
 ok('A3 版本串 app.js v184 / style.css v214 / replay.css v9',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html) &&
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html) &&
   !/app\.js\?v=183/.test(html) && !/style\.css\?v=213/.test(html) && !/replay\.css\?v=8/.test(html));
 
 console.log('== B 运行时 ==');

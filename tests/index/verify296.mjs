@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 37',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
 ok('A2 日期头与 × 渲染/交互/样式全部移除',
   !/hx-day-head/.test(app) && !/hx-day-x/.test(app) && !/hx-day-sum/.test(app) && !/hx-dow-tag/.test(app) &&
   !/\.rp-root \.hx-day-head/.test(rcssNoCmt) && !/\.rp-root \.hx-dow-tag/.test(rcssNoCmt) &&

@@ -16,10 +16,12 @@ const scss = fs.readFileSync('docs/style.css', 'utf8');
 const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 227 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html));
-ok('A2 页脚顶内边距 8px + 顶部对齐 + 底内补足 38px 保持 74px 总高',
-  /\.site-footer \{[^}]*padding: 8px 28px 38px;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
+ok('A1 版本串 app 208 / style 228 / replay 40',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
+/* 第 302 轮改判：页脚总高 74→60px（min-height 60px + 底内边距归零），顶距 8px 不变 */
+ok('A2 页脚顶内边距 8px + 顶部对齐 + min-height 60px 总高（第 302 轮）',
+  /\.site-footer \{[^}]*min-height: 60px; padding: 8px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
+  /#view-replay\.active \{\s*height: calc\(100vh - 172px - 60px\);/.test(fs.readFileSync('docs/replay.css', 'utf8')) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
 ok('A3 页脚结构与数据工具顺序保留',
   /<footer class="site-footer">[\s\S]*?id="footer-updated"[\s\S]*?id="corner-tools"[\s\S]*?class="ambience-switch"[\s\S]*?<\/footer>/.test(html) &&
@@ -66,8 +68,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     r.padTop === '8px' && r.align === 'flex-start' && alignOk && r.overflowX === 0 &&
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json', r);
   if (w === 1440) {
-    ok('B2 1440 页脚紧接上方视图、总高仍 74px',
-      r.viewBottomToFooter === 0 && r.footerH === 74 && r.footerTop === 826, r);
+    ok('B2 1440 页脚紧接上方视图、总高 60px（第 302 轮）',
+      r.viewBottomToFooter === 0 && r.footerH === 60 && r.footerTop === 840, r);
   }
   await ctx.close();
 }

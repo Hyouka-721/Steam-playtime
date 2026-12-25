@@ -1283,11 +1283,11 @@ select:hover { border-color: var(--border-hi); }
 .about li { position: relative; margin: 0; padding-left: 14px; }
 .about li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
 
-/* 第 301 轮：左侧文字距上方内容与右侧氛围控件距顶统一为 8px ——
-   顶内边距 8px + 顶部对齐，底内边距 38px 保持页脚总高 74px
-   （#view-replay.active 的 calc(100vh - 172px - 74px) 不受影响）。 */
+/* 第 301/302 轮：左侧文字距上方内容与右侧氛围控件距顶统一为 8px（顶内边距 8px + 顶部对齐），
+   第 302 轮页脚总高由 74px 改为 60px（min-height 60px + 底内边距归零，窄屏换行时自然撑高）；
+   #view-replay.active 的 calc(100vh - 172px - 60px) 同步匹配，页面仍精确铺满视口。 */
 .site-footer {
-  padding: 8px 28px 38px; color: var(--text-faint); font-size: 13px;
+  min-height: 60px; padding: 8px 28px 0; color: var(--text-faint); font-size: 13px;
   display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap;
 }
 .dot { opacity: .5; }

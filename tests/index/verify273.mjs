@@ -36,13 +36,14 @@ ok('A3 抽屉第二张卡片改为「时长占比 36.1%」（同卡片、同位�
   /kpi\('时长占比', sharePct \+ '%'\)/.test(js) &&
   !/kpi\('记录内'/.test(js) &&
   /const sharePct = \(\(\(meta\.lifetime_minutes \|\| 0\) \/ grandTotal\) \* 100\)\.toFixed\(1\)/.test(js));
-ok('A4 玩了什么固定布局样式齐全（页高锁视口、仅时间轴可滚动）',
-  /@media \(min-width: 1101px\) \{[\s\S]*?#view-replay\.active \{\s*height: calc\(100vh - 172px - 74px\);[\s\S]*?overflow: hidden;/.test(rcssNoCmt) &&
+/* 第 302 轮改判：页脚总高 74→60px，主视图高度预算同步改为 calc(100vh - 172px - 60px) */
+ok('A4 玩了什么固定布局样式齐全（页高锁视口、仅时间轴可滚动，第 302 轮）',
+  /@media \(min-width: 1101px\) \{[\s\S]*?#view-replay\.active \{\s*height: calc\(100vh - 172px - 60px\);[\s\S]*?overflow: hidden;/.test(rcssNoCmt) &&
   /#view-replay \.rp-summary-head \{[\s\S]*?flex: none;/.test(rcssNoCmt) &&
   /#view-replay #rp-sec-timeline \{[\s\S]*?overflow-y: auto;/.test(rcssNoCmt) &&
   !/\.rp-stack \{ position: sticky/.test(rcssNoCmt));
-ok('A5 版本串 style 227 / replay 26 / app 198',
-  /style\.css\?v=227/.test(html) && /replay\.css\?v=39/.test(html) && /app\.js\?v=208/.test(html));
+ok('A5 版本串 style 228 / replay 40 / app 208',
+  /style\.css\?v=228/.test(html) && /replay\.css\?v=40/.test(html) && /app\.js\?v=208/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});

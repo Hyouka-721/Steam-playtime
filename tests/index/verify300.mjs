@@ -17,10 +17,11 @@ const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 226 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html));
-/* 第 301 轮改判：撤除 translateY(8px)，改由页脚顶内边距 8px + 顶部对齐统一两侧距顶 */
-ok('A2 页脚顶内边距 8px、顶部对齐且无左侧位移（第 301 轮）',
-  /\.site-footer \{[^}]*padding: 8px 28px 38px;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
+/* 第 301/302 轮改判：撤除 translateY(8px)，改由页脚顶内边距 8px + 顶部对齐统一两侧距顶；
+   第 302 轮底内边距归零、min-height 60px 控制页脚总高 */
+ok('A2 页脚顶内边距 8px、顶部对齐且无左侧位移（第 302 轮）',
+  /\.site-footer \{[^}]*min-height: 60px; padding: 8px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform: translateY\(8px\)/.test(scssNoCmt) &&
   !/\.ambience-switch \{[^}]*transform/.test(scssNoCmt));
 

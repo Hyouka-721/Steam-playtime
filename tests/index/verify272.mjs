@@ -41,8 +41,8 @@ ok('A4 抽屉 540px',
 ok('A5 扇形同步淡入且在 initCoverFade 中排除',
   /const SEL = 'img\.rank-capsule, \.tl-game img, #gd-cap';/.test(js) &&
   /imgs\.forEach\(\(im\) => im\.classList\.add\('is-loaded'\)\)/.test(js));
-ok('A6 版本串 style 227 / replay 26 / app 198',
-  /style\.css\?v=227/.test(html) && /replay\.css\?v=39/.test(html) && /app\.js\?v=208/.test(html));
+ok('A6 版本串 style 228 / replay 26 / app 198',
+  /style\.css\?v=228/.test(html) && /replay\.css\?v=40/.test(html) && /app\.js\?v=208/.test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});

@@ -296,9 +296,9 @@
 .rp-fan { padding: 4px 10px 4px 0; }
 
 @media (min-width: 1101px) {
-  /* 视口高度 = 吸顶页眉 172 + 视图 + 页脚 74，页面本身不再滚动（无整页滚动条） */
+  /* 第 302 轮：视口高度 = 吸顶页眉 172 + 视图 + 页脚 60，页面本身不再滚动（无整页滚动条） */
   #view-replay.active {
-    height: calc(100vh - 172px - 74px);
+    height: calc(100vh - 172px - 60px);
     padding: 8px 28px 0;
     overflow: hidden;
   }
