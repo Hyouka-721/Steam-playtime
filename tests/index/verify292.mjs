@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 207 / style 224 / replay 33',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html));
+  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
 ok('A2 两个滚动条外观隐藏但保留滚动',
   /#view-replay \.hx-day-list,\s*#view-replay #rp-sec-timeline \{\s*scrollbar-width: none;\s*-ms-overflow-style: none;\s*\}/.test(rcssNoCmt) &&
   /#view-replay \.hx-day-list::-webkit-scrollbar,\s*#view-replay #rp-sec-timeline::-webkit-scrollbar \{\s*display: none;\s*\}/.test(rcssNoCmt));

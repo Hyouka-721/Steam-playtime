@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 207 / style 224 / replay 34',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=35"/.test(html));
+  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
 /* 第 294 轮改判：六栏数据卡退役，空壳由 :has(#health:empty) 自动隐藏 */
 ok('A2 数据卡空壳自动隐藏、日期头不再占 10px 下边距（第 294 轮）',
   /#view-replay #rp-sec-data:has\(#health:empty\) \{ display: none; \}/.test(rcssNoCmt) &&

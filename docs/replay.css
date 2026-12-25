@@ -166,9 +166,7 @@
 .rp-root .hx-half + .hx-half { margin-top: 12px; }
 .rp-root .hx-ml { font-size: 12.5px; }
 .rp-root .hx-dow span { font-size: 12px; }
-.rp-root .hx-legend { font-size: 12px; }
-.rp-root .hx-foot { margin-top: 14px; }
-.rp-root .hx-legend { justify-content: flex-start; }
+/* 第 295 轮：图例 .hx-foot/.hx-legend 已删除，下方明细整体上移 */
 /* 第 283 轮：恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
 .rp-root .hx-c[role="button"] { cursor: pointer; }
 /* 第 285 轮：当日明细去背景填充与外框，与去背景的汇总页融为一体；
@@ -345,7 +343,6 @@
     gap: 12px;
     overflow: hidden;
   }
-  #view-replay .rp-root .hx-foot { margin-top: 8px; }
   #view-replay .rp-root .health { margin-bottom: 0; }
   #view-replay #rp-sec-data .h-item { padding: 7px 6px; }
   #view-replay #rp-sec-data .h-value { font-size: 16px; }
