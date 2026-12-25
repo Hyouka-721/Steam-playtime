@@ -19,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 201 / replay 27',
-  /src="app\.js\?v=201"/.test(html) && /href="replay\.css\?v=29"/.test(html));
+ok('A1 版本串 app 202 / replay 27',
+  /src="app\.js\?v=202"/.test(html) && /href="replay\.css\?v=29"/.test(html));
 ok('A2 当日明细容器与点击/键盘/收起绑定齐全',
   /id="hx-day"/.test(html) && /hxGrid\.addEventListener\('click'/.test(app) &&
   /hxGrid\.addEventListener\('keydown'/.test(app) && /#hx-day-x/.test(app) &&

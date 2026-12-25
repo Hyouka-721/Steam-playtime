@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 201 / style 224 / replay 29',
-  /src="app\.js\?v=201"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html));
+ok('A1 版本串 app 202 / style 224 / replay 29',
+  /src="app\.js\?v=202"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html));
 ok('A2 玩了什么字号放大、行楷与光影曲线仍保留',
   /\.rp-title \{[^}]*font-size: clamp\(48px, 5vw, 68px\);/.test(rcssNoCmt) &&
   /font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&
@@ -28,7 +28,7 @@ ok('A3 当日明细去背景填充与外框',
   /\.rp-root \.hx-day \{[^}]*background: transparent !important;[^}]*border: 0 !important;[^}]*border-radius: 0 !important;[^}]*box-shadow: none !important;/.test(rcssNoCmt) &&
   /\.rp-root \.hx-dow-tag \{[^}]*background: transparent;/.test(rcssNoCmt));
 ok('A4 点阵收紧列距且展开后按新宽度重算',
-  /const denom = cols \+ 0\.7 \* spaces \+ 0\.55 \* \(total - 1\);/.test(app) &&
+  /const denom = cols \+ 0\.7 \* spaces \+ 0\.75 \* \(total - 1\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));
 
@@ -92,7 +92,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
     after.radius === '0px' && after.shadow === 'none' &&
     after.stackScrollW === after.stackW && after.rootScrollW === after.rootW &&
     /* 第 287 轮改判：缩小点后间距相应变宽（1440≈7.6 / 1080≈11.4），仍铺满零溢出 */
-    after.docOverflowX === 0 && after.gap <= (w === 1440 ? 9 : 13), after);
+    after.docOverflowX === 0 && after.gap <= (w === 1440 ? 11 : 15), after);
   await ctx.close();
 }
 ok('B 零页面异常', errs.length === 0, errs.slice(0, 3));

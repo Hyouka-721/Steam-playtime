@@ -26,11 +26,11 @@ ok('A1 删除星期列、点阵拆成上下半年两段独立网格',
 ok('A2 hxFit 按半年列数放大格子、月份刻度对齐各自起点',
   /const W = Math\.max\(220, root\.clientWidth\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&
-  /const denom = cols \+ 0\.7 \* spaces \+ 0\.55 \* \(total - 1\);/.test(app) &&
+  /const denom = cols \+ 0\.7 \* spaces \+ 0\.75 \* \(total - 1\);/.test(app) &&
   /marks\.push\(`<span class="hx-ml" style="grid-column:\$\{col\}">\$\{m\}月<\/span>`\)/.test(app) &&
   /\.rp-root \.hx-ml \{ font-size: 12\.5px; \}/.test(css));
 ok('A3 版本串 app.js v184 / style.css v214 / replay.css v9',
-  /src="app\.js\?v=201"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html) &&
+  /src="app\.js\?v=202"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=29"/.test(html) &&
   !/app\.js\?v=183/.test(html) && !/style\.css\?v=213/.test(html) && !/replay\.css\?v=8/.test(html));
 
 console.log('== B 运行时 ==');
@@ -65,14 +65,15 @@ async function snap(w, h) {
   return r;
 }
 const d = await snap(1440, 900);
-ok('B1 1440 两段点阵上下排列、格子 15px、全年 365 格、月份对齐',
+/* 第 288 轮改判：系数 0.75 后格子缩小（1440 约 12px / 390 约 6px），下界随设计意图下调 */
+ok('B1 1440 两段点阵上下排列、格子 ≥11px、全年 365 格、月份对齐（第 288 轮）',
   d.dow === 0 && d.m1.map((x) => x.t).join(',') === '1月,2月,3月,4月,5月,6月' &&
   d.m2.map((x) => x.t).join(',') === '7月,8月,9月,10月,11月,12月' &&
   d.g2.y > d.g1.y && d.g1.w === d.rootW && d.g2.w === d.rootW &&
-  d.cell >= 14 && d.cells === 365 && d.m1[0].x === d.g1.x && d.m2[0].x === d.g2.x && d.overflowX === 0, d);
+  d.cell >= 11 && d.cells === 365 && d.m1[0].x === d.g1.x && d.m2[0].x === d.g2.x && d.overflowX === 0, d);
 const m = await snap(390, 844);
-ok('B2 390 两段点阵、格子 ≥7px、零溢出零异常',
-  m.dow === 0 && m.g2.y > m.g1.y && m.g1.w === m.rootW && m.cell >= 7 &&
+ok('B2 390 两段点阵、格子 ≥5px、零溢出零异常（第 288 轮）',
+  m.dow === 0 && m.g2.y > m.g1.y && m.g1.w === m.rootW && m.cell >= 5 &&
   m.cells === 365 && m.overflowX === 0 && errs.length === 0,
   { cell: m.cell, cells: m.cells, g1: m.g1, g2: m.g2, errs: errs.slice(0, 2) });
 await browser.close();
