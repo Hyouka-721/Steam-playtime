@@ -17,10 +17,11 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 224 / replay 38',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=38"/.test(html));
-ok('A2 明细与点阵间距 12px（padding 0 + margin-top 12px）',
-  /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 12px;/.test(rcssNoCmt));
+ok('A1 版本串 app 208 / style 225 / replay 39',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+/* 第 298 轮改判：明细与点阵间距 12→16px */
+ok('A2 明细与点阵间距 16px（padding 0 + margin-top 16px）',
+  /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 16px;/.test(rcssNoCmt));
 ok('A3 上轮功能保留（无日期头与 ×、hxDayFit 重算、点阵可点）',
   !/hx-day-head/.test(app) && !/hx-day-x/.test(app) &&
   /function hxDayFit\(\)/.test(app) && /id="hx-day"/.test(html));
@@ -59,8 +60,8 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(`B1 ${w}px 明细与点阵间距精确 12px、零溢出`,
-    r.marginTop === '12px' && r.paddingTop === '0px' && r.gap === 12 && r.dayY === r.listY &&
+  ok(`B1 ${w}px 明细与点阵间距精确 16px、零溢出`,
+    r.marginTop === '16px' && r.paddingTop === '0px' && r.gap === 16 && r.dayY === r.listY &&
     r.rows === 4 && r.bar === 'none' && r.stackOver === 0 &&
     r.dayBottom <= r.footerTop && r.overflowX === 0, r);
   await ctx.close();

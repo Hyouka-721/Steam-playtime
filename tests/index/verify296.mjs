@@ -18,15 +18,15 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 37',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=38"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
 ok('A2 日期头与 × 渲染/交互/样式全部移除',
   !/hx-day-head/.test(app) && !/hx-day-x/.test(app) && !/hx-day-sum/.test(app) && !/hx-dow-tag/.test(app) &&
   !/\.rp-root \.hx-day-head/.test(rcssNoCmt) && !/\.rp-root \.hx-dow-tag/.test(rcssNoCmt) &&
   !/id="hx-day-x"/.test(html));
-/* 第 297 轮改判：明细与点阵间距 4→12px */
-ok('A3 明细仅留游戏列表、距点阵 12px 且保留展开/收起',
+/* 第 297/298 轮改判：明细与点阵间距 4→12→16px */
+ok('A3 明细仅留游戏列表、距点阵 16px 且保留展开/收起',
   /box\.innerHTML = `<div class="hx-day-list">\$\{rows\}<\/div>`;/.test(app) &&
-  /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 12px;/.test(rcssNoCmt) &&
+  /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 16px;/.test(rcssNoCmt) &&
   /hxGrid\.addEventListener\('click'/.test(app) && /e\.key === 'Escape'/.test(app));
 
 console.log('== B 运行时 1440×900 与 1080×600 ==');
@@ -66,13 +66,13 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(`B1 ${w}px 无日期头与 ×、列表距点阵 12px 且 4 款游戏尽量完整`,
-    r.head === 0 && r.dayY === r.listY && r.listY - r.grid2Bottom >= 10 && r.listY - r.grid2Bottom <= 14 &&
+  ok(`B1 ${w}px 无日期头与 ×、列表距点阵 16px 且 4 款游戏尽量完整`,
+    r.head === 0 && r.dayY === r.listY && r.listY - r.grid2Bottom >= 14 && r.listY - r.grid2Bottom <= 18 &&
     r.rows === 4 && r.listClientH >= r.rowH * 4 - 16 &&
     r.bg === 'rgba(0, 0, 0, 0)' && r.border === '0px' && r.bar === 'none' &&
     r.stackOver === 0 && r.dayBottom <= r.footerTop && r.overflowX === 0, r);
 
-  if (w === 1440) ok('B2 1440 明细起点相对旧版 585px 上移', r.dayY <= 570, r.dayY);
+  if (w === 1440) ok('B2 1440 明细起点相对旧版 585px 上移', r.dayY <= 574, r.dayY);
   await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
   await p.waitForTimeout(250);
   ok(`B3 ${w}px 再点同一格仍可收起`,

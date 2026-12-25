@@ -18,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 224 / replay 36',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=38"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=225"/.test(html) && /href="replay\.css\?v=39"/.test(html));
 ok('A2 图例 DOM 与 replay.css 覆盖规则均已删除',
   !/class="hx-foot"/.test(html) && !/class="hx-legend"/.test(html) && !/少<\/span>/.test(html) &&
   !/\.rp-root \.hx-legend/.test(rcssNoCmt) && !/\.rp-root \.hx-foot/.test(rcssNoCmt) &&
@@ -73,13 +73,13 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
   });
   /* 1440 为固定视口，可断言标题/时间轴位置不变且明细起点相对旧版 585px 上移；
      1080 为整页滚动布局，点击后页面会滚动，故按相对间距判据（滚动无关）。
-     第 297 轮间距 12px 后起点 566px，仍高于 585px。 */
+     第 298 轮间距 16px 后起点 570px，仍高于 585px。 */
   const fixedOk = w !== 1440 || (
-    open.dayY <= 570 && open.headY === closed.headY && open.timelineY === closed.timelineY
+    open.dayY <= 574 && open.headY === closed.headY && open.timelineY === closed.timelineY
   );
-  /* 第 297 轮改判：明细与点阵间距 4→12px，起点 558→566px */
-  ok(`B2 ${w}px 明细距点阵 12px、其余界面固定、列表仍可容纳游戏`,
-    open.dayY - open.grid2Bottom >= 10 && open.dayY - open.grid2Bottom <= 14 &&
+  /* 第 297/298 轮改判：明细与点阵间距 4→12→16px，起点 558→566→570px */
+  ok(`B2 ${w}px 明细距点阵 16px、其余界面固定、列表仍可容纳游戏`,
+    open.dayY - open.grid2Bottom >= 14 && open.dayY - open.grid2Bottom <= 18 &&
     open.dayBottom <= open.footerTop &&
     open.rows === 3 && open.listClientH >= open.rowH * 2 && open.bar === 'none' &&
     open.stackOver === 0 && fixedOk && open.overflowX === 0, { closed, open });

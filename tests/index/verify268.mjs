@@ -24,7 +24,7 @@ ok('A2 #lh-weeks 位于 #lh-hero 内且不初始隐藏（占位防 CLS）',
 ok('A3 渲染与气泡函数存在', /function renderWeeks\(\)/.test(js) && /function lwTipShow\(/.test(js) &&
   /renderWeeks\(\);/.test(js.slice(js.indexOf('function renderCards'), js.indexOf('function renderWeeks'))));
 ok('A4 版本串与样式',
-  /style\.css\?v=224/.test(html) && /app\.js\?v=208/.test(html) &&
+  /style\.css\?v=225/.test(html) && /app\.js\?v=208/.test(html) &&
   /\.lh-weeks \{[\s\S]*?display: flex/.test(css) && /\.lw-bar\.is-cur \{/.test(css) && /\.lw-tip \{[\s\S]*?top: 4px/.test(css));
 
 // 用本地 daily 计算期望的近 12 周（周一为一周起点，与 app.js 的 weekStart 一致）

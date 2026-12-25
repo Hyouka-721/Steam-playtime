@@ -1898,6 +1898,11 @@ body.gd-lock { overflow: hidden; }
   font-size: clamp(88px, 12vw, 176px);
   font-weight: 500;
   letter-spacing: -0.01em;
+  /* 第 298 轮：Black Rose 字体的「8」右上花饰超出字形 advance width，
+     会被 background-clip: text 的 border-box 裁掉；左右各扩 .15em 绘制区并用负 margin 抵消，
+     不改变 h/min 的布局位置，渐变光影完整保留。 */
+  padding: 0 .15em;
+  margin: 0 -.15em;
   background: linear-gradient(150deg, var(--accent-2), var(--accent) 55%, #e9a24c);
   -webkit-background-clip: text;
   background-clip: text;

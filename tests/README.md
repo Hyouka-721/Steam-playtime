@@ -1115,3 +1115,20 @@ tests/
 **新增 `verify297` 6/0**：静态 3（版本串、12px 间距、上轮功能保留）+ 运行时 3（1440×900 与 1080×600：marginTop 精确 12px / paddingTop 0 / 实际间距 12px、4 款游戏可容纳、无滚动条外观、零溢出、零异常）。
 
 **验收**：`verify297` 6/0、35 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 298 轮（2026-12-25）：修复花体数字「8」右上角被裁 + 明细与点阵间距改为 16px
+
+**用户需求**：本月数字8被裁剪，修复。明细与点阵间距改为16px，推送。
+
+**根因（8 被裁）**：首页超大总时长 `.lh-value .lv-h` 用 Black Rose 花体字 + `background: linear-gradient(...)` + `background-clip: text`。该字体的「8」右上花饰超出字形 advance width（canvas 实测 172.8px 字号下 `actualBoundingBoxRight - width = 11.44px`），被 `background-clip: text` 的 border-box 绘制区直线裁掉。
+
+**改法**：
+- `docs/style.css`：`.lh-value .lv-h` 加 `padding: 0 .15em; margin: 0 -.15em;`（字号 172.8px 时绘制区右扩 25.92px，覆盖 11.44px 溢出并有 2 倍余量；负 margin 抵消水平占位，后续 `h/34/min` 位置零位移，渐变光影完整保留）。
+- `docs/replay.css`：`.rp-root .hx-day` `margin-top: 12px → 16px`（padding 仍 0）；`hxDayFit()` 自动重算，1440 下明细起点 566→570px、底边仍 818px < 页脚顶 826px。
+- bump `style.css` 224→225、`replay.css` 38→39（`app.js` 208 未动）。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify292` A3/B2、`verify295` B2、`verify296` A3/B1/B2、`verify297` A2/B1；33 个套件版本串同步 225/39。
+
+**新增 `verify298` 7/0**：静态 3（版本串、绘制区扩展与负 margin 抵消、16px 间距）+ 运行时 4（1440×900 与 390×844：canvas 实测字形溢出 ≤ paddingRight − 2px、渐变剪裁保留、单位零位移、零溢出；1440 明细间距精确 16px、零异常）。
+
+**验收**：`verify298` 7/0、36 个活跃套件全绿、`npm test` 76/0；已推送上线。
