@@ -804,6 +804,21 @@
     state.hxTipDate = null;
   }
 
+  /* 第 290 轮：桌面固定布局下，按左列剩余空间给当日明细设 max-height，
+     让超出 2 款的游戏只在 .hx-day-list 内滚动，点阵/数据卡/时间轴固定不动。 */
+  function hxDayFit() {
+    const box = $('hx-day'), stack = document.querySelector('.rp-stack');
+    if (!box || !stack) return;
+    if (box.hidden || !window.matchMedia('(min-width: 1101px)').matches) {
+      box.style.maxHeight = '';
+      return;
+    }
+    const boxH = box.getBoundingClientRect().height;
+    const others = stack.scrollHeight - boxH;   // 左列除明细外的内容高度（稳定值）
+    const avail = Math.floor(stack.clientHeight - others - 16);
+    box.style.maxHeight = Math.max(88, avail) + 'px';
+  }
+
   /** 点阵下方：某一天的明细（点击格子后展开；再点同一天 = 收起）
       第 112 轮：图标与排版改成与主页榜单行一致的**横图胶囊**（复用 capsuleHtml），
       并铺满面板宽度（原来 max-width 880 让右侧空了一大块）。 */
@@ -853,6 +868,7 @@
     /* 胶囊图走「占位 GIF + 观察器临近视口才赋 src」的懒加载（与主页榜单同一套），
        新插入的行必须重新挂一次，否则永远是透明占位块。 */
     observeCapsules(box);
+    hxDayFit();
 
     /* 第 285 轮：展开/收起明细会改变左列高度，可能带出（或收掉）竖向滚动条，
        使 #hx-root 可用宽度变化；按当前容器宽度重算格子与列间距，消除横向滚动条。 */
@@ -1944,7 +1960,9 @@
             const dy = Math.min(r.top - 96, r.top - vh + 96);
             if (dy > 0) {
               const stack = document.querySelector('.rp-stack');
-              if (stack && stack.scrollHeight > stack.clientHeight + 1) {
+              /* 第 290 轮：桌面左列已固定不滚（overflow:hidden），仅窄屏可滚左列时轻推 */
+              if (stack && getComputedStyle(stack).overflowY === 'auto' &&
+                  stack.scrollHeight > stack.clientHeight + 1) {
                 stack.scrollBy({ top: dy, behavior: 'smooth' });
               } else {
                 window.scrollBy({ top: dy, behavior: 'smooth' });
@@ -1974,6 +1992,7 @@
       clearTimeout(hxResizeT);
       hxResizeT = setTimeout(() => {
         fitRankRows();
+        hxDayFit();
         const geo = $('hx-root')?.dataset.geo;
         if (!geo) return;
         const [c, s] = geo.split('|').map(Number);

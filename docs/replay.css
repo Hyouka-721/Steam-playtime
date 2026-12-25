@@ -180,10 +180,22 @@
   box-shadow: none !important;
   padding: 16px 0 0;
   margin-top: 12px;
+  /* 第 290 轮：明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
+     仅游戏列表内部滚动，点阵/数据卡/时间轴固定不动 */
+  display: flex;
+  flex-direction: column;
 }
 .rp-root .hx-day-head {
+  flex: none;
   padding-bottom: 9px;
   border-bottom: 1px solid var(--border);
+}
+.rp-root .hx-day-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
 }
 .rp-root .hx-dow-tag {
   background: transparent;
@@ -301,6 +313,9 @@
     padding: 2px 0 4px;
     margin-bottom: 4px;
   }
+  /* 第 291 轮：「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
+     用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位 */
+  #view-replay .rp-summary-titles { transform: translateY(-12px); }
   #view-replay .rp-cols {
     flex: 1 1 auto;
     min-height: 0;
@@ -308,11 +323,12 @@
     align-items: stretch;
   }
   /* 左列自然高度收敛在 1440×900 的可用高度内（约 529px）；更矮的笔记本屏退回自身滚动，不致裁切 */
+  /* 第 290 轮：左列彻底固定不滚，超过 2 款游戏时只在 #hx-day .hx-day-list 内滚动 */
   #view-replay .rp-stack {
     position: static;
     min-height: 0;
     gap: 12px;
-    overflow-y: auto;
+    overflow: hidden;
   }
   #view-replay .rp-root .hx-foot { margin-top: 8px; }
   #view-replay .rp-root .health { margin-bottom: 0; }

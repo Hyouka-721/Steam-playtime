@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 203 / style 224 / replay 29',
-  /src="app\.js\?v=203"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=30"/.test(html));
+ok('A1 版本串 app 204 / style 224 / replay 29',
+  /src="app\.js\?v=204"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=32"/.test(html));
 ok('A2 玩了什么字号放大、行楷与光影曲线仍保留',
   /\.rp-title \{[^}]*font-size: clamp\(48px, 5vw, 68px\);/.test(rcssNoCmt) &&
   /font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&

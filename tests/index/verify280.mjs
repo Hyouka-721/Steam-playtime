@@ -25,7 +25,7 @@ ok('A2 眉标用楷体加粗 + 暖色渐变、块级两行排布并轻微倾斜'
 ok('A3 主标题改行楷艺术字 + 暖金渐变填字 + 手绘笔刷下划线（第 284 轮）',
   /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;[^}]*background: linear-gradient\(105deg,[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt) &&
   /\.rp-title::after \{[^}]*data:image\/svg\+xml[^}]*stroke='%23d9762f'/.test(rcssNoCmt));
-ok('A4 版本串 replay 30', /replay\.css\?v=30/.test(html));
+ok('A4 版本串 replay 32', /replay\.css\?v=32/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
