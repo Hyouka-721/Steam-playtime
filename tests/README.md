@@ -1132,3 +1132,13 @@ tests/
 **新增 `verify298` 7/0**：静态 3（版本串、绘制区扩展与负 margin 抵消、16px 间距）+ 运行时 4（1440×900 与 390×844：canvas 实测字形溢出 ≤ paddingRight − 2px、渐变剪裁保留、单位零位移、零溢出；1440 明细间距精确 16px、零异常）。
 
 **验收**：`verify298` 7/0、36 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 299 轮（2026-12-25）：删除页脚「观影记录 →」，三个数据工具移到其原位置
+
+**用户需求**：删除「观影记录 →」，「下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json」移到原「观影记录 →」的位置，推送。
+
+**改法**：`docs/index.html` 页脚删除 `<a class="footer-watch" href="watch.html">观影记录 →</a>` 与其后多余的 `<span class="dot">·</span>`，把 `#corner-tools` 整块前移到 `#footer-updated` 与原入口位置之间；`.ambience-switch` 的 `margin-left: auto` 仍使氛围控件靠右。header 小黄人 `#logo-watch` 仍是观影记录入口，未动。纯 HTML 结构改动，未 bump 版本串（SW 导航为网络优先 + `cache: 'reload'`）；`.footer-watch` 死样式暂留 style.css 不动。
+
+**新增 `verify299` 7/0**：静态 3（版本串、页脚无旧入口而 header 入口在、工具顺序）+ 运行时 4（1440×900 与 390×844：工具紧接更新时间、氛围靠右、零溢出；CSV 下载仍可用、零异常）。
+
+**验收**：`verify299` 7/0、37 个活跃套件全绿、`npm test` 76/0；已推送上线。

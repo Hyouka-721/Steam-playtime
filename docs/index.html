@@ -262,8 +262,15 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <footer class="site-footer">
   <span id="footer-updated">数据更新于12-25 18:01</span>
   <span class="dot">·</span>
-  <!-- 观影记录入口（2026-10-24 起全站唯一入口：header 里的三连挂小黄人已按用户要求移除） -->
-  <a class="footer-watch" href="watch.html">观影记录 →</a>
+  <!-- 第 299 轮：删除页脚观影记录文字入口（header 小黄人仍可进入观影记录），
+       数据工具移到该文字入口原位置，氛围控件仍靠右。 -->
+  <!-- 第 266 轮：数据工具选项，复用 app.js 已有的 csvDaily / csvLifetime。
+       第 267 轮：改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角。 -->
+  <span class="corner-tools" id="corner-tools" role="group" aria-label="数据工具">
+    <button type="button" id="corner-daily">下载每日时长 CSV</button>
+    <button type="button" id="corner-lifetime">下载游戏累计 CSV</button>
+    <a href="data/meta.json" target="_blank" rel="noopener" id="corner-meta">查看 meta.json</a>
+  </span>
   <!-- 第 125 轮：三态氛围控件（关 / 流星 / 雨滴），状态存 localStorage['ambience.mode']，
        两页共用；切换页面时保持同一氛围。旧 .fx-switch / .rain-toggle 已合并。 -->
   <span class="ambience-switch">
@@ -273,14 +280,6 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
       <button type="button" data-amb="meteor" aria-pressed="true">流星</button>
       <button type="button" data-amb="rain" aria-pressed="false">雨滴</button>
     </span>
-  </span>
-  <span class="dot">·</span>
-  <!-- 第 266 轮：数据工具选项，复用 app.js 已有的 csvDaily / csvLifetime。
-       第 267 轮：改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角。 -->
-  <span class="corner-tools" id="corner-tools" role="group" aria-label="数据工具">
-    <button type="button" id="corner-daily">下载每日时长 CSV</button>
-    <button type="button" id="corner-lifetime">下载游戏累计 CSV</button>
-    <a href="data/meta.json" target="_blank" rel="noopener" id="corner-meta">查看 meta.json</a>
   </span>
 </footer>
 
