@@ -1,5 +1,5 @@
-/* 第 280/281 轮：「STEAM REPLAY」「玩了什么」艺术字（第 281 轮眉标去「 · 年度汇总」并换衬线斜体）
- *  · 英文用 Georgia 衬线斜体，中文配楷体书法字族；
+/* 第 280/281/282 轮：「STEAM REPLAY」「玩了什么」艺术字（第 282 轮眉标换楷体渐变）
+ *  · 眉标与主标题同为楷体书法字族 + 暖色渐变，中文配笔刷下划线；
  *  · 主标题暖金渐变填字 + 手绘笔刷下划线，两行轻微手写倾斜；
  *  · 仅改 replay.css，DOM 文案与结构保持不变，桌面固定布局一屏不溢出。
  */
@@ -19,12 +19,12 @@ console.log('== A 静态 ==');
 ok('A1 两处标题 DOM 文案与结构未变',
   /<p class="rp-kicker">STEAM REPLAY<\/p>/.test(html) &&
   /<h2 class="rp-title">玩了什么<\/h2>/.test(html));
-ok('A2 眉标用 Georgia 衬线斜体、块级两行排布并轻微倾斜',
-  /\.rp-kicker \{[^}]*font-family: Georgia, 'Times New Roman', 'STSong', serif;[^}]*font-style: italic;[^}]*display: block;[^}]*font-size: 22px;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt));
+ok('A2 眉标用楷体加粗 + 暖色渐变、块级两行排布并轻微倾斜',
+  /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-size: 24px;[^}]*font-weight: 700;[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt));
 ok('A3 主标题用书法楷体 + 暖金渐变填字 + 手绘笔刷下划线',
   /\.rp-title \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', 'FangSong', 'Source Han Serif SC', 'Black Rose', serif;[^}]*background: linear-gradient\(105deg,[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt) &&
   /\.rp-title::after \{[^}]*data:image\/svg\+xml[^}]*stroke='%23d9762f'/.test(rcssNoCmt));
-ok('A4 版本串 replay 25', /replay\.css\?v=25/.test(html));
+ok('A4 版本串 replay 26', /replay\.css\?v=26/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -46,7 +46,7 @@ for (const w of [1440, 390]) {
     const kr = k.getBoundingClientRect(), tr = t.getBoundingClientRect(), hr = h.getBoundingClientRect();
     const stack = document.querySelector('.rp-stack');
     return {
-      kFont: ks.fontFamily, kSize: parseFloat(ks.fontSize), kStyle: ks.fontStyle, kTransform: ks.transform,
+      kFont: ks.fontFamily, kSize: parseFloat(ks.fontSize), kWeight: ks.fontWeight, kClip: ks.backgroundClip || ks.webkitBackgroundClip, kTransform: ks.transform,
       tFont: ts.fontFamily, tSize: parseFloat(ts.fontSize), tClip: ts.backgroundClip || ts.webkitBackgroundClip,
       tFill: ts.webkitTextFillColor, tTransform: ts.transform,
       underline: u.backgroundImage.slice(0, 60),
@@ -57,7 +57,7 @@ for (const w of [1440, 390]) {
       text: [k.textContent, t.textContent]
     };
   });
-  const art = r.kFont.includes('Georgia') && r.kStyle === 'italic' && r.kSize === 22 && r.kTransform !== 'none' &&
+  const art = r.kFont.includes('STKaiti') && r.kWeight === '700' && r.kSize === 24 && r.kClip === 'text' && r.kTransform !== 'none' &&
     r.tFont.includes('STKaiti') && r.tSize >= 40 && r.tClip === 'text' &&
     r.tFill === 'rgba(0, 0, 0, 0)' && r.tTransform !== 'none' && r.underline.includes('svg');
   ok(`B ${w}px 两行艺术字生效且文案不变`, art && r.stacked && r.text.join('|') === 'STEAM REPLAY|玩了什么', r);

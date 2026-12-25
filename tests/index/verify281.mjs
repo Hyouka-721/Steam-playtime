@@ -1,4 +1,4 @@
-/* 第 281 轮：眉标精简为「STEAM REPLAY」（删除「 · 年度汇总」），并把花体 Black Rose 换为 Georgia 衬线斜体 */
+/* 第 281/282 轮：眉标精简为「STEAM REPLAY」（删除「 · 年度汇总」）；字体先换 Georgia 斜体，第 282 轮再换楷体加粗渐变 */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const { chromium } = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/')('playwright');
@@ -14,10 +14,10 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 console.log('== A 静态 ==');
 ok('A1 眉标仅 STEAM REPLAY，无「年度汇总」残留',
   /<p class="rp-kicker">STEAM REPLAY<\/p>/.test(html) && !/年度汇总/.test(html));
-ok('A2 眉标改用 Georgia 衬线斜体、不再使用 Black Rose',
-  /\.rp-kicker \{[^}]*font-family: Georgia, 'Times New Roman', 'STSong', serif;[^}]*font-style: italic;/.test(rcssNoCmt) &&
-  !/\.rp-kicker \{[^}]*Black Rose/.test(rcssNoCmt));
-ok('A3 版本串 replay 25', /replay\.css\?v=25/.test(html));
+ok('A2 眉标改用楷体加粗渐变、不再使用 Black Rose / Georgia',
+  /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-weight: 700;[^}]*background-clip: text;/.test(rcssNoCmt) &&
+  !/\.rp-kicker \{[^}]*(Black Rose|Georgia)/.test(rcssNoCmt));
+ok('A3 版本串 replay 26', /replay\.css\?v=26/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -37,16 +37,17 @@ const r = await p.evaluate(() => {
   return {
     text: k.textContent,
     font: cs.fontFamily,
-    style: cs.fontStyle,
+    weight: cs.fontWeight,
+    clip: cs.backgroundClip || cs.webkitBackgroundClip,
     size: parseFloat(cs.fontSize),
     headH: Math.round(document.querySelector('.rp-summary-head').getBoundingClientRect().height),
     stackFits: stack.scrollHeight <= stack.clientHeight + 1,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 眉标文案、衬线斜体与排版均生效',
-  r.text === 'STEAM REPLAY' && r.font.includes('Georgia') && !r.font.includes('Black Rose') &&
-  r.style === 'italic' && r.size === 22 && r.stackFits && r.overflowX === 0, r);
+ok('B1 眉标文案、楷体加粗渐变与排版均生效',
+  r.text === 'STEAM REPLAY' && r.font.includes('STKaiti') && !r.font.includes('Black Rose') && !r.font.includes('Georgia') &&
+  r.weight === '700' && r.clip === 'text' && r.size === 24 && r.stackFits && r.overflowX === 0, r);
 ok('B2 零页面异常', errs.length === 0, errs);
 
 await browser.close();

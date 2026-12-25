@@ -23,22 +23,24 @@
   border-bottom: 1px solid var(--border);
   margin-bottom: 22px;
 }
-/* 第 280/281 轮：「STEAM REPLAY」「玩了什么」艺术字 ——
-   第 281 轮：眉标精简为仅「STEAM REPLAY」，花体 Black Rose 换为优雅衬线斜体
-   （与下方楷体书法的手绘气质呼应、可读性更好）；主标题仍为楷体渐变 + 笔刷下划线。 */
+/* 第 280/281/282 轮：「STEAM REPLAY」「玩了什么」艺术字 ——
+   第 282 轮：眉标改用与「玩了什么」同族的楷体加粗书法字 + 暖棕到橙的渐变填字，
+   两行笔画风格统一，可读性也更好；主标题仍配手绘笔刷下划线。 */
 .rp-kicker {
-  font-family: Georgia, 'Times New Roman', 'STSong', serif;
-  font-style: italic;
+  font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;
   display: block;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1.2;
-  letter-spacing: .14em;
+  letter-spacing: .18em;
   color: var(--accent);
-  font-weight: 400;
+  font-weight: 700;
   margin: 0 0 2px;
+  background: linear-gradient(90deg, #7a3f18 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   transform: rotate(-1deg);
   transform-origin: left center;
-  text-shadow: 0 1px 0 rgba(255, 253, 248, .85);
 }
 .rp-title {
   position: relative;
