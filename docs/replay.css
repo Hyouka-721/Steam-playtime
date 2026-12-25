@@ -1,7 +1,7 @@
 /* ============================================================
    玩了什么 · 三栏并列汇总展示（第 253 轮建立，第 256 轮全面排版优化）
-   最近游玩（点阵）/ 游戏时间轴 / 数据 三块并列，仅做展示、不承载点击；
-   去除面板背景填充，放大字体，统一字阶、留白与三栏内容密度。
+   最近游玩（点阵）/ 游戏时间轴 / 数据 三块并列，去除面板背景填充，放大字体，
+   统一字阶、留白与三栏内容密度；第 283 轮恢复点阵点击下钻（展开当天所玩的游戏）。
    独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块与冻结几何守卫。
    ============================================================ */
 
@@ -45,12 +45,14 @@
 .rp-title {
   position: relative;
   display: inline-block;
-  font-family: 'STKaiti', 'KaiTi', 'STFangsong', 'FangSong', 'Source Han Serif SC', 'Black Rose', serif;
+  /* 第 283 轮：用户要「玩了什么」改艺术字 —— 换行楷书法字族（与门户页诗句同源，
+     笔画舒展带连笔），字重 400 避免浏览器合成加粗变脏；渐变光影与下方手绘曲线原样保留 */
+  font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
   font-size: clamp(40px, 4vw, 54px);
   line-height: 1.18;
   letter-spacing: .08em;
   margin: 0;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--text-strong);
   background: linear-gradient(105deg, #2a1a10 0%, #6b3a18 45%, var(--accent) 100%);
   -webkit-background-clip: text;
@@ -164,8 +166,9 @@
 .rp-root .hx-legend { font-size: 12px; }
 .rp-root .hx-foot { margin-top: 14px; }
 .rp-root .hx-legend { justify-content: flex-start; }
-.rp-root .hx-c { cursor: default; }
-.rp-root .hx-c:hover { outline: none !important; }
+/* 第 283 轮：恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
+.rp-root .hx-c[role="button"] { cursor: pointer; }
+.rp-root .hx-day { border-color: var(--border-hi); }
 
 /* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
 .rp-root .timeline { padding-top: 2px; }

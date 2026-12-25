@@ -911,3 +911,29 @@ tests/
 **新增 `verify222` 12/0**：静态 6（下载脚本、build 改写、workflow 顺序、902 条全本地路径、902 条 icon_orig、884 文件全存在）+ 运行时 6（抽屉 46 项全本地且真实加载、成就墙 902 张全本地无 CDN、抽样 10 张真实加载、零溢出零异常零 404）。
 
 **验收**：`verify222` 12/0、`verify221` 10/0、`npm test` 76/0。全量回归的红项均为历史版本假红（钉 v195/v169/v188 等旧版本 + gd-scrim 点击时序），项目早有记载属 HEAD 基线遗留，本轮零新增红。**状态**：本地 commit `6a990497`，远端无领先，待用户确认后 push。因未改页面版本资源，上线后线上版本串仍是 `style.css?v=201`/`app.js?v=174`，复验只需比对图标路径与 404。
+
+### 第 283 轮（2026-12-25）：恢复点阵点击下钻「查看当天所玩的游戏」
+
+**用户原话**：此前版本的网站中，点阵图中的点可以点开查看当天所玩的游戏，为什么现在没有了？能否添加回来？
+
+**原因**：第 253 轮（f9d6e85b）把「玩了什么」改成三栏并列纯展示时，一并摘掉了点阵的 `click` / `keydown` 绑定、`role="button" tabindex="0"`、`#hx-day` 当日明细容器与 `#hx-year` 年份选择器；`style.css` 里的 `.hx-day` / `.hx-c[role="button"]` / `.hx-c.is-sel` 样式与 `app.js` 的 `renderHxDay()` 均未删除，`replay.css` 只加了 `cursor: default` 与 `:hover { outline: none !important; }` 压制。
+
+**改法**：只恢复点击下钻，不加回年份选择器等控件（保持现有干净布局）。`docs/index.html` 在 `#hx-root` 内补回 `<div class="hx-day" id="hx-day" hidden></div>`；`docs/app.js` 恢复 `role="button" tabindex="0"`、含「查看当天游戏」的 aria-label、`pickDay` 点击/Enter/空格展开与再点收起、`#hx-day-x` × 收起，滚动轻推优先滚 `.rp-stack`（第 273 轮后桌面端整页不滚）；`docs/replay.css` 解除光标/描边压制并统一 `.hx-day` 米色边框。bump `app.js` 198→199、`replay.css` 26→27，`style.css` 保持 224。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify253` A2/B4/B5（「纯展示无点击控件 / 点格子无点击效果」→「恢复 #hx-day 与点击展开，其余控件仍保留移除」）、A4 同步当前版本串与史蒂夫入口（原 `data-view="replay"` 导航卡已移除）；`verify257` A3 同上；17 个套件的版本串与 `tests/tools/pages-poll.mjs` 的 `APP_V` 同步到 199/27。
+
+**新增 `verify283` 20/0**：静态 5（版本串、容器与绑定、可访问性语义、CSS 可点击态、未加回年份控件）+ 运行时 15（1440×900 / 390×844 两档：可点击态与默认收起、有记录日期点击展开当天游戏行与米色卡片、再点收起、× 收起、键盘 Enter 展开、Esc 收起、零溢出零异常）。
+
+**验收**：`verify283` 20/0、受影响 23 个套件全绿、`npm test` 76/0；与第 284 轮一并推送上线。
+
+### 第 284 轮（2026-12-25）：「玩了什么」改行楷艺术字，光影与下方曲线不变
+
+**用户原话**：修改「玩了什么」的字体，改成艺术字，保留光影和下方的曲线不变。一起推送。
+
+**改法**：按用户给的行楷参考图，`.rp-title` 的 `font-family` 改为门户页诗句同源的行楷书法字族 `"STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif`，`font-weight` 700→400（行楷无粗体，避免合成加粗变脏，沿用第 137 轮 home.css 经验）；`background: linear-gradient(105deg, ...)`、`background-clip: text`、`-webkit-text-fill-color: transparent`、两层 `drop-shadow` 光影与 `.rp-title::after` 手绘曲线**一字未动**。眉标 `.rp-kicker` 保持楷体加粗渐变。bump `replay.css` 27→28（`app.js` 199、`style.css` 224 未动）。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify280` A3/B 运行时与 `verify282` A1/B（「与主标题同族」→「眉标楷体、主标题行楷，第 284 轮起分工」）；15 个套件的 replay 版本串同步到 28。
+
+**新增 `verify284` 8/0**：静态 5（版本串、行楷字族与字重 400、渐变光影原样、下方曲线原样、眉标与点阵下钻未受牵连）+ 运行时 3（1440×900 / 390×844 两档字族/光影/曲线/零溢出 + 零异常）。
+
+**验收**：`verify284` 8/0、`verify280` 9/0、`verify281` 5/0、`verify282` 6/0、`verify283` 20/0、`npm test` 76/0；第 283+284 轮一并推送上线。

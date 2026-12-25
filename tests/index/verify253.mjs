@@ -23,17 +23,20 @@ ok('A1 四张统计卡废除、主界面仅超大总时长 + 游戏榜单',
   /id="lh-hero"/.test(html) && /id="c-lifetime"/.test(html) && /id="lt-list"/.test(html) &&
   /\.lh-hero \{[\s\S]*?background: none;/.test(style) &&
   /clamp\(88px, 12vw, 176px\)/.test(style));
-ok('A2 左列上下叠 + 右列独立、纯展示、无点击控件',
+/* 第 283 轮改判：用户要求恢复「点阵某天 → 查看当天所玩的游戏」，故恢复 #hx-day 与点击下钻；
+   第 253 轮的年份选择器、导出、跳转控件仍保持移除。 */
+ok('A2 左列上下叠 + 右列独立、无年份/导出控件（第 283 轮恢复点阵当日明细）',
   /class="rp-cols"/.test(html) && /class="rp-stack"/.test(html) &&
   /grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\)/.test(css) &&
-  !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/export-actions/.test(html) &&
-  !/btn-csv-daily/.test(html) && !/rpJump/.test(app) && !/hxGrid\.addEventListener\('click'/.test(app));
+  !/id="hx-year"/.test(html) && /id="hx-day"/.test(html) && !/export-actions/.test(html) &&
+  !/btn-csv-daily/.test(html) && !/rpJump/.test(app) && /hxGrid\.addEventListener\('click'/.test(app));
 ok('A3 去除背景填充、放大字体',
   /\.rp-root \.panel[\s\S]*?background: transparent !important/.test(css) &&
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
-ok('A4 版本串与导航',
-  /src="app\.js\?v=188"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=12"/.test(html) &&
-  (html.match(/data-view="replay"/g) || []).length === 1);
+/* 第 283 轮同步版本串（原钉 v188/v214/v12 与已移除的 data-view 导航卡，本轮已改判据故一并对齐） */
+ok('A4 版本串 app 199 / style 224 / replay 27 与史蒂夫入口',
+  /src="app\.js\?v=199"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=28"/.test(html) &&
+  /id="steve-replay"/.test(html) && !/data-view="replay"/.test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -90,14 +93,17 @@ ok('B2 左列「最近游玩 + 数据」上下叠、右列「游戏时间轴」�
 ok('B3 面板去背景填充、字号放大、点阵不溢出',
   rp.panelBg === 'rgba(0, 0, 0, 0)' && rp.panelBorder === '0px' &&
   rp.titleFont >= 20 && rp.hxOverflow === 0, { panelBg: rp.panelBg, panelBorder: rp.panelBorder, titleFont: rp.titleFont, hxOverflow: rp.hxOverflow });
-ok('B4 三块内容齐全、纯展示无点击控件',
-  rp.hxCells > 300 && rp.timeline > 50 && rp.report === 0 && rp.hxClickable === 0 && rp.controls === 0,
+/* 第 283 轮改判：点阵恢复点击下钻，故 hxClickable > 0；其余控件仍为 0 */
+ok('B4 三块内容齐全、点阵可点开当日明细（第 283 轮恢复，其余仍纯展示）',
+  rp.hxCells > 300 && rp.timeline > 50 && rp.report === 0 && rp.hxClickable > 0 && rp.controls === 0,
   { hxCells: rp.hxCells, timeline: rp.timeline, report: rp.report, hxClickable: rp.hxClickable, controls: rp.controls });
 
-// 点格子不选中、不展开
-await p.locator('#hx-root .hx-c').first().click();
+// 第 283 轮改判：点格子选中并展开当天明细，再点同一天收起
+await p.locator('#hx-root .hx-c[role="button"]').first().click();
 await p.waitForTimeout(250);
-ok('B5 点阵格子无点击效果', await p.evaluate(() => document.querySelectorAll('#hx-root .hx-c.is-sel').length === 0));
+ok('B5 点阵格子点击展开当天明细（第 283 轮恢复）', await p.evaluate(() =>
+  document.querySelectorAll('#hx-root .hx-c.is-sel').length === 1 &&
+  !document.getElementById('hx-day').hidden));
 
 // 史蒂夫双向切换与旧深链
 await p.click('#steve-replay'); await p.waitForTimeout(400);

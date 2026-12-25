@@ -64,7 +64,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=26">
+<link rel="stylesheet" href="replay.css?v=28">
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -212,7 +212,8 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
     </div>
 
     <!-- 第 257 轮：左列上下叠「最近游玩 + 数据」，右列独立「游戏时间轴」；
-         纯展示、不承载点击功能；去除背景填充，仅保留内容与排版 -->
+         去除背景填充，仅保留内容与排版。
+         第 283 轮：恢复点阵点击下钻（点某天在下方展开当天所玩的游戏），其余仍为纯展示 -->
     <div class="rp-cols">
       <div class="rp-stack">
       <!-- ① 一年点阵（原「最近游玩」） -->
@@ -235,6 +236,8 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
                   <span>少</span><i class="hx-c l0"></i><i class="hx-c l1"></i><i class="hx-c l2"></i><i class="hx-c l3"></i><i class="hx-c l4"></i><span>多</span>
                 </span>
               </div>
+              <!-- 第 283 轮：恢复第 253 轮删除的当日明细容器（点击点阵某天后在下方展开） -->
+              <div class="hx-day" id="hx-day" hidden></div>
               <div class="hx-tip" id="hx-tip" role="tooltip" hidden></div>
             </div>
           </div>
@@ -295,7 +298,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=198" onerror="__appFail()"></script>
+<script src="app.js?v=199" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。

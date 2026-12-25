@@ -21,10 +21,11 @@ ok('A1 两处标题 DOM 文案与结构未变',
   /<h2 class="rp-title">玩了什么<\/h2>/.test(html));
 ok('A2 眉标用楷体加粗 + 暖色渐变、块级两行排布并轻微倾斜',
   /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-size: 24px;[^}]*font-weight: 700;[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt));
-ok('A3 主标题用书法楷体 + 暖金渐变填字 + 手绘笔刷下划线',
-  /\.rp-title \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', 'FangSong', 'Source Han Serif SC', 'Black Rose', serif;[^}]*background: linear-gradient\(105deg,[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt) &&
+/* 第 284 轮改判：用户要求「玩了什么」改行楷艺术字，渐变光影与下方曲线原样保留 */
+ok('A3 主标题改行楷艺术字 + 暖金渐变填字 + 手绘笔刷下划线（第 284 轮）',
+  /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;[^}]*background: linear-gradient\(105deg,[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt) &&
   /\.rp-title::after \{[^}]*data:image\/svg\+xml[^}]*stroke='%23d9762f'/.test(rcssNoCmt));
-ok('A4 版本串 replay 26', /replay\.css\?v=26/.test(html));
+ok('A4 版本串 replay 28', /replay\.css\?v=28/.test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -58,7 +59,7 @@ for (const w of [1440, 390]) {
     };
   });
   const art = r.kFont.includes('STKaiti') && r.kWeight === '700' && r.kSize === 24 && r.kClip === 'text' && r.kTransform !== 'none' &&
-    r.tFont.includes('STKaiti') && r.tSize >= 40 && r.tClip === 'text' &&
+    r.tFont.includes('STXingkai') && r.tSize >= 40 && r.tClip === 'text' &&
     r.tFill === 'rgba(0, 0, 0, 0)' && r.tTransform !== 'none' && r.underline.includes('svg');
   ok(`B ${w}px 两行艺术字生效且文案不变`, art && r.stacked && r.text.join('|') === 'STEAM REPLAY|玩了什么', r);
   ok(`B ${w}px 标题区与内容无溢出`, r.overflowX === 0 && (w !== 1440 || r.stackFits), { headH: r.headH, stackFits: r.stackFits, overflowX: r.overflowX });

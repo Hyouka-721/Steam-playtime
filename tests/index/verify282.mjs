@@ -1,4 +1,5 @@
-/* 第 282 轮：「STEAM REPLAY」字体再换一次 —— 改用与「玩了什么」同族的楷体加粗书法字 + 暖棕到橙的渐变填字 */
+/* 第 282 轮：「STEAM REPLAY」字体再换一次 —— 改用楷体加粗书法字 + 暖棕到橙的渐变填字；
+   第 284 轮：「玩了什么」单独改行楷艺术字，眉标仍保留楷体加粗渐变，两者不再同族 */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const { chromium } = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/')('playwright');
@@ -12,10 +13,14 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 眉标与主标题同属楷体书法字族、暖色渐变',
-  /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-size: 24px;[^}]*font-weight: 700;[^}]*background: linear-gradient\(90deg, #7a3f18 0%, var\(--accent\) 100%\);[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;/.test(rcssNoCmt) &&
-  /\.rp-title \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong'/.test(rcssNoCmt));
-ok('A2 版本串 replay 26', /replay\.css\?v=26/.test(html));
+/* 第 284 轮改判：主标题换为行楷艺术字，不再与眉标同族（同族断言移至 A3） */
+ok('A1 眉标楷体加粗 + 暖色渐变（第 284 轮起与主标题分工）',
+  /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-size: 24px;[^}]*font-weight: 700;[^}]*background: linear-gradient\(90deg, #7a3f18 0%, var\(--accent\) 100%\);[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;/.test(rcssNoCmt));
+ok('A2 版本串 replay 28', /replay\.css\?v=28/.test(html));
+/* 第 284 轮改判：「玩了什么」字体按用户要求换为行楷艺术字，眉标仍为楷体加粗渐变 */
+ok('A3 玩了什么改行楷艺术字，眉标仍楷体加粗渐变',
+  /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&
+  /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;/.test(rcssNoCmt));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -37,14 +42,14 @@ for (const w of [1440, 390]) {
       text: k.textContent,
       kFont: ks.fontFamily, kWeight: ks.fontWeight, kSize: parseFloat(ks.fontSize),
       kClip: ks.backgroundClip || ks.webkitBackgroundClip, kFill: ks.webkitTextFillColor,
-      sameFamily: ks.fontFamily.split(',')[0] === ts.fontFamily.split(',')[0],
+      tFont: ts.fontFamily,
       stackFits: document.querySelector('.rp-stack').scrollHeight <= document.querySelector('.rp-stack').clientHeight + 1,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok(`B ${w}px 楷体渐变眉标生效且与主标题同族`,
+  ok(`B ${w}px 楷体渐变眉标 + 行楷主标题生效（第 284 轮改判）`,
     r.text === 'STEAM REPLAY' && r.kFont.includes('STKaiti') && r.kWeight === '700' && r.kSize === 24 &&
-    r.kClip === 'text' && r.kFill === 'rgba(0, 0, 0, 0)' && r.sameFamily &&
+    r.kClip === 'text' && r.kFill === 'rgba(0, 0, 0, 0)' && r.tFont.startsWith('STXingkai') &&
     r.overflowX === 0 && (w !== 1440 || r.stackFits), r);
 }
 ok('B 零页面异常', errs.length === 0, errs);

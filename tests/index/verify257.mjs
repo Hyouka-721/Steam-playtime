@@ -27,9 +27,10 @@ ok('A1 左列上下叠「最近游玩 + 数据」、右列独立「游戏时间�
 ok('A2 两列宽度下时间轴与数据栏排版、版本 replay.css v7',
   /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css) &&
-  /href="replay\.css\?v=26"/.test(html) && !/replay\.css\?v=6/.test(html));
-ok('A3 纯展示不承载点击功能',
-  !/id="hx-year"/.test(html) && !/id="hx-day"/.test(html) && !/btn-csv-daily/.test(html) &&
+  /href="replay\.css\?v=28"/.test(html) && !/replay\.css\?v=6/.test(html));
+/* 第 283 轮改判：恢复点阵当日明细点击，故保留 #hx-day；年份/导出/跳转仍移除 */
+ok('A3 无年份/导出/跳转控件（第 283 轮恢复点阵当日明细）',
+  !/id="hx-year"/.test(html) && /id="hx-day"/.test(html) && !/btn-csv-daily/.test(html) &&
   !/rpJump/.test(rd('docs/app.js')));
 
 console.log('== B 运行时 ==');

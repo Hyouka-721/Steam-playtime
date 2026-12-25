@@ -26,7 +26,7 @@ ok('A2 时间轴月份间分隔横线已删除（仅保留 padding-top 间距）
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss) &&
   !/\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{[\s\S]*?border-top/.test(rcss));
 ok('A3 版本串 style 224 / replay 26 / app 198',
-  /style\.css\?v=224/.test(html) && /replay\.css\?v=26/.test(html) && /app\.js\?v=198/.test(html));
+  /style\.css\?v=224/.test(html) && /replay\.css\?v=28/.test(html) && /app\.js\?v=199/.test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

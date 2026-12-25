@@ -977,13 +977,16 @@
         if (ds === today) cls.push('is-today');
         if (ds === state.drill.sel) cls.push('is-sel');
         const live = min !== null;
+        /* 第 283 轮：恢复点击下钻的可访问性语义（第 253 轮纯展示时摘掉） */
         const label = !live
           ? `${hxDateLabel(ds)}，尚未采集`
           : min > 0
-            ? `${hxDateLabel(ds)}，当天 ${hm(min)}`
-            : `${hxDateLabel(ds)}，当天没有游玩`;
+            ? `${hxDateLabel(ds)}，当天 ${hm(min)}，查看当天游戏`
+            : `${hxDateLabel(ds)}，当天没有游玩，仍可查看当天游戏`;
         cells.push(
-          `<span class="${cls.join(' ')}" data-date="${ds}" aria-label="${escapeHtml(label)}"></span>`,
+          `<span class="${cls.join(' ')}" data-date="${ds}"` +
+            (live ? ` role="button" tabindex="0"` : '') +
+            ` aria-label="${escapeHtml(label)}"></span>`,
         );
       });
       while (cells.length % 7 !== 0) cells.push('<span class="hx-pad"></span>');
@@ -1896,7 +1899,9 @@
        左侧小黄人是观影记录入口（<a href="watch.html">，纯导航、无 JS）；
        氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
-    /* 第 253 轮：点阵改为纯展示，仅保留悬停气泡，不承载点击 / 年份切换 */
+    /* 第 253 轮曾把点阵改为纯展示；第 283 轮按用户要求恢复「点某天查看当天所玩的游戏」，
+       仍不恢复年份选择器（保持现有干净布局）。悬停出气泡，点击在下方展开当天明细。
+       未采集的日子（.lna）没有 role/tabindex，不参与交互。 */
     const hxGrid = $('hx-root');  // 第 259 轮：事件委托到根，覆盖上下两段点阵
     if (hxGrid) {
       hxGrid.addEventListener('mouseover', (e) => {
@@ -1904,6 +1909,51 @@
         if (c) hxTipShow(c); else hxTipHide();
       });
       hxGrid.addEventListener('mouseleave', hxTipHide);
+      hxGrid.addEventListener('focusin', (e) => {
+        const c = e.target.closest('.hx-c');
+        if (c) hxTipShow(c);
+      });
+      hxGrid.addEventListener('focusout', hxTipHide);
+      const pickDay = (cell) => {
+        if (!cell || !cell.dataset.date) return false;
+        const ds = cell.dataset.date;
+        if (hxMinutes(ds) === null) return false;
+        state.drill.sel = state.drill.sel === ds ? null : ds;  // 同一天再点 = 收起
+        renderDrill();
+        /* 第 113 轮：只有「明细头完全在视口外」才轻推一下，头行本来就在视野里时不滚。
+           第 273 轮后桌面端整页不滚、左列 .rp-stack 自身滚动，故优先滚左列。 */
+        const box = $('hx-day');
+        if (box && !box.hidden) {
+          const head = box.querySelector('.hx-day-head') || box;
+          const r = head.getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (r.top > vh - 24) {
+            const dy = Math.min(r.top - 96, r.top - vh + 96);
+            if (dy > 0) {
+              const stack = document.querySelector('.rp-stack');
+              if (stack && stack.scrollHeight > stack.clientHeight + 1) {
+                stack.scrollBy({ top: dy, behavior: 'smooth' });
+              } else {
+                window.scrollBy({ top: dy, behavior: 'smooth' });
+              }
+            }
+          }
+        }
+        return true;
+      };
+      hxGrid.addEventListener('click', (e) => pickDay(e.target.closest('.hx-c')));
+      hxGrid.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (pickDay(e.target.closest('.hx-c'))) e.preventDefault();
+      });
+    }
+    const hxDayBox = $('hx-day');
+    if (hxDayBox) {
+      hxDayBox.addEventListener('click', (e) => {
+        if (!e.target.closest('#hx-day-x')) return;
+        state.drill.sel = null;
+        renderDrill();
+      });
     }
     /* 窗口变化只重算「格子/间距/月份间隙」三个变量，不重绘 365 个节点 */
     let hxResizeT = 0;
