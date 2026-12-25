@@ -17,12 +17,12 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 207 / style 224 / replay 34',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
-/* 第 294 轮改判：六栏数据卡退役，空壳由 :has(#health:empty) 自动隐藏 */
-ok('A2 数据卡空壳自动隐藏、日期头不再占 10px 下边距（第 294 轮）',
+ok('A1 版本串 app 208 / style 224 / replay 34',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
+/* 第 294/296 轮改判：六栏数据卡退役，日期头与 × 一并删除 */
+ok('A2 数据卡空壳自动隐藏、日期头样式清零（第 296 轮）',
   /#view-replay #rp-sec-data:has\(#health:empty\) \{ display: none; \}/.test(rcssNoCmt) &&
-  /\.rp-root \.hx-day-head \{[^}]*margin-bottom: 0;/.test(rcssNoCmt));
+  !/\.rp-root \.hx-day-head/.test(rcssNoCmt));
 ok('A3 hxDayFit 按点阵区高度计算可用空间、下限 120px',
   /const others = \(heat \? heat\.getBoundingClientRect\(\)\.height : boxH\) - boxH;/.test(app) &&
   /Math\.max\(120, avail\)/.test(app));
@@ -83,10 +83,10 @@ ok('B4 列表可滚到底且其他界面仍固定',
   await p.evaluate(() => document.querySelector('.hx-day-list').scrollTop > 0) &&
   JSON.stringify(before) === JSON.stringify(await pos()));
 
-// 收起明细（第 294 轮数据卡已退役，不再恢复）
-await p.click('#hx-day-x');
+// 收起明细（第 294 轮数据卡已退役；第 296 轮 × 已删除，改再点同一格收起）
+await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
 await p.waitForTimeout(250);
-ok('B5 收起明细后详情隐藏（第 294 轮）',
+ok('B5 收起明细后详情隐藏（第 296 轮）',
   await p.evaluate(() => document.getElementById('hx-day').hidden &&
     document.querySelectorAll('#health .h-item').length === 0));
 ok('B 零页面异常', errs.length === 0, errs.slice(0, 3));

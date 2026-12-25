@@ -19,11 +19,12 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 207 / replay 27',
-  /src="app\.js\?v=207"/.test(html) && /href="replay\.css\?v=36"/.test(html));
+ok('A1 版本串 app 208 / replay 27',
+  /src="app\.js\?v=208"/.test(html) && /href="replay\.css\?v=37"/.test(html));
+/* 第 296 轮改判：日期头与 × 收起键已删除，收起走再点同一格或 Esc */
 ok('A2 当日明细容器与点击/键盘/收起绑定齐全',
   /id="hx-day"/.test(html) && /hxGrid\.addEventListener\('click'/.test(app) &&
-  /hxGrid\.addEventListener\('keydown'/.test(app) && /#hx-day-x/.test(app) &&
+  /hxGrid\.addEventListener\('keydown'/.test(app) && !/#hx-day-x/.test(app) &&
   /renderHxDay\(\)/.test(app));
 ok('A3 可点击格子恢复 role/tabindex 与 aria-label 提示',
   /role="button" tabindex="0"/.test(app) && /查看当天游戏/.test(app));
@@ -89,11 +90,10 @@ for (const w of [1440, 390]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  /* 第 285 轮改判：当日明细去背景填充与外框，融入页面（透明背景 + 零边框） */
-  ok(`B ${w}px 点击展开当天所玩的游戏（第 285 轮去背景与框）`,
-    !opened.hidden && opened.sel === 1 && opened.rows > 0 &&
-    /款 · 合计/.test(opened.sum || '') && opened.bg === 'rgba(0, 0, 0, 0)' &&
-    opened.border === '0px' && opened.overflowX === 0, opened);
+  /* 第 285/296 轮改判：当日明细去背景去框、日期头与 × 删除，只留游戏行 */
+  ok(`B ${w}px 点击展开当天所玩的游戏（第 296 轮无日期头）`,
+    !opened.hidden && opened.sel === 1 && opened.rows > 0 && opened.names.length > 0 &&
+    opened.bg === 'rgba(0, 0, 0, 0)' && opened.border === '0px' && opened.overflowX === 0, opened);
 
   // 再点同一天收起
   await cell.click();
@@ -102,13 +102,7 @@ for (const w of [1440, 390]) {
     await p.evaluate(() => document.getElementById('hx-day').hidden &&
       document.querySelectorAll('#hx-root .hx-c.is-sel').length === 0));
 
-  // × 按钮与 Esc 收起、键盘 Enter 展开
-  await cell.click();
-  await p.waitForTimeout(250);
-  await p.click('#hx-day-x');
-  await p.waitForTimeout(250);
-  ok(`B ${w}px 点击 × 收起`, await p.evaluate(() => document.getElementById('hx-day').hidden));
-
+  // 第 296 轮：× 已删除，验证键盘 Enter 展开与 Esc 收起
   await cell.focus();
   await p.keyboard.press('Enter');
   await p.waitForTimeout(250);

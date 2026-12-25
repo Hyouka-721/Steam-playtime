@@ -15,8 +15,8 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 const app = fs.readFileSync('docs/app.js', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 207 / style 224 / replay 29',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
+ok('A1 版本串 app 208 / style 224 / replay 29',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
 ok('A2 hxFit 间距系数 0.80、铺满与展开后重算保留',
   /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&

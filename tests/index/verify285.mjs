@@ -17,16 +17,17 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 207 / style 224 / replay 29',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
+ok('A1 版本串 app 208 / style 224 / replay 29',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
 ok('A2 玩了什么字号放大、行楷与光影曲线仍保留',
   /\.rp-title \{[^}]*font-size: clamp\(48px, 5vw, 68px\);/.test(rcssNoCmt) &&
   /font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&
   /background: linear-gradient\(105deg, #2a1a10 0%, #6b3a18 45%, var\(--accent\) 100%\);/.test(rcssNoCmt) &&
   /\.rp-title::after \{[^}]*stroke='%23d9762f'/.test(rcssNoCmt));
-ok('A3 当日明细去背景填充与外框',
+/* 第 296 轮改判：日期头与周几标签已删除，只保留透明无框的游戏列表 */
+ok('A3 当日明细去背景填充与外框（无日期头）',
   /\.rp-root \.hx-day \{[^}]*background: transparent !important;[^}]*border: 0 !important;[^}]*border-radius: 0 !important;[^}]*box-shadow: none !important;/.test(rcssNoCmt) &&
-  /\.rp-root \.hx-dow-tag \{[^}]*background: transparent;/.test(rcssNoCmt));
+  !/\.rp-root \.hx-day-head/.test(rcssNoCmt) && !/\.rp-root \.hx-dow-tag/.test(rcssNoCmt));
 ok('A4 点阵收紧列距且展开后按新宽度重算',
   /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /Math\.min\(24, W \/ denom\)/.test(app) &&

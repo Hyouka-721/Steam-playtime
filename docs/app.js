@@ -841,7 +841,6 @@
     const list = (day?.games ?? [])
       .slice()
       .sort((a, b) => (b.minutes ?? 0) - (a.minutes ?? 0));
-    const total = list.reduce((a, x) => a + (x.minutes ?? 0), 0);
     const maxMin = list.reduce((a, x) => Math.max(a, x.minutes ?? 0), 0);
 
     const rows = list.length
@@ -860,16 +859,9 @@
         }).join('')
       : `<p class="hx-none">${day || hxMinutes(ds) !== null ? '这天没有游玩记录。' : '这天还没有采集到数据。'}</p>`;
 
-    box.innerHTML =
-      `<div class="hx-day-head">` +
-      `<b>${hxDateLabel(ds)}</b>` +
-      `<span class="hx-dow-tag">周${hxDowName(ds)}</span>` +
-      `<span class="hx-day-sum">${
-        list.length ? `${list.length} 款 · 合计 ${hm(total)}` : '无游玩记录'
-      }</span>` +
-      `<button class="hx-day-x" id="hx-day-x" type="button" aria-label="收起当天明细">×</button>` +
-      `</div>` +
-      `<div class="hx-day-list">${rows}</div>`;
+    /* 第 296 轮：按用户要求删除日期/周几/合计头与 × 收起键，只保留游戏列表，
+       列表直接紧接点阵；收起仍可再点同一格或按 Esc。 */
+    box.innerHTML = `<div class="hx-day-list">${rows}</div>`;
     box.hidden = false;
     /* 胶囊图走「占位 GIF + 观察器临近视口才赋 src」的懒加载（与主页榜单同一套），
        新插入的行必须重新挂一次，否则永远是透明占位块。 */
@@ -1947,12 +1939,11 @@
         if (hxMinutes(ds) === null) return false;
         state.drill.sel = state.drill.sel === ds ? null : ds;  // 同一天再点 = 收起
         renderDrill();
-        /* 第 113 轮：只有「明细头完全在视口外」才轻推一下，头行本来就在视野里时不滚。
+        /* 第 113 轮：只有「明细完全在视口外」才轻推一下；第 296 轮日期头已删，直接以明细为基准。
            第 273 轮后桌面端整页不滚、左列 .rp-stack 自身滚动，故优先滚左列。 */
         const box = $('hx-day');
         if (box && !box.hidden) {
-          const head = box.querySelector('.hx-day-head') || box;
-          const r = head.getBoundingClientRect();
+          const r = box.getBoundingClientRect();
           const vh = window.innerHeight;
           if (r.top > vh - 24) {
             const dy = Math.min(r.top - 96, r.top - vh + 96);
@@ -1976,14 +1967,7 @@
         if (pickDay(e.target.closest('.hx-c'))) e.preventDefault();
       });
     }
-    const hxDayBox = $('hx-day');
-    if (hxDayBox) {
-      hxDayBox.addEventListener('click', (e) => {
-        if (!e.target.closest('#hx-day-x')) return;
-        state.drill.sel = null;
-        renderDrill();
-      });
-    }
+    /* 第 296 轮：× 收起键已随日期头一并删除，收起走再点同一格或 Esc */
     /* 窗口变化只重算「格子/间距/月份间隙」三个变量，不重绘 365 个节点 */
     let hxResizeT = 0;
     window.addEventListener('resize', () => {

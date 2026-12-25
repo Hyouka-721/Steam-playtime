@@ -17,16 +17,17 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 207 / style 224 / replay 31',
-  /src="app\.js\?v=207"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=36"/.test(html));
+ok('A1 版本串 app 208 / style 224 / replay 31',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=224"/.test(html) && /href="replay\.css\?v=37"/.test(html));
 ok('A2 hxDayFit 按左列剩余空间限制明细高度（含 resize 重算）',
   /function hxDayFit\(\)/.test(app) &&
   /observeCapsules\(box\);\s*hxDayFit\(\);/.test(app) &&
   /fitRankRows\(\);\s*hxDayFit\(\);/.test(app));
+/* 第 296 轮改判：日期头已删除，列表直接紧接点阵 */
 ok('A3 左列固定不滚、仅游戏列表内部滚动',
   /#view-replay \.rp-stack \{[^}]*overflow: hidden;/.test(rcssNoCmt) &&
   /\.rp-root \.hx-day \{[^}]*display: flex;[^}]*flex-direction: column;/.test(rcssNoCmt) &&
-  /\.rp-root \.hx-day-head \{[^}]*flex: none;/.test(rcssNoCmt) &&
+  !/\.rp-root \.hx-day-head/.test(rcssNoCmt) &&
   /\.rp-root \.hx-day-list \{[^}]*overflow-y: auto;/.test(rcssNoCmt));
 
 console.log('== B 运行时 1440×900（2026-10-17 有 3 款游戏）==');

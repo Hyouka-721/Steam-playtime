@@ -170,25 +170,18 @@
 /* 第 283 轮：恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
 .rp-root .hx-c[role="button"] { cursor: pointer; }
 /* 第 285 轮：当日明细去背景填充与外框，与去背景的汇总页融为一体；
-   仅保留日期头下一条细分隔线，层级清楚又不突兀。 */
+   第 296 轮：删除日期/周几/合计头与 × 收起键，游戏列表直接紧接点阵。 */
 .rp-root .hx-day {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  /* 第 292 轮：明细与点阵间距 28px→12px（margin-top 4 + padding-top 8） */
-  padding: 8px 0 0;
+  padding: 0;
   margin-top: 4px;
   /* 第 290 轮：明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
      仅游戏列表内部滚动，点阵/数据卡/时间轴固定不动 */
   display: flex;
   flex-direction: column;
-}
-.rp-root .hx-day-head {
-  flex: none;
-  margin-bottom: 0;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--border);
 }
 /* 第 293 轮：展开当日明细时数据卡暂时让位（收起即恢复），把整段左列空间留给游戏列表；
    第 294 轮：六栏退役后 #health 恒空，空壳自动隐藏不占 flex gap */
@@ -210,11 +203,6 @@
 #view-replay #rp-sec-timeline::-webkit-scrollbar {
   display: none;
 }
-.rp-root .hx-dow-tag {
-  background: transparent;
-  padding: 0 2px;
-}
-
 /* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
 .rp-root .timeline { padding-top: 2px; }
 .rp-root .tl-item { grid-template-columns: 88px 26px 1fr; position: relative; }
