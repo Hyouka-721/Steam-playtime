@@ -17,7 +17,7 @@ const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 228 / replay 40',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 /* 第 302 轮改判：页脚总高 74→60px（min-height 60px + 底内边距归零），顶距 8px 不变 */
 ok('A2 页脚顶内边距 8px + 顶部对齐 + min-height 60px 总高（第 302 轮）',
   /\.site-footer \{[^}]*min-height: 60px; padding: 8px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&

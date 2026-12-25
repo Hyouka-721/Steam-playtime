@@ -18,7 +18,7 @@ const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 228 / replay 40',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 页脚 8px 顶距 + 顶部对齐 + min-height 60px',
   /\.site-footer \{[^}]*min-height: 60px; padding: 8px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
@@ -81,8 +81,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
         bar: getComputedStyle(box.querySelector('.hx-day-list')).scrollbarWidth
       };
     });
-    ok('B2 1440 明细下钻仍完整、不越过 60px 页脚',
-      d.dayY === 570 && d.dayBottom <= d.footerTop && d.rows === 4 &&
+    /* 第 303 轮改判：视图左右内边距 28→16px 后点阵区宽增 24px，
+       明细起点 570→574px，底边仍 832px < 页脚顶 840px、4 行完整 */
+    ok('B2 1440 明细下钻仍完整、不越过 60px 页脚（第 303 轮）',
+      d.dayY === 574 && d.dayBottom <= d.footerTop && d.rows === 4 &&
       d.stackOver === 0 && d.bar === 'none', d);
   }
   await ctx.close();

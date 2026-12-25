@@ -1,7 +1,7 @@
 /* 第 260 轮：「玩了什么」左右边距与主界面严格对齐
  * 静态：.rp-root 左右 21px、无 1500px 宽度上限
  * 运行时(1920/1440/1280/1100/1024/860/480/390)：两界面内容左缘严格相等
- *   （>860px 49px，≤860px 37px），右侧对称，零横向溢出，点阵与时间轴内容完整
+ *   （第 303 轮改判：主栏左右 28→16px，全视口统一 37px），右侧对称，零横向溢出，点阵与时间轴内容完整
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -48,7 +48,9 @@ for (const w of WIDTHS) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  const want = w <= 860 ? 37 : 49;
+  /* 第 303 轮改判：.view 左右 16px + .panel 20px + 1px 边框 = 37px，
+     与 #view-replay.active 16px + .rp-root 21px = 37px 全视口严格对齐 */
+  const want = 37;
   results.push({
     w, homeLeft: home.left, rpLeft: rp.left, homeRightGap: w - home.right,
     rpRightGap: w - rp.right, want, cells: rp.cells, rep: rp.rep, tl: rp.tl, overflowX: rp.overflowX

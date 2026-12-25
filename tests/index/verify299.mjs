@@ -15,7 +15,7 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 225 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=228"/.test(html) && /href="replay\.css\?v=40"/.test(html));
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=229"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 页脚「观影记录 →」与 .footer-watch 已删除，header 小黄人入口仍在',
   !/class="footer-watch"/.test(html) && !/观影记录 →/.test(html) &&
   /id="logo-watch" href="watch\.html"/.test(html));

@@ -5,9 +5,9 @@
    独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块与冻结几何守卫。
    ============================================================ */
 
-/* 第 260 轮：左右边距与主界面严格对齐 ——
-   .view 左右 28px（≤860px 16px）+ .rp-root 21px = 49px（≤860px 37px），
-   与主界面 .view 28px + .panel 20px + 1px 边框 = 49px（≤860px 37px）完全相等；
+/* 第 260 轮建立、第 303 轮同步：左右边距与主界面严格对齐 ——
+   .view 左右 16px（桌面与窄屏统一）+ .rp-root 21px = 37px，
+   与主界面 .view 16px + .panel 20px + 1px 边框 = 37px 完全相等；
    同时去掉 1500px 上限，超宽屏也不再因居中而错位。 */
 .rp-root {
   margin: 0 auto;
@@ -299,7 +299,7 @@
   /* 第 302 轮：视口高度 = 吸顶页眉 172 + 视图 + 页脚 60，页面本身不再滚动（无整页滚动条） */
   #view-replay.active {
     height: calc(100vh - 172px - 60px);
-    padding: 8px 28px 0;
+    padding: 8px 16px 0;
     overflow: hidden;
   }
   #view-replay .rp-root {
