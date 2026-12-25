@@ -1152,3 +1152,15 @@ tests/
 **新增 `verify300` 5/0**：静态 2（版本串、左侧三元素 translateY(8px) 且氛围无 transform）+ 运行时 3（1440×900 与 390×844：三元素 computed transform 精确 `matrix(1,0,0,1,0,8)`、氛围 none、页脚高度与零溢出不变、零异常）。
 
 **验收**：`verify300` 5/0、38 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 301 轮（2026-12-25）：页脚左侧文字与右侧氛围控件距顶统一为 8px
+
+**用户需求**：左侧文字距上方内容和右侧氛围控件距顶统一为 8px，推送。
+
+**改法**：`docs/style.css` 的 `.site-footer` 由 `padding: 16px 28px 30px; align-items: center` 改为 `padding: 8px 28px 38px; align-items: flex-start`，并撤除第 300 轮给左侧三元素加的 `transform: translateY(8px)`。1440×900 下页脚顶与 `#view-replay` 底边重合（826px），更新时间、分隔点、三个数据工具、氛围控件的盒顶距页脚顶均精确 8px；底内边距补 8px 使页脚总高仍为 74px，`#view-replay.active` 的 `calc(100vh - 172px - 74px)` 不变。bump `style.css` 226→227（HTML/JS 未动），同步 30 个套件版本串。
+
+**判据改判（功能变了，理由写进 ok 文案）**：`verify300` A2/B1 改为顶内边距 8px + 顶部对齐、无位移变换。
+
+**新增 `verify301` 7/0**：静态 3（版本串、页脚顶距与总高保留、页脚结构）+ 运行时 4（1440×900 四元素距顶均精确 8px、页脚紧接上方视图且总高 74px；390×844 首行距顶 8px、换行不重叠；零溢出、零异常）。
+
+**验收**：`verify301` 7/0、39 个活跃套件全绿、`npm test` 76/0；已推送上线。

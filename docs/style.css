@@ -1283,9 +1283,12 @@ select:hover { border-color: var(--border-hi); }
 .about li { position: relative; margin: 0; padding-left: 14px; }
 .about li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
 
+/* 第 301 轮：左侧文字距上方内容与右侧氛围控件距顶统一为 8px ——
+   顶内边距 8px + 顶部对齐，底内边距 38px 保持页脚总高 74px
+   （#view-replay.active 的 calc(100vh - 172px - 74px) 不受影响）。 */
 .site-footer {
-  padding: 16px 28px 30px; color: var(--text-faint); font-size: 13px;
-  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 8px 28px 38px; color: var(--text-faint); font-size: 13px;
+  display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap;
 }
 .dot { opacity: .5; }
 /* 观影记录入口（页脚）。2026-10-24 起是全站唯一入口（header 里的三连挂图标已移除） */
@@ -1961,11 +1964,7 @@ body.gd-lock { overflow: hidden; }
 .corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
 .corner-tools button:focus-visible,
 .corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
-/* 第 300 轮：页脚左侧文字（更新时间 + 分隔点 + 数据工具）整体下移 8px，
-   与右侧氛围控件的视觉重心齐平；用 transform 不改变页脚高度与流式布局。 */
-.site-footer > #footer-updated,
-.site-footer > .dot,
-.site-footer > .corner-tools { transform: translateY(8px); }
+/* 第 300 轮的 translateY(8px) 已由第 301 轮撤除，改由页脚顶内边距 8px + 顶部对齐统一间距。 */
 
 /* ============================================================
    第 268 轮：主界面总时长右侧近 12 周节奏柱状图（方案 B）

@@ -17,9 +17,11 @@ const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 208 / style 226 / replay 39',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=226"/.test(html) && /href="replay\.css\?v=39"/.test(html));
-ok('A2 页脚左侧三元素 translateY(8px)，氛围控件不受影响',
-  /\.site-footer > #footer-updated,\s*\.site-footer > \.dot,\s*\.site-footer > \.corner-tools \{ transform: translateY\(8px\); \}/.test(scssNoCmt) &&
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+/* 第 301 轮改判：撤除 translateY(8px)，改由页脚顶内边距 8px + 顶部对齐统一两侧距顶 */
+ok('A2 页脚顶内边距 8px、顶部对齐且无左侧位移（第 301 轮）',
+  /\.site-footer \{[^}]*padding: 8px 28px 38px;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
+  !/\.site-footer > #footer-updated[^{]*\{ transform: translateY\(8px\)/.test(scssNoCmt) &&
   !/\.ambience-switch \{[^}]*transform/.test(scssNoCmt));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
@@ -45,9 +47,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       texts: [...document.querySelectorAll('#corner-tools button, #corner-tools a')].map((e) => e.textContent.trim())
     };
   });
-  const shifted = [r.updated, r.dot, r.tools].every((t) => t === 'matrix(1, 0, 0, 1, 0, 8)');
-  ok(`B1 ${w}px 左侧文字精确下移 8px、氛围与页脚布局不变`,
-    shifted && r.amb === 'none' && r.overflowX === 0 &&
+  const noShift = [r.updated, r.dot, r.tools, r.amb].every((t) => t === 'none');
+  ok(`B1 ${w}px 页脚无位移变换、元素齐全且布局不溢出（第 301 轮）`,
+    noShift && r.overflowX === 0 &&
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json', r);
   await ctx.close();
 }

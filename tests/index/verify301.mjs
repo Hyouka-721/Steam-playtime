@@ -1,0 +1,78 @@
+/*
+ * 第 301 轮验证：左侧文字距上方内容与右侧氛围控件距顶统一为 8px
+ * 用法：node tests/index/verify301.mjs（需本地服务 8895）
+ */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/')('playwright');
+let pass = 0, fail = 0;
+const ok = (n, c, x) => {
+  if (c) { pass++; console.log('PASS', n, x === undefined ? '' : '— ' + JSON.stringify(x)); }
+  else { fail++; console.log('FAIL', n, '— ' + JSON.stringify(x)); }
+};
+
+const html = fs.readFileSync('docs/index.html', 'utf8');
+const scss = fs.readFileSync('docs/style.css', 'utf8');
+const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
+
+console.log('== A 静态 ==');
+ok('A1 版本串 app 208 / style 227 / replay 39',
+  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=227"/.test(html) && /href="replay\.css\?v=39"/.test(html));
+ok('A2 页脚顶内边距 8px + 顶部对齐 + 底内补足 38px 保持 74px 总高',
+  /\.site-footer \{[^}]*padding: 8px 28px 38px;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
+  !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
+ok('A3 页脚结构与数据工具顺序保留',
+  /<footer class="site-footer">[\s\S]*?id="footer-updated"[\s\S]*?id="corner-tools"[\s\S]*?class="ambience-switch"[\s\S]*?<\/footer>/.test(html) &&
+  !/class="footer-watch"/.test(html));
+
+console.log('== B 运行时 1440×900 与 390×844 ==');
+const browser = await chromium.launch({ args: ['--no-proxy-server'] });
+const errs = [];
+for (const [w, h] of [[1440, 900], [390, 844]]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
+  await ctx.addInitScript(`localStorage.setItem('ambience.mode','off');`);
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => errs.push(String(e)));
+  await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+  await p.waitForTimeout(1100);
+  if (w === 1440) { await p.click('#steve-replay'); await p.waitForTimeout(600); }
+  const r = await p.evaluate(() => {
+    const f = document.querySelector('.site-footer').getBoundingClientRect();
+    const rel = (s) => {
+      const x = document.querySelector(s).getBoundingClientRect();
+      return { top: +(x.top - f.top).toFixed(1), h: +x.height.toFixed(1), left: Math.round(x.left) };
+    };
+    return {
+      footerTop: Math.round(f.top),
+      footerH: Math.round(f.height),
+      viewBottomToFooter: +(f.top - document.getElementById('view-replay').getBoundingClientRect().bottom).toFixed(1),
+      updated: rel('#footer-updated'),
+      dot: rel('.site-footer > .dot'),
+      tools: rel('#corner-tools'),
+      amb: rel('.ambience-switch'),
+      padTop: getComputedStyle(document.querySelector('.site-footer')).paddingTop,
+      align: getComputedStyle(document.querySelector('.site-footer')).alignItems,
+      overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      texts: [...document.querySelectorAll('#corner-tools button, #corner-tools a')].map((e) => e.textContent.trim())
+    };
+  });
+  /* 1440 单行：四元素距顶均精确 8px；390 窄屏换行：首行（更新时间 + 分隔点）距顶 8px，
+     换行后的工具与氛围顺序在下、不重叠（换行间距由 flex gap 决定）。 */
+  const alignOk = w === 1440
+    ? [r.updated, r.dot, r.tools, r.amb].every((x) => x.top === 8)
+    : r.updated.top === 8 && r.dot.top === 8 &&
+      r.tools.top > r.updated.top + r.updated.h && r.amb.top > r.tools.top + r.tools.h;
+  ok(`B1 ${w}px 左侧文字与氛围控件距顶统一精确 8px、零溢出`,
+    r.padTop === '8px' && r.align === 'flex-start' && alignOk && r.overflowX === 0 &&
+    r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json', r);
+  if (w === 1440) {
+    ok('B2 1440 页脚紧接上方视图、总高仍 74px',
+      r.viewBottomToFooter === 0 && r.footerH === 74 && r.footerTop === 826, r);
+  }
+  await ctx.close();
+}
+ok('B 零页面异常', errs.length === 0, errs.slice(0, 3));
+
+await browser.close();
+console.log(`\n结果：${pass} PASS / ${fail} FAIL`);
+process.exit(fail ? 1 : 0);
