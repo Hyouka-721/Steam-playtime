@@ -60,14 +60,14 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 }
 </style>
 <link rel="stylesheet" href="tokens.css?v=1454ddc4">
-<link rel="stylesheet" href="style.css?v=608c999a">
+<link rel="stylesheet" href="style.css?v=ea3a3a91">
 <link rel="stylesheet" href="rain.css?v=f25457e8">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1b6af8cc">
 <!-- 第 307 轮：汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
      首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
-<script>window.__LAZY__ = { replayCss: 'replay.css?v=18d4a92d', replayJs: 'replay.js?v=eccec368' };</script>
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=18d4a92d', replayJs: 'replay.js?v=0a4dc88a' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -289,7 +289,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=563660a3" onerror="__appFail()"></script>
+<script src="app.js?v=0116d182" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。

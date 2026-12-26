@@ -8,7 +8,7 @@
 window.__REPLAY__ = {
   mount(api) {
     const { $, state, hm, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
-            addDaysStr, capsuleHtml, observeCapsules, setHero, todayStr, weekStart } = api;
+            addDaysStr, capsuleHtml, observeCapsules, todayStr, weekStart } = api;
 
   function minutesOn(date) {
     const day = state.days.get(date);
@@ -67,7 +67,7 @@ window.__REPLAY__ = {
     const ds = cell.dataset.date;
     /* 第 220 轮：同一格子里移动鼠标会反复触发 mouseover，每次都重写 innerHTML +
        两次 getBoundingClientRect（强制同步布局）。气泡可见且日期没变时直接跳过，
-       和 setHero 的同值早退同一套路。重绘时 hxTipHide 会隐藏气泡，守卫自然失效。 */
+       同值早退（原 setHero 的同款思路）。重绘时 hxTipHide 会隐藏气泡，守卫自然失效。 */
     if (!tip.hidden && state.hxTipDate === ds) return;
     state.hxTipDate = ds;
     const min = hxMinutes(ds);

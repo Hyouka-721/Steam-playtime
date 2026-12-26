@@ -30,9 +30,10 @@ const rcss = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//
 const rpcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 榜单脚注已删；折叠条为轻量小字居中、无边框无底色',
+ok('A1 榜单脚注已删；折叠条为轻量小字左对齐、无边框无底色（第 312 轮改左对齐）',
   !/list-foot/.test(idx) && !/list-foot/.test(app) && /class="idle-label">其余 \$\{foldCount\} ▾</.test(app) &&
-  /\.idle-toggle \{[^}]*justify-content: center/.test(scss) &&
+  /\.idle-toggle \{[^}]*justify-content: flex-start/.test(scss) &&
+  /\.idle-toggle \{[^}]*margin: 8px 0 4px/.test(scss) &&
   /\.idle-toggle \{[^}]*background: transparent/.test(scss) &&
   /\.idle-toggle \{[^}]*border: 0/.test(scss) &&
   !/\.idle-caret/.test(scss));
@@ -84,12 +85,12 @@ const errs = [];
     const tog = document.getElementById('tail-toggle');
     const cs = getComputedStyle(tog);
     const r = tog.getBoundingClientRect();
-    const wrap = r.left + r.width / 2;
+    const listR = document.getElementById('lt-list').getBoundingClientRect();
     return {
       noFoot: !document.querySelector('.list-foot'),
       label: tog.textContent.trim(),
       bg: cs.backgroundColor, border: cs.borderTopWidth,
-      centered: Math.abs(wrap - innerWidth / 2) < 2,
+      leftAligned: Math.abs(r.left - listR.left) <= 2 && r.left < innerWidth / 2 - 100,
       h: r.height,
       toolsOpacity: getComputedStyle(document.getElementById('corner-tools')).opacity,
       toolsPE: getComputedStyle(document.getElementById('corner-tools')).pointerEvents,
@@ -98,9 +99,9 @@ const errs = [];
       dotMode: document.querySelector('.ambience-switch').dataset.mode
     };
   });
-  ok('B1 首页无榜单脚注；折叠条小字居中无底色「其余 42 ▾」',
+  ok('B1 首页无榜单脚注；折叠条小字左对齐无底色「其余 42 ▾」',
     b1.noFoot && b1.label === '其余 42 ▾' && b1.bg === 'rgba(0, 0, 0, 0)' &&
-    b1.border === '0px' && b1.centered && b1.h <= 32, b1);
+    b1.border === '0px' && b1.leftAligned && b1.h <= 32, b1);
   ok('B2 页脚工具默认隐藏（opacity 0 / 不可点），更新时间与圆点常驻',
     b1.toolsOpacity === '0' && b1.toolsPE === 'none' &&
     /数据更新于/.test(b1.updated) && b1.dot === '关' && b1.dotMode === 'off', b1);

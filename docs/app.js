@@ -93,7 +93,6 @@
     allDates: [],     // 有记录的日期索引（升序）
     view: 'lifetime',
     drill: { year: null, sel: null }, // 点阵状态：year = 显示的年份；sel = 点开的那一天
-    heroAppid: null,  // 悬停中的游戏（背景底纹用），null = 恢复默认底
     hxTipDate: null,  // 热力图气泡当前指向的日期（同格去重，避免重复重排）
     vt: null,         // 正在跑的 ViewTransition（Chromium 不允许叠第二个）
   };
@@ -1099,26 +1098,8 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- #10 悬停底纹：把当前指向的游戏封面极淡地铺在页底 ---------- */
-  function ensureHeroLayer() {
-    if ($('hero-bg')) return;
-    const d = document.createElement('div');
-    d.id = 'hero-bg';
-    d.className = 'hero-bg';
-    d.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(d, document.body.firstChild);
-  }
-
-  function setHero(appid) {
-    if (state.heroAppid === appid) return;
-    state.heroAppid = appid;
-    const el = $('hero-bg');
-    if (!el) return;
-    if (!appid) { el.style.opacity = '0'; return; }
-    // 两层背景：本地封面命中第一层；没下载过这张图时浏览器会自然落到 CDN 那层
-    el.style.backgroundImage = `url("${CAPSULE(appid)}"), url("${CAPSULE_CDN(appid)}")`;
-    el.style.opacity = '1';
-  }
+  /* 第 312 轮：删除 #10 悬停底纹（#hero-bg / setHero）—— 跟随封面的整页背景色太花哨，
+     改为只在行内做局部反馈（封面微抬 + 行底色/左侧强调条，见 style.css）。 */
 
   /* ---------- #12 全成就勋章墙 ---------- */
   function renderBadges() {
@@ -1186,7 +1167,6 @@
 
   /* ---------- 新增交互的一次性绑定（放在 bind() 之后调用，避免改动原函数体） ---------- */
   function bindMore() {
-    ensureHeroLayer();
     // 第 249 轮：史蒂夫头像在「游戏时长」与「玩了什么」之间双向切换（点击 / Enter / 空格）
     const steve = $('steve-replay');
     if (steve) {
@@ -1198,15 +1178,8 @@
       rpSyncSteve();
     }
     const list = $('lt-list');
-    if (list) {
-      list.addEventListener('mouseover', (e) => {
-        const row = e.target.closest('.rank-item');
-        setHero(row ? row.dataset.appid : null);
-      });
-      list.addEventListener('mouseleave', () => setHero(null));
-    }
     /* 第 115 轮：勋章墙与「临门一脚」里的 [data-appid] 徽章原本点击会下钻到单游戏详情，
-       下钻删除后它们只是展示用的标记（悬停底纹仍按 data-appid 走 setHero）。 */
+       下钻删除后它们只是展示用的标记（悬停不再触发整页背景）。 */
     window.addEventListener('hashchange', () => { applyHash(); });
 
     /* 第 202 轮：档案抽屉的入口与关闭路径。
@@ -1468,7 +1441,7 @@
           try {
             replayMod = window.__REPLAY__.mount({
               $, state, hm, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
-              addDaysStr, capsuleHtml, observeCapsules, setHero, todayStr, weekStart
+              addDaysStr, capsuleHtml, observeCapsules, todayStr, weekStart
             });
             replayMod.bindHx();
           } catch (err) { console.error('replay 模块初始化失败：', err); }
@@ -1583,7 +1556,7 @@
 
     /* 第 115 轮（用户：「从累计榜点进某款游戏时没反应，不可点击」）：
        榜单整行不再挂点击（原来点行会下钻到该游戏的热力图）。
-       现在行只是展示 + 悬停换底纹（setHero），cursor 也回到默认。 */
+       现在行只是展示 + 行内悬停反馈，cursor 也回到默认。 */
 
     /* 第 87 轮：「最近游玩」列表原本唯一的交互（首行那枚日历入口）已删除，
        该列表现在**没有任何点击行为**，所以这里不再挂监听器（原来那条

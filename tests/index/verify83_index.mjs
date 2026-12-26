@@ -179,10 +179,18 @@ await page.hover('#lt-list .rank-item');
 await page.waitForTimeout(450);
 const hero = await page.evaluate(() => {
   const el = document.getElementById('hero-bg');
-  return el ? { exists: true, opacity: getComputedStyle(el).opacity, bg: el.style.backgroundImage.slice(0, 60) } : { exists: false };
+  const item = document.querySelector('#lt-list .rank-item:hover');
+  const wrap = item ? item.querySelector('.rank-capsule-wrap') : null;
+  return {
+    exists: !!el,
+    bgLayer: !!document.querySelector('.hero-bg'),
+    wrapTransform: wrap ? getComputedStyle(wrap).transform : 'none',
+    bodyBg: getComputedStyle(document.body).backgroundImage
+  };
 });
-ok('B8 悬停榜单行时页底浮出该游戏底纹（本地封面优先）',
-  hero.exists && hero.opacity !== '0' && /img\/covers\//.test(hero.bg), JSON.stringify(hero));
+ok('B8 第 312 轮：悬停榜单行不再生成整页封面底纹，只保留行内封面微抬',
+  !hero.exists && !hero.bgLayer && hero.wrapTransform !== 'none' &&
+  hero.bodyBg === 'none', JSON.stringify(hero));
 
 await page.click('#card-ach');
 await page.waitForTimeout(800);

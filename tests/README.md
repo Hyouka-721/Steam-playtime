@@ -1309,3 +1309,14 @@ tests/
 - 新增 `tests/index/verify311.mjs`：**23/23** —— 静态 8（脚注、hover 样式、页脚精简、眉标、图例、隐私段、圆点同构、版本串）+ 首页运行时 8（无脚注、折叠轻量、工具 hover 显隐、折叠开合、圆点悬停名称与三态循环、汇总标题）+ 观影页运行时 6（页脚只剩居中圆点、圆点悬停/循环、两栏只留 5 行图例、弹窗无隐私段）+ 零页面异常。
 
 **验收**：`verify311` 23/0；`verify307` 17/17、`verify308` 10/10、`verify302` 7/0、`verify301` 7/0、`verify291` 6/0、`verify304` 7/0、`verify117/142/272/273/276/299/300/266`、watch `verify306_watch/68` 通过；`npm test` 76/0；`npm run stamp:check` 0 stale。
+
+### 第 312 轮（2026-12-26）：折叠条左对齐 + 去掉悬停整页封面底纹，改为行内微反馈
+
+**用户要求**：折叠条「其余 42 ▾」由居中移到左对齐；去掉鼠标悬停游戏时背景变成该封面颜色的整页特效（太花哨、喧宾夺主），换成克制的替代效果。
+
+**改法**：
+- `style.css` `.idle-toggle`：`justify-content: flex-start; margin: 8px 0 4px; padding: 4px 12px`，与 `.rank-item` 内容左缘（12px）对齐；展开态「收起 ▴」同样左对齐。
+- 删除整页底纹：`app.js` 移除 `state.heroAppid`、`ensureHeroLayer()`、`setHero()` 以及 `#lt-list` 上的 `mouseover/mouseleave` 绑定与导出注入；`replay.js` 解构去掉 `setHero`；`style.css` 删除 `.hero-bg`（含 `filter: blur(48px)` 固定层）。
+- 替代特效只留在行内：`style.css` 给 `.rank-capsule-wrap` 加 `transition: transform var(--t-2) var(--ease)`，`.rank-item:hover .rank-capsule-wrap { transform: translateY(-1px) scale(1.035); }`；原有行底色/描边/左侧强调条/序号强调色保留，不触碰页面背景层。
+
+**验收**：新增 `tests/index/verify312.mjs` 11/0（静态 4 + 运行时 6 + 零异常）；`verify311` 23/0、`verify307` 17/17、`verify308` 10/10；`npm test` 76/0；`npm run stamp:check` 0 stale。`verify83_index` 为已退役旧视图套件，与本轮无关。

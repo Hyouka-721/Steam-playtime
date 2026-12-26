@@ -571,6 +571,9 @@ select:hover { border-color: var(--border-hi); }
 }
 .rank-item:hover { background: var(--tint-2); border-color: var(--border); }
 .rank-item:hover::before { transform: scaleY(1); }
+/* 第 312 轮：替代整页封面底纹的行内微反馈 —— 悬停时封面轻微上浮放大，不再改页面背景 */
+.rank-capsule-wrap { transition: transform var(--t-2) var(--ease); }
+.rank-item:hover .rank-capsule-wrap { transform: translateY(-1px) scale(1.035); }
 /* 前三名保留奖牌色，不给 hover 的强调色盖掉 */
 .rank-item:hover .rank-no:not(.r1):not(.r2):not(.r3) { color: var(--accent); }
 .rank-item.zero { opacity: .55; }
@@ -1029,10 +1032,11 @@ select:hover { border-color: var(--border-hi); }
    与左边 49.0 的基准不对称（审计里是全页唯一偏离基准的内容块）。 */
 /* 第 311 轮：删除榜单脚注说明行（.list-foot / .list-foot-dim） */
 
-/* ---- 第 311 轮：剩余游戏折叠区改为轻量小字（无底色块、无边框、一行居中） ---- */
+/* ---- 第 311 轮：剩余游戏折叠区改为轻量小字（无底色块、无边框） ----
+   第 312 轮：由居中小字改为左对齐，文字与榜单行内容左缘（12px）对齐 ---- */
 .idle-toggle {
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-  margin: 8px auto 4px; padding: 4px 10px; width: fit-content;
+  display: flex; align-items: center; justify-content: flex-start; cursor: pointer;
+  margin: 8px 0 4px; padding: 4px 12px; width: fit-content;
   border: 0; border-radius: var(--r-pill); background: transparent;
   color: var(--text-faint); font-size: 12.5px; line-height: 1.5; letter-spacing: .04em;
   user-select: none;
@@ -1365,13 +1369,7 @@ select:hover { border-color: var(--border-hi); }
 
 /* ================= 第 83 轮新增组件 ================= */
 
-/* #10 悬停底纹：把当前指向的游戏封面极淡地铺在页底（pointer-events:none，不挡任何点击） */
-.hero-bg {
-  position: fixed; inset: -60px; z-index: -1; pointer-events: none;
-  opacity: 0; background-position: center; background-size: cover;
-  filter: blur(48px) saturate(0.8) brightness(1.05);
-  transition: opacity .45s var(--ease);
-}
+/* 第 312 轮：删除 #10 .hero-bg 悬停整页底纹（喧宾夺主），只保留行内微反馈 */
 
 /* #12 全成就勋章墙 */
 .badges { display: flex; flex-wrap: wrap; gap: 12px; }
