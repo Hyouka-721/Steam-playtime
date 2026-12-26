@@ -19,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 const rain = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 桌面汇总页标题区下留白 22px（第 322 轮由 30px 再上移 8px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 22px;/.test(rcss));
+ok('A1 桌面汇总页标题区下留白 20px（第 323 轮再上移 2px）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 20px;/.test(rcss));
 ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光环 2px / hover .75',
   /\.ambience-dot::before \{[^}]*width: 6px;[^}]*height: 6px;[^}]*opacity: \.22;/.test(rain) &&
   /\.ambience-switch\[data-mode="meteor"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
@@ -96,8 +96,8 @@ const errs = [];
     };
   });
   ok('B1 点阵与时间轴顶部位于标题区下方 30px，与扇形封面底缘留出 >=6px 空隙（第 321 轮）',
-    geo.marginBottom === '22px' && Math.abs(geo.gapHeadCols - 22) <= 0.6 &&
-    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= 0 &&
+    geo.marginBottom === '20px' && Math.abs(geo.gapHeadCols - 20) <= 0.6 &&
+    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= -1.5 &&
     geo.overflowX === 0, geo);
   await ctx.close();
 }

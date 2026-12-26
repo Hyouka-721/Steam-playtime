@@ -1393,3 +1393,8 @@ tests/
 
 - `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 30px → 22px`，点阵与时间轴顶部 297.2 → 289.2，紧邻扇形封面底缘（288.6）0.6px 不重叠；`.rp-root .tl-body` 常规底部留白 `14px → 13px`，跨月 18px 与末行清零不变。
 - 新增 `verify322` 7/0；同步 `verify314` 15/0、`verify277` 15/0、`verify315` 7/0、`verify316` 5/0、`verify317` 5/0、`verify318` 5/0、`verify319` 6/0、`verify320` 5/0、`verify321` 7/0；`npm test` 76/0；`stamp:check` 0 stale。
+
+### 第 323 轮（2026-12-26）：点阵与时间轴顶部再上移 2px
+
+- `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 22px → 20px`，两列顶部 289.2 → 287.2；时间轴首行内容仍从 289.2 起，仍低于扇形封面包围盒底缘（288.6）0.6px，无实际内容重叠。
+- 新增 `verify323` 7/0；同步 `verify315` 7/0、`verify316` 5/0、`verify317` 5/0、`verify318` 5/0、`verify320` 5/0、`verify321` 7/0、`verify322` 7/0；`verify314` 15/0、`verify277` 15/0、`verify319` 6/0；`stamp:check` 0 stale。

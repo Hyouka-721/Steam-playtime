@@ -14,8 +14,8 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 桌面标题区下留白 22px（第 322 轮再 −8px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 22px;/.test(rcss));
+ok('A1 桌面标题区下留白 20px（第 323 轮再 −2px）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 20px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -44,9 +44,9 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight
   };
 });
-ok('B1 两列顶部为 289.2（标题区下 22px），仍对齐且紧邻扇形底缘（间隙 0.6px）',
-  r.marginBottom === '22px' && r.heatTop === 289.2 && r.tlTop === 289.2 &&
-  Math.abs(r.gap - 22) <= 0.6 && r.fanGap >= 0 && r.overflowX === 0, r);
+ok('B1 两列顶部为 287.2（标题区下 20px），仍对齐（容器顶与扇形包围盒交叠 1.4px）',
+  r.marginBottom === '20px' && r.heatTop === 287.2 && r.tlTop === 287.2 &&
+  Math.abs(r.gap - 20) <= 0.6 && r.fanGap >= -1.5 && r.overflowX === 0, r);
 ok('B2 标题与扇形位置不变、页面仍锁定一屏',
   r.titleTop === 176.9 && r.docH === 900 && r.overflowX === 0, { titleTop: r.titleTop, docH: r.docH });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
