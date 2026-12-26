@@ -224,10 +224,7 @@
 .rp-root .tl-game.sm { width: 88.8px; height: 40.8px; }
 .rp-root .tl-game.is-icon img { width: 30px; height: 30px; }
 .rp-root .tl-badge { font-size: 11px; padding: 0 5px; border-radius: 4px; right: 3px; bottom: 3px; }
-.rp-root .tl-milestone { margin-top: 8px; font-size: 12.5px; padding: 4px 12px; }
-.rp-root .tl-milestone b { font-size: 14px; }
-/* 第 276/277 轮：里程碑所在周底部留白 2px；跨月时下一周只保留 18px 顶部间距（这里清零） */
-.rp-root .tl-item:has(.tl-milestone) .tl-body { padding-bottom: 2px; }
+/* 第 319 轮：里程碑标签已删除；跨月前一周底部留白清零（仅保留下一月 18px 顶部间距） */
 .rp-root .tl-item:has(+ .tl-item .tl-month:not(.tl-month-ph)) .tl-body { padding-bottom: 0; }
 .rp-root .tl-item:last-child .tl-body { padding-bottom: 0; }
 

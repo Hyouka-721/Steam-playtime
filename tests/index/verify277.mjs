@@ -2,7 +2,6 @@ import { V } from '../tools/versions.mjs';
 /* 第 277 轮：时间轴周间距统一
  *  · 常规相邻两周：16px（第 314 轮由 15px 调整）
  *  · 跨月：只保留月份顶部 18px（不再叠加常规 12px）
- *  · 「游戏时长突破 Xh」所在周：底部留白 2px（跨月时为 18px）
  *  · 左列不参与行高计算，确保不同高度卡片的周之间间距一致；月份标题下移避免与上一周周时长贴紧
  */
 import { createRequire } from 'node:module';
@@ -18,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 
 console.log('== A 静态 ==');
 ok('A1 常规底部留白 16px（第 314 轮）', /\.rp-root \.tl-body \{ padding: 0 0 16px 2px; \}/.test(rcss));
-ok('A2 里程碑周 2px、跨月前一周 0px（仅保留 18px）',
-  /\.rp-root \.tl-item:has\(\.tl-milestone\) \.tl-body \{ padding-bottom: 2px; \}/.test(rcss) &&
+ok('A2 里程碑标签已删除（第 319 轮），跨月前一周 0px 保留（仅 18px 月份间距）',
+  !/\.tl-milestone/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss));
 ok('A3 左列不参与行高计算且月份行左列顶部内边距 3px',
@@ -56,11 +55,10 @@ for (const w of [1440, 390]) {
       const first = n.querySelector('.tl-body').firstElementChild.getBoundingClientRect();
       const gap = +(first.top - last.bottom).toFixed(1);
       const monthNext = !!n.querySelector('.tl-month:not(.tl-month-ph)');
-      const ms = !!a.querySelector('.tl-milestone');
-      const exp = monthNext ? 18 : (ms ? 2 : 16);
-      const key = (monthNext ? '跨月' : ms ? '里程碑' : '常规') + ':' + gap;
+      const exp = monthNext ? 18 : 16;
+      const key = (monthNext ? '跨月' : '常规') + ':' + gap;
       freq[key] = (freq[key] || 0) + 1;
-      if (Math.abs(gap - exp) > 0.6) bad.push({ i: i + 1, gap, exp, monthNext, ms });
+      if (Math.abs(gap - exp) > 0.6) bad.push({ i: i + 1, gap, exp, monthNext });
       const prevTotal = a.querySelector('.tl-week-total').getBoundingClientRect();
       const nextTitle = monthNext
         ? n.querySelector('.tl-month:not(.tl-month-ph)').getBoundingClientRect()
@@ -78,10 +76,11 @@ for (const w of [1440, 390]) {
     }
     return {
       rows: items.length, bad, tight, freq, noMonthMaxDelta: +noMonthMaxDelta.toFixed(1),
+      milestones: document.querySelectorAll('.tl-milestone').length,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  ok(`B ${w}px 全部 ${r.rows} 周：常规 16 / 跨月 18 / 里程碑 2`, r.bad.length === 0, { freq: r.freq, bad: r.bad.slice(0, 5) });
+  ok(`B ${w}px 全部 ${r.rows} 周：常规 16 / 跨月 18，无里程碑标签（第 319 轮）`, r.bad.length === 0 && r.milestones === 0, { freq: r.freq, bad: r.bad.slice(0, 5), milestones: r.milestones });
   ok(`B ${w}px 左列文字无贴紧或重叠`, r.tight.length === 0, r.tight.slice(0, 5));
   ok(`B ${w}px 无月份周的周区间与圆点中心对齐（偏差 <= 1px）`, r.noMonthMaxDelta <= 1, { maxDelta: r.noMonthMaxDelta });
   ok(`B ${w}px 零横向溢出`, r.overflowX === 0, { overflowX: r.overflowX });

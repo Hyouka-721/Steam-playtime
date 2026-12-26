@@ -1371,3 +1371,10 @@ tests/
 - `replay.css`：撤掉 `#view-replay .rp-summary-titles { transform: translateY(-12px); }`（标题回到 0，较原位置下移 12px），新增 `#view-replay .rp-fan { transform: translateY(12px); }`（扇形封面同幅下移 12px）；只做视觉位移，不改变标题区高度与下方两列位置。
 - 实测：标题 top 164.9→176.9、扇形底缘 276.6→288.6，均精确 +12px；点阵与时间轴顶部仍 315.2，扇形底缘距两列 26.6px；标题落在页眉（bottom 172）下方。
 - 新增 `verify318` 5/0；同步 `verify315`/`verify316` 扇形间隙阈值（>=24px）后 7/0、5/0；`verify317` 5/0；`stamp:check` 0 stale。
+
+### 第 319 轮（2026-12-26）：删除「游戏时长突破 Xh」里程碑标签
+
+- `replay.js`：`renderTimeline()` 移除每 500h 累计里程碑（`allTotal/base/STEP/cum/milestones`）计算及 `.tl-milestone` 标签渲染。
+- `replay.css` / `style.css`：删除 `.tl-milestone`、`.tl-milestone::before`、`.tl-milestone b` 与里程碑周 `padding-bottom: 2px` 规则；跨月前一周清零与常规 16px、最后一周清零保留。
+- 效果：65 周全部无标签，原里程碑周间距恢复普通 `16px`（不再有 `2px` 紧贴特例），周行与 279 张海报完整。
+- 新增 `verify319` 6/0；改判 `verify314` 15/0、`verify277` 15/0（无里程碑、常规 16 / 跨月 18）；`verify316` 5/0、`verify318` 5/0、`verify275` 7/0；`stamp:check` 0 stale。旧的 verify276/verify91（专门守里程碑功能的套件）随功能退役。

@@ -395,21 +395,7 @@ window.__REPLAY__ = {
     }
 
     const asc = [...weeks.values()].sort((a, b) => a.start.localeCompare(b.start));
-    // 累计里程碑（每满 500h 一档）：以终身累计为基准锚定，周内跨越阈值即在该周标记。
-    // 第 90 轮续：补录被视为真实历史的一部分（它补的正是「没被快照覆盖的那些周」），
-    // 所以这里用周内全部分钟累加，补录与采集数据一视同仁。
-    const allTotal = asc.reduce((a, w) => a + [...w.games.values()].reduce((x, g) => x + g.minutes, 0), 0);
-    const base = Math.max(0, (state.meta.stats?.lifetime_minutes ?? 0) - allTotal);
-    const STEP = 30000; // 500h（第 91 轮：用户要求里程碑改为每 500h 记一次）
-    let cum = base;
-    for (const w of asc) {
-      const before = cum;
-      for (const g of w.games.values()) cum += g.minutes;
-      w.milestones = [];
-      for (let m = Math.floor(before / STEP) + 1; m * STEP <= cum; m++) {
-        w.milestones.push(m * STEP);
-      }
-    }
+    /* 第 319 轮：按用户要求删除「游戏时长突破 Xh」里程碑标签及每 500h 累计跨档计算。 */
 
     const cap = (g, cls) => {
       const icon = ICON(g.appid, (state.meta.games_lifetime ?? {})[g.appid]?.img_icon_url);
@@ -444,9 +430,6 @@ window.__REPLAY__ = {
            格式沿用时间轴角标同一把 hoursShort（2.7h / 45min），不另起口径。
            第 119 轮（用户）：删掉「合计」前缀，左列只留时长，字体跟年份同一套。 */
         const weekTotal = list.reduce((a, g) => a + (g.minutes ?? 0), 0);
-        const ms = (w.milestones ?? [])
-          .map((m) => `<div class="tl-milestone">游戏时长突破 <b>${hoursShort(m)}</b></div>`)
-          .join('');
         return `<div class="tl-item">
           <div class="tl-left">
             ${showMonth ? `<div class="tl-month">${month}</div>` : '<div class="tl-month tl-month-ph"></div>'}
@@ -456,7 +439,6 @@ window.__REPLAY__ = {
           <div class="tl-node"><span class="tl-dot"></span></div>
           <div class="tl-body">
             <div class="tl-games">${games}</div>
-            ${ms}
           </div>
         </div>`;
       })

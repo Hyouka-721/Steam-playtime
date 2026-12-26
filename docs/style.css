@@ -1155,25 +1155,7 @@ select:hover { border-color: var(--border-hi); }
   padding: 0 7px; border-radius: 5px; line-height: 1.7;
   pointer-events: none;
 }
-/* 周内累计里程碑（第 91 轮起每满 500h） */
-.tl-milestone {
-  margin-top: 10px; display: inline-block; position: relative;
-  background: var(--tint-2); border: 1px solid var(--tint-border);
-  color: var(--accent); border-radius: 8px; padding: 5px 16px 5px 14px;
-  font-size: 14px; font-weight: 600;
-  /* 第 97 轮：加左侧小三角指向时间轴，让它成为「轴线上的一个节点」，
-     而不是一条横着贴上去的标签。 */
-  box-shadow: var(--card-shine);
-}
-.tl-milestone::before {
-  content: ''; position: absolute; left: -6px; top: 50%; margin-top: -5px;
-  width: 0; height: 0;
-  border-top: 5px solid transparent; border-bottom: 5px solid transparent;
-  border-right: 6px solid var(--tint-border);
-}
-/* 第 91 轮（用户）：「500h」比「游戏时长突破」大 2px（14 + 2 = 16），基准是 .tl-milestone 的 14px。.
-   原来是 17px（差 3px），按要求收到 16px。 */
-.tl-milestone b { font-size: 16px; margin-left: 4px; }
+/* 第 319 轮：周内累计里程碑（游戏时长突破 Xh）标签及样式已按用户要求删除 */
 
 /* ---- 每日记录 ---- */
 .day-summary { font-size: 14.5px; color: var(--text-dim); margin: 2px 0 12px; }

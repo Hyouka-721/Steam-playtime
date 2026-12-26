@@ -62,13 +62,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       return { w: +b.width.toFixed(1), h: +b.height.toFixed(1) };
     };
     const items = [...document.querySelectorAll('#rp-sec-timeline .tl-item')];
-    const gaps = { regular: [], month: [], ms: [] };
+    const gaps = { regular: [], month: [] };
     for (let i = 0; i < items.length - 1; i++) {
       const a = items[i], n = items[i + 1];
       const last = a.querySelector('.tl-body').lastElementChild.getBoundingClientRect();
       const first = n.querySelector('.tl-body').firstElementChild.getBoundingClientRect();
       const gap = +(first.top - last.bottom).toFixed(1);
-      const kind = n.querySelector('.tl-month:not(.tl-month-ph)') ? 'month' : (a.querySelector('.tl-milestone') ? 'ms' : 'regular');
+      const kind = n.querySelector('.tl-month:not(.tl-month-ph)') ? 'month' : 'regular';
       gaps[kind].push(gap);
     }
     const f = rect(document.querySelector('.site-footer'));
@@ -79,6 +79,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     return {
       lg: sizes('.tl-game.lg'), md: sizes('.tl-game.md'), sm: sizes('.tl-game.sm'),
       counts: { lg: document.querySelectorAll('.tl-game.lg').length, md: document.querySelectorAll('.tl-game.md').length, sm: document.querySelectorAll('.tl-game.sm').length },
+      milestones: document.querySelectorAll('.tl-milestone').length,
       gaps,
       footer: {
         h: +f.height.toFixed(1), padTop: getComputedStyle(document.querySelector('.site-footer')).paddingTop,
@@ -100,9 +101,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     near(r.sm?.w, smW) && near(r.sm?.h, smH) &&
     r.counts.lg > 0 && r.counts.md > 0 && r.counts.sm > 0, { lg: r.lg, md: r.md, sm: r.sm, counts: r.counts });
   const allGap = (arr, v) => arr.length > 0 && arr.every((g) => Math.abs(g - v) <= 0.25);
-  ok(`B2 ${w}px 常规相邻两周基础间距 16px，跨月 18 / 里程碑 2 不变`,
-    allGap(r.gaps.regular, 16) && allGap(r.gaps.month, 18) && allGap(r.gaps.ms, 2),
-    { regular: [...new Set(r.gaps.regular)], month: [...new Set(r.gaps.month)], ms: [...new Set(r.gaps.ms)] });
+  ok(`B2 ${w}px 常规相邻两周基础间距 16px、跨月 18px，里程碑标签已无（第 319 轮）`,
+    allGap(r.gaps.regular, 16) && allGap(r.gaps.month, 18) && r.milestones === 0,
+    { regular: [...new Set(r.gaps.regular)], month: [...new Set(r.gaps.month)], milestones: r.milestones });
   ok(`B3 ${w}px 页脚左侧文字距上方视图 6px、右侧氛围控件距顶 6px、左侧文字距顶 6px`,
     r.footer.padTop === '6px' && r.footer.updTop === 6 && r.footer.ambTop === 6 &&
     r.footer.updFromView === 6 && r.footer.viewBottomToFooter === 0, r.footer);
