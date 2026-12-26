@@ -1354,3 +1354,9 @@ tests/
 - `rain.css`：`.ambience-dot::before` 由 8px 缩到 6px；默认态 opacity `.38 → .22`；流星/雨滴激活态 opacity `.9/.85 → .5`、光环 `3px → 2px`（仍是 `--tint-1` 6% 淡环）；hover opacity `1 → .75`、scale `1.15 → 1.12`；按钮点击区仍 18×18。
 
 **验收**：新增 `verify315` 7/0（静态 3 + 1440 圆点各态实测/两列位置/扇形间隙 + 390 冒烟 + 零异常）；回归 `verify314` 15/0、`verify302` 7/0、`verify301` 7/0、`verify311` 23/0、`verify277` 15/0、`verify276` 9/0、`verify295` 8/0；`stamp:check` 0 stale（`verify273` 仅剩第 314 轮页脚 40px 的旧 60px 断言，属历史套件）。
+
+### 第 316 轮（2026-12-26）：点阵与时间轴再下移 24px
+
+- `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 24px → 48px`；两列顶部由 291.2 降到 315.2，距扇形封面底缘（276.6）约 38.6px。
+- 新增 `verify316` 5/0：48px 规则、两列顶部一致、时间轴仍可滚动、点阵当日明细 4 行仍落在页脚上方（bottom 852 ≤ 860）、整页 900 零溢出。
+- 同步 `verify315` 改判 48px 后 7/0；`verify302` 7/0；`stamp:check` 0 stale。
