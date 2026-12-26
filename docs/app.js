@@ -668,7 +668,9 @@
   /* ⚠️ pad 必须 ≤ gap：这样「最后一行底 + gap」才会落到折线以下，
      否则下一行会从折线上冒出一条几像素的边（正是用户截图里的问题）。
      第 117b 轮：gap 8 → 6（用户要求回退），pad 同步收到 4，留 2px 余量防亚像素舍入。 */
-  const RANK_FIT = { rows: 8, gap: 6, min: 54, max: 100, pad: 4 };
+  /* 第 308 轮：行距 6 → 3px（与 .rank-list gap 同步）；pad 4 → 2 保持「pad ≤ gap」
+     且留 1px 余量，否则第 9 行会从视口底部冒出一条边。首帧 HTML 内联脚本同步改。 */
+  const RANK_FIT = { rows: 8, gap: 3, min: 54, max: 100, pad: 2 };
   /* 第 307 轮：#c-lifetime 的 900ms 数字滚动会让 #lh-hero 高度短暂塌缩，
      期间按第一行顶边反解行高会得到偏大的值；动画结束再重算，避免闪跳与 CLS。 */
   let heroCountAnimating = false;
@@ -1429,6 +1431,10 @@
 
     box.classList.add('is-open');
     $('gd-scrim').classList.add('is-open');
+    // 第 308 轮：经典滚动条会占位时先预留槽位再锁滚动，避免抽屉打开瞬间背景横向跳动
+    if (window.innerWidth - document.documentElement.clientWidth > 0) {
+      document.documentElement.classList.add('gd-gutter');
+    }
     document.body.classList.add('gd-lock');
     const sc = box.querySelector('.gd-scroll');
     if (sc) sc.scrollTop = 0;
@@ -1442,6 +1448,7 @@
     gdAppid = null;
     box.classList.remove('is-open');
     $('gd-scrim').classList.remove('is-open');
+    document.documentElement.classList.remove('gd-gutter');
     document.body.classList.remove('gd-lock');
     if (gdReturnFocus && gdReturnFocus.isConnected && typeof gdReturnFocus.focus === 'function') {
       try { gdReturnFocus.focus({ preventScroll: true }); } catch (e) { /* 忽略 */ }

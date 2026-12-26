@@ -1249,3 +1249,17 @@ tests/
 **新增 `verify307` 17/0**：静态 5（stamp:check 与三页 checkRefs、tokens 收敛与三页引入、榜单分层标记、按需清单与加载器、SW 预热正则）+ 运行时 12（1440×900 与 390×844 各：首屏零 replay 请求/10 直挂+30 长尾+17 未游玩、token 生效、长尾展开序号 11~40 连续并可收起、进入汇总视图后按需加载 CSS/JS 且点阵 365 格/时间轴/扇形 4 张、零页面错误 + 观影页语义别名）。
 
 **验收**：`verify307` 17/0；`npm test` 76/0；`npm run stamp:check` 17 文件 / 29 引用 / 0 stale；首屏 8 整行、0 半行、CLS=0；全量 195 套件中本轮改判相关套件串行复验通过，剩余红均为历史旧红（五卡/月度/主题切换等早已删除的功能断言）；已推送上线。
+
+### 第 308 轮（2026-12-26）：单游戏抽屉打开时背景不再横向跳动
+
+**用户反馈**：主界面点击游戏行打开右侧抽屉时，后面的背景会抽动跳跃。
+
+**原因**：`body.gd-lock { overflow: hidden }` 会隐藏经典占位滚动条，内容区宽度 1430 → 1440px；居中标题右移约 5px、右侧头像与榜单行右缘跳 10px。
+
+**改法**：
+- `app.js` `openGameDrawer()`：仅当 `innerWidth - documentElement.clientWidth > 0`（确有占位滚动条）时给 `<html>` 加 `gd-gutter`，`closeGameDrawer()` 移除；覆盖式滚动条（槽宽 0）不加，避免无谓留白。
+- `style.css`：新增 `html.gd-gutter { scrollbar-gutter: stable; }`，锁滚动期间预留同宽槽位；未全局添加。
+- 新增 `tests/index/verify308.mjs`（10/0）：静态校验守卫与 token、运行时校验开合抽屉滚动位置/横向几何不变、桌面与 390px 行间距 3px（顶部留白 6px）。
+- 有头 Chromium 1440×900 / 1920×950 实测：打开前、打开中、关闭后 hero/title/avatar x、w 完全一致，scrollY 保持 260。
+
+**主界面榜单间距（第 308 轮同步改）**：`.rank-list { gap: 3px; padding-top: 6px; }` —— 相邻游戏行间距 3px、列表顶部到首行留白 6px，桌面与 390px 窄屏一致；`RANK_FIT` 同步为 `{ rows: 8, gap: 3, min: 54, max: 100, pad: 2 }`（app.js 与 index.html 首帧内联脚本一致），保证首屏仍 8 整行、0 半行、CLS=0。

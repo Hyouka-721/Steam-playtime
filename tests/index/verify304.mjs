@@ -18,9 +18,9 @@ const scss = fs.readFileSync('docs/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\/
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 230 / replay 41',
   new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
-ok('A2 总时长区与榜单间距 12px（.lh-hero 下内边距 0 + .rank-list 上内边距 12px）',
+ok('A2 总时长区与榜单间距 6px（.lh-hero 下内边距 0 + .rank-list 上内边距 6px）',
   /\.lh-hero \{[^}]*padding: 18px 12px 0;/.test(scss) &&
-  /\.rank-list \{[^}]*gap: 6px; padding-top: 12px; \}/.test(scss));
+  /\.rank-list \{[^}]*gap: 3px; padding-top: 6px; \}/.test(scss));
 ok('A3 .lh-value 不可选定（含 -webkit- 前缀与拖拽/长按禁用）',
   /\.lh-value \{[^}]*user-select: none; -webkit-user-select: none;[^}]*-webkit-user-drag: none; -webkit-touch-callout: none;/.test(scss));
 
@@ -54,10 +54,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  /* 1440 数字与柱图并排：数字底到首行 12px；390 堆叠：柱图底到首行 12px，两档都等于 listToItem 12px */
-  const gapOk = r.heroBottomToList === 0 && r.listPadTop === '12px' && r.listToItem === 12 &&
-    (w === 1440 ? r.digitToItem === 12 : r.weeksToItem === 12);
-  ok(`B1 ${w}px 总时长区与榜单间距精确 12px、其他文字仍可选`,
+  /* 1440 数字与柱图并排：数字底到首行 6px；390 堆叠：柱图底到首行 6px，两档都等于 listToItem 6px */
+  const gapOk = r.heroBottomToList === 0 && r.listPadTop === '6px' && r.listToItem === 6 &&
+    (w === 1440 ? r.digitToItem === 6 : r.weeksToItem === 6);
+  ok(`B1 ${w}px 总时长区与榜单间距精确 6px、其他文字仍可选`,
     gapOk && r.userSelect === 'none' && r.webkitUserSelect === 'none' &&
     r.childSelects.every((s) => s === 'none') && r.footerSelect !== 'none' && r.overflowX === 0, r);
 

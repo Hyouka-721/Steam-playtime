@@ -480,8 +480,9 @@ select:hover { border-color: var(--border-hi); }
 /* 第 117 轮（用户：首屏要完整露出 8 款、不能切出第 9 款的边）：
    行距 4 → 8，随后按用户要求回退到 **6**；行高由 app.js 的 fitRankRows() 按视口反解后
    写进 --rank-row-h，让折线永远落在「行与行之间」。窄屏（≤860）是两行式布局，不参与这套算法。 */
-/* 第 304 轮：总时长区与榜单首行间距 24px → 12px（.lh-hero 下内边距归零，由此处 12px 承担） */
-.rank-list { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; }
+/* 第 304 轮：总时长区与榜单首行间距 24px → 12px（.lh-hero 下内边距归零，由此处承担）
+   第 308 轮：行间距 6 → 3px，列表顶部到首行留白 12 → 6px */
+.rank-list { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
 
 /* ---- 骨架屏（2026-10-18 首屏优化）----
    数据未到位时占住真实内容的形状，让等待有"进度感"而不是一张空白框。
@@ -1829,6 +1830,11 @@ select:hover { border-color: var(--border-hi); }
   outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px;
 }
 body.gd-lock { overflow: hidden; }
+/* 第 308 轮：打开单游戏抽屉时 body.gd-lock 会把经典滚动条一起隐藏，原实现内容区
+   1430 → 1440，居中标题右移约 5px、右侧头像与榜单右缘跳 10px（背景抽动）。
+   仅在「确实存在占位滚动条」时由 app.js 给 html 加 gd-gutter，锁定期间预留同宽槽位，
+   几何零位移；覆盖式滚动条（槽宽 0）与不滚动页面不加，避免无谓留白。 */
+html.gd-gutter { scrollbar-gutter: stable; }
 
 @media (max-width: 860px) {
   .gd { width: 100vw; border-left: 0; }

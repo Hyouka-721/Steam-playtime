@@ -35,9 +35,9 @@ ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（watch 
   new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第143轮只改了 index.html / style.css / app.js，按红线2只 bump 真改过的 css/js');
 
-ok('A2 app.js 与 HTML 首帧脚本 RANK_FIT 逐项一致（rows8 gap6 min54 max100 pad4）',
-  /const RANK_FIT = \{ rows: 8, gap: 6, min: 54, max: 100, pad: 4 \}/.test(js) &&
-  /var PAD = 4, ROWS = 8, GAP = 6, MIN = 54, MAX = 100;/.test(html),
+ok('A2 app.js 与 HTML 首帧脚本 RANK_FIT 逐项一致（rows8 gap3 min54 max100 pad2）',
+  /const RANK_FIT = \{ rows: 8, gap: 3, min: 54, max: 100, pad: 2 \}/.test(js) &&
+  /var PAD = 2, ROWS = 8, GAP = 3, MIN = 54, MAX = 100;/.test(html),
   '理由：两处算法必须同步改，否则骨架期与数据期行高不同会重新引入 CLS');
 
 ok('A3 骨架行与真行同用 clamp 留白，封面 130×60 冻结值未动',
