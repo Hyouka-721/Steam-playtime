@@ -1210,3 +1210,5 @@ tests/
 **新增 `verify305` 7/0**：静态 3（版本串、扇形仅 CAPSULE、样式与旋转未变）+ 运行时 4（1440×900 @1x/@2x 与 390×844：4 张 currentSrc 均 `<appid>.webp`、无 srcset、natural 460×215、淡入完成，榜单 srcset 响应不变；窄屏扇形隐藏；零溢出、零异常）。
 
 **验收**：`verify305` 7/0、43 个活跃套件全绿、`npm test` 76/0；已推送上线。
+
+**数据快照跨日判据校准（同轮补记）**：推送时发现远端已有 5 个 `chore(data): snapshot 2026-12-25` 提交（内联 `__BOOT` 与数据 JSON 更新，总时长 1518h34min → 1519h30min、生成时刻 12-26 09:01 而快照日仍 12-25）。rebase 到最新远端后，`verify294` 期望日期与 `verify298` 硬编码数字过期，按产品口径改稳健：`verify294` 日期取 `last_snapshot_date`、时刻取 `generated_at` 北京时间（与 `renderHealth()` 一致）；`verify298` 期望文本按 `meta.stats.lifetime_minutes` 实算。校准后 44 个活跃套件全绿、`npm test` 76/0。

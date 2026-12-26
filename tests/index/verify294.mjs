@@ -49,13 +49,13 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  /* 第 296 轮改判：快照机器人每日刷新 generated_at，页脚时间由 app.js 动态同步，
-     故按 meta 实算期望值断言（而非写死 18:01），同时校验格式。 */
+  /* 第 305 轮改判：app.js 的 renderHealth() 日期取 last_snapshot_date、时刻取
+     generated_at 的北京时间；快照常在次日凌晨生成，两者会跨日，故按同口径实算。 */
   const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
-  const d = new Date(meta.generated_at);
-  const bj = new Date(d.getTime() + 8 * 3600 * 1000);
+  const bj = new Date(Date.parse(meta.generated_at) + 8 * 3600 * 1000);
   const pad = (n) => String(n).padStart(2, '0');
-  const expect = `数据更新于${pad(bj.getUTCMonth() + 1)}-${pad(bj.getUTCDate())} ${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())}`;
+  const snapDate = String(meta.last_snapshot_date ?? '').slice(5);
+  const expect = `数据更新于${snapDate} ${pad(bj.getUTCHours())}:${pad(bj.getUTCMinutes())}`;
   ok(`B ${w}px 六栏清零、页脚更新时间与 meta 一致`,
     r.footer === expect && /^数据更新于\d{2}-\d{2} \d{2}:\d{2}$/.test(r.footer) &&
     r.healthItems === 0 && r.dataDisplay === 'none' && r.hxCells === 365 && r.overflowX === 0,

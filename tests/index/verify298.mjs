@@ -53,8 +53,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
+  /* 第 305 轮改判：总时长随每日快照增长，按 meta.lifetime_minutes 实算期望文本 */
+  const lifetime = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8')).stats.lifetime_minutes;
+  const wantText = `${Math.floor(lifetime / 60)}h${lifetime % 60}min`;
   ok(`B1 ${w}px 数字 8 字形溢出被绘制区完整覆盖、后续单位零位移`,
-    r.text === '1518h34min' && r.clip === 'text' &&
+    r.text === wantText && r.clip === 'text' &&
     r.padR > 0 && Math.abs(r.padR + r.marginR) < 0.01 &&
     r.padR >= r.glyphOverflow + 2 && r.overflowX === 0, r);
 
