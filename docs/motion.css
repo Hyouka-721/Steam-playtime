@@ -39,14 +39,7 @@
 
 /* ---------- ③ 交互微反馈 ---------- */
 /* 卡片光泽：一条柔光从左上扫到右下，只在 hover 期间跑一次，纯 transform+opacity。 */
-.card, .w-sort-btn, .card-nav { position: relative; overflow: hidden; }
-.card::after, .card-nav::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .16) 50%, transparent 62%);
-  transform: translateX(-120%); opacity: 0;
-  transition: transform .55s ease, opacity .55s ease;
-}
-.card:hover::after, .card-nav:hover::after { transform: translateX(120%); opacity: 1; }
+.w-sort-btn { position: relative; overflow: hidden; }
 
 /* 按钮涟漪：伪元素从中心 scale 展开，松开即消失。圆形用 50%（符合圆角红线）。 */
 .w-sort-btn::after {
@@ -63,5 +56,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rank-item { content-visibility: visible; }
   .rv, .rv.in { opacity: 1; transform: none; transition: none; }
-  .card::after, .card-nav::after, .w-sort-btn::after { display: none; }
+  .w-sort-btn::after { display: none; }
 }

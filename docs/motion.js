@@ -49,9 +49,8 @@
       }
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
-      // 走几何断言的元素用 flat（纯 opacity）：年报卡、条目高。
-      // 位移版 .rv 只留给 .card 这种没有几何断言的装饰性容器。
-      if (!el.classList.contains('card')) el.classList.add('flat');
+      // 选择器内元素（时间轴条目、年报面板）一律用 flat（纯 opacity），不做位移。
+      el.classList.add('flat');
       nodes.push(el);
     });
     if (!nodes.length) return;

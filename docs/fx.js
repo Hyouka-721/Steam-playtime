@@ -166,7 +166,7 @@
       不在每帧查询 DOM，避免影响滚动帧率 */
   function rebuildAvoid() {
     const rects = [];
-    document.querySelectorAll('.site-header, .cards, .view.active .panel').forEach((el) => {
+    document.querySelectorAll('.site-header, .view.active .panel').forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.width > 40 && r.height > 20 && r.bottom > 0 && r.top < h) {
         rects.push([r.left, r.top, r.right, r.bottom]);

@@ -3,8 +3,7 @@
 /* 第 244 轮：首页固定暖阳米单主题，主题切换与液体动画已整体移除 */
 
 /* ⑥ 暖阳米：米白底 + 暖橙强调（浅色） */
-:root,
-[data-theme="cream"] {
+:root, [data-theme="cream"] {
   --bg: #fbf7f1;
   /* 第 97 轮：背景层加强。原来 alpha 只有 0.13 / 0.12 / 0.07，620px 就衰减完，
      实拍几乎等于纯色 —— 用户要的「层次感」其实一直没生效。
@@ -34,8 +33,7 @@
   --accent: #d9762f; --accent-2: #b85c1c;
   --warn: #b45309; --ok: #15803d;
   /* 第 173 轮饼图专用色板：六个色相拉开，Others 用中性灰 */
-  --pie-1: #d2691e; --pie-2: #2f8f9d; --pie-3: #7c5cc4;
-  --pie-4: #d94f70; --pie-5: #4f8f3a; --pie-6: #9a8c7a;
+  --pie-1: #d2691e;
   --tint-1: rgba(217, 118, 47, 0.06);
   --tint-2: rgba(217, 118, 47, 0.12);
   --tint-border: rgba(217, 118, 47, 0.45);
@@ -133,9 +131,6 @@
 /* ⑩ 背景层：暖阳米底 + 斜向暖光 + 底部反射（第 244 轮起首页单主题）。
    顶部打光与斜向方向光保留，让页面有纵深；观影页 watch.html 是独立的暗色界面，
    它的 --bg-glow / 点阵纹理由 watch.css 自带，与本页无关。 */
-
-
-
 
 * { box-sizing: border-box; }
 
@@ -320,105 +315,36 @@ a { color: var(--accent); }
    1440×860 实测只剩约 20px 余量（行高 54.3，下限 54），所以整块要压在 ~154px 内，
    内边距与字号都按这个上限调，不要整体放大。
    2×2 的 C 原形只在 ≤900px 出现 —— fitRankRows 只在 >860 参与，那里没有「首屏 8 款」约束。 */
-.cards {
-  display: grid; gap: 12px; padding: 28px 28px 10px;
-  /* 第 252 轮：成就卡删除，五列收成四列（1.5/1/1/1） */
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  align-items: stretch;
-}
+
 /* 1081~1200 这一档四列时主卡仍留足大数字宽度；
    主卡独占第一行时不会撑高卡区（1440×860 首屏 8 整行预算不变）。 */
 @media (max-width: 1080px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
+
   #card-lifetime { grid-column: 1 / -1; }
-}
-@media (max-width: 720px) {
-  .cards { grid-template-columns: 1fr 1fr; padding: 24px 16px 10px; gap: 10px; }
-}
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius); padding: 16px 16px;
-     第 97 轮：顶部 1px 高光 + 外阴影 = 「浮起」。
-     浅色下是 70% 白 —— 同一个变量，两种明暗关系。
-     ⚠️ 第 175 轮：上下内边距 18 → 12。四张小卡各多了一行口径副行（约 20px），
-     不收回内边距的话卡区会从 143px 长到 163px，1440×860 的首屏 8 款就退成 7 款。
-     顺带把字号改成随列宽收缩：≤1080 时 1fr 列只有 147px，「32 h 59 min」@27px 会折行。 */
-  box-shadow: var(--card-shine), var(--card-shadow);
-  transition: border-color var(--t-2), transform var(--t-2), box-shadow var(--t-2), background-color var(--t-3) var(--ease);
-  /* 网格把五张卡拉成同高，内容垂直居中避免高低不齐 */
-  display: flex; flex-direction: column; justify-content: center;
-  /* 成就环 / 已玩条绝对定位在卡片右侧正中，基准就是这张卡 */
-  position: relative;
-}
-.card:hover { border-color: var(--border-hi); transform: translateY(-2px); box-shadow: var(--card-shine), var(--card-hover-shadow); }
-.card-nav { cursor: pointer; }
-.card-nav .card-value { transition: color var(--t-1); }
-.card-nav:hover { border-color: var(--tint-border); }
-.card-nav.active {
-  border-color: var(--tint-border);
-  background:
-    linear-gradient(150deg, var(--tint-2), transparent 60%),
-    var(--card-bg);
-  box-shadow: 0 0 0 1px var(--ring), var(--card-shine), var(--card-shadow);
-}
-.card-hero {
-  /* 第 180 轮（用户「继承 v2c-hero 的字体和光照关系」）：卡底叠一层暖橙径向光晕，
-     数字像被背后暖光照亮 —— 光晕用多层背景的第一层实现（最上层），不引入伪元素、零布局风险；
-     暖阳米下用淡档。 */
-  background:
-    radial-gradient(140% 170% at 26% 100%, rgba(217, 118, 47, 0.10), transparent 55%),
-    linear-gradient(150deg, var(--tint-2), transparent 55%),
-    var(--card-bg);
-  border-color: var(--border-hi);
-  /* 第 179 轮：右侧 30 天走势条已删，主卡回默认纵向布局（.card 的 flex column） */
 }
 
 /* 主卡数字用容器查询单位：字号跟着**这一列**的宽度走，
    否则 1081 宽时「1473 h 34 min」@27px 会比列宽多出 ~48px（五列下主卡只有 269px）。 */
-.card-hero-main { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; min-width: 0; container-type: inline-size; }
-.card-label { font-size: 13px; line-height: 1.15; color: var(--text-dim); letter-spacing: .8px; }
-.card-value { font-size: clamp(19px, 1.6vw, 25px); font-weight: 700; color: var(--text-strong); margin-top: 6px; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.card-hero .card-value {
-  /* 第 180 轮：参考 v2c-hero 的字体与光照（500 字重紧凑负字距，卡底暖光晕）。
-     第 183 轮（用户）：配色对调 —— 小时数字金色（--accent）、分钟数字白/深墨，
-     四张小卡同体系（.cv-big/.cv-small 见下）。 */
-  font-size: clamp(24px, 17cqw, 44px); line-height: 1.05;
-  /* 第 182 轮（用户「字体再细一些」）：900 在 Windows 雅黑下渲染为最粗档，降到 500
-     （Regular 档）变化才可见；小时/分钟两层同步，保持粗细一致。 */
-  font-weight: 500; letter-spacing: -0.02em;
-  color: var(--text-strong);
-}
-.card-hero .card-value .lv-h { color: var(--accent); }
+
 /* 第 181 轮（用户）：分钟数字与小时数字同字重 —— 参考图里「21」与「1,464」
    粗细一致、只是字号小；第 182 轮随 .lv-h 一起降到 500。 */
-.card-hero .card-value .lv-m { font-size: clamp(13px, 8.5cqw, 22px); font-weight: 500; color: var(--text-strong); margin-left: 2px; letter-spacing: 0; }
-.card-hero .card-value .lv-u { font-size: clamp(11px, 6cqw, 15px); font-weight: 500; color: var(--text-dim); margin-left: 4px; letter-spacing: .14em; }
 
 /* 第 184 轮（用户）：四张小卡的大数字与主卡同字号同字重（500 / 负字距 / 44px 档），
    颜色为深墨（同一语义变量）；小字同色，弱化只靠字号。
    🔴 字号用视口单位不用 cqw：小卡没有 container-type（cqw 会退化成视口宽的 1%，爆字号）。
    等高网格里主卡（label+44px 数字）仍是最高的卡，卡区高度预算不受影响。 */
-.card-value .cv-big { font-size: clamp(24px, 3.1vw, 44px); font-weight: 500; letter-spacing: -0.02em; color: var(--text-strong); line-height: 1.05; }
-.card-value .cv-small { font-size: clamp(12.5px, 1.1vw, 15px); font-weight: 500; color: var(--text-strong); margin-left: 2px; }
+
 /* 第 186 轮（用户）：次级数字（58、55）与主卡分钟数字（.lv-m clamp 13~22px）同大小；
    小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.53vw（1.5 在 1440 下不触顶）。 */
-.card-value .cv-mid { font-size: clamp(13px, 1.53vw, 22px); font-weight: 500; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 
 /* 第 194 轮（用户从六版实验中选定 G）：统计卡浅色主题专属层级 —— 数字粗大挑大梁。
    第 210 轮（用户）：次级字体（cv-small / cv-mid，如 49 min、12-14）在亮色下被压成
    400 字重 + 淡化灰，显得比暗色细一档；用户要求改成与暗色相同 —— 故移除原弱化覆盖，
    回退到基础规则（font-weight 500 / --text-strong），两主题次级字完全一致。
    主数字 cv-big 的加粗加大用户未提及，保留不动。 */
-[data-theme="cream"] .card-value .cv-big { font-size: clamp(26px, 3.1vw, 44px); font-weight: 600; }
 
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
    会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
-@media (max-width: 1080px) {
-  .card-hero .card-value { font-size: clamp(26px, 4vw, 46px); }
-  .card-hero .card-value .lv-m { font-size: clamp(14px, 2vw, 23px); }
-  .card-hero .card-value .lv-u { font-size: clamp(11px, 1.4vw, 15px); }
-}
 
 /* 第 303 轮：主栏距上方与左右间距统一由 28px 改为 16px（窄屏上内边距 22→16px） */
 .view { display: none; padding: 16px 16px 10px; }
@@ -444,18 +370,9 @@ a { color: var(--accent); }
    --panel-hi 以免影响弹窗/其他面板；只覆盖 .panel-main 的底色/描边/阴影。 */
 
 .panel-lo { background: var(--panel-lo); box-shadow: none; }
-.panel-head {
-  display: flex; align-items: center; justify-content: space-between;
-  /* ⚠️ 保持 14：verify49 的 3.1 把「提示行高 19.19 + margin 14 = 33.19px」写成了精确断言，
-     改成 16 会连带把首行上移量、面板高度两条一起打红。 */
-  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
-}
-.panel-head h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-strong); }
+
 /* 第 173 轮：热力图标题已删，概要移到左侧，与右侧年份选择器同一行 */
-#lt-detail .hx-head { justify-content: space-between; }
-#lt-detail .hx-head .hx-sum { margin: 0; }
-.panel-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
 .hint { font-size: 13px; color: var(--text-dim); }
 
 select {
@@ -471,8 +388,6 @@ select:hover { border-color: var(--border-hi); }
      .btn-icon / .warn-text / .glist / .gname / .gbar* / .gmin /
      .tag.multi / .seg —— 均无 HTML/JS 引用，属旧版控件残留；
      2026-12-15 第220轮清掉残留的 .seg 空壳规则，select 声明原样保留） */
-
-.chart { width: 100%; height: 320px; }
 
 /* ---- 游戏列表 ---- */
 /* 表头（游戏 / 游戏时长 / 最近游玩时间 + 下划线）已按用户要求移除（2026-10-17）。
@@ -520,20 +435,14 @@ select:hover { border-color: var(--border-hi); }
 .sk-date { width: 58px; height: 11px; margin-left: auto; }
 /* 概览卡数值占位：与 .card-value 同高，避免渲染后卡片高度跳动。
    第 134 轮（方案 A）：与 .sk-block 同步加 sk-appear（.35s 延迟 + both），数据先到位就不出现白块。 */
-.card-value.sk-value {
-  color: transparent;
-  border-radius: 7px;
-  background: linear-gradient(90deg, var(--track) 0%, var(--sunken) 40%, var(--track) 80%);
-  background-size: 200% 100%;
-  animation: sk-shimmer 1.8s ease-in-out .25s infinite, sk-appear .3s ease .35s both;
-}
+
 @keyframes sk-shimmer {
   0% { background-position: 100% 0; }
   100% { background-position: -100% 0; }
 }
 /* 尊重系统偏好：关闭动效时只用静态浅块，不做流动 */
 @media (prefers-reduced-motion: reduce) {
-  .sk-block, .card-value.sk-value { animation: none; background: var(--track); }
+  .sk-block { animation: none; background: var(--track); }
 }
 /* display:flex 会覆盖 [hidden] 的 UA 样式，必须显式声明，否则折叠区永远展开 */
 .rank-list[hidden] { display: none; }
@@ -906,8 +815,7 @@ select:hover { border-color: var(--border-hi); }
   border-radius: var(--cap-box-r);
   z-index: 2;
 }
-.ring-base::before,
-.ring-base::after {
+.ring-base::before, .ring-base::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1048,45 +956,9 @@ select:hover { border-color: var(--border-hi); }
 #lt-detail[hidden] { display: none; }
 
 /* ---- 成就详情（成就卡下钻） ---- */
-.ach-list { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
-.ach-item {
-  display: grid; grid-template-columns: 44px 1fr minmax(158px, auto); gap: 14px; align-items: center;
-  padding: 7px 12px; border-radius: 9px; border: 1px solid transparent;
-  transition: background var(--t-1), border-color var(--t-1);
-}
-.ach-item:hover { background: var(--tint-1); border-color: var(--border); }
-.ach-icon {
-  width: 44px; height: 44px; border-radius: 8px; object-fit: contain;
-  background: var(--sunken); display: block;
-}
-.ach-icon-ph { width: 44px; height: 44px; }
-.ach-main { min-width: 0; }
-.ach-name {
-  color: var(--text-strong); font-weight: 600; font-size: 14.5px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
+
 /* 稀有成就（全球完成率 < 10%）名标金：双类选择器提权，稳胜上面的 .ach-name。
    只换 color，字号/字重/行高全不变，列表布局与行高不受影响。 */
-.ach-name.is-gold { color: var(--gold); }
-.ach-sub {
-  color: var(--text-dim); font-size: 13px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.ach-sub .ach-game { color: var(--accent); }
-.ach-meta {
-  display: flex; align-items: baseline; gap: 10px; justify-content: flex-end;
-  white-space: nowrap;
-}
-.ach-pct {
-  min-width: 46px; text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-dim); font-size: 14px;
-  font-weight: 600;
-}
-.ach-date {
-  text-align: right; font-variant-numeric: tabular-nums;
-  color: var(--text-faint); font-size: 13px;
-}
 
 /* ---- 游戏时间轴（按周聚合，经游戏库卡进入） ---- */
 .timeline { padding-top: 6px; }
@@ -1158,8 +1030,7 @@ select:hover { border-color: var(--border-hi); }
 /* 第 319 轮：周内累计里程碑（游戏时长突破 Xh）标签及样式已按用户要求删除 */
 
 /* ---- 每日记录 ---- */
-.day-summary { font-size: 14.5px; color: var(--text-dim); margin: 2px 0 12px; }
-.day-summary b { color: var(--text-strong); }
+
 .icon-ph { display: inline-block; }
 .icon-ph { width: 30px; height: 30px; border-radius: 6px; background: var(--sunken); object-fit: contain; }
 .tag {
@@ -1181,9 +1052,9 @@ select:hover { border-color: var(--border-hi); }
 .load-error .btn { padding: 8px 26px; }
 
 /* ---- 数据页 ---- */
-.row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
 /* 第 173 轮：导出按钮并进导出面板，靠右与周环比/占比图同一行 */
-.export-actions { margin-left: auto; }
+
 .btn {
   background: var(--t-surface-2); color: var(--t-text); border: 1px solid var(--t-border);
   border-radius: var(--r-sm); padding: var(--sp-2) 14px; cursor: pointer; font-size: 14px;
@@ -1193,74 +1064,27 @@ select:hover { border-color: var(--border-hi); }
 .btn:hover { border-color: var(--accent-2); color: var(--accent); }
 .btn:active { transform: scale(.96); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.btn-ghost { background: transparent; }
 
 /* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空。
    第 190 轮：健康度并入「关于数据」面板（标题上方），margin-bottom 补与说明文字的间距。 */
-.health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-
-.h-item { background: var(--sunken); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-.h-label { font-size: 12px; color: var(--text-dim); }
-.h-value { font-size: 20px; font-weight: 600; color: var(--text-strong); margin-top: 2px; }
-.h-value.warn { color: var(--warn); }
-.h-value.ok { color: var(--ok); }
 
 /* 第 173 轮：数据页「游戏时长占比」环形图 + 图例（前 5 名，其余合并 Others）
    第 173 轮美化：六个色相拉开、扇区之间留缝、中心挖空不放文字；图例只留名称与百分比。 */
-.pie-wrap { display: flex; align-items: center; gap: 34px; flex-wrap: nowrap; padding: 10px 4px 4px; }
-.pie-svg {
-  width: 224px; height: 224px; flex: 0 0 224px; overflow: visible;
-  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, .13));
-}
-.pie-slice { stroke: var(--panel); stroke-width: 2.5; stroke-linejoin: round; }
-.pie-hole { fill: var(--panel); }
-.pie-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 26px; flex: 1 1 340px; min-width: 0; }
-.pie-item {
-  display: flex; align-items: center; gap: 10px; min-width: 0;
-  padding-bottom: 7px; border-bottom: 1px solid var(--border);
-}
-.pie-dot { width: 11px; height: 11px; border-radius: 50%; flex: 0 0 11px; }
-.pie-name { color: var(--text); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pie-val {
-  color: var(--text-strong); font-size: 13px; font-weight: 600;
-  font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
-}
-/* 紧凑版：放在本周目标右侧，整体缩小；图例单列 6 行，去掉分隔线 */
-.pie-wrap-compact { gap: 14px; padding: 0; flex-wrap: nowrap; }
-.pie-wrap-compact .pie-svg { width: 132px; height: 132px; flex-basis: 132px; }
-.pie-wrap-compact .pie-legend { grid-template-columns: 1fr; gap: 5px 0; flex: 0 1 auto; min-width: 150px; }
-.pie-wrap-compact .pie-item { padding-bottom: 3px; border-bottom: 0; gap: 7px; }
-.pie-wrap-compact .pie-dot { width: 8px; height: 8px; flex-basis: 8px; }
-.pie-wrap-compact .pie-name { font-size: 12px; }
-.pie-wrap-compact .pie-val { font-size: 12px; }
 
-@media (max-width: 1000px) {
-  .health { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+/* 紧凑版：放在本周目标右侧，整体缩小；图例单列 6 行，去掉分隔线 */
 
 @media (max-width: 700px) {
   /* 窄屏放不下并排：圆环在上、图例在下 */
-  .pie-wrap { gap: 18px; justify-content: center; flex-wrap: wrap; }
-  .pie-svg { width: 190px; height: 190px; flex-basis: 190px; }
-  .pie-legend { flex-basis: 100%; grid-template-columns: 1fr; gap: 10px 0; }
-  .pie-wrap-compact { gap: 10px; }
-  .pie-wrap-compact .pie-svg { width: 128px; height: 128px; flex-basis: 128px; }
-  .pie-wrap-compact .pie-legend { flex-basis: auto; min-width: 140px; }
-  .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .h-value { font-size: 17px; }
-  #panel-about .about ul { grid-template-columns: 1fr; }
-  .export-body #report { grid-template-columns: 1fr; }
+
+  
+  
+
 }
 
 /* 第 97 轮：行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，
    连续七八行读起来很累，说明区从「说明书」变成「能读的文字」。 */
-.about { font-size: 13.5px; color: var(--text-dim); line-height: 1.7; max-width: 1100px; }
-.about strong { color: var(--text); }
-.about p { margin: 0 0 12px; }
+
 /* 第 173 轮：要点改双列 + 自绘圆点，压缩高度、避免一大段密文 */
-.about ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
-.about li { position: relative; margin: 0; padding-left: 14px; }
-.about li::before { content: ""; position: absolute; left: 0; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
 
 /* 第 301/302 轮：左侧文字距上方内容与右侧氛围控件距顶统一为 8px，页脚总高 60px；
    第 314 轮：两项顶距统一收缩为 6px（顶内边距 6px + 顶部对齐），页脚总高改为 40px
@@ -1272,16 +1096,14 @@ select:hover { border-color: var(--border-hi); }
 }
 .dot { opacity: .5; }
 /* 观影记录入口（页脚）。2026-10-24 起是全站唯一入口（header 里的三连挂图标已移除） */
-.footer-watch { color: var(--text-faint); text-decoration: none; border-bottom: 1px solid transparent; transition: color var(--t-1), border-color var(--t-1); }
-.footer-watch:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
-.footer-watch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+
 /* 第 136 轮：删掉 .fx-switch / .fx-label 家族（5 条规则）。
    第 125 轮起页脚氛围控件已换成 .ambience-switch（样式全在 rain.css:69 起，
    display / gap / 按钮 padding / 窄屏对齐一应俱全），这组旧规则既无 HTML/JS 引用、
    又被后加载的 rain.css 完全覆盖 —— 纯死码。校验：grep 全仓 0 引用、无套件守它。 */
 
 @media (max-width: 860px) {
-  .cards { padding: 26px 16px 8px; }
+
   .view { padding: 16px 16px 8px; }
   .tabs { padding: 12px 16px 0; }
   .site-header { padding: 14px 16px; }
@@ -1307,11 +1129,7 @@ select:hover { border-color: var(--border-hi); }
   .rank-capsule-wrap > .rank-capsule.is-icon { width: 30px; height: 30px; margin: 0; }
   .rank-last { display: none; }
   .rank-min { min-width: 84px; text-align: right; }
-  .ach-item { grid-template-columns: 40px 1fr auto; gap: 10px; }
-  .ach-icon, .ach-icon-ph { width: 40px; height: 40px; }
-  .ach-meta { gap: 8px; }
-  .ach-pct { font-size: 13px; min-width: 42px; }
-  .ach-date { font-size: 12px; }
+
   .tl-item { grid-template-columns: 78px 30px 1fr; }
   .tl-month { font-size: 19px; }
   /* 第 119 轮：时长跟随年份一起缩到 19px，窄屏仍与 .tl-month 同款同号 */
@@ -1353,60 +1171,25 @@ select:hover { border-color: var(--border-hi); }
 /* 第 312 轮：删除 #10 .hero-bg 悬停整页底纹（喧宾夺主），只保留行内微反馈 */
 
 /* #12 全成就勋章墙 */
-.badges { display: flex; flex-wrap: wrap; gap: 12px; }
-.badge {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 10px 12px 9px; border-radius: 12px; font: inherit; color: var(--text);
-  border: 1px solid var(--border); background: var(--sunken);
-  transition: transform var(--t-2) var(--ease), border-color var(--t-2) var(--ease);
-}
+
 /* 第 191 轮：勋章下方只留「全成就时时长 + 日期」两行（游戏名按用户要求删除）
    第 192 轮：日期负 margin 收紧与时长行的间距（6px→3px）
    第 193 轮：再收紧一档（3px→1px）；不动 .badge 的 6px 总间距 */
-.badge-min { font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
-.badge-date { font-size: 11px; color: var(--text-faint); font-variant-numeric: tabular-nums; letter-spacing: .02em; margin-top: -5px; }
 
 /* #15 阶段报告 */
-.report { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; }
-.rp-cell { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--sunken); }
-.rp-label { font-size: 12.5px; color: var(--text-dim); }
-.rp-value { font-size: 20px; color: var(--text-strong); margin-top: 3px; font-variant-numeric: tabular-nums; }
-.rp-sub { font-size: 12.5px; color: var(--text-faint); margin-top: 3px; }
 
 /* #21 周目标与节奏 */
-.pace {
-  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
-}
+
 /* 第 173 轮：本周目标 + 占比图同一行（图在右侧，整块缩小） */
-.pace-row {
-  display: flex; align-items: center; gap: 36px; flex-wrap: wrap; justify-content: flex-start;
-  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
-}
+
 /* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
-.pace-row .pace { flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; }
+
 /* 第 173 轮：导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
-.export-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 26px; align-items: start; }
-.export-body .report { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.export-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.export-side .pace-row { margin-top: 0; padding-top: 0; border-top: 0; gap: 24px; }
-.export-side .export-actions { margin-left: 0; }
+
 /* 饼图 SVG 内留了 10% 边距（r88/110），132px 框实际只画到约 106px；
    圆环按 116px 渲染，外径约 107px，与饼图视觉尺寸一致 */
-.pace-ring { position: relative; width: 116px; height: 116px; flex: none; }
-.pace-ring svg { transform: rotate(-90deg); display: block; width: 100%; height: 100%; }
-.pr-track { fill: none; stroke: var(--track); stroke-width: 7; }
-.pr-fill { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .6s var(--ease); }
+
 /* 第 173 轮：本周超过上周时，多出的圈用内圈继续画 */
-.pr-fill-2 { stroke: var(--accent-2); }
-.pr-fill-3 { stroke: var(--ok); }
-.pace-num {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 21px; color: var(--text-strong); font-variant-numeric: tabular-nums;
-}
-.pace-txt { flex: 0 1 auto; min-width: 0; }
-.pace-main { font-size: 17px; color: var(--text-strong); }
-.pace-sub { font-size: 13.5px; color: var(--text-dim); margin-top: 4px; }
 
 /* #11 视图切换过渡（View Transitions API，不支持的浏览器自动忽略） */
 @media (prefers-reduced-motion: no-preference) {
@@ -1421,7 +1204,7 @@ select:hover { border-color: var(--border-hi); }
    lr-id-* 克隆兜底样式均已删除；观影页 watch.html 是独立纯暗色界面，不受影响。
    ============================================================ */
 /* 🔴 第 141 轮补修4：不要用 scrollbar-color！
-   一旦设置标准的 scrollbar-color，Chrome 会弃用 `::-webkit-scrollbar{width:10px}`
+   一旦设置标准的 scrollbar-color，Chrome 会弃用 `::-webkit-scrollbar {width:10px}`
    自定义样式、切换到系统原生滚动条（Windows 约 17px 宽）→ 滚动条占位宽度突变 →
    整页内容横向位移（用户「点击切换主题时画面微小位移」的真凶）。
    滚动条颜色改由 app.js 内联锁 `--scroll-thumb`（伪元素的 background 就取这个变量），
@@ -1429,9 +1212,7 @@ select:hover { border-color: var(--border-hi); }
 
 @media (max-width: 860px) {
   .heat { gap: 3px; }
-  .report { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); }
-  .rp-value { font-size: 18px; }
-  .pace { gap: 12px; }
+
 }
 
 /* ============================================================
@@ -1488,10 +1269,6 @@ select:hover { border-color: var(--border-hi); }
 .hx-c.is-sel { outline: 2px solid var(--accent); outline-offset: 1.5px; }
 .hx-c:focus-visible { outline: 2px solid var(--accent); outline-offset: 1.5px; }
 
-.hx-foot { grid-column: 1 / -1; grid-row: 3; display: flex; align-items: center; gap: 14px; margin-top: 12px; }
-.hx-legend { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-faint); }
-.hx-legend .hx-c { width: 11px; height: 11px; border-radius: 3px; }
-
 /* 悬停气泡：第 270 轮由「深色小卡」改为与全站一致的暖阳米色卡片
    （奶油底 + 暖棕描边 + 深墨主文字 + 浅棕次文字，与主界面柱状图 .lw-tip 同款） */
 .hx-tip {
@@ -1510,15 +1287,7 @@ select:hover { border-color: var(--border-hi); }
 
 /* 点击某天 → 点阵下方的当日明细 */
 .hx-day { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel-hi); border: 1px solid var(--border); overflow: hidden; }
-.hx-day-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
-.hx-day-head b { font-size: 15px; color: var(--text-strong); letter-spacing: .2px; }
-.hx-dow-tag { padding: 2px 7px; border-radius: 6px; background: var(--sunken); font-size: 12px; color: var(--text-dim); }
-.hx-day-sum { font-size: 12.5px; color: var(--text-dim); }
-.hx-day-x {
-  margin-left: auto; padding: 2px 8px; border: 0; border-radius: 6px; background: transparent;
-  color: var(--text-faint); font-size: 18px; line-height: 1; cursor: pointer;
-}
-.hx-day-x:hover { color: var(--text-strong); background: var(--sunken); }
+
 .hx-day-list { display: flex; flex-direction: column; gap: 8px; }
 /* 第 112 轮：当日列表改成与主页榜单一致的**横图行**（复用 .rank-capsule-wrap 134×64），
    并铺满面板宽度 —— 原来 max-width:880 让右侧空了一大块。
@@ -1542,10 +1311,9 @@ select:hover { border-color: var(--border-hi); }
   mask-image: linear-gradient(90deg, #000 62%, transparent 100%); }
 .hx-tt { font-size: 14px; font-weight: 600; color: var(--text-strong); text-align: right; font-variant-numeric: tabular-nums; }
 .hx-none { margin: 0; font-size: 13px; color: var(--text-faint); }
-.hx-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-strong); letter-spacing: .3px; }
+
 /* 概览小字：与参考插件一致，放在标题下方、月份刻度上方 */
-.hx-sum { margin: -2px 0 10px; font-size: 12.5px; color: var(--text-dim); letter-spacing: .2px; }
-.hx-sum { font-size: 12.5px; color: var(--text-dim); }
+
 .hx-year {
   padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
   background: var(--panel-hi); color: var(--text); font-size: 13px; cursor: pointer;
@@ -1557,7 +1325,7 @@ select:hover { border-color: var(--border-hi); }
   .hx-row { grid-template-columns: 96px minmax(0, 1fr) 84px; gap: 10px; }
   .hx-row .rank-capsule-wrap { transform: scale(.72); transform-origin: left center; margin-right: -34px; }
   .hx-bar { display: none; }
-  .hx-foot { flex-wrap: wrap; gap: 8px; }
+
 }
 
 /* ==========================================================================
@@ -1571,41 +1339,16 @@ select:hover { border-color: var(--border-hi); }
 /* ① 视觉层级：导航卡顶部强调短线 —— 第 129 轮按用户要求删除（曾在第 127 轮加入）。
    数据视图保留（第 130 轮确认：数据卡不删，阶段报告等信息只归数据卡）。 */
 
-/* ② 布局结构：数据页四个面板在宽屏两两并排，缩短纵向滚动。
-   auto-fit 自适应：放不下自动回单列，不新增断点（860 断点全文件不增）。
-   只作用于 #view-data 的直接子面板，不碰任何 panel 内部 padding/margin。
-   🔴 第 131 轮修：原写 `#view-data { display: grid }` 是 ID 选择器（权重100），
-   盖过了 `.view { display: none }`（权重10）→ 数据视图在**其他四个卡下也常驻显示**！
-   必须限定在 `.view.active#view-data`（active 时才 grid；非 active 时回到 .view 的 none）。 */
-@supports (display: grid) {
-  .view.active#view-data > .panel { margin-bottom: 0; }
-  .view.active#view-data {
-    display: grid; gap: 20px; align-content: start;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  }
-  /* 第 173 轮：阶段报告已并入导出，整块独占一行；关于数据（190 轮起含健康度）也整行铺开 */
-  .view.active#view-data > #panel-export,
-  .view.active#view-data > #panel-about { grid-column: 1 / -1; }
-}
-
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，
    零折行风险），时长/评分读数视觉更齐整。 */
-.card-value, .rp-value, .rank-no, .rank-last, .badge-min, .tl-week-total {
+.rank-no, .rank-last, .tl-week-total {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* ④ 留白：卡片标签字距微增（短文本，不改高度/折行），label 与数值的层次更清楚。 */
-.card-label { letter-spacing: 1.4px; }
 
 /* ⑤ 组件风格：全成就勋章展台加两级柔光高光 + 金边，纯 box-shadow 不占布局，
    hover 上浮与描边沿用既有 transition（token 化见 ⑦）。 */
-.badges .badge {
-  box-shadow: var(--card-shine), 0 2px 10px rgba(0, 0, 0, .10);
-}
-.badges .badge:hover {
-  box-shadow: var(--card-shine), 0 6px 18px var(--ring);
-  border-color: var(--tint-border);
-}
 
 /* ⑥ 动效应用：把 ⑦ 的 token 用到视图切换——淡入但**不位移**（位移会动
    getBoundingClientRect，几何套件会红），纯 opacity，reduced-motion 下关闭。 */
@@ -1661,8 +1404,6 @@ select:hover { border-color: var(--border-hi); }
    全部为绘制属性，不参与布局：--rank-row-h 由 app.js 的 fitRankRows()
    按容器高度拟合，圆角与条厚不改变任何行高，首屏行数不变。
    ============================================================ */
-
-.card { border-radius: calc(var(--radius) + 4px); }
 
 .rank-bar { height: 8px; border-radius: 5px; }
 .rank-bar > span { border-radius: 5px; }
@@ -1747,8 +1488,7 @@ select:hover { border-color: var(--border-hi); }
   display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px;
 }
 .gd-kpi:has(.gd-kpi-x) .gd-kpi-k { flex-basis: 100%; }
-.gd-kpi:has(.gd-kpi-x) .gd-kpi-v,
-.gd-kpi:has(.gd-kpi-x) .gd-kpi-x { margin-top: 0; }
+.gd-kpi:has(.gd-kpi-x) .gd-kpi-v, .gd-kpi:has(.gd-kpi-x) .gd-kpi-x { margin-top: 0; }
 
 .gd-sec { margin-top: 22px; }
 .gd-sec-t {
@@ -1837,8 +1577,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 
 @media (max-width: 860px) {
   /* 卡片区：只留主卡（累计时长），其余是导航的重复表达 */
-  .cards { grid-template-columns: 1fr !important; padding: 18px 16px 6px; }
-  .cards .card-nav:not(#card-lifetime) { display: none; }
+
   #card-lifetime { grid-column: auto !important; }
 
   /* 档案抽屉在带刘海的机型上让出底部安全区 */
@@ -1935,26 +1674,20 @@ html.gd-gutter { scrollbar-gutter: stable; }
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-3);
   min-width: 0;
 }
-.corner-tools button,
-.corner-tools a {
+.corner-tools button, .corner-tools a {
   appearance: none; border: 0; background: transparent; padding: 0;
   font: inherit; font-size: inherit; line-height: inherit; letter-spacing: inherit;
   color: var(--text-faint); text-decoration: none; cursor: pointer;
   border-bottom: 1px solid transparent; white-space: nowrap;
   transition: color var(--t-1), border-color var(--t-1);
 }
-.corner-tools button:hover,
-.corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
-.corner-tools button:focus-visible,
-.corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+.corner-tools button:hover, .corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
+.corner-tools button:focus-visible, .corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
 
 /* 第 311 轮：数据工具与分隔点平时隐藏，悬停页脚或键盘聚焦时淡入 */
-.site-footer #corner-tools,
-.site-footer .tools-sep { opacity: 0; pointer-events: none; transition: opacity var(--t-1) var(--ease); }
-.site-footer:hover #corner-tools,
-.site-footer:focus-within #corner-tools { opacity: 1; pointer-events: auto; }
-.site-footer:hover .tools-sep,
-.site-footer:focus-within .tools-sep { opacity: .5; pointer-events: none; }
+.site-footer #corner-tools, .site-footer .tools-sep { opacity: 0; pointer-events: none; transition: opacity var(--t-1) var(--ease); }
+.site-footer:hover #corner-tools, .site-footer:focus-within #corner-tools { opacity: 1; pointer-events: auto; }
+.site-footer:hover .tools-sep, .site-footer:focus-within .tools-sep { opacity: .5; pointer-events: none; }
 /* 触摸设备没有 hover：直接显示，避免工具不可达 */
 @media (hover: none) {
   .site-footer #corner-tools { opacity: 1; pointer-events: auto; }

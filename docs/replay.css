@@ -109,28 +109,9 @@
   min-width: 0;
 }
 .rp-block { min-width: 0; }
-.rp-block-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.rp-block-title {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--text-strong);
-  margin: 0;
-  letter-spacing: -.01em;
-}
-.rp-block-sub { font-size: 12.5px; color: var(--text-faint); white-space: nowrap; }
 
 /* ---- 去除背景填充：面板透明、无边框无阴影 ---- */
-.rp-root .panel,
-.rp-root .panel-main,
-.rp-root .panel-lo {
+.rp-root .panel, .rp-root .panel-main, .rp-root .panel-lo {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -138,18 +119,15 @@
   margin: 0 !important;
   border-radius: 0 !important;
 }
-.rp-root .panel-head { padding: 0 0 10px; margin: 0 0 10px; }
-.rp-root .panel-head h2 { font-size: 17px; font-weight: 500; margin: 0; color: var(--text-dim); }
 
 /* ---- 左栏：点阵 ---- */
-.rp-root .hx-sum { font-size: 14px; line-height: 1.6; margin: 0; color: var(--text-dim); }
-.rp-root .hx-sum b { color: var(--text-strong); }
+
 /* 第 289 轮：缩小行与行间距、月份标签下边距与上下半年两段间距，让下方格子整体上移 */
 .rp-root .hx { --hx-rowgap: calc(var(--hx-gap) * 0.25); }
 .rp-root .hx-months { margin-bottom: 3px; }
 .rp-root .hx-half + .hx-half { margin-top: 12px; }
 .rp-root .hx-ml { font-size: 12.5px; }
-.rp-root .hx-dow span { font-size: 12px; }
+
 /* 第 295 轮：图例 .hx-foot/.hx-legend 已删除，下方明细整体上移 */
 /* 第 283 轮：恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
 .rp-root .hx-c[role="button"] { cursor: pointer; }
@@ -170,8 +148,7 @@
 }
 /* 第 293 轮：展开当日明细时数据卡暂时让位（收起即恢复），把整段左列空间留给游戏列表；
    第 294 轮：六栏退役后 #health 恒空，空壳自动隐藏不占 flex gap */
-#view-replay .rp-stack.is-day-open #rp-sec-data,
-#view-replay #rp-sec-data:has(#health:empty) { display: none; }
+#view-replay .rp-stack.is-day-open #rp-sec-data, #view-replay #rp-sec-data:has(#health:empty) { display: none; }
 .rp-root .hx-day-list {
   flex: 1 1 auto;
   min-height: 0;
@@ -179,13 +156,11 @@
   padding-right: 6px;
 }
 /* 第 292 轮：隐藏汇总界面两个滚动条外观（游戏列表 + 右列时间轴），保留滚轮/触控滚动 */
-#view-replay .hx-day-list,
-#view-replay #rp-sec-timeline {
+#view-replay .hx-day-list, #view-replay #rp-sec-timeline {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-#view-replay .hx-day-list::-webkit-scrollbar,
-#view-replay #rp-sec-timeline::-webkit-scrollbar {
+#view-replay .hx-day-list::-webkit-scrollbar, #view-replay #rp-sec-timeline::-webkit-scrollbar {
   display: none;
 }
 /* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
@@ -230,26 +205,7 @@
 .rp-root .tl-item:last-child .tl-body { padding-bottom: 0; }
 
 /* ---- 右栏：数据 ---- */
-.rp-root .report { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
-.rp-root .rp-cell {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  padding: 16px 0;
-}
-.rp-root .rp-label { font-size: 14px; }
-.rp-root .rp-value { font-size: 30px; margin-top: 4px; }
-.rp-root .rp-sub { font-size: 13px; }
-.rp-root .pace,
-.rp-root .about,
-.rp-root .health { font-size: 12.5px; line-height: 1.65; }
-.rp-root .about { margin-top: 22px; color: var(--text-faint); }
-.rp-root .about strong { color: var(--text-dim); }
-.rp-root .panel-head h2 { font-size: 14px; color: var(--text-faint); }
-.rp-root .about ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
-.rp-root .pie-wrap-compact .pie-name,
-.rp-root .pie-wrap-compact .pie-val { font-size: 13px; }
+
 
 @media (max-width: 1100px) {
   .rp-cols { grid-template-columns: 1fr; gap: 30px; }
@@ -271,10 +227,8 @@
    2) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题；
    3) 第 273 轮：整个视图锁定在视口内 —— 标题+扇形（.rp-summary-head）与左列（点阵+数据卡）
       固定不动，只有右列时间轴（#rp-sec-timeline）在自身容器内滚动。 */
-.rp-root .health { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.rp-root .h-value { white-space: nowrap; }
+
 @media (max-width: 860px) {
-  .rp-root .health { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .rp-fan { padding: 4px 10px 4px 0; }
 
@@ -321,9 +275,8 @@
     gap: 12px;
     overflow: hidden;
   }
-  #view-replay .rp-root .health { margin-bottom: 0; }
-  #view-replay #rp-sec-data .h-item { padding: 7px 6px; }
-  #view-replay #rp-sec-data .h-value { font-size: 16px; }
+
+
   #view-replay #rp-sec-timeline {
     min-height: 0;
     height: 100%;

@@ -16,19 +16,6 @@
      榜单封面显示 130×60，所以 1x 拿 320、2x 拿原图刚好。 */
   const CAPSULE_SET = (appid) => `img/covers/${appid}-320.webp 1x, img/covers/${appid}.webp 2x`;
 
-  /* 第 191 轮（用户）：全成就勋章墙的时长改为「获得全成就时」的大约时长（仅精确到 0.1h，仅供参考），
-     并加全成就日期、按日期由近及远排列。游戏名已按用户要求从勋章下方移除。 */
-  const PERFECT_AT = {
-    '246420': { hours: 38.8, date: '2026.11.27' },   // 王国保卫战
-    '105600': { hours: 102.6, date: '2026.09.09' },  // 泰拉瑞亚
-    '990630': { hours: 6.2, date: '2026.04.07' },    // 最后的篝火
-    '557600': { hours: 3.9, date: '2026.04.06' },    // 画中世界
-    '646570': { hours: 347.4, date: '2026.04.05' },  // 杀戮尖塔
-    '431960': { hours: 57.6, date: '2026.03.10' },   // Wallpaper Engine
-    '733070': { hours: 35.5, date: '2025.12.04' },   // 数独宇宙
-    '3167020': { hours: 68.2, date: '2025.11.27' },  // 逃离鸭科夫
-  };
-
   /* 1x1 透明 GIF 占位（35 字节）：
      胶囊图在真正需要时才赋 src（见 observeCapsules）。用 data URI 而不是
      留空 src —— 空 src 会被解析成「当前页面 URL」，触发二次文档请求。 */
@@ -86,7 +73,6 @@
     ach: null,        // 成就数据：首屏只有 stats（轻量摘要），明细按需加载后才有 games
     achReady: false,  // 成就**明细**（games / achievements）是否已加载
     achLoading: null, // 明细加载中的 Promise（并发去重）
-    achFilter: null,  // 成就页游戏筛选
     achGames: new Map(),      // 第 272 轮：按 appid 单独拉取的成就缓存（单游戏抽屉用）
     achGameLoading: new Map(), // 同 appid 并发去重
     days: new Map(),  // 'YYYY-MM-DD' -> day（全量；日历二级界面按日期直接取用）
@@ -173,15 +159,6 @@
       '</div>'
     ).join('');
   }
-  function achSkeleton(n = 6) {
-    return Array.from({ length: n }, () =>
-      '<div class="sk-row" style="grid-template-columns:40px 1fr 120px">' +
-      '<span class="sk-block" style="width:40px;height:40px;border-radius:8px"></span>' +
-      '<span class="sk-block sk-line"></span>' +
-      '<span class="sk-block sk-date"></span>' +
-      '</div>'
-    ).join('');
-  }
   /** 首屏骨架（兜底）：骨架已由 index.html 静态预置，随首个字节即显示，
    *  不必等本脚本下载执行。这里只处理"HTML 版本较旧、没有预置骨架"的情况
    *  （例如用户缓存了旧 HTML），保证任何情况下都不会露出空白框。 */
@@ -212,17 +189,9 @@
       `<p><strong>⚠ ${msg}</strong></p>` +
       '<p class="load-error-sub">可能是网络波动，或站点正在重新部署（刚推送过更新）。</p>' +
       '<button class="btn" id="btn-reload">重新加载</button>';
-    /* 第 170 轮：按钮可能没插进去（.cards 不存在时 insertAdjacentElement 不执行），
-       原来直接 $('btn-reload').addEventListener 会在错误处理路径二次抛错 → 真白屏。 */
-    const host = document.querySelector('.cards');
-    if (host) {
-      host.insertAdjacentElement('afterend', el);
-      el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
-    } else {
-      // 连 .cards 都没有（旧缓存 HTML）：直接塞进 body，保证错误信息至少可见
-      document.body?.appendChild(el);
-      el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
-    }
+    /* 直接挂到 body，并先绑好重试按钮，保证错误信息可见且不会二次抛错 */
+    document.body?.appendChild(el);
+    el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
   }
 
   // ---------- 主题（第 242 轮：首页固定暖阳米单主题）----------
@@ -349,46 +318,6 @@
     state.achGameLoading.set(key, track);
     return p;
   }
-
-  // ---------- 概览卡片 ----------
-  function lastNDaysTotal(n) {
-    if (!state.allDates.length) return { minutes: 0, start: null, end: null };
-    const end = state.allDates[state.allDates.length - 1];
-    const start = addDaysStr(end, -(n - 1));
-    let minutes = 0;
-    for (const d of eachDate(start, end)) minutes += state.days.get(d)?.total_minutes ?? 0;
-    return { minutes, start, end };
-  }
-
-  /* 第 183 轮（用户）：四张小卡统一「金色大数字 + 白色小字」结构化排版。
-     第 186 轮（用户）：次级数字（58、55）拆出 .cv-mid 中号档，与主卡分钟数字同大小；
-     min/h/%/ 日期等单位保持 .cv-small 小字不变。 */
-  const cvBig = (big, small) => `<b class="cv-big">${big}</b><span class="cv-small">${small}</span>`;
-  const cvMid = (big, pre, mid, post) =>
-    `<b class="cv-big">${big}</b><span class="cv-small">${pre}</span><b class="cv-mid">${mid}</b><span class="cv-small">${post}</span>`;
-  function cvHM(m) { // 小卡时长：27（大）+「 h 」（小，27 与 h 之间留空格）+ 58（中）+「 min」（小）
-    const n = Math.round(Number(m) || 0);
-    if (n <= 0) return cvBig('0', ' min');
-    if (n < 60) return cvBig(n, ' min');
-    const h = Math.floor(n / 60);
-    const r = n % 60;
-    return r === 0 ? cvBig(h, ' h') : cvMid(h, ' h ', r, ' min');
-  }
-  /* 第 172 轮：「数据」卡显示**数据最后更新时间**（meta.generated_at，UTC ISO），
-     按北京时间（UTC+8）转成。第 183 轮（用户）：时间与日期调换位置，时间在前。
-     第 187 轮（用户）：日期升 .cv-mid（与主卡分钟同大小 22px）。
-     第 188 轮（用户）：时间改「09 : 01」——冒号两侧各留一个空格（英文冒号）。 */
-  function fmtDataStampHTML(iso) {
-    if (!iso) return '等待采集';
-    const t = Date.parse(iso);
-    if (!Number.isFinite(t)) return '等待采集';
-    const d = new Date(t + 8 * 3600 * 1000);
-    const p = (n) => String(n).padStart(2, '0');
-    return cvMid(`${p(d.getUTCHours())} : ${p(d.getUTCMinutes())}`, ' ', `${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`, '');
-  }
-
-  /* 第 179 轮：主卡的 30 天走势已按用户要求删除（连同 spark SVG / 快照字段），
-     统计区只留「标签 + 数字」。 */
 
   /** 一周从周一起算，CSV 与时间轴共用（replay.js 的时间轴通过 api 注入本函数） */
   function weekStart(dateStr) {
@@ -872,137 +801,9 @@
       `${rings}</span>`;
   }
 
-  function buildAchSelect() {
-    const sel = $('ach-game');
-    if (!state.ach) {
-      sel.innerHTML = '<option value="">全部游戏</option>';
-      return;
-    }
-    // 按完成度降序排列，完成度相同的按解锁数降序
-    const list = Object.values(state.ach.games ?? {}).sort(
-      (x, y) => y.unlocked / (y.total || 1) - x.unlocked / (x.total || 1) || y.unlocked - x.unlocked,
-    );
-    sel.innerHTML =
-      '<option value="">全部游戏</option>' +
-      list.map((g) => `<option value="${g.appid}">${escapeHtml(g.name)}（${g.unlocked}/${g.total}）</option>`).join('');
-  }
+  /* 旧独立成就面板（buildAchSelect / renderAch）已随「成就栏目」删除；成就展示只在单游戏抽屉内。 */
 
-  function renderAch() {
-    const box = $('ach-list');
-    const hint = $('ach-hint');
-    const stats = state.ach?.stats;
-
-    if (!stats) {
-      hint.textContent = '—';
-      box.innerHTML =
-        '<p class="empty">成就数据尚未采集。成就由每日 23:30（北京时间）的采集任务自动生成，\n        首次采集完成后即可在此查看。</p>';
-      return;
-    }
-
-    // 摘要已就位但明细（285KB）还在路上：给「加载中」而不是误报「暂无成就」
-    if (!state.achReady) {
-      hint.textContent = `已解锁 ${stats.unlocked} / ${stats.total} 项 · 完成度 ${stats.pct}% · 覆盖 ${stats.games} 款游戏`;
-      box.innerHTML = achSkeleton(6);
-      return;
-    }
-
-    const appid = state.achFilter;
-    const games = appid
-      ? [state.ach.games?.[appid]].filter(Boolean)
-      : Object.values(state.ach.games ?? {});
-
-    // 展平后按完成日期由新到旧
-    const rows = [];
-    for (const g of games) {
-      for (const a of g.achievements ?? []) rows.push({ ...a, game: g.name });
-    }
-    rows.sort((x, y) => (y.ts ?? 0) - (x.ts ?? 0));
-
-    hint.textContent = appid
-      ? `${games[0]?.name ?? ''} · 已解锁 ${games[0]?.unlocked ?? 0} / ${games[0]?.total ?? 0} 项`
-      : `已解锁 ${stats.unlocked} / ${stats.total} 项 · 完成度 ${stats.pct}% · 覆盖 ${stats.games} 款游戏`;
-
-    if (!rows.length) {
-      box.innerHTML = '<p class="empty">该游戏暂无已解锁的成就。</p>';
-      return;
-    }
-
-    box.innerHTML = rows
-      .map((a) => {
-        const d = achDate(a.ts);
-        const p = achPctText(a.percent);
-        // 稀有成就（全球完成率 < 10%）名称标金：仅加 class，不改结构与文案，
-        // 布局零影响（.is-gold 只改颜色，不动字号字重）
-        const rare = isRareAch(a.percent) ? ' is-gold' : '';
-        return `<div class="ach-item">
-          <img class="ach-icon" src="${a.icon ?? ''}" alt="" loading="lazy"
-               onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('span'),{className:'icon-ph ach-icon-ph'}))">
-          <div class="ach-main">
-            <div class="ach-name${rare}">${escapeHtml(a.name)}</div>
-            <div class="ach-sub"><span class="ach-game">${escapeHtml(a.game)}</span>${a.desc ? ` · ${escapeHtml(a.desc)}` : ''}</div>
-          </div>
-          <span class="ach-meta">
-            ${p ? `<span class="ach-pct">${p}</span>` : ''}
-            <span class="ach-date">${d ?? '已解锁'}</span>
-          </span>
-        </div>`;
-      })
-      .join('');
-  }
-
-  // ---------- ①d 游戏时间轴（按周聚合，图标大小随时长） ----------
-  /** 短时长格式：'12.3h' / '45min'（时间轴角标用，比 hm 紧凑） */
-  /* 第 307 轮：游戏时间轴渲染已移入按需加载的 replay.js */
-  const PIE_COLORS = [
-    'var(--pie-1)', 'var(--pie-2)', 'var(--pie-3)',
-    'var(--pie-4)', 'var(--pie-5)', 'var(--pie-6)'
-  ];
-  function pieArc(cx, cy, r, a0, a1) {
-    const pt = (a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
-    const large = (a1 - a0) > Math.PI ? 1 : 0;
-    return `M ${cx} ${cy} L ${pt(a0)} A ${r} ${r} 0 ${large} 1 ${pt(a1)} Z`;
-  }
-  function renderGameShare() {
-    const box = $('game-share');
-    if (!box) return;
-    /* 终身累计来自 meta.games_lifetime（Steam playtime_forever），
-       只取有实际时长的游戏；0 分钟的拥有项不进占比。 */
-    const rows = Object.values(state.meta?.games_lifetime ?? {})
-      .map((g) => ({
-        appid: String(g.appid ?? ''),
-        name: g.name || '',
-        minutes: Number(g.lifetime_minutes) || 0,
-      }))
-      .filter((g) => g.appid && g.minutes > 0)
-      .sort((a, b) => b.minutes - a.minutes);
-    if (!rows.length) { box.innerHTML = '<p class="hint">暂无游戏时长数据</p>'; return; }
-    const top = rows.slice(0, 5);
-    const rest = rows.slice(5).reduce((n, r) => n + r.minutes, 0);
-    if (rest > 0) top.push({ appid: 'others', name: 'Others', minutes: rest });
-    const total = top.reduce((n, r) => n + r.minutes, 0);
-    let a0 = -Math.PI / 2;
-    const slices = top.map((r, i) => {
-      const frac = r.minutes / total;
-      const a1 = a0 + frac * Math.PI * 2;
-      const color = PIE_COLORS[i % PIE_COLORS.length];
-      const shape = frac >= 0.999999
-        ? `<circle class="pie-slice" cx="110" cy="110" r="88" fill="${color}"/>`
-        : `<path class="pie-slice" d="${pieArc(110, 110, 88, a0, a1)}" fill="${color}"/>`;
-      a0 = a1;
-      return shape;
-    }).join('');
-    const legend = top.map((r, i) => {
-      const color = PIE_COLORS[i % PIE_COLORS.length];
-      const pct = (r.minutes / total * 100).toFixed(1) + '%';
-      const name = escapeHtml(r.name || '未知游戏');
-      return `<div class="pie-item"><span class="pie-dot" style="background:${color}"></span>` +
-        `<span class="pie-name">${name}</span>` +
-        `<span class="pie-val">${pct}</span></div>`;
-    }).join('');
-    box.innerHTML = `<svg class="pie-svg" viewBox="0 0 220 220" role="img" aria-label="游戏时长占比环形图">` +
-      `${slices}<circle class="pie-hole" cx="110" cy="110" r="56"/></svg>` +
-      `<div class="pie-legend">${legend}</div>`;
-  }
+  /* 旧游戏时长占比环形图（renderGameShare / PIE_COLORS / pieArc）已随数据报告面板删除。 */
 
   /** 第 264 轮：从 meta.generated_at（UTC ISO）取北京时间「小时:分钟」 */
   function dataUpdateHM(iso) {
@@ -1137,41 +938,7 @@
   /* 第 312 轮：删除 #10 悬停底纹（#hero-bg / setHero）—— 跟随封面的整页背景色太花哨，
      改为只在行内做局部反馈（封面微抬 + 行底色/左侧强调条，见 style.css）。 */
 
-  /* ---------- #12 全成就勋章墙 ---------- */
-  function renderBadges() {
-    const panel = $('panel-badges');
-    const box = $('badges');
-    if (!panel || !box) return;
-    const perfect = state.meta?.ach_perfect ?? [];
-    if (!perfect.length) { panel.hidden = true; return; }
-    const gl = state.meta.games_lifetime ?? {};
-    panel.hidden = false;
-    if ($('badge-hint')) $('badge-hint').textContent = `${perfect.length} 款全部解锁`;
-    box.innerHTML = perfect
-      .slice()
-      .sort((a, b) => (PERFECT_AT[String(b)]?.date ?? '').localeCompare(PERFECT_AT[String(a)]?.date ?? ''))
-      .map((appid) => {
-        const g = gl[appid] ?? {};
-        const at = PERFECT_AT[String(appid)];
-        return `<div class="badge" data-appid="${appid}">
-          ${capsuleHtml(appid, { perfect: true, icon: ICON(appid, g.img_icon_url) })}
-          <span class="badge-min">${at ? `${at.hours.toFixed(1)} h` : hm(g.lifetime_minutes ?? 0)}</span>
-          ${at ? `<span class="badge-date">${escapeHtml(at.date)}</span>` : ''}
-        </div>`;
-      })
-      .join('');
-    observeCapsules(box);
-  }
-
-  /* 第 262 轮：周目标与环比节奏模块（weekMinutes / renderPace）随圆环一并退役 */
-
-  /* ---------- #15 阶段报告 ---------- */
-  function renderReport() {
-    /* 第 262 轮清空 #report 与 51% 周环比圆环；第 294 轮六栏数据卡全部退役，
-       仅保留最新快照日与更新时间数字合并到页脚，故 #report 继续留空。 */
-    const box = $('report');
-    if (box) box.innerHTML = '';
-  }
+  /* 第 262 轮：周目标与环比节奏模块随圆环退役；旧「全成就勋章墙」与阶段报告面板均已删除。 */
 
   /* ---------- #19 深链 ---------- */
   function syncHash() {
@@ -1504,13 +1271,11 @@
       window.scrollTo(0, 0);
       state.view = v;
       rpSyncSteve();
-      document.querySelectorAll('.card-nav').forEach((c) => c.classList.toggle('active', c.dataset.view === v));
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
       if (v === 'lifetime') fitRankRows();
       if (v === 'replay') {
         // 第 252 轮：汇总视图，三块一起渲染（点阵图 / 游戏时间轴 / 数据报告）
         if (replayMod) { replayMod.renderDrill(); replayMod.renderTimeline(); }
-        renderReport();
       }
       syncHash();
     };
@@ -1665,9 +1430,7 @@
       }
       renderHealth();
       renderReplayFan();  // 第 269 轮：「玩了什么」标题右侧最近玩过封面扇形叠放
-      renderGameShare();  // 第 173 轮：前 5 名 + Others 时长占比饼图
       bindMore();
-      renderReport();
       // 有深链就按深链走（applyHash 内部已切视图）；没有就用默认视图。
       // 首屏不播 View Transition：过渡回调是异步的，会把深链打开的详情面板又关回去。
       if (!applyHash()) switchView('lifetime', { instant: true });
