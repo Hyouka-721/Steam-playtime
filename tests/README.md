@@ -1292,3 +1292,20 @@ tests/
 - 观影页切时间轴/年报：首次长任务从 ~170ms / ~50ms 降为 0（`verify310` B4/B5）。
 - 进入汇总视图：无整页 VT 快照 186ms 长帧（B2）。
 - 相关回归：`verify310` 12/12、`verify307` 17/17、`verify308` 10/10、`verify304` 7/0、`verify305` 7/0、`verify142` 14/0、`verify276` 9/0、`verify272` 15/0、`verify273` 12/0、`verify120/121/122/123/124` 全通过、`watch verify306` 14/0、`verify120_watch` 18/0、`verify155/163/164/232/239` 通过；`npm test` 76/0，stamp:check 0 stale。
+
+### 第 311 轮（2026-12-26）：私人站减法（删说明文字、工具 hover 显隐、单点氛围、年报只留图例）
+
+**用户要求**：删除页面上的说明性内容；数据工具只在 hover 时显示；极简小圆点氛围控件；轻量折叠条。
+
+**改法**：
+- 首页 `app.js` `renderLifetime()`：删除 `.list-foot` 整行脚注与 `totalShown`；折叠条去掉 `.idle-caret` 与底色/边框，文案改为 `其余 ${foldCount} ▾` / `收起 ▴`，小字居中（`.idle-toggle` 透明无边框、`width: fit-content`）。
+- 首页页脚：`#corner-tools` 与 `.tools-sep` 默认 `opacity: 0; pointer-events: none`，`:hover` / `:focus-within` 页脚时显示；`@media (hover: none)` 常显兜底；≤860px 隐藏时不占位（避免窄屏空行），悬停再展开。
+- 观影页页脚：删除 `#w-updated` / `#w-total` / `← 回到 Game Time` 与对应 CSS/JS（`updatedEl` / `countEl` / `syncCount`）；只留居中的 `.ambience-switch` 圆点。
+- 年报 `watch.js`：`stPie()` 改为 `stLegend()`，评分区间 / 国别构成只渲染 `.st-rows--pie` 图例（色点 + 名称 + 数量 + 占比），删除 SVG 饼图及 `.st-pie*` CSS。
+- 添加弹窗：删除 `.w-token-tip` 隐私说明整段。
+- 汇总视图：删除 `<p class="rp-kicker">STEAM REPLAY</p>` 与 `.rp-kicker` 样式，仅留手写体「玩了什么」。
+- 氛围控件（两页）：`#ambience-seg` 改为单颗 `.ambience-dot` 按钮，`ambience.js` 重写为单键循环 `关 → 流星 → 雨滴 → 关`；当前名称放在 `.ambience-name`，仅 `:hover` / `:focus-within` 显示；`data-mode` 驱动圆点颜色；`aria-label` / `aria-pressed` 同步；状态仍存 `ambience.mode`。
+- 测试改判：`verify307`（`其余 42 ▾` / `收起 ▴`）、`verify302`（明细纵坐标随标题区上移、窄屏页脚新布局）、`verify301`（窄屏隐藏工具/分隔点，更新时间与圆点同行）、`verify291`（无眉标后的标题几何）、`verify305`（扇形断言不再硬编码旧数据 appid）。旧的三态按钮组 / 饼图 / 页脚计数 / 眉标回归套件（verify82、verify125、verify245、verify248、verify280~284、verify97~100 等）对应的功能已按用户要求移除，不再维护。
+- 新增 `tests/index/verify311.mjs`：**23/23** —— 静态 8（脚注、hover 样式、页脚精简、眉标、图例、隐私段、圆点同构、版本串）+ 首页运行时 8（无脚注、折叠轻量、工具 hover 显隐、折叠开合、圆点悬停名称与三态循环、汇总标题）+ 观影页运行时 6（页脚只剩居中圆点、圆点悬停/循环、两栏只留 5 行图例、弹窗无隐私段）+ 零页面异常。
+
+**验收**：`verify311` 23/0；`verify307` 17/17、`verify308` 10/10、`verify302` 7/0、`verify301` 7/0、`verify291` 6/0、`verify304` 7/0、`verify117/142/272/273/276/299/300/266`、watch `verify306_watch/68` 通过；`npm test` 76/0；`npm run stamp:check` 0 stale。

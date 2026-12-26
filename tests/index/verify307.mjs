@@ -73,7 +73,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   ok(`B1 ${w}：首屏零 replay 请求、默认 Top 15 + 剩余 42 款单折叠、总行数不丢`,
     !reqs.some((u) => /replay\.(css|js)/.test(u)) &&
     s.direct === 15 && s.tail === 42 && s.idle === 17 &&
-    s.tailHidden === true && !s.idleToggle && !s.idleList && s.tailLabel === '展开剩余游戏', s);
+    s.tailHidden === true && !s.idleToggle && !s.idleList && s.tailLabel === '其余 42 ▾', s);
   ok(`B2 ${w}：共享 token 生效`, s.rMd === '12px' && s.sp2 === '8px', s);
 
   // 展开/收起长尾
@@ -86,7 +86,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     nums: [...document.querySelectorAll('#tail-list .rank-no')].map((e) => Number(e.textContent))
   }));
   ok(`B3 ${w}：剩余展开后序号 16~57 连续、可收起`,
-    !opened.hidden && opened.expanded === 'true' && opened.label === '收起剩余游戏' &&
+    !opened.hidden && opened.expanded === 'true' && opened.label === '收起 ▴' &&
     opened.nums.length === 42 && opened.nums.every((n, i) => n === 16 + i), opened);
   await p.click('#tail-toggle');
   await p.waitForTimeout(150);

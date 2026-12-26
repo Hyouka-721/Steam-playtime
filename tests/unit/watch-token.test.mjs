@@ -16,7 +16,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 test('录入弹窗有「记住本机」勾选，默认不勾选（第 171 轮）', () => {
   assert.match(html, /id="add-token-remember"/);
   assert.match(html, /<input type="checkbox" id="add-token-remember"> 记住本机/);
-  assert.match(html, /默认只在本次页面会话使用，不写 localStorage/);
+  /* 第 311 轮：弹窗里的隐私说明整段删除；「记住本机」能力与下方 JS 契约保留 */
+  assert.doesNotMatch(html, /默认只在本次页面会话使用|不写 localStorage|页面源码里不含任何密钥/);
   assert.doesNotMatch(html, /它只存在这台设备的 localStorage/);
 });
 

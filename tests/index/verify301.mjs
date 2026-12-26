@@ -61,10 +61,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   });
   /* 1440 单行：四元素距顶均精确 8px；390 窄屏换行：首行（更新时间 + 分隔点）距顶 8px，
      换行后的工具与氛围顺序在下、不重叠（换行间距由 flex gap 决定）。 */
+  /* 第 311 轮：390 窄屏隐藏工具与分隔点，更新时间与圆点同行距顶 8px */
   const alignOk = w === 1440
     ? [r.updated, r.dot, r.tools, r.amb].every((x) => x.top === 8)
-    : r.updated.top === 8 && r.dot.top === 8 &&
-      r.tools.top > r.updated.top + r.updated.h && r.amb.top > r.tools.top + r.tools.h;
+    : r.updated.top === 8 && r.amb.top === 8 && r.dot.h === 0 && r.tools.h === 0;
   ok(`B1 ${w}px 左侧文字与氛围控件距顶统一精确 8px、零溢出`,
     r.padTop === '8px' && r.align === 'flex-start' && alignOk && r.overflowX === 0 &&
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json', r);

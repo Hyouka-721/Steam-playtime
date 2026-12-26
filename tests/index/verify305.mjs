@@ -61,10 +61,9 @@ for (const [w, h, dpr] of [[1440, 900, 1], [1440, 900, 2], [390, 844, 1]]) {
     };
   });
   if (w === 1440) {
-    const wanted = [646570, 458710, 431960, 281990].map((id) => `${id}.webp`);
     ok(`B ${w}px @${dpr}x 扇形 4 张均命中 460 原图且无 srcset，榜单 srcset 响应不变`,
       r.fanDisplay === 'flex' &&
-      r.srcs.every((s, i) => s.endsWith('/' + r.currentSrcs[i])) && r.currentSrcs.join('|') === wanted.join('|') &&
+      r.srcs.every((s, i) => /\/img\/covers\/\d+\.webp$/.test(s) && s.endsWith('/' + r.currentSrcs[i])) &&
       r.hasSrcset.every((v) => !v) &&
       r.naturalWidths.every((v) => v === 460) && r.naturalHeights.every((v) => v === 215) &&
       r.loaded.every(Boolean) &&

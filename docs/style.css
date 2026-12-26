@@ -1027,22 +1027,19 @@ select:hover { border-color: var(--border-hi); }
    .rank-last 上的 position:relative 是历史残留（已无绝对定位子元素），留着无害。 */
 /* 第 98 轮：去掉右边 4px 的 margin —— 它让这段右对齐文字比面板内容右缘多缩 4px，
    与左边 49.0 的基准不对称（审计里是全页唯一偏离基准的内容块）。 */
-.list-foot { text-align: right; color: var(--text-faint); font-size: 13px; margin: 10px 0 2px; }
-.list-foot-dim { opacity: .75; }
+/* 第 311 轮：删除榜单脚注说明行（.list-foot / .list-foot-dim） */
 
-/* ---- 剩余游戏的折叠区（已游玩长尾 + 从未启动合并为单栏） */
+/* ---- 第 311 轮：剩余游戏折叠区改为轻量小字（无底色块、无边框、一行居中） ---- */
 .idle-toggle {
-  display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
-  margin: 10px 0 2px; padding: var(--sp-2) var(--sp-3); border-radius: 9px;
-  border: 1px dashed var(--border); background: var(--sunken);
-  color: var(--text-dim); font-size: 13px; user-select: none;
-  transition: border-color var(--t-1), color var(--t-1), background var(--t-1);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  margin: 8px auto 4px; padding: 4px 10px; width: fit-content;
+  border: 0; border-radius: var(--r-pill); background: transparent;
+  color: var(--text-faint); font-size: 12.5px; line-height: 1.5; letter-spacing: .04em;
+  user-select: none;
+  transition: color var(--t-1), opacity var(--t-1);
 }
-.idle-toggle:hover, .idle-toggle:focus-visible {
-  border-color: var(--tint-border); color: var(--accent); outline: none;
-}
-.idle-toggle.open { border-style: solid; border-color: var(--border); background: var(--panel-2); }
-.idle-caret { display: inline-block; width: 12px; text-align: center; transition: transform var(--t-1); }
+.idle-toggle:hover, .idle-toggle:focus-visible { color: var(--accent); outline: none; }
+.idle-toggle.open { color: var(--text-dim); }
 #tail-list { padding-top: var(--sp-1); }
 
 /* ---- 二级趋势界面（游戏累计下钻） ---- */
@@ -1971,6 +1968,29 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
 .corner-tools button:focus-visible,
 .corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
+
+/* 第 311 轮：数据工具与分隔点平时隐藏，悬停页脚或键盘聚焦时淡入 */
+.site-footer #corner-tools,
+.site-footer .tools-sep { opacity: 0; pointer-events: none; transition: opacity var(--t-1) var(--ease); }
+.site-footer:hover #corner-tools,
+.site-footer:focus-within #corner-tools { opacity: 1; pointer-events: auto; }
+.site-footer:hover .tools-sep,
+.site-footer:focus-within .tools-sep { opacity: .5; pointer-events: none; }
+/* 触摸设备没有 hover：直接显示，避免工具不可达 */
+@media (hover: none) {
+  .site-footer #corner-tools { opacity: 1; pointer-events: auto; }
+  .site-footer .tools-sep { opacity: .5; pointer-events: none; }
+}
+/* 窄屏页脚只有一行：隐藏的工具不再占位（悬停/聚焦时再展开），圆点靠右 */
+@media (max-width: 860px) {
+  .site-footer #corner-tools, .site-footer .tools-sep { display: none; }
+  .site-footer:hover #corner-tools, .site-footer:focus-within #corner-tools { display: inline-flex; }
+  .site-footer:hover .tools-sep, .site-footer:focus-within .tools-sep { display: inline; }
+}
+@media (max-width: 860px) and (hover: none) {
+  .site-footer #corner-tools { display: inline-flex; }
+  .site-footer .tools-sep { display: inline; }
+}
 /* 第 300 轮的 translateY(8px) 已由第 301 轮撤除，改由页脚顶内边距 8px + 顶部对齐统一间距。 */
 
 /* ============================================================

@@ -32,8 +32,7 @@
   var gridEl = document.getElementById('w-grid');
   var tlEl = document.getElementById('w-tl');
   var emptyEl = document.getElementById('w-empty');
-  var updatedEl = document.getElementById('w-updated');
-  var countEl = document.getElementById('w-total');   // 第 82 轮：页脚「共 N 部影视剧」
+  /* 第 311 轮：页脚只留氛围圆点，w-updated / w-total / syncCount 已删除。 */
   // 2026-10-24 第 56 轮：网格 / 时间轴改由史蒂夫头像单选切换（原 .w-layout-btn 组已删除），
   // 头像同时负责 aria-pressed 与 title / aria-label 的动态同步。
   var avatarEl = document.getElementById('w-avatar');
@@ -515,33 +514,12 @@
     { y: '2019', t: '我想吃掉你的胰脏' },
     { y: '2018', t: '阿甘正传' }
   ];
-  function stPie(pairs, ariaLabel) {
+  /* 第 311 轮（用户）：评分区间 / 国别构成只留图例，饼图 SVG 已删除。
+     图例复用 .st-row 家族（.st-row--pie），颜色圆点沿用原色板，口径不变。 */
+  function stLegend(pairs) {
     var total = 0;
     pairs.forEach(function (p) { if (p.v > 0) total += p.v; });
     if (!total) return '';
-    var live = pairs.filter(function (p) { return p.v > 0; });
-    var cx = 50, cy = 50, r = 46;
-    function pt(deg) {
-      var rad = deg * Math.PI / 180;
-      return (cx + r * Math.cos(rad)).toFixed(2) + ' ' + (cy + r * Math.sin(rad)).toFixed(2);
-    }
-    var slices;
-    if (live.length === 1) {
-      /* 只剩一档时画整圆：留缝会多出一个缺口，看着像掉了一块 */
-      slices = '<circle class="st-pie-slice" cx="50" cy="50" r="46" fill="' + live[0].c + '">' +
-        '<title>' + esc(live[0].k) + ' ' + live[0].v + '</title></circle>';
-    } else {
-      var ang = -90;
-      slices = live.map(function (p) {
-        var sweep = p.v / total * 360;
-        var a0 = ang, a1 = ang + sweep;
-        ang += sweep;
-        if (a1 - a0 < 0.5) a1 = a0 + 0.5;   /* 极小的片也留一丝可见面积 */
-        return '<path class="st-pie-slice" d="M ' + cx + ' ' + cy + ' L ' + pt(a0) +
-          ' A ' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + pt(a1) + ' Z" fill="' +
-          p.c + '"><title>' + esc(p.k) + ' ' + p.v + '</title></path>';
-      }).join('');
-    }
     var legend = pairs.map(function (p) {
       var pct = p.v / total * 100;
       return '<div class="st-row st-row--pie' + (p.v ? '' : ' is-zero') + '">' +
@@ -551,11 +529,7 @@
         '<span class="st-row-pct">' + pct.toFixed(1) + '%</span>' +
       '</div>';
     }).join('');
-    return '<div class="st-pie">' +
-      '<svg class="st-pie-chart" viewBox="0 0 100 100" role="img" aria-label="' + esc(ariaLabel) + '">' +
-        slices + '</svg>' +
-      '<div class="st-rows st-rows--pie">' + legend + '</div>' +
-    '</div>';
+    return '<div class="st-rows st-rows--pie">' + legend + '</div>';
   }
   function renderStats() {
     if (!statsEl) return;
@@ -679,11 +653,11 @@
     var panels = '<div class="st-panels">' +
       '<section class="st-panel" data-panel="months"><h3>月度分布</h3>' + stBars(months, monthMax) + '</section>' +
       '<section class="st-panel" data-panel="buckets"><h3>评分区间</h3>' +
-        (stPie(buckets, '评分区间饼图') || '<p class="st-empty">这个范围内还没有评分记录</p>') + '</section>' +
+        (stLegend(buckets) || '<p class="st-empty">这个范围内还没有评分记录</p>') + '</section>' +
       '<section class="st-panel" data-panel="country"><h3>国别构成' +
         (noCountry ? '<span class="st-hint">' + noCountry + ' 部待补</span>' : '') + '</h3>' +
         (countries.length
-          ? stPie(countries, '国别构成饼图')
+          ? stLegend(countries)
           : '<p class="st-empty">还没有国别数据 —— 点右下角 + 或编辑任意条目即可填写</p>') +
       '</section>' +
       '<section class="st-panel" data-panel="years"><h3>逐年趋势</h3>' +
@@ -789,13 +763,6 @@
   }
 
   /* ---------- 总渲染 ---------- */
-  /* 第 82 轮：页脚影视剧总数。取 ALL.length（全量），与当前「类型」筛选**无关** ——
-     筛到只剩 3 部时也照样报总数，否则这个数字会跟筛选结果混淆。
-     放在 paint() 里同步：加载 / 新增 / 编辑 / 删除之后都会重绘，数字自动跟上。 */
-  function syncCount() {
-    if (countEl) countEl.textContent = '共 ' + ALL.length + ' 部影视剧';
-  }
-
   /* 第 164 轮：首屏快照。用户点刷新按钮时，watch.js 尚未执行完的那 500ms 里
      海报墙是空的（逐帧实测：1536ms 时 w-grid 存在但 0 张、2058ms 才 136 张）。
      每次 paint 完成后把三个视图的 HTML 存进 sessionStorage，watch.html 在
@@ -809,14 +776,12 @@
         layout: layoutNow,
         gridHtml: gridEl.innerHTML,
         tlHtml: tlEl ? tlEl.innerHTML : '',
-        statsHtml: statsEl ? statsEl.innerHTML : '',
-        updated: updatedEl ? updatedEl.textContent : ''
+        statsHtml: statsEl ? statsEl.innerHTML : ''
       }));
     } catch (e) { /* 隐私模式 / 配额满：静默降级 */ }
   }
 
   function paint() {
-    syncCount();
     try {
     paintInner();
     } finally {
@@ -1613,8 +1578,6 @@
         ALL = ALL.filter(function (x) { return x && x.id !== oldId; });
         ALL.push(item);
         ALL.sort(cmpTime);
-        // 更新数据来源时间，页脚「更新于 …」跟着走
-        updatedEl.textContent = '更新于 ' + localStamp(new Date()).slice(0, 10);
         paint();
         resetAddChrome();
         closeAdd();
@@ -1666,7 +1629,6 @@
       })
       .then(function () {
         ALL = ALL.filter(function (x) { return x && x.id !== delId; });
-        updatedEl.textContent = '更新于 ' + localStamp(new Date()).slice(0, 10);
         paint();
         resetAddChrome();
         closeAdd();
@@ -2177,7 +2139,6 @@
   if (boot && Array.isArray(boot.items) && boot.items.length) {
     bootUsed = true;
     ALL = boot.items.slice().sort(cmpTime);
-    if (boot.updated_at) updatedEl.textContent = '更新于 ' + String(boot.updated_at).slice(0, 10);
     paint();  // 秒渲染：DOM 解析到这里海报墙就出来了，不等任何网络请求
     schedulePrewarm();
   }
@@ -2188,7 +2149,6 @@
       // 内联数据与最新数据一致 → 画面已是对的，别重绘（避免闪烁 + 省一次全墙重建）
       if (bootUsed && stamp === (boot.updated_at || '')) return;
       ALL = res.items.slice().sort(cmpTime);
-      updatedEl.textContent = stamp ? '更新于 ' + String(stamp).slice(0, 10) : '';
       paint();
       schedulePrewarm();
     })

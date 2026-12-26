@@ -60,14 +60,14 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 }
 </style>
 <link rel="stylesheet" href="tokens.css?v=1454ddc4">
-<link rel="stylesheet" href="style.css?v=eaf101e5">
-<link rel="stylesheet" href="rain.css?v=5aa48cf1">
+<link rel="stylesheet" href="style.css?v=608c999a">
+<link rel="stylesheet" href="rain.css?v=f25457e8">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
 <link rel="stylesheet" href="motion.css?v=1b6af8cc">
 <!-- 第 307 轮：汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
      首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
-<script>window.__LAZY__ = { replayCss: 'replay.css?v=798ce9cd', replayJs: 'replay.js?v=eccec368' };</script>
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=18d4a92d', replayJs: 'replay.js?v=eccec368' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -207,7 +207,6 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
   <div id="rp-root" class="rp-root">
     <div class="rp-summary-head">
       <div class="rp-summary-titles">
-        <p class="rp-kicker">STEAM REPLAY</p>
         <h2 class="rp-title">玩了什么</h2>
       </div>
       <!-- 第 269 轮：标题区右侧「最近玩过」封面扇形叠放（方案 D），由 app.js 按最近游玩时间填充，纯装饰 -->
@@ -264,25 +263,18 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 
 <footer class="site-footer">
   <span id="footer-updated">数据更新于12-25 18:01</span>
-  <span class="dot">·</span>
-  <!-- 第 299 轮：删除页脚观影记录文字入口（header 小黄人仍可进入观影记录），
-       数据工具移到该文字入口原位置，氛围控件仍靠右。 -->
-  <!-- 第 266 轮：数据工具选项，复用 app.js 已有的 csvDaily / csvLifetime。
-       第 267 轮：改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角。 -->
+  <!-- 第 311 轮：数据工具平时隐藏，悬停页脚（或键盘聚焦）时才淡入显示 -->
+  <span class="dot tools-sep">·</span>
   <span class="corner-tools" id="corner-tools" role="group" aria-label="数据工具">
     <button type="button" id="corner-daily">下载每日时长 CSV</button>
     <button type="button" id="corner-lifetime">下载游戏累计 CSV</button>
     <a href="data/meta.json" target="_blank" rel="noopener" id="corner-meta">查看 meta.json</a>
   </span>
-  <!-- 第 125 轮：三态氛围控件（关 / 流星 / 雨滴），状态存 localStorage['ambience.mode']，
-       两页共用；切换页面时保持同一氛围。旧 .fx-switch / .rain-toggle 已合并。 -->
-  <span class="ambience-switch">
-    <span class="ambience-label">氛围</span>
-    <span class="ambience-seg" id="ambience-seg" role="group" aria-label="背景氛围效果">
-      <button type="button" data-amb="off" aria-pressed="false">关</button>
-      <button type="button" data-amb="meteor" aria-pressed="true">流星</button>
-      <button type="button" data-amb="rain" aria-pressed="false">雨滴</button>
-    </span>
+  <!-- 第 311 轮：氛围控件缩成一颗小圆点，点击按 关→流星→雨滴 循环，悬停显示当前名称 -->
+  <span class="ambience-switch" data-mode="meteor">
+    <button type="button" class="ambience-dot" id="ambience-seg" aria-label="氛围：流星（点击切换）" aria-pressed="true">
+      <span class="ambience-name" aria-hidden="true">流星</span>
+    </button>
   </span>
 </footer>
 
@@ -297,14 +289,14 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=e7705fdd" onerror="__appFail()"></script>
+<script src="app.js?v=563660a3" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。
      顺序沿用 motion → fx → rain → ambience；ambience.js 自带就绪轮询（先到先应用）。 -->
 <script>
 (function () {
-  var decor = ['motion.js?v=2d3613ca', 'fx.js?v=5b3864e5', 'rain.js?v=ec1fc066', 'ambience.js?v=2a133b70'];
+  var decor = ['motion.js?v=2d3613ca', 'fx.js?v=5b3864e5', 'rain.js?v=ec1fc066', 'ambience.js?v=002abf11'];
   function loadDecor() {
     decor.forEach(function (src) {
       var s = document.createElement('script');

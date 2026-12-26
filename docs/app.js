@@ -562,7 +562,6 @@
     const idle = list.filter((g) => g.lifetime_minutes === 0);
 
     const max = Math.max(...played.map((g) => g.lifetime_minutes), 1);
-    const totalShown = played.reduce((a, g) => a + g.lifetime_minutes, 0);
     /* 色阶的归一基准：已玩游戏里「距上次游玩最久」的天数。
        注意 getTime 用 UTC 零点对齐，避免时区把 1 天算成 0 天。 */
     const snapMs = Date.parse(`${state.meta?.last_snapshot_date}T00:00:00Z`);
@@ -620,7 +619,7 @@
 
     /* 第 307 轮：榜单分层 —— 默认只展开头部 RANK_TOP 名，长尾按需折叠。
        第 309 轮：默认前 10 → 15 名；其余已游玩长尾与从未启动游戏合并进同一个
-       #tail-list，由唯一折叠栏「展开剩余游戏」统一展开/收起，序号仍连续。
+       #tail-list，由唯一折叠栏「其余 N ▾ / 收起 ▴」统一展开/收起，序号仍连续。
        折叠区行仍一次性渲染（hidden），展开时才由 observeCapsules 登记图片请求。 */
     const RANK_TOP = 15;
     const top = played.slice(0, RANK_TOP);
@@ -633,22 +632,15 @@
         idle.map((g, i) => rowHtml(g, played.length + i)).join('');
       html +=
         `<div class="idle-toggle" id="tail-toggle" role="button" tabindex="0" aria-expanded="false">` +
-        `<span class="idle-caret">▸</span>` +
-        `<span class="idle-label">展开剩余游戏</span>` +
+        `<span class="idle-label">其余 ${foldCount} ▾</span>` +
         `</div>` +
         `<div id="tail-list" class="rank-list" hidden>${restHtml}</div>`;
     }
-    html +=
-      `<p class="list-foot">共 ${played.length} 款已游玩游戏 · 合计 ${hm(totalShown)}` +
-      `　<span class="list-foot-dim">条长 = 累计时长 · 颜色 = 距上次游玩越久越冷</span>` +
-      (foldCount ? `　<span class="list-foot-dim">默认展示前 ${RANK_TOP} 名</span>` : '') +
-      (idle.length ? `　<span class="list-foot-dim">另有 ${idle.length} 款从未启动</span>` : '') +
-      `</p>`;
 
     box.innerHTML = html;
     paintRankColors();   // 第 203 轮：按当前主题给色阶上色（必须在 innerHTML 之后）
     observeCapsules(box); // 登记新渲染出的胶囊图（视口临近才真正下载）
-    if (foldCount) bindFoldToggle('tail-toggle', 'tail-list', '展开剩余游戏', '收起剩余游戏');
+    if (foldCount) bindFoldToggle('tail-toggle', 'tail-list', `其余 ${foldCount} ▾`, '收起 ▴');
     fitRankRows();
     savePaintSnapshot(); // 第148轮：渲染完成即存首屏快照，下次刷新先恢复再更新
   }
@@ -706,14 +698,12 @@
     const toggle = $(toggleId);
     const list = $(listId);
     if (!toggle || !list) return;
-    const caret = toggle.querySelector('.idle-caret');
     const label = toggle.querySelector('.idle-label');
     const flip = () => {
       const willOpen = list.hidden;
       list.hidden = !willOpen;
       toggle.setAttribute('aria-expanded', String(willOpen));
       toggle.classList.toggle('open', willOpen);
-      caret.textContent = willOpen ? '▾' : '▸';
       label.textContent = willOpen ? closeText : openText;
       // 展开时才把折叠区里的胶囊图登记进观察器：收起状态下不产生任何请求
       if (willOpen) observeCapsules(list);

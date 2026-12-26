@@ -68,48 +68,71 @@
   .rain-streak { animation: none; }
 }
 
-/* ---------------- 三态氛围控件：关 / 流星 / 雨滴 ---------------- */
+/* ---------------- 第 311 轮：氛围控件缩成一颗小圆点 ----------------
+   点击按 关 → 流星 → 雨滴 循环；悬停/聚焦只显示当前名称。状态仍存
+   localStorage['ambience.mode']，两页共用。 */
 .ambience-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   margin-left: auto;
 }
-.ambience-label {
-  font-size: 13px;
+.ambience-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: var(--text-faint);
-  letter-spacing: .5px;
-}
-.ambience-seg {
-  display: flex;
-  gap: 4px;
-}
-.ambience-seg button {
-  padding: 3px 11px;
-  font-size: 13px;
-  line-height: 1.5;
-  font-family: inherit;
-  color: var(--text);
-  background: var(--sunken);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm, 8px);
   cursor: pointer;
   outline: none;
-  transition: color .15s, border-color .15s, background .15s;
 }
-.ambience-seg button:hover:not(:disabled) { border-color: var(--border-hi); }
-.ambience-seg button[aria-pressed="true"] {
-  color: var(--accent);
-  background: var(--tint-2);
-  border-color: var(--tint-border);
+.ambience-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  opacity: .38;
+  transition: background var(--t-1), opacity var(--t-1), box-shadow var(--t-1), transform var(--t-1);
 }
-.ambience-seg button:disabled { opacity: .45; cursor: not-allowed; }
-.ambience-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ambience-switch[data-mode="meteor"] .ambience-dot::before {
+  background: var(--accent);
+  opacity: .9;
+  box-shadow: 0 0 0 3px var(--tint-1);
+}
+.ambience-switch[data-mode="rain"] .ambience-dot::before {
+  background: #8aa7c0;
+  opacity: .85;
+  box-shadow: 0 0 0 3px var(--tint-1);
+}
+.ambience-dot:hover::before { opacity: 1; transform: scale(1.15); }
+.ambience-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ambience-dot:disabled { opacity: .4; cursor: not-allowed; }
+.ambience-name {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 3px 8px;
+  border-radius: var(--r-xs, 6px);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity var(--t-1), transform var(--t-1);
+}
+.ambience-switch:hover .ambience-name,
+.ambience-switch:focus-within .ambience-name { opacity: 1; transform: none; }
 
-@media (max-width: 860px) {
-  .ambience-switch { margin-left: 0; width: 100%; justify-content: flex-end; }
-  .ambience-seg button { padding: 3px 9px; }
-}
 
 @media print {
   #rain-layer,

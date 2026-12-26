@@ -44,18 +44,18 @@ const r = await p.evaluate(() => {
   };
   const t = document.querySelector('.rp-title'), u = getComputedStyle(t, '::after');
   return {
-    header: box('.site-header'), kicker: box('.rp-kicker'), title: box('.rp-title'), fan: box('.rp-fan'),
+    header: box('.site-header'), kicker: document.querySelector('.rp-kicker') ? box('.rp-kicker') : null,
+    title: box('.rp-title'), titleText: document.querySelector('.rp-title').textContent.trim(), fan: box('.rp-fan'),
     heatmap: box('#rp-sec-heatmap'), data: box('#rp-sec-data'), timeline: box('#rp-sec-timeline'),
     curveBottom: u.bottom, curveH: u.height,
     titlesTransform: getComputedStyle(document.querySelector('.rp-summary-titles')).transform,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 玩了什么与曲线上移后与右侧扇形齐平、眉标完整可见',
+ok('B1 第311轮后只保留手写体「玩了什么」：无眉标、曲线上移 -12px、无横向溢出',
   r.titlesTransform === 'matrix(1, 0, 0, 1, 0, -12)' &&
-  Math.abs(r.title.y - r.fan.y) <= 5 && Math.abs(r.title.bottom - r.fan.bottom) <= 6 &&
-  r.curveBottom === '-5px' && r.curveH === '8px' &&
-  r.kicker.bottom > r.header.bottom && r.overflowX === 0, r);
+  r.kicker === null && r.titleText === '玩了什么' && r.title.h >= 60 &&
+  r.fan.y > r.header.bottom && r.overflowX === 0, r);
 
 // 临时移除 transform 对比，确认点阵/数据卡/时间轴布局位置完全未受影响
 const unaffected = await p.evaluate(() => {

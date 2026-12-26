@@ -19,8 +19,8 @@
      两页各存一份 14.7KB；共享后浏览器缓存命中，第二页零下载）。 -->
 <link rel="stylesheet" href="tokens.css?v=1454ddc4">
 <link rel="stylesheet" href="font.css?v=5d93f21d">
-<link rel="stylesheet" href="watch.css?v=7657b690">
-<link rel="stylesheet" href="rain.css?v=5aa48cf1">
+<link rel="stylesheet" href="watch.css?v=fece7c03">
+<link rel="stylesheet" href="rain.css?v=f25457e8">
 <!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=1b6af8cc">
 <!-- WATCH_BOOT_START -->
@@ -121,8 +121,6 @@
       if (tl && s.tlHtml) { tl.innerHTML = s.tlHtml; tl.hidden = s.layout !== 'timeline'; }
       if (stats && s.statsHtml) { stats.innerHTML = s.statsHtml; stats.hidden = s.layout !== 'stats'; }
       // 快照的图都是 src 直写，恢复后可立即显示；不依赖任何外部资源
-      var updated = document.getElementById('w-updated');
-      if (updated && s.updated) updated.textContent = s.updated;
     } catch (e) { /* 隐私模式 / 配额满：静默降级，不影响页面 */ }
   })();
   </script>
@@ -148,21 +146,11 @@
 </main>
 
 <footer class="w-foot">
-  <span id="w-updated">—</span>
-  <span class="w-foot-sep">·</span>
-  <!-- 第 82 轮：影视剧总数（全量，不随「类型」筛选变化），由 watch.js 在每次渲染时同步 -->
-  <span id="w-total">共 — 部影视剧</span>
-  <span class="w-foot-sep">·</span>
-  <a href="index.html?stay=1">← 回到 Game Time</a>
-  <!-- 第 125 轮：三态氛围控件（关 / 流星 / 雨滴），状态存 localStorage['ambience.mode']，
-       两页共用；切换页面时保持同一氛围。旧 .fx-switch / .rain-toggle 已合并。 -->
-  <span class="ambience-switch">
-    <span class="ambience-label">氛围</span>
-    <span class="ambience-seg" id="ambience-seg" role="group" aria-label="背景氛围效果">
-      <button type="button" data-amb="off" aria-pressed="false">关</button>
-      <button type="button" data-amb="meteor" aria-pressed="true">流星</button>
-      <button type="button" data-amb="rain" aria-pressed="false">雨滴</button>
-    </span>
+  <!-- 第 311 轮：页脚只留氛围圆点（更新于 / 总数 / 返回链接均已删） -->
+  <span class="ambience-switch" data-mode="meteor">
+    <button type="button" class="ambience-dot" id="ambience-seg" aria-label="氛围：流星（点击切换）" aria-pressed="true">
+      <span class="ambience-name" aria-hidden="true">流星</span>
+    </button>
   </span>
 </footer>
 
@@ -265,8 +253,6 @@
 
       <details class="w-token" id="add-token-box">
         <summary>GitHub Token<span class="w-hint" id="add-token-state">未设置</span></summary>
-        <p class="w-token-tip">需要一个 <b>fine-grained PAT</b>，只授权本仓库的 <code>Contents: Read and write</code>。
-          第 171 轮起<b>默认只在本次页面会话使用，不写 localStorage</b>；只有勾选「记住本机」才会保存到这台设备，随时可清除。页面源码里不含任何密钥。</p>
         <div class="w-token-row">
           <input class="w-input" type="password" id="add-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
           <label class="w-token-remember" for="add-token-remember"><input type="checkbox" id="add-token-remember"> 记住本机</label>
@@ -307,11 +293,11 @@
   </div>
 </div>
 
-<script src="watch.js?v=8712663e"></script>
+<script src="watch.js?v=7fe3a2e6"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=2d3613ca" defer fetchpriority="low"></script>
 <script src="fx.js?v=5b3864e5" defer fetchpriority="low"></script>
-<script src="ambience.js?v=2a133b70" defer fetchpriority="low"></script>
+<script src="ambience.js?v=002abf11" defer fetchpriority="low"></script>
 <script src="rain.js?v=ec1fc066" async fetchpriority="low"></script>
 <script>
 /* 第 75 轮：注册 Service Worker（docs/sw.js）。

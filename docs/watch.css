@@ -630,11 +630,8 @@ code {
   font-size: 12px;
   color: var(--t-text-dim);
 }
-/* 第 86 轮 P3：页脚链接 hover 同时改文字色与下划线色，原先没有过渡是瞬变 */
-.w-foot a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid transparent;
-  transition: color var(--t-1) var(--ease), border-bottom-color var(--t-1) var(--ease); }
-.w-foot a:hover { color: var(--accent); border-bottom-color: var(--accent-line); }
-.w-foot-sep { margin: 0 8px; opacity: .5; }
+.w-foot .ambience-switch { margin-left: 0; }
+/* 第 311 轮：页脚只留氛围圆点；原更新于/总数/返回链接文本与 .w-foot a/.w-foot-sep 已删除。 */
 
 /* ================= 手动添加（加号 / 对话框 / 轻提示） =================
    2026-10-24 第 57 轮：纯静态站没有后端，所以「保存」= 用本机保存的
@@ -886,16 +883,13 @@ select.w-input { cursor: pointer; }
   .w-stats .st-song-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 10px; }
   .poster-note { display: none; }       /* 窄屏优先保证海报与标题，短评移入详情不显示 */
   .w-foot {
-    /* 第 82 轮：加了「共 N 部影视剧」后三段一行装不下 —— 窄屏改竖排，
-       否则「← 回到 My Game Time」会被折成两行、右端还会被右下角加号压住。
-       底 padding 64px 是为了让最后一行躲开加号（加号占底部约 66px）。 */
+    /* 第 311 轮：页脚只剩一颗小圆点，居中单行；底 padding 64px 仍让开右下角加号。 */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
     padding: 8px 18px 64px;
   }
-  .w-foot-sep { display: none; }   /* 竖排时不保留「·」，否则每行一个点 */
   /* 第 80 轮 P6：页脚一行要装「提示 + 删除 + 取消 + 保存」四件，窄屏下提示会被挤成
      一字一行（竖排）并把弹窗顶得很高 —— 让提示独占一行，按钮另起一行。
      ⚠️ 必须写在这个已有的 860 块里：verify60/62 是按「文件里第一个 860 块」取内容的，
@@ -977,9 +971,6 @@ select.w-input { cursor: pointer; }
   .w-stats .st-bar-lab { font-size: 9px; }
   .w-stats .st-top-list { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px 10px; }
   .w-stats .st-song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-  /* 第 97 轮：390 下两个饼图改竖排（饼在上居中、图例整宽），否则 168 的饼把图例挤成两字一行 */
-  .w-stats .st-pie { flex-direction: column; align-items: stretch; gap: 14px; }
-  .w-stats .st-pie-chart { width: 132px; height: 132px; align-self: center; }
 }
 
 /* ================= 第 91 轮 A4：观影统计 / 年报 =================
@@ -1079,20 +1070,9 @@ select.w-input { cursor: pointer; }
    只剩下这段「美观 #6 刻度跑道」的样式在空转。判据同步反转为「CSS 里必须没有它」。 */
 .st-row-v { color: var(--text-strong); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ---- 第 97 轮：评分区间 / 国别构成改饼图 ----
-   片与片之间留 1.1° 的缝、靠面板底色透出来当分隔，不描边 ——
-   --card-bg 是 linear-gradient，拿不到可用的纯色，描出来是花的。
-   图例复用 .st-row 家族（.st-row--pie 只换列模板），旧套件数 .st-row 的判据不用动。
-   ⚠️ 图例必须限宽（max-width: 320px）：铺满式 flex 会把「片名」和「数量」一左一右拉开
-      300px，读起来像表格断了 —— 第 96 轮 Top5 踩过同一个坑。 */
-/* 第 101 轮：四卡同行后每卡只有 3 栏（1920 实测约 455px、1440 约 335px），
-   原来 clamp(150px,16vw,240px) 的饼 + 320px 图例横排一定挤爆 ——
-   改成饼按面板宽度的 42% 缩放（上限 168px）、图例吃掉剩余空间，
-   并让 .st-pie 在空间不足时自动换行成「饼在上 / 图例整宽」（861~1180 区间）。 */
-.st-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(10px, 1.2vw, 20px); min-width: 0; }
-.st-pie-chart { flex: 0 0 auto; display: block; width: clamp(96px, 42%, 168px); max-width: 100%; height: auto; aspect-ratio: 1 / 1; }
-.st-pie-slice { stroke: none; }
-.st-rows--pie { flex: 1 1 auto; min-width: 0; max-width: 320px; gap: 9px; }
+/* ---- 第 311 轮：评分区间 / 国别构成只留图例（饼图已删） ----
+   图例复用 .st-row 家族（.st-row--pie 只换列模板）；颜色圆点沿用原色板。 */
+.st-rows--pie { display: flex; flex-direction: column; gap: 9px; }
 .st-row--pie { grid-template-columns: 9px minmax(0, 1fr) 28px 40px; gap: 6px; }
 .st-row-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-faint); }
 .st-row-pct { font-size: 11px; color: var(--text-faint); text-align: right; font-variant-numeric: tabular-nums; }

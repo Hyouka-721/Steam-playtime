@@ -23,25 +23,7 @@
   border-bottom: 1px solid var(--border);
   margin-bottom: 22px;
 }
-/* 第 280/281/282 轮：「STEAM REPLAY」「玩了什么」艺术字 ——
-   第 282 轮：眉标改用与「玩了什么」同族的楷体加粗书法字 + 暖棕到橙的渐变填字，
-   两行笔画风格统一，可读性也更好；主标题仍配手绘笔刷下划线。 */
-.rp-kicker {
-  font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;
-  display: block;
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: .18em;
-  color: var(--accent);
-  font-weight: 700;
-  margin: 0 0 2px;
-  background: linear-gradient(90deg, #7a3f18 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transform: rotate(-1deg);
-  transform-origin: left center;
-}
+/* 第 311 轮：删除「STEAM REPLAY」英文眉标及其 .rp-kicker 样式，只保留手写体「玩了什么」。 */
 .rp-title {
   position: relative;
   display: inline-block;

@@ -1,15 +1,11 @@
 /* ============================================================================
- * 氛围总控 · ambience.js   v=1
+ * 氛围总控 · ambience.js   v=2
  * ---------------------------------------------------------------------------
- * 第 125 轮：把首页的「关 / 流星」与单独的「雨滴 开/关」合并成一个三态控件
- *   关 / 流星 / 雨滴；并把同一控件与同一状态带到 watch 页。
- *
- * 状态只存一个键：localStorage['ambience.mode'] = 'off' | 'meteor' | 'rain'
- *   - 切换页面时读同一个键 → 氛围保持不变
- *   - 旧数据迁移：没有新键时依次读 'fx-mode'、'rain.enabled'
- *
- * 本文件不直接画任何东西：流星交给 window.__fx，雨丝交给 window.__rain；
- *   两者独立探测、谁先到谁先应用（rain.js 是 async 引入，可能晚到或不来）。
+ * 第 311 轮：三态按钮组缩成一颗小圆点（#ambience-seg 自身就是按钮）。
+ *   点击按 关 → 流星 → 雨滴 → 关 循环；悬停/聚焦时只显示当前名称。
+ *   状态仍只存一个键：localStorage['ambience.mode'] = 'off' | 'meteor' | 'rain'，
+ *   两页共用；旧数据迁移顺序不变（'fx-mode' → 'rain.enabled'）。
+ *   本文件不画东西：流星交给 window.__fx，雨丝交给 window.__rain。
  * ========================================================================== */
 (function () {
   'use strict';
@@ -17,15 +13,15 @@
   var KEY = 'ambience.mode';
   var seg = document.getElementById('ambience-seg');
   if (!seg) return;
-  /* 第 248 轮：史蒂夫头像已改为「玩了什么」月度回顾入口，氛围控制回归页脚单控。 */
+  var wrap = seg.closest ? seg.closest('.ambience-switch') : null;
+  var nameEl = wrap ? wrap.querySelector('.ambience-name') : null;
 
+  var ORDER = ['off', 'meteor', 'rain'];
+  var NAMES = { off: '关', meteor: '流星', rain: '雨滴' };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mode = 'off';
-  var buttons = [].slice.call(seg.querySelectorAll('button'));
   var bootTimer = 0, bootTries = 0;
-  /* 第 171 轮：两个引擎分别记账。原实现要求 __fx 与 __rain 同时就绪才 apply，
-     任一脚本加载失败时另一个也要等满 120×80ms 才恢复设置（或被放弃）。
-     现在谁先到谁先应用，彼此不再互相阻塞。 */
+  /* 第 171 轮：两个引擎分别记账，谁先到谁先应用，彼此不阻塞。 */
   var fxSeen = false, rainSeen = false;
 
   function valid(v) { return v === 'off' || v === 'meteor' || v === 'rain'; }
@@ -42,12 +38,11 @@
   }
 
   function sync() {
-    for (var i = 0; i < buttons.length; i++) {
-      var b = buttons[i];
-      var on = b.getAttribute('data-amb') === mode;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.disabled = reduced.matches && b.getAttribute('data-amb') !== 'off';
-    }
+    if (wrap) wrap.setAttribute('data-mode', mode);
+    if (nameEl) nameEl.textContent = NAMES[mode];
+    seg.setAttribute('aria-pressed', mode === 'off' ? 'false' : 'true');
+    seg.setAttribute('aria-label', '氛围：' + NAMES[mode] + '（点击切换）');
+    seg.disabled = reduced.matches;
   }
 
   /* 单引擎接管：先到的引擎按当前 mode 立即恢复，不等另一个。 */
@@ -69,7 +64,7 @@
     if (persist !== false) {
       try { localStorage.setItem(KEY, mode); } catch (e) {}
     }
-    /* 用户点击时两个引擎可能都已就绪，因此这里不靠 seen 标记，直接同步两者。 */
+    /* 用户点击时两个引擎可能都已就绪，直接同步两者。 */
     if (window.__fx) {
       var wantFx = mode === 'meteor' ? 'meteor' : 'off';
       if (window.__fx.mode() !== wantFx) window.__fx.toggle();
@@ -83,20 +78,22 @@
 
   function set(next) { return apply(next, true); }
 
-  /* 可传 'fx' / 'rain' 单独探测；不传参时保持旧语义（两者都就绪），
-     既有套件用 ready() 等待完整初始化，行为不变。 */
+  function cycle() {
+    var i = ORDER.indexOf(mode);
+    return set(ORDER[(i + 1) % ORDER.length]);
+  }
+
+  /* 可传 'fx' / 'rain' 单独探测；不传参时保持旧语义（两者都就绪）。 */
   function ready(name) {
     if (name === 'fx') return !!window.__fx;
     if (name === 'rain') return !!window.__rain;
     return !!(window.__fx && window.__rain);
   }
 
-  /* rain.js 是 async 引入，可能晚到；但即使它永远不来，__fx 也该按用户设置恢复。
-     __rain.set(true) 在 build() 完成前只会记账，后续按 on 显示，不必等它 ready。 */
   function boot() {
     mode = readStored();
     if (reduced.matches && mode !== 'off') mode = 'off';
-    sync();                 // 按钮状态先就绪，不等脚本
+    sync();
     step();
   }
 
@@ -111,13 +108,10 @@
     bootTimer = setTimeout(step, 80);
   }
 
-  seg.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b || b.disabled) return;
-    var next = b.getAttribute('data-amb');
-    if (next !== mode) set(next);
+  seg.addEventListener('click', function () {
+    if (seg.disabled) return;
+    cycle();
   });
-
 
   function onReducedChange() {
     if (reduced.matches) apply('off', false);
@@ -129,6 +123,7 @@
   window.__ambience = {
     mode: function () { return mode; },
     set: set,
+    cycle: cycle,
     ready: ready
   };
 
