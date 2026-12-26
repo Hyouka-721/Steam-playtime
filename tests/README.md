@@ -1344,3 +1344,13 @@ tests/
 - `style.css`：`.site-footer` 改为 `min-height: 40px; padding: 6px 28px 0`，左侧更新时间文字与右侧氛围控件距顶均 6px，页脚总高 40px（窄屏换行仍自然撑高）。
 
 **验收**：新增 `verify314` 15/0（静态 5 + 1440/390 运行时 9 + 零异常：海报实测尺寸、常规 16 / 跨月 18 / 里程碑 2、页脚 6px/40px/距上方视图 6px、零溢出）；改判 `verify277` 15/0、`verify301` 7/0、`verify302` 7/0、`verify256/257` 尺寸断言并复验通过；相关回归 `verify275` 7/0、`verify276` 9/0、`verify268` 15/0、`verify312` 11/0、`verify311` 23/0、`verify307` 17/17、`verify310` 12/0、`verify272` 15/0；`npm run stamp:check` 0 stale。
+
+### 第 315 轮（2026-12-26）：汇总页两列整体下移 + 氛围圆点再减淡
+
+**用户要求**：点阵与游戏时间轴整体下移，为「玩了什么」和扇形封面留空间；切换流星/雨滴特效的圆点存在感太高，再减淡。
+
+**改法**：
+- `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom` 由 `4px → 24px`，`.rp-cols` 顶部随之下移 24px（实测标题区底 267.2 → 点阵/时间轴顶 291.2，扇形底缘 276.6，留出 14.6px 空隙）；点阵与时间轴顶部保持同高，页面高度锁定一屏不破。
+- `rain.css`：`.ambience-dot::before` 由 8px 缩到 6px；默认态 opacity `.38 → .22`；流星/雨滴激活态 opacity `.9/.85 → .5`、光环 `3px → 2px`（仍是 `--tint-1` 6% 淡环）；hover opacity `1 → .75`、scale `1.15 → 1.12`；按钮点击区仍 18×18。
+
+**验收**：新增 `verify315` 7/0（静态 3 + 1440 圆点各态实测/两列位置/扇形间隙 + 390 冒烟 + 零异常）；回归 `verify314` 15/0、`verify302` 7/0、`verify301` 7/0、`verify311` 23/0、`verify277` 15/0、`verify276` 9/0、`verify295` 8/0；`stamp:check` 0 stale（`verify273` 仅剩第 314 轮页脚 40px 的旧 60px 断言，属历史套件）。
