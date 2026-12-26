@@ -1,7 +1,7 @@
 import { V } from '../tools/versions.mjs';
 /* 第 308 轮：
  *  1) 打开单游戏抽屉时，隐藏滚动条不再让背景横向跳动（仅在经典滚动条占位时预留 gutter）；
- *  2) 主界面榜单游戏行之间的垂直间距为 6px（桌面与窄屏一致）。
+ *  2) 主界面榜单游戏行之间的垂直间距为 4px（桌面与窄屏一致）。
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -27,8 +27,8 @@ ok('A2 app.js：经典滚动条占位时加 gd-gutter，开合成对切换',
 ok('A3 版本串 style.css / app.js 由 stamp 动态匹配',
   new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) &&
   new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
-ok('A4 榜单行间距 3px（.rank-list gap）与顶部留白 6px',
-  /\.rank-list\s*\{[^}]*gap:\s*3px;[^}]*padding-top:\s*6px;/.test(cssNoCmt));
+ok('A4 榜单行间距 4px（.rank-list gap）与顶部留白 5px',
+  /\.rank-list\s*\{[^}]*gap:\s*4px;[^}]*padding-top:\s*5px;/.test(cssNoCmt));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -86,8 +86,8 @@ const errs = [];
       px: rows.slice(0, 3).map((e, i) => i ? +(e.getBoundingClientRect().top - rows[i - 1].getBoundingClientRect().bottom).toFixed(2) : null).slice(1),
     };
   });
-  ok('B4 桌面榜单游戏行间距 = 3px（顶部留白 6px）',
-    gaps.css === '3px' && gaps.px.every((g) => Math.abs(g - 3) < 0.05) && gaps.padTop === '6px', gaps);
+  ok('B4 桌面榜单游戏行间距 = 4px（顶部留白 5px）',
+    gaps.css === '4px' && gaps.px.every((g) => Math.abs(g - 4) < 0.05) && gaps.padTop === '5px', gaps);
   await ctx.close();
 }
 {
@@ -102,7 +102,7 @@ const errs = [];
     const a = rows[0].getBoundingClientRect(), b = rows[1].getBoundingClientRect();
     return { css: getComputedStyle(document.querySelector('#lt-list')).rowGap, px: +(b.top - a.bottom).toFixed(2), rowH: +a.height.toFixed(1) };
   });
-  ok('B5 窄屏 390px 榜单行间距同样 3px', gap.css === '3px' && Math.abs(gap.px - 3) < 0.05, gap);
+  ok('B5 窄屏 390px 榜单行间距同样 4px', gap.css === '4px' && Math.abs(gap.px - 4) < 0.05, gap);
   await ctx.close();
 }
 await browser.close();

@@ -395,11 +395,11 @@ select:hover { border-color: var(--border-hi); }
    **刻意保留同值**：首行位置与行高都按它算，改小会让整榜上移、连带影响那些按
    「面板顶 → 首行顶 = 37px」写死的断言。（删掉那枚日历图标后，
    这个空档已没有任何元素占用，若日后想收紧版面，改这里即可。） */
-/* 行距 4 → 8，随后按用户要求回退到 **6**；行高由 app.js 的 fitRankRows() 按视口反解后
-   写进 --rank-row-h，让折线永远落在「行与行之间」。窄屏（≤860）是两行式布局，不参与这套算法。 */
-/* 总时长区与榜单首行间距 24px → 12px（.lh-hero 下内边距归零，由此处承担）
-   行间距 6 → 3px，列表顶部到首行留白 12 → 6px */
-.rank-list { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
+/* 行高由 app.js 的 fitRankRows() 按视口反解后写进 --rank-row-h，
+   让折线永远落在「行与行之间」。窄屏（≤860）是两行式布局，不参与这套算法。 */
+/* 榜单行间 4px、总时长区到榜单首行 5px（.lh-hero 下内边距归零，由此处承担）；
+   行间距须与 app.js RANK_FIT.gap、首帧内联脚本 GAP 同步。 */
+.rank-list { display: flex; flex-direction: column; gap: 4px; padding-top: 5px; }
 
 /* ---- 骨架屏（2026-10-18 首屏优化）----
    数据未到位时占住真实内容的形状，让等待有"进度感"而不是一张空白框。
@@ -1602,8 +1602,8 @@ html.gd-gutter { scrollbar-gutter: stable; }
   justify-content: space-between;
   gap: 24px;
   text-align: left;
-  /* 下内边距 6→0，与 .rank-list 上内边距 12px 合计间距 12px */
-  padding: 18px 12px 0;
+  /* 下内边距归零，总时长区到榜单首行的 5px 由 .rank-list 上内边距承担 */
+  padding: 12px 12px 0;
   margin: 0;
   background: none;
   border: 0;

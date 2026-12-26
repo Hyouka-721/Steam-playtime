@@ -23,7 +23,7 @@ console.log('== A 静态 ==');
 ok('A1 版本串自动注入：stamp:check 通过且两页引用均为内容哈希（第 324 轮门户页已删）',
   (() => { try { execFileSync('node', ['scripts/build/version-stamp.mjs', '--check'], { stdio: 'pipe' }); return true; } catch { return false; } })() &&
   [html, wat].every((h) => checkRefs(h).ok) &&
-  !/src="app\.js\?v=\d+"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && /^[a-f0-9]{8}$/.test(V('app.js')));
 ok('A2 设计 token 统一收敛：两页引入 tokens.css，两页不再重复定义结构 token',
   /href="tokens\.css\?v=[a-z0-9]+"/.test(html) && /href="tokens\.css\?v=[a-z0-9]+"/.test(wat) &&
   /--r-md: 12px;/.test(tokens) && /--sp-2: 8px;/.test(tokens) &&
