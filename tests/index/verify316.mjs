@@ -43,9 +43,9 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 两列顶部较上一轮再下移 24px（标题区下 48px、距扇形约 38px），点阵与时间轴顶部一致',
+ok('B1 两列顶部较上一轮再下移 24px（标题区下 48px、距扇形约 26px），点阵与时间轴顶部一致',
   Math.abs(r.gapHeadCols - 48) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
-  r.gapFan >= 34 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
+  r.gapFan >= 24 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
 
 await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
 await p.waitForTimeout(450);

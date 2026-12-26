@@ -304,8 +304,10 @@
     margin-bottom: 48px;
   }
   /* 第 291 轮：「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
-     用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位 */
-  #view-replay .rp-summary-titles { transform: translateY(-12px); }
+     用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位；
+     第 318 轮：按用户要求「玩了什么」与扇形封面一起下移 12px ——
+     标题撤掉 -12px 上移（→ 0），扇形容器 +12px，两者同幅下移且不动下方布局 */
+  #view-replay .rp-fan { transform: translateY(12px); }
   #view-replay .rp-cols {
     flex: 1 1 auto;
     min-height: 0;

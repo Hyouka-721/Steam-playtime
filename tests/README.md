@@ -1365,3 +1365,9 @@ tests/
 
 - `replay.css`：`.rp-summary-head` 的 `border-bottom: 1px solid var(--border)` 改为 `border-bottom: 0`；底内边距 `16px→17px`（桌面 4px→5px）补回 1px 高度，标题区总高 87.2、两列顶部 315.2、间距 48px 均不变；两列之间的竖分隔线保留。
 - 新增 `verify317` 5/0：静态无下边框 + 1440/390 运行时 `borderBottomWidth=0px / none`、位置不变、零溢出、零异常；回归 `verify316` 5/0、`verify315` 7/0、`verify302` 7/0；`stamp:check` 0 stale。
+
+### 第 318 轮（2026-12-26）：「玩了什么」与扇形封面图下移 12px
+
+- `replay.css`：撤掉 `#view-replay .rp-summary-titles { transform: translateY(-12px); }`（标题回到 0，较原位置下移 12px），新增 `#view-replay .rp-fan { transform: translateY(12px); }`（扇形封面同幅下移 12px）；只做视觉位移，不改变标题区高度与下方两列位置。
+- 实测：标题 top 164.9→176.9、扇形底缘 276.6→288.6，均精确 +12px；点阵与时间轴顶部仍 315.2，扇形底缘距两列 26.6px；标题落在页眉（bottom 172）下方。
+- 新增 `verify318` 5/0；同步 `verify315`/`verify316` 扇形间隙阈值（>=24px）后 7/0、5/0；`verify317` 5/0；`stamp:check` 0 stale。

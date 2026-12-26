@@ -95,9 +95,9 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 点阵与时间轴顶部同步下移到标题区下方 48px，与扇形封面底缘留出 >=34px 空隙',
+  ok('B1 点阵与时间轴顶部同步下移到标题区下方 48px，与扇形封面底缘留出 >=24px 空隙',
     geo.marginBottom === '48px' && Math.abs(geo.gapHeadCols - 48) <= 0.6 &&
-    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= 34 &&
+    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= 24 &&
     geo.overflowX === 0, geo);
   await ctx.close();
 }
