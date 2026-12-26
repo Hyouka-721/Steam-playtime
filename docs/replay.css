@@ -213,12 +213,13 @@
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
 .rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 15px); }
-.rp-root .tl-body { padding: 0 0 15px 2px; }
+/* 第 314 轮：常规相邻两周基础间距 15→16px；海报整体放大到原尺寸的 1.2 倍 */
+.rp-root .tl-body { padding: 0 0 16px 2px; }
 .rp-root .tl-games { gap: 8px; }
 .rp-root .tl-game { border-radius: 7px; box-shadow: none; }
-.rp-root .tl-game.lg { width: 132px; height: 61px; }
-.rp-root .tl-game.md { width: 100px; height: 46px; }
-.rp-root .tl-game.sm { width: 74px; height: 34px; }
+.rp-root .tl-game.lg { width: 158.4px; height: 73.2px; }
+.rp-root .tl-game.md { width: 120px; height: 55.2px; }
+.rp-root .tl-game.sm { width: 88.8px; height: 40.8px; }
 .rp-root .tl-game.is-icon img { width: 30px; height: 30px; }
 .rp-root .tl-badge { font-size: 11px; padding: 0 5px; border-radius: 4px; right: 3px; bottom: 3px; }
 .rp-root .tl-milestone { margin-top: 8px; font-size: 12.5px; padding: 4px 12px; }
@@ -259,9 +260,9 @@
   .rp-root .tl-week { font-size: 13.5px; }
   .rp-root .tl-week-total { font-size: 22px; }
   .rp-root .tl-node { min-height: 58px; }
-  .rp-root .tl-game.lg { width: 148px; height: 69px; }
-  .rp-root .tl-game.md { width: 104px; height: 48px; }
-  .rp-root .tl-game.sm { width: 76px; height: 36px; }
+  .rp-root .tl-game.lg { width: 177.6px; height: 82.8px; }
+  .rp-root .tl-game.md { width: 124.8px; height: 57.6px; }
+  .rp-root .tl-game.sm { width: 91.2px; height: 43.2px; }
   .rp-root .tl-badge { font-size: 12px; padding: 0 6px; }
 }
 
@@ -278,9 +279,9 @@
 .rp-fan { padding: 4px 10px 4px 0; }
 
 @media (min-width: 1101px) {
-  /* 第 302 轮：视口高度 = 吸顶页眉 172 + 视图 + 页脚 60，页面本身不再滚动（无整页滚动条） */
+  /* 第 302 轮：视口高度 = 吸顶页眉 172 + 视图 + 页脚；第 314 轮页脚总高 60→40px */
   #view-replay.active {
-    height: calc(100vh - 172px - 60px);
+    height: calc(100vh - 172px - 40px);
     padding: 8px 16px 0;
     overflow: hidden;
   }

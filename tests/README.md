@@ -1334,3 +1334,13 @@ tests/
 **测试**：
 - 改判 `verify268` 为月度断言（daily + timeline_extra 逐月一致、日期范围、气泡 `YYYY.MM`）；`verify275` 主界面气泡格式改为 `YYYY.MM`；`verify312` A3/B3/B4 与 `verify83_index` B8 改判为「悬停无封面 transform」。
 - 结果：`verify268` 15/0、`verify275` 7/0、`verify269` 9/0、`verify312` 11/0、`verify311` 23/0、`verify307` 17/17、`verify272` 15/0、`verify304` 7/0、`verify310` 12/0；`npm test` 76/0；`npm run stamp:check` 0 stale。
+
+### 第 314 轮（2026-12-26）：时间轴周间距 16px + 海报 ×1.2 + 首页页脚 6px/40px
+
+**用户要求**：游戏时间轴常规相邻两周基础间距改为 16px，游戏海报放大到原来的 1.2 倍；首页页脚左侧文字距上方内容与右侧氛围控件距顶统一为 6px，页脚总高改成 40px。
+
+**改法**：
+- `replay.css`：`.rp-root .tl-body` 常规底部留白 `15px → 16px`（跨月 18px、里程碑 2px 保持不变）；时间轴海报 `.tl-game` 三档全量 ×1.2：桌面 `lg 158.4×73.2 / md 120×55.2 / sm 88.8×40.8`，≤1100 断点 `177.6×82.8 / 124.8×57.6 / 91.2×43.2`；`#view-replay.active` 高度预算同步 `calc(100vh - 172px - 40px)`。
+- `style.css`：`.site-footer` 改为 `min-height: 40px; padding: 6px 28px 0`，左侧更新时间文字与右侧氛围控件距顶均 6px，页脚总高 40px（窄屏换行仍自然撑高）。
+
+**验收**：新增 `verify314` 15/0（静态 5 + 1440/390 运行时 9 + 零异常：海报实测尺寸、常规 16 / 跨月 18 / 里程碑 2、页脚 6px/40px/距上方视图 6px、零溢出）；改判 `verify277` 15/0、`verify301` 7/0、`verify302` 7/0、`verify256/257` 尺寸断言并复验通过；相关回归 `verify275` 7/0、`verify276` 9/0、`verify268` 15/0、`verify312` 11/0、`verify311` 23/0、`verify307` 17/17、`verify310` 12/0、`verify272` 15/0；`npm run stamp:check` 0 stale。

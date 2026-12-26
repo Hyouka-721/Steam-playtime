@@ -26,7 +26,7 @@ ok('A1 左列上下叠「最近游玩 + 数据」、右列独立「游戏时间�
   /\.rp-stack \{[\s\S]*?flex-direction: column;/.test(css) &&
   /\.rp-cols \{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);/.test(css));
 ok('A2 两列宽度下时间轴与数据栏排版、版本 replay.css v7',
-  /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
+  /\.rp-root \.tl-game\.lg \{ width: 158\.4px; height: 73\.2px; \}/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css) &&
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 /* 第 283 轮改判：恢复点阵当日明细点击，故保留 #hx-day；年份/导出/跳转仍移除 */
@@ -64,7 +64,7 @@ const d = await snap(1440, 900);
 /* 第 294 轮改判：六栏数据卡退役（b3 空壳隐藏），左列仅点阵 */
 ok('B1 1440 左列仅点阵、右列时间轴独立（第 294 轮）',
   d.b3.w === 0 && d.b2.x > d.b1.x && d.b2.y === d.b1.y && d.b1.w === d.b2.w &&
-  d.lgW === 132 && d.lgH === 61 && d.hx > 300 && d.rep === 0 && d.overflowX === 0, d);
+  d.lgW === 158 && d.lgH === 73 && d.hx > 300 && d.rep === 0 && d.overflowX === 0, d);
 const m = await snap(1024, 768);
 ok('B2 1024 单列回退：点阵 → 游戏时间轴、零溢出（第 294 轮）',
   m.b3.w === 0 && m.b1.y < m.b2.y && m.b1.x === m.b2.x && m.overflowX === 0, m);

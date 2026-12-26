@@ -27,7 +27,7 @@ ok('A2 榜单字阶与移动端页眉紧凑化',
   /#lt-list \.rank-min \{ font-size: 15\.5px; \}/.test(style) &&
   /@media \(max-width: 480px\) \{[\s\S]*?\.logo, \.header-avatar \{ width: 62px; height: 62px; \}[\s\S]*?\.site-title \{ font-size: 30px; \}/.test(style));
 ok('A3 两列布局与时间轴字阶',
-  /\.rp-root \.tl-game\.lg \{ width: 132px; height: 61px; \}/.test(css) &&
+  /\.rp-root \.tl-game\.lg \{ width: 158\.4px; height: 73\.2px; \}/.test(css) &&
   /\.rp-root \.tl-item \{ grid-template-columns: 88px 26px 1fr;[^}]*\}/.test(css) &&
   /\.rp-root \.rp-value \{ font-size: 30px;/.test(css) &&
   /\.rp-root \.about ul \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css));
@@ -66,7 +66,7 @@ const rp = await p.evaluate(() => {
 /* 第 294 轮改判：六栏数据卡退役（b3 空壳隐藏），左列仅点阵、右列时间轴独立 */
 ok('B2 左列仅点阵 + 右列独立、时间轴 132×61 且 < 7000px、内容齐全（第 294 轮）',
   rp.b3.w === 0 && rp.b2.x > rp.b1.x && rp.b2.y === rp.b1.y &&
-  rp.lgW === 132 && rp.lgH === 61 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 0 && rp.overflowX === 0, rp);
+  rp.lgW === 158 && rp.lgH === 73 && rp.b2.h < 7000 && rp.hx > 300 && rp.rep === 0 && rp.overflowX === 0, rp);
 await ctx.close();
 
 console.log('== C 运行时 390×844 ==');
