@@ -21,8 +21,8 @@ const rcssRaw = fs.readFileSync('docs/replay.css', 'utf8');
 const rcss = rcssRaw.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 时间轴常规相邻两周基础间距 14px（第 321 轮；跨月 18px 保留）',
-  /\.rp-root \.tl-body \{ padding: 0 0 14px 2px; \}/.test(rcss) &&
+ok('A1 时间轴常规相邻两周基础间距 13px（第 322 轮；跨月 18px 保留）',
+  /\.rp-root \.tl-body \{ padding: 0 0 13px 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{[^}]*padding-top: 18px;/.test(rcss));
 ok('A2 海报尺寸放大到原来的 1.2 倍（桌面 132/100/74 → 158.4/120/88.8）',
   /\.rp-root \.tl-game\.lg \{ width: 158\.4px; height: 73\.2px; \}/.test(rcss) &&
@@ -101,8 +101,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     near(r.sm?.w, smW) && near(r.sm?.h, smH) &&
     r.counts.lg > 0 && r.counts.md > 0 && r.counts.sm > 0, { lg: r.lg, md: r.md, sm: r.sm, counts: r.counts });
   const allGap = (arr, v) => arr.length > 0 && arr.every((g) => Math.abs(g - v) <= 0.25);
-  ok(`B2 ${w}px 常规相邻两周基础间距 14px、跨月 18px，里程碑标签已无（第 321 轮）`,
-    allGap(r.gaps.regular, 14) && allGap(r.gaps.month, 18) && r.milestones === 0,
+  ok(`B2 ${w}px 常规相邻两周基础间距 13px、跨月 18px，里程碑标签已无（第 322 轮）`,
+    allGap(r.gaps.regular, 13) && allGap(r.gaps.month, 18) && r.milestones === 0,
     { regular: [...new Set(r.gaps.regular)], month: [...new Set(r.gaps.month)], milestones: r.milestones });
   ok(`B3 ${w}px 页脚左侧文字距上方视图 6px、右侧氛围控件距顶 6px、左侧文字距顶 6px`,
     r.footer.padTop === '6px' && r.footer.updTop === 6 && r.footer.ambTop === 6 &&

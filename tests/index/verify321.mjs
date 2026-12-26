@@ -14,9 +14,9 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题区下留白 30px（上一轮 36 − 6）且常规周底距 14px，跨月 18px 不变',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 30px;/.test(rcss) &&
-  /\.rp-root \.tl-body \{ padding: 0 0 14px 2px; \}/.test(rcss) &&
+ok('A1 标题区下留白 22px（第 322 轮再 −8）且常规周底距 13px，跨月 18px 不变',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 22px;/.test(rcss) &&
+  /\.rp-root \.tl-body \{ padding: 0 0 13px 2px; \}/.test(rcss) &&
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{[^}]*padding-top: 18px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
@@ -56,14 +56,14 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   if (w === 1440) {
-    ok('B1 1440px 两列顶部上移到 297.2（标题区下 30px、距扇形 8.6px），仍对齐',
-      r.heatTop === 297.2 && r.tlTop === 297.2 && Math.abs(r.gap - 30) <= 0.6 &&
-      r.fanGap >= 6 && r.overflowX === 0, r);
+    ok('B1 1440px 两列顶部上移到 289.2（标题区下 22px、距扇形 0.6px），仍对齐',
+      r.heatTop === 289.2 && r.tlTop === 289.2 && Math.abs(r.gap - 22) <= 0.6 &&
+      r.fanGap >= 0 && r.overflowX === 0, r);
   } else {
     ok('B1 390px 两列位置正常、零横向溢出', r.overflowX === 0 && r.heatTop > 0, r);
   }
-  ok(`B2 ${w}px 时间轴常规相邻两周基础间距 14px、跨月 18px`,
-    r.regular.length === 1 && r.regular[0] === 14 &&
+  ok(`B2 ${w}px 时间轴常规相邻两周基础间距 13px、跨月 18px（第 322 轮）`,
+    r.regular.length === 1 && r.regular[0] === 13 &&
     r.month.length === 1 && r.month[0] === 18, { regular: r.regular, month: r.month });
   await ctx.close();
 }

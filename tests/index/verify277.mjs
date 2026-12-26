@@ -16,7 +16,7 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 常规底部留白 14px（第 321 轮）', /\.rp-root \.tl-body \{ padding: 0 0 14px 2px; \}/.test(rcss));
+ok('A1 常规底部留白 13px（第 322 轮）', /\.rp-root \.tl-body \{ padding: 0 0 13px 2px; \}/.test(rcss));
 ok('A2 里程碑标签已删除（第 319 轮），跨月前一周 0px 保留（仅 18px 月份间距）',
   !/\.tl-milestone/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss) &&
@@ -55,7 +55,7 @@ for (const w of [1440, 390]) {
       const first = n.querySelector('.tl-body').firstElementChild.getBoundingClientRect();
       const gap = +(first.top - last.bottom).toFixed(1);
       const monthNext = !!n.querySelector('.tl-month:not(.tl-month-ph)');
-      const exp = monthNext ? 18 : 14;
+      const exp = monthNext ? 18 : 13;
       const key = (monthNext ? '跨月' : '常规') + ':' + gap;
       freq[key] = (freq[key] || 0) + 1;
       if (Math.abs(gap - exp) > 0.6) bad.push({ i: i + 1, gap, exp, monthNext });
@@ -80,7 +80,7 @@ for (const w of [1440, 390]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  ok(`B ${w}px 全部 ${r.rows} 周：常规 14 / 跨月 18，无里程碑标签（第 321 轮）`, r.bad.length === 0 && r.milestones === 0, { freq: r.freq, bad: r.bad.slice(0, 5), milestones: r.milestones });
+  ok(`B ${w}px 全部 ${r.rows} 周：常规 13 / 跨月 18，无里程碑标签（第 322 轮）`, r.bad.length === 0 && r.milestones === 0, { freq: r.freq, bad: r.bad.slice(0, 5), milestones: r.milestones });
   ok(`B ${w}px 左列文字无贴紧或重叠`, r.tight.length === 0, r.tight.slice(0, 5));
   ok(`B ${w}px 无月份周的周区间与圆点中心对齐（偏差 <= 1px）`, r.noMonthMaxDelta <= 1, { maxDelta: r.noMonthMaxDelta });
   ok(`B ${w}px 零横向溢出`, r.overflowX === 0, { overflowX: r.overflowX });

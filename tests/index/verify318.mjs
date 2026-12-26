@@ -19,7 +19,7 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 ok('A1 标题容器不再 translateY(-12px)，扇形封面容器 translateY(12px)',
   !/#view-replay \.rp-summary-titles \{ transform: translateY\(-12px\); \}/.test(rcss) &&
   /#view-replay \.rp-fan \{ transform: translateY\(12px\); \}/.test(rcss) &&
-  /#view-replay \.rp-summary-head \{[^}]*padding: 2px 0 5px;[^}]*margin-bottom: 30px;/.test(rcss));
+  /#view-replay \.rp-summary-head \{[^}]*padding: 2px 0 5px;[^}]*margin-bottom: 22px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -66,8 +66,8 @@ ok('B1 「玩了什么」与扇形封面底缘均正好较上一轮下移 12px�
   r.titleDelta === 12 && r.fanDelta === 12 &&
   r.titlesTf === 'none' && r.fanTf === 'matrix(1, 0, 0, 1, 0, 12)' &&
   r.titleNow.top > r.headerBottom, r);
-ok('B2 点阵与时间轴位置不受标题/扇形下移影响（顶部 297.2、间距 30px、零溢出）',
-  r.heatTop === 297.2 && r.tlTop === 297.2 && Math.abs(r.heatTop - r.head.bottom - 30) <= 0.6 &&
+ok('B2 点阵与时间轴位置不受标题/扇形下移影响（顶部 289.2、间距 22px、零溢出）',
+  r.heatTop === 289.2 && r.tlTop === 289.2 && Math.abs(r.heatTop - r.head.bottom - 22) <= 0.6 &&
   r.overflowX === 0, { head: r.head, heatTop: r.heatTop, tlTop: r.tlTop, overflowX: r.overflowX });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();

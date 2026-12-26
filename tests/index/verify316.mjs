@@ -14,8 +14,8 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题区下留白 30px（第 321 轮）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 30px;/.test(rcss));
+ok('A1 标题区下留白 22px（第 322 轮）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 22px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
@@ -43,9 +43,9 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 两列顶部位于标题区下 30px、距扇形约 8px，点阵与时间轴顶部一致（第 321 轮）',
-  Math.abs(r.gapHeadCols - 30) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
-  r.gapFan >= 6 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
+ok('B1 两列顶部位于标题区下 22px、紧邻扇形底缘但不重叠，点阵与时间轴顶部一致（第 322 轮）',
+  Math.abs(r.gapHeadCols - 22) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
+  r.gapFan >= 0 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
 
 await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
 await p.waitForTimeout(450);
