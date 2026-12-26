@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-26",
   "data_date": "2026-12-26",
-  "captured_at": "2026-12-26T07:00:55.295Z",
-  "captured_at_local": "26/12/2026 15:00:55",
+  "captured_at": "2026-12-26T10:00:53.072Z",
+  "captured_at_local": "26/12/2026 18:00:53",
   "source": "github-actions",
-  "run_id": "51912615382",
+  "run_id": "51931680859",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 40,
@@ -34,7 +34,7 @@
       "name": "Terraria",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "playtime_forever": 12108,
-      "playtime_2weeks": 54,
+      "playtime_2weeks": 15,
       "rtime_last_played": 1797255038,
       "origin": "owned"
     },
@@ -494,7 +494,7 @@
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
       "playtime_forever": 1033,
       "playtime_2weeks": 54,
-      "rtime_last_played": 1798265434,
+      "rtime_last_played": 1798278930,
       "origin": "owned"
     },
     "3009140": {
