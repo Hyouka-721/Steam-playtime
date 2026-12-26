@@ -619,40 +619,36 @@
     };
 
     /* 第 307 轮：榜单分层 —— 默认只展开头部 RANK_TOP 名，长尾按需折叠。
-       长尾行仍一次性渲染进 #tail-list（hidden），序号与数据契约不变；
-       展开时才由 observeCapsules 登记图片请求，首屏带宽与滚动长度双降。 */
-    const RANK_TOP = 10;
+       第 309 轮：默认前 10 → 15 名；其余已游玩长尾与从未启动游戏合并进同一个
+       #tail-list，由唯一折叠栏「展开剩余游戏」统一展开/收起，序号仍连续。
+       折叠区行仍一次性渲染（hidden），展开时才由 observeCapsules 登记图片请求。 */
+    const RANK_TOP = 15;
     const top = played.slice(0, RANK_TOP);
     const tail = played.slice(RANK_TOP);
+    const foldCount = tail.length + idle.length;
     let html = top.map((g, i) => rowHtml(g, i)).join('');
-    if (tail.length) {
+    if (foldCount) {
+      const restHtml =
+        tail.map((g, i) => rowHtml(g, RANK_TOP + i)).join('') +
+        idle.map((g, i) => rowHtml(g, played.length + i)).join('');
       html +=
         `<div class="idle-toggle" id="tail-toggle" role="button" tabindex="0" aria-expanded="false">` +
         `<span class="idle-caret">▸</span>` +
-        `<span class="idle-label">展开其余 ${tail.length} 款已游玩游戏</span>` +
+        `<span class="idle-label">展开剩余游戏</span>` +
         `</div>` +
-        `<div id="tail-list" class="rank-list" hidden>${tail.map((g, i) => rowHtml(g, RANK_TOP + i)).join('')}</div>`;
-    }
-    if (idle.length) {
-      html +=
-        `<div class="idle-toggle" id="idle-toggle" role="button" tabindex="0" aria-expanded="false">` +
-        `<span class="idle-caret">▸</span>` +
-        `<span class="idle-label">展开 ${idle.length} 款未游玩的游戏</span>` +
-        `</div>` +
-        `<div id="idle-list" class="rank-list" hidden>${idle.map((g, i) => rowHtml(g, played.length + i)).join('')}</div>`;
+        `<div id="tail-list" class="rank-list" hidden>${restHtml}</div>`;
     }
     html +=
       `<p class="list-foot">共 ${played.length} 款已游玩游戏 · 合计 ${hm(totalShown)}` +
       `　<span class="list-foot-dim">条长 = 累计时长 · 颜色 = 距上次游玩越久越冷</span>` +
-      (tail.length ? `　<span class="list-foot-dim">默认展示前 ${RANK_TOP} 名</span>` : '') +
+      (foldCount ? `　<span class="list-foot-dim">默认展示前 ${RANK_TOP} 名</span>` : '') +
       (idle.length ? `　<span class="list-foot-dim">另有 ${idle.length} 款从未启动</span>` : '') +
       `</p>`;
 
     box.innerHTML = html;
     paintRankColors();   // 第 203 轮：按当前主题给色阶上色（必须在 innerHTML 之后）
     observeCapsules(box); // 登记新渲染出的胶囊图（视口临近才真正下载）
-    if (tail.length) bindFoldToggle('tail-toggle', 'tail-list', `展开其余 ${tail.length} 款已游玩游戏`, '收起长尾游戏');
-    if (idle.length) bindFoldToggle('idle-toggle', 'idle-list', `展开 ${idle.length} 款未游玩的游戏`, '收起未游玩的游戏');
+    if (foldCount) bindFoldToggle('tail-toggle', 'tail-list', '展开剩余游戏', '收起剩余游戏');
     fitRankRows();
     savePaintSnapshot(); // 第148轮：渲染完成即存首屏快照，下次刷新先恢复再更新
   }

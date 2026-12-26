@@ -80,8 +80,8 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 主界面恢复单列榜单（默认前 10 名 + 长尾折叠、无工具条/搜索、首行紧接总时长、字阶 17/15.5px）',
-    home.cols === 1 && home.playedRows === 10 && home.allRows === playedCount + idleCount && !home.tools &&
+  ok('B1 主界面恢复单列榜单（默认前 15 名 + 剩余游戏单折叠、无工具条/搜索、首行紧接总时长、字阶 17/15.5px）',
+    home.cols === 1 && home.playedRows === 15 && home.allRows === playedCount + idleCount && !home.tools &&
     home.gapHero >= 0 && home.gapHero < 40 && home.nameSize === 17 && home.minSize === 15.5 && home.overflowX === 0,
     home);
 

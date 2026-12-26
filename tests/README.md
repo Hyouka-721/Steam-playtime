@@ -1263,3 +1263,13 @@ tests/
 - 有头 Chromium 1440×900 / 1920×950 实测：打开前、打开中、关闭后 hero/title/avatar x、w 完全一致，scrollY 保持 260。
 
 **主界面榜单间距（第 308 轮同步改）**：`.rank-list { gap: 3px; padding-top: 6px; }` —— 相邻游戏行间距 3px、列表顶部到首行留白 6px，桌面与 390px 窄屏一致；`RANK_FIT` 同步为 `{ rows: 8, gap: 3, min: 54, max: 100, pad: 2 }`（app.js 与 index.html 首帧内联脚本一致），保证首屏仍 8 整行、0 半行、CLS=0。
+
+### 第 309 轮（2026-12-26）：默认 Top 15 + 剩余游戏合并为单折叠栏
+
+**用户要求**：首页默认展示前 15 长的游戏（原 10）；两个折叠栏融合为「展开剩余游戏」。
+
+**改法**：
+- `app.js` `renderLifetime()`：`RANK_TOP = 15`；原「其余 30 款已游玩」与「17 款未游玩」两个折叠区合并为一个 `#tail-toggle` / `#tail-list`，文案 `展开剩余游戏` ↔ `收起剩余游戏`；长尾（第 16~40 名）与未游玩（第 41~57 名）同列 `#tail-list`，序号连续、`.zero` 样式保留；`list-foot` 文案更新为「默认展示前 15 名」。
+- `style.css`：`#tail-list, #idle-list` 收敛为 `#tail-list`；折叠栏视觉样式（`.idle-toggle`）不变。
+- 测试改判：`verify307` A3/B1/B3/B4（15 直挂 + 42 剩余单折叠 + 序号 16~57）、`verify142/143` B2（total=15）、`verify272/273` B1（playedRows=15）、`verify6` 占位图过滤改排 `#tail-list`。
+- 复验：`verify307` 17/0、`verify308` 10/0、`verify142/272/273/117/304/305/276` 通过；1440×900 实测 15 直挂 + 42 剩余（25 已游玩长尾 + 17 未游玩）、单折叠栏、展开后 16~57 连续。

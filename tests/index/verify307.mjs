@@ -30,10 +30,10 @@ ok('A2 设计 token 统一收敛：三页引入 tokens.css，两页不再重复�
   /--r-md: 12px;/.test(tokens) && /--sp-2: 8px;/.test(tokens) &&
   /--t-surface: var\(--panel\)/.test(tokens) && /--ease: cubic-bezier/.test(tokens) &&
   !/--r-md: 12px;/.test(style) && !/--r-md: 12px;/.test(wcss));
-ok('A3 榜单分层：前 10 名直挂 + 长尾/未游玩两折叠区',
-  /const RANK_TOP = 10;/.test(app) && /id="tail-toggle"/.test(app) && /id="tail-list"/.test(app) &&
-  /id="idle-toggle"/.test(app) && /function bindFoldToggle/.test(app) &&
-  /#tail-list, #idle-list/.test(style));
+ok('A3 榜单分层：前 15 名直挂 + 剩余游戏单折叠区（长尾与未游玩融合）',
+  /const RANK_TOP = 15;/.test(app) && /id="tail-toggle"/.test(app) && /id="tail-list"/.test(app) &&
+  !/id="idle-toggle"/.test(app) && !/id="idle-list"/.test(app) &&
+  /function bindFoldToggle/.test(app) && /#tail-list \{/.test(style));
 ok('A4 按需加载：首屏无 replay.css/replay.js 引用，清单与加载器齐备',
   !/href="replay\.css\?v=/.test(html) && !/src="replay\.js\?v=/.test(html) &&
   new RegExp(String.raw`replayCss: 'replay\.css\?v=${V('replay.css')}'`).test(html) &&
@@ -57,21 +57,23 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await p.waitForTimeout(1100);
   const s = await p.evaluate(() => {
     const L = document.getElementById('lt-list');
+    const rest = [...document.querySelectorAll('#tail-list .rank-item')];
     return {
       direct: L.querySelectorAll(':scope > .rank-item').length,
-      tail: document.querySelectorAll('#tail-list .rank-item').length,
-      idle: document.querySelectorAll('#idle-list .rank-item').length,
+      tail: rest.length,
+      idle: rest.filter((e) => e.classList.contains('zero')).length,
       tailHidden: document.getElementById('tail-list')?.hidden,
-      idleHidden: document.getElementById('idle-list')?.hidden,
+      idleToggle: !!document.getElementById('idle-toggle'),
+      idleList: !!document.getElementById('idle-list'),
       tailLabel: document.querySelector('#tail-toggle .idle-label')?.textContent,
       rMd: getComputedStyle(document.documentElement).getPropertyValue('--r-md').trim(),
       sp2: getComputedStyle(document.documentElement).getPropertyValue('--sp-2').trim()
     };
   });
-  ok(`B1 ${w}：首屏零 replay 请求、默认 Top 10 + 长尾折叠、总行数不丢`,
+  ok(`B1 ${w}：首屏零 replay 请求、默认 Top 15 + 剩余 42 款单折叠、总行数不丢`,
     !reqs.some((u) => /replay\.(css|js)/.test(u)) &&
-    s.direct === 10 && s.tail === 30 && s.idle === 17 &&
-    s.tailHidden === true && s.idleHidden === true && /展开其余 30 款/.test(s.tailLabel), s);
+    s.direct === 15 && s.tail === 42 && s.idle === 17 &&
+    s.tailHidden === true && !s.idleToggle && !s.idleList && s.tailLabel === '展开剩余游戏', s);
   ok(`B2 ${w}：共享 token 生效`, s.rMd === '12px' && s.sp2 === '8px', s);
 
   // 展开/收起长尾
@@ -83,9 +85,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     label: document.querySelector('#tail-toggle .idle-label').textContent,
     nums: [...document.querySelectorAll('#tail-list .rank-no')].map((e) => Number(e.textContent))
   }));
-  ok(`B3 ${w}：长尾展开后序号 11~40 连续、可收起`,
-    !opened.hidden && opened.expanded === 'true' && /收起/.test(opened.label) &&
-    opened.nums.length === 30 && opened.nums[0] === 11 && opened.nums.at(-1) === 40, opened);
+  ok(`B3 ${w}：剩余展开后序号 16~57 连续、可收起`,
+    !opened.hidden && opened.expanded === 'true' && opened.label === '收起剩余游戏' &&
+    opened.nums.length === 42 && opened.nums.every((n, i) => n === 16 + i), opened);
   await p.click('#tail-toggle');
   await p.waitForTimeout(150);
   ok(`B4 ${w}：收起恢复`, await p.evaluate(() => document.getElementById('tail-list').hidden));

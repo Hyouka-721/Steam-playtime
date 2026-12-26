@@ -1027,7 +1027,7 @@ select:hover { border-color: var(--border-hi); }
 .list-foot { text-align: right; color: var(--text-faint); font-size: 13px; margin: 10px 0 2px; }
 .list-foot-dim { opacity: .75; }
 
-/* ---- 未游玩游戏的折叠区 ---- */
+/* ---- 剩余游戏的折叠区（已游玩长尾 + 从未启动合并为单栏） */
 .idle-toggle {
   display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
   margin: 10px 0 2px; padding: var(--sp-2) var(--sp-3); border-radius: 9px;
@@ -1040,7 +1040,7 @@ select:hover { border-color: var(--border-hi); }
 }
 .idle-toggle.open { border-style: solid; border-color: var(--border); background: var(--panel-2); }
 .idle-caret { display: inline-block; width: 12px; text-align: center; transition: transform var(--t-1); }
-#tail-list, #idle-list { padding-top: var(--sp-1); }
+#tail-list { padding-top: var(--sp-1); }
 
 /* ---- 二级趋势界面（游戏累计下钻） ---- */
 #lt-detail[hidden] { display: none; }

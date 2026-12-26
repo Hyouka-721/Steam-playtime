@@ -77,8 +77,8 @@ const errs = [];
       barW: Math.round(document.querySelectorAll('.lw-bar')[3].getBoundingClientRect().width)
     };
   });
-  ok('B1 桌面单列榜单默认前 10 名 + 长尾折叠、CLS=0、总行数不丢',
-    home.playedRows === 10 && home.allRows === playedCount + idleCount && home.cls <= 0.02 && home.docH > 1000 && home.overflowX === 0,
+  ok('B1 桌面单列榜单默认前 15 名 + 剩余游戏单折叠、CLS=0、总行数不丢',
+    home.playedRows === 15 && home.allRows === playedCount + idleCount && home.cls <= 0.02 && home.docH > 1000 && home.overflowX === 0,
     { playedRows: home.playedRows, allRows: home.allRows, cls: home.cls, docH: home.docH });
   ok('B2 柱状图 760px、柱宽 ≥ 45px、与总时长空档 < 200px、与数字等高',
     home.weeks.w === 760 && home.barW >= 45 && (home.weeks.x - (home.val.x + home.val.w)) < 200 && Math.abs(home.weeks.h - home.val.h) <= 4,

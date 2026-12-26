@@ -305,7 +305,7 @@ await page.waitForTimeout(400);
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(600);
 const cap = await page.evaluate(() => {
-  const imgs = [...document.querySelectorAll('#lt-list img.rank-capsule')].filter((i) => !i.closest('#idle-list'));
+  const imgs = [...document.querySelectorAll('#lt-list img.rank-capsule')].filter((i) => !i.closest('#tail-list'));
   let vis = 0, visHydrated = 0, farTotal = 0, farPlaceholder = 0;
   for (const img of imgs) {
     const r = img.getBoundingClientRect();

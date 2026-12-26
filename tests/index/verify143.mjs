@@ -94,8 +94,8 @@ for (const [w, h] of [[1920, 900], [1920, 958], [1440, 860]]) {
   const s = await measure(w, h);
   ok(`B1 ${w}×${h}：刷新即 8 整行、0 半行、CLS=0`,
     s.m.full === 8 && s.m.partial === 0 && s.m.cls < 0.01 && s.m.varH !== '', s.m);
-  ok(`B2 ${w}×${h}：行高 53~76px、低档封面同步收缩、默认前 10 名 + 长尾折叠`,
-    s.m.rowH >= 53 && s.m.rowH <= 76 && s.m.capH <= 60 && parseFloat(s.m.padY) <= 7 && s.m.total === 10 && s.m.tailRows > 0,
+  ok(`B2 ${w}×${h}：行高 53~76px、低档封面同步收缩、默认前 15 名 + 剩余游戏单折叠`,
+    s.m.rowH >= 53 && s.m.rowH <= 76 && s.m.capH <= 60 && parseFloat(s.m.padY) <= 7 && s.m.total === 15 && s.m.tailRows > 0,
     { rowH: s.m.rowH, capH: s.m.capH, padY: s.m.padY, total: s.m.total, tailRows: s.m.tailRows });
   await s.ctx.close();
 }
