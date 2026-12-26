@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-26T02:31:53.173Z",
-  "snapshot_date": "2026-12-25",
+  "generated_at": "2026-12-26T04:01:28.083Z",
+  "snapshot_date": "2026-12-26",
   "stats": {
     "unlocked": 925,
     "total": 3134,
@@ -6039,7 +6039,7 @@
           "name": "二人同心",
           "desc": "你们成功了！二人同心，其利断金！",
           "icon": "img/ach/785537e13a8c7231a63e8d8fa8bd64a060a06b49.jpg",
-          "percent": 30.4,
+          "percent": 30.3,
           "ts": 1784180142,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/785537e13a8c7231a63e8d8fa8bd64a060a06b49.jpg"
         },
@@ -6128,7 +6128,7 @@
           "name": "松山红光",
           "desc": "完成任务“松山红光”。",
           "icon": "img/ach/d4b521f6862ca2dc9090c62457a0af717f2fec3d.jpg",
-          "percent": 52.5,
+          "percent": 52.6,
           "ts": 1776224233,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/d4b521f6862ca2dc9090c62457a0af717f2fec3d.jpg"
         },
@@ -6360,7 +6360,7 @@
           "name": "火山庆典！",
           "desc": "与女儿一同度过火山庆典",
           "icon": "img/ach/c9bd1545a03b7b31716879ebcea3ba95393c5515.jpg",
-          "percent": 69.2,
+          "percent": 69.1,
           "ts": 1779279320,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1669980/c9bd1545a03b7b31716879ebcea3ba95393c5515.jpg"
         },
