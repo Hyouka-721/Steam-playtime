@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:34:30+08:00",
+  "updated_at": "2026-12-26T16:46:42+08:00",
   "items": [
     {
       "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
@@ -3118,8 +3118,8 @@
       "title": "你的名字。",
       "kind": "movie",
       "watched_at": "2019-07-10",
-      "added_at": "2026-10-25T15:58:08+08:00",
       "poster": "img/watch/item-7f2549df.webp",
+      "added_at": "2026-10-25T15:58:08+08:00",
       "poster_w": 640,
       "poster_h": 896,
       "poster_320": "img/watch/item-7f2549df-320.webp",
@@ -3127,15 +3127,15 @@
       "title_en": "君の名は。",
       "year": 2016,
       "rating": 8.5,
+      "order": 2,
+      "countries": [
+        "日本"
+      ],
       "tags": [
         "动画",
         "爱情"
       ],
-      "note": "不管你在世界的哪里，我都会去见你",
-      "countries": [
-        "日本"
-      ],
-      "order": 2
+      "note": "君の名を 今追いかけるよ"
     },
     {
       "id": "2019-06-30-spider-man-far-from-home",
