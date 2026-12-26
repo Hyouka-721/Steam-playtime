@@ -1360,3 +1360,8 @@ tests/
 - `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 24px → 48px`；两列顶部由 291.2 降到 315.2，距扇形封面底缘（276.6）约 38.6px。
 - 新增 `verify316` 5/0：48px 规则、两列顶部一致、时间轴仍可滚动、点阵当日明细 4 行仍落在页脚上方（bottom 852 ≤ 860）、整页 900 零溢出。
 - 同步 `verify315` 改判 48px 后 7/0；`verify302` 7/0；`stamp:check` 0 stale。
+
+### 第 317 轮（2026-12-26）：去掉标题/扇形与点阵/时间轴之间的横向分割线
+
+- `replay.css`：`.rp-summary-head` 的 `border-bottom: 1px solid var(--border)` 改为 `border-bottom: 0`；底内边距 `16px→17px`（桌面 4px→5px）补回 1px 高度，标题区总高 87.2、两列顶部 315.2、间距 48px 均不变；两列之间的竖分隔线保留。
+- 新增 `verify317` 5/0：静态无下边框 + 1440/390 运行时 `borderBottomWidth=0px / none`、位置不变、零溢出、零异常；回归 `verify316` 5/0、`verify315` 7/0、`verify302` 7/0；`stamp:check` 0 stale。

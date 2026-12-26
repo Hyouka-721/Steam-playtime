@@ -14,13 +14,15 @@
   padding: 4px 21px 40px;
   color: var(--text);
 }
+/* 第 317 轮：去掉标题/扇形与下方点阵/时间轴之间的整行横线；
+   底内边距 +1px 补回原 1px 边框高度，整体位置与留白不变 */
 .rp-summary-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 4px 0 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 4px 0 17px;
+  border-bottom: 0;
   margin-bottom: 22px;
 }
 /* 第 311 轮：删除「STEAM REPLAY」英文眉标及其 .rp-kicker 样式，只保留手写体「玩了什么」。 */
@@ -298,7 +300,7 @@
      第 316 轮：按用户要求再下移 24px（累计 48px） */
   #view-replay .rp-summary-head {
     flex: none;
-    padding: 2px 0 4px;
+    padding: 2px 0 5px;
     margin-bottom: 48px;
   }
   /* 第 291 轮：「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
