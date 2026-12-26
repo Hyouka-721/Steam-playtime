@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-26T04:01:28.089Z",
+  "generated_at": "2026-12-26T07:01:19.071Z",
   "generated_at_local": "2026-12-26",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-26",
@@ -29,18 +29,18 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 91219,
-    "lifetime_hours": 1520.3,
+    "lifetime_minutes": 91313,
+    "lifetime_hours": 1521.9,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 9495,
-    "total_hours": 158.3,
+    "total_minutes": 9589,
+    "total_hours": 159.8,
     "tracked_days": 74,
     "active_days": 73,
     "current_streak": 66,
     "longest_streak": 66,
-    "week_minutes": 527,
-    "played_games": 8,
+    "week_minutes": 621,
+    "played_games": 9,
     "best_day": {
       "date": "2026-12-05",
       "minutes": 496
@@ -59,9 +59,9 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 1072,
+      "total_minutes": 1075,
       "first_day": "2026-10-13",
-      "last_day": "2026-12-12"
+      "last_day": "2026-12-26"
     },
     "246420": {
       "appid": "246420",
@@ -91,7 +91,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 667,
+      "total_minutes": 703,
       "first_day": "2026-11-29",
       "last_day": "2026-12-26"
     },
@@ -102,6 +102,14 @@
       "total_minutes": 3148,
       "first_day": "2026-10-16",
       "last_day": "2026-12-25"
+    },
+    "2868840": {
+      "appid": "2868840",
+      "name": "杀戮尖塔2",
+      "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
+      "total_minutes": 55,
+      "first_day": "2026-12-26",
+      "last_day": "2026-12-26"
     },
     "3009140": {
       "appid": "3009140",
@@ -153,8 +161,8 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8869,
-      "last_played": "2026-12-15",
+      "lifetime_minutes": 8872,
+      "last_played": "2026-12-26",
       "purchased_at": "2025-08-08",
       "purchase_price": 20.16
     },
@@ -315,7 +323,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 667,
+      "lifetime_minutes": 703,
       "last_played": "2026-12-26",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
@@ -594,8 +602,8 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "lifetime_minutes": 978,
-      "last_played": "2026-03-24",
+      "lifetime_minutes": 1033,
+      "last_played": "2026-12-26",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
     },
