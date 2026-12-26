@@ -1,6 +1,6 @@
 import { V } from '../tools/versions.mjs';
 /*
- * 第 320 轮验证：点阵与时间轴顶部同步上移 12px（标题区下 48 → 36px）
+ * 第 320 轮验证：点阵与时间轴顶部同步上移 12px（第 321 轮再上移 6px，标题区下 30px）
  * 用法：node tests/index/verify320.mjs（需本地服务 8895）
  */
 import fs from 'node:fs';
@@ -14,8 +14,8 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 桌面标题区下留白 36px（上一轮 48px − 12px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 36px;/.test(rcss));
+ok('A1 桌面标题区下留白 30px（第 321 轮再 −6px）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 30px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -44,9 +44,9 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight
   };
 });
-ok('B1 两列顶部由 315.2 上移到 303.2（标题区下 36px），仍对齐且不压扇形（间隙 14.6px）',
-  r.marginBottom === '36px' && r.heatTop === 303.2 && r.tlTop === 303.2 &&
-  Math.abs(r.gap - 36) <= 0.6 && r.fanGap >= 10 && r.overflowX === 0, r);
+ok('B1 两列顶部为 297.2（标题区下 30px），仍对齐且不压扇形（间隙 8.6px）',
+  r.marginBottom === '30px' && r.heatTop === 297.2 && r.tlTop === 297.2 &&
+  Math.abs(r.gap - 30) <= 0.6 && r.fanGap >= 6 && r.overflowX === 0, r);
 ok('B2 标题与扇形位置不变、页面仍锁定一屏',
   r.titleTop === 176.9 && r.docH === 900 && r.overflowX === 0, { titleTop: r.titleTop, docH: r.docH });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));

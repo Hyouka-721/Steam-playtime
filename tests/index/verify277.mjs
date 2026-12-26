@@ -1,6 +1,6 @@
 import { V } from '../tools/versions.mjs';
 /* 第 277 轮：时间轴周间距统一
- *  · 常规相邻两周：16px（第 314 轮由 15px 调整）
+ *  · 常规相邻两周：14px（第 321 轮由 16px 调整）
  *  · 跨月：只保留月份顶部 18px（不再叠加常规 12px）
  *  · 左列不参与行高计算，确保不同高度卡片的周之间间距一致；月份标题下移避免与上一周周时长贴紧
  */
@@ -16,7 +16,7 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 常规底部留白 16px（第 314 轮）', /\.rp-root \.tl-body \{ padding: 0 0 16px 2px; \}/.test(rcss));
+ok('A1 常规底部留白 14px（第 321 轮）', /\.rp-root \.tl-body \{ padding: 0 0 14px 2px; \}/.test(rcss));
 ok('A2 里程碑标签已删除（第 319 轮），跨月前一周 0px 保留（仅 18px 月份间距）',
   !/\.tl-milestone/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')) &&
   /\.rp-root \.tl-item:has\(\+ \.tl-item \.tl-month:not\(\.tl-month-ph\)\) \.tl-body \{ padding-bottom: 0; \}/.test(rcss) &&
@@ -55,7 +55,7 @@ for (const w of [1440, 390]) {
       const first = n.querySelector('.tl-body').firstElementChild.getBoundingClientRect();
       const gap = +(first.top - last.bottom).toFixed(1);
       const monthNext = !!n.querySelector('.tl-month:not(.tl-month-ph)');
-      const exp = monthNext ? 18 : 16;
+      const exp = monthNext ? 18 : 14;
       const key = (monthNext ? '跨月' : '常规') + ':' + gap;
       freq[key] = (freq[key] || 0) + 1;
       if (Math.abs(gap - exp) > 0.6) bad.push({ i: i + 1, gap, exp, monthNext });
@@ -80,7 +80,7 @@ for (const w of [1440, 390]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     };
   });
-  ok(`B ${w}px 全部 ${r.rows} 周：常规 16 / 跨月 18，无里程碑标签（第 319 轮）`, r.bad.length === 0 && r.milestones === 0, { freq: r.freq, bad: r.bad.slice(0, 5), milestones: r.milestones });
+  ok(`B ${w}px 全部 ${r.rows} 周：常规 14 / 跨月 18，无里程碑标签（第 321 轮）`, r.bad.length === 0 && r.milestones === 0, { freq: r.freq, bad: r.bad.slice(0, 5), milestones: r.milestones });
   ok(`B ${w}px 左列文字无贴紧或重叠`, r.tight.length === 0, r.tight.slice(0, 5));
   ok(`B ${w}px 无月份周的周区间与圆点中心对齐（偏差 <= 1px）`, r.noMonthMaxDelta <= 1, { maxDelta: r.noMonthMaxDelta });
   ok(`B ${w}px 零横向溢出`, r.overflowX === 0, { overflowX: r.overflowX });

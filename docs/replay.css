@@ -215,8 +215,8 @@
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
 .rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 15px); }
-/* 第 314 轮：常规相邻两周基础间距 15→16px；海报整体放大到原尺寸的 1.2 倍 */
-.rp-root .tl-body { padding: 0 0 16px 2px; }
+/* 第 314 轮：海报整体放大到原尺寸的 1.2 倍；第 321 轮常规相邻两周基础间距 16→14px */
+.rp-root .tl-body { padding: 0 0 14px 2px; }
 .rp-root .tl-games { gap: 8px; }
 .rp-root .tl-game { border-radius: 7px; box-shadow: none; }
 .rp-root .tl-game.lg { width: 158.4px; height: 73.2px; }
@@ -294,11 +294,11 @@
      保持默认态数据卡完整可见、无需滚动 */
   /* 第 315 轮：标题区下方留白 4→24px，让点阵与时间轴整体下移，
      避开「玩了什么」与右侧扇形封面（扇形旋转后底缘约落在标题区下 9px 处）；
-     第 316 轮：按用户要求再下移 24px（累计 48px）；第 320 轮：两列顶部整体上移 12px（→36px） */
+     第 316 轮：再下移 24px（→48px）；第 320 轮：上移 12px（→36px）；第 321 轮：再上移 6px（→30px） */
   #view-replay .rp-summary-head {
     flex: none;
     padding: 2px 0 5px;
-    margin-bottom: 36px;
+    margin-bottom: 30px;
   }
   /* 第 291 轮：「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
      用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位；

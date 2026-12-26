@@ -1383,3 +1383,8 @@ tests/
 
 - `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 48px → 36px`；两列顶部实测由 315.2 → 303.2，与扇形封面底缘间隙 26.6 → 14.6px，标题/扇形位置（176.9 / 288.6）与整页 900px 锁屏不变。
 - 新增 `verify320` 5/0；同步 `verify315` 7/0、`verify316` 5/0、`verify317` 5/0、`verify318` 5/0；`verify319` 6/0；`stamp:check` 0 stale。
+
+### 第 321 轮（2026-12-26）：两列顶部再上移 6px + 时间轴常规周间距 14px
+
+- `replay.css`：桌面 `#view-replay .rp-summary-head` `margin-bottom: 36px → 30px`，两列顶部 303.2 → 297.2，距扇形底缘（288.6）8.6px；`.rp-root .tl-body` 常规底部留白 `16px → 14px`，跨月 18px 与末行清零保持。
+- 新增 `verify321` 7/0（1440/390 常规 14、跨月 18、位置 297.2、零溢出零异常）；同步 `verify314` 15/0、`verify277` 15/0、`verify315` 7/0、`verify316` 5/0、`verify317` 5/0、`verify318` 5/0、`verify319` 6/0、`verify320` 5/0；`stamp:check` 0 stale。

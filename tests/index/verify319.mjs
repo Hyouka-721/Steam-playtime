@@ -63,8 +63,8 @@ ok('B1 时间轴不再渲染任何「游戏时长突破」标签，周行与海�
   r.msCount === 0 && !/游戏时长突破|突破/.test(r.bodyText) &&
   r.rows >= 60 && r.games > 200 && r.overflowX === 0,
   { msCount: r.msCount, rows: r.rows, games: r.games, overflowX: r.overflowX });
-ok('B2 原里程碑周不再压缩到 2px，常规相邻周统一恢复 16px',
-  r.regularGaps.length === 1 && r.regularGaps[0] === 16 && !r.any2px, { regularGaps: r.regularGaps });
+ok('B2 原里程碑周不再压缩到 2px，常规相邻周统一 14px（第 321 轮）',
+  r.regularGaps.length === 1 && r.regularGaps[0] === 14 && !r.any2px, { regularGaps: r.regularGaps });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();
 await browser.close();

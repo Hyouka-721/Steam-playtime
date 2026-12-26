@@ -19,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 const rain = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 桌面汇总页标题区下留白 36px（第 320 轮由 48px 上移 12px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 36px;/.test(rcss));
+ok('A1 桌面汇总页标题区下留白 30px（第 321 轮由 36px 再上移 6px）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 30px;/.test(rcss));
 ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光环 2px / hover .75',
   /\.ambience-dot::before \{[^}]*width: 6px;[^}]*height: 6px;[^}]*opacity: \.22;/.test(rain) &&
   /\.ambience-switch\[data-mode="meteor"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
@@ -95,9 +95,9 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 点阵与时间轴顶部位于标题区下方 36px，与扇形封面底缘留出 >=10px 空隙（第 320 轮）',
-    geo.marginBottom === '36px' && Math.abs(geo.gapHeadCols - 36) <= 0.6 &&
-    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= 10 &&
+  ok('B1 点阵与时间轴顶部位于标题区下方 30px，与扇形封面底缘留出 >=6px 空隙（第 321 轮）',
+    geo.marginBottom === '30px' && Math.abs(geo.gapHeadCols - 30) <= 0.6 &&
+    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= 6 &&
     geo.overflowX === 0, geo);
   await ctx.close();
 }
