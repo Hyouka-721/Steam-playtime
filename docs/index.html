@@ -35,7 +35,7 @@
 <!-- 资源提示（第 246 轮）：
      · 字体与游戏/成就图均已全本地化，原先指向 Steam CDN 的两条 preconnect 已删
        （封面 57 款全在本地 img/covers/，preconnect 只会白建无用连接）。
-     · 花体字 base64 原为外链 font.css?v=9eb4a984；第 271 轮把首页这份直接内联进 <head> 的 <style>，
+     · 花体字 base64 原为外链 font.css?v=5d93f21d；第 271 轮把首页这份直接内联进 <head> 的 <style>，
        省掉一次渲染阻塞请求（watch.html 仍引用外链 font.css）。
      · 第 271 轮：史蒂夫头像（页眉背景图）加 preload，首屏尽早可见。 -->
 <link rel="preload" as="image" href="img/steve-ceb15b8a.webp">
@@ -67,7 +67,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <link rel="stylesheet" href="motion.css?v=1b6af8cc">
 <!-- 第 307 轮：汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
      首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
-<script>window.__LAZY__ = { replayCss: 'replay.css?v=bcd1abc1', replayJs: 'replay.js?v=eccec368' };</script>
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=798ce9cd', replayJs: 'replay.js?v=eccec368' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -304,7 +304,7 @@ if ('serviceWorker' in navigator) {
      顺序沿用 motion → fx → rain → ambience；ambience.js 自带就绪轮询（先到先应用）。 -->
 <script>
 (function () {
-  var decor = ['motion.js?v=b44a7b52', 'fx.js?v=f24f1270', 'rain.js?v=15fa573b', 'ambience.js?v=a0264904'];
+  var decor = ['motion.js?v=2d3613ca', 'fx.js?v=5b3864e5', 'rain.js?v=15fa573b', 'ambience.js?v=2a133b70'];
   function loadDecor() {
     decor.forEach(function (src) {
       var s = document.createElement('script');
