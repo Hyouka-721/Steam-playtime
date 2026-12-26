@@ -1378,3 +1378,8 @@ tests/
 - `replay.css` / `style.css`：删除 `.tl-milestone`、`.tl-milestone::before`、`.tl-milestone b` 与里程碑周 `padding-bottom: 2px` 规则；跨月前一周清零与常规 16px、最后一周清零保留。
 - 效果：65 周全部无标签，原里程碑周间距恢复普通 `16px`（不再有 `2px` 紧贴特例），周行与 279 张海报完整。
 - 新增 `verify319` 6/0；改判 `verify314` 15/0、`verify277` 15/0（无里程碑、常规 16 / 跨月 18）；`verify316` 5/0、`verify318` 5/0、`verify275` 7/0；`stamp:check` 0 stale。旧的 verify276/verify91（专门守里程碑功能的套件）随功能退役。
+
+### 第 320 轮（2026-12-26）：点阵与时间轴顶部同步上移 12px
+
+- `replay.css`：桌面 `#view-replay .rp-summary-head` 的 `margin-bottom: 48px → 36px`；两列顶部实测由 315.2 → 303.2，与扇形封面底缘间隙 26.6 → 14.6px，标题/扇形位置（176.9 / 288.6）与整页 900px 锁屏不变。
+- 新增 `verify320` 5/0；同步 `verify315` 7/0、`verify316` 5/0、`verify317` 5/0、`verify318` 5/0；`verify319` 6/0；`stamp:check` 0 stale。

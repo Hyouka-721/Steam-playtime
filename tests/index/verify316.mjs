@@ -1,6 +1,6 @@
 import { V } from '../tools/versions.mjs';
 /*
- * 第 316 轮验证：点阵与时间轴在 315 轮基础上再下移 24px（累计标题区下 48px）
+ * 第 316 轮验证：点阵与时间轴在 315 轮基础上再下移 24px（第 320 轮改为上移 12px，标题区下 36px）
  * 用法：node tests/index/verify316.mjs（需本地服务 8895）
  */
 import fs from 'node:fs';
@@ -14,8 +14,8 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题区下留白 48px（在 24px 基础上再 +24px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 48px;/.test(rcss));
+ok('A1 标题区下留白 36px（第 320 轮上移 12px）',
+  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 36px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
@@ -43,9 +43,9 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 两列顶部较上一轮再下移 24px（标题区下 48px、距扇形约 26px），点阵与时间轴顶部一致',
-  Math.abs(r.gapHeadCols - 48) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
-  r.gapFan >= 24 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
+ok('B1 两列顶部位于标题区下 36px、距扇形约 14px，点阵与时间轴顶部一致（第 320 轮）',
+  Math.abs(r.gapHeadCols - 36) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
+  r.gapFan >= 10 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
 
 await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
 await p.waitForTimeout(450);
