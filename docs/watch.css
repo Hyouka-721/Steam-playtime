@@ -10,9 +10,9 @@
 [data-theme="cinema"] {
   color-scheme: dark;
   --bg: #0b0b0e;
-  /* 第 80 轮 A2：顶部放映机光晕 —— 中间一束窄而暖的「灯」，外加一圈更宽的散射，
+  /* A2：顶部放映机光晕 —— 中间一束窄而暖的「灯」，外加一圈更宽的散射，
      最外层仍是原来那抹冷色补光。全部由 radial-gradient 生成，0 素材。
-     第 239 轮：下方补三层固定光（左侧暖 / 右侧冷 / 底部暖），用 fixed 钉在视口，
+     下方补三层固定光（左侧暖 / 右侧冷 / 底部暖），用 fixed 钉在视口，
      滚动时始终在，给海报墙背后的留白添层次；海报卡片有实底，光不透到海报上。
      前四层 scroll 保持顶部光晕随文档走，后三层 fixed 走视口，见 body 的 attachment。 */
   --bg-glow: radial-gradient(560px 152px at 50% -34px, rgba(232, 176, 75, 0.34), transparent 74%),
@@ -30,22 +30,22 @@
   --border-hi: #33333f;
   --text: #c9c9d2;
   --text-strong: #f5f5f8;
-  /* 第 80 轮 A4：11.5px 的日期/次要信息在深色下对比只有约 4.6:1，提亮一档到 5.9:1 */
+  /* A4：11.5px 的日期/次要信息在深色下对比只有约 4.6:1，提亮一档到 5.9:1 */
   --text-dim: #9696a6;
-  /* ---- 第 86 轮 P2-1：文字色阶补齐为五档 strong / text / soft / dim / faint ----
+  /* ---- P2-1：文字色阶补齐为五档 strong / text / soft / dim / faint ----
      soft 是短评与时间轴评语（比正文弱、比次要信息强），faint 是表单说明与占位。
      原 #5b5b67（placeholder / 海报占位字）并入 faint —— 两者语义都是「最弱的辅助文字」，
      且 #5b5b67 在 --bg 上对比只有 3.1:1，提亮一档到 3.6:1 更好读。 */
   --text-soft: #a8a8b4;
   --text-faint: #6a6a77;
-  /* ---- 第 86 轮 P2-1：面与线 ----
+  /* ---- P2-1：面与线 ----
      well 是输入框 / 海报框的「凹陷」底。原来 #0e0e12（滚动条）与 #0e0e13（输入框）
      差 1 个色阶，纯属手写的抖动，合一。 */
   --well: #0e0e13;
   --img-bg: #1a1a22;        /* 图片未加载时的占位底 */
   --on-accent: #1a1408;     /* 金色底上的深色字（主按钮 / 右下角加号） */
   --danger: #d65c5c;
-  /* ---- 第 86 轮 P2-1：金色透明度三档，按用途分而不是按数值凑 ----
+  /* ---- P2-1：金色透明度三档，按用途分而不是按数值凑 ----
      wash 选中态底 / edge 细描边 / line hover 边线 */
   --accent-wash: rgba(232, 176, 75, 0.13);
   --accent-edge: rgba(232, 176, 75, 0.30);
@@ -53,12 +53,12 @@
   --accent: #e8b04b;
   --accent-2: #c08a2e;
   --ring: rgba(232, 176, 75, 0.26);
-  /* 第 86 轮 P2-3：原来的 --radius: 14px 已被 --r-md 取代（全文件唯一用处是 .w-empty） */
+  /* P2-3：原来的 --radius: 14px 已被 --r-md 取代（全文件唯一用处是 .w-empty） */
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 26px rgba(0, 0, 0, 0.45);
-  /* 第 219 轮：hover 阴影收敛为单层强投影（Apple「唯一一处投影」），去掉叠加的 1px ring，
+  /* hover 阴影收敛为单层强投影（Apple「唯一一处投影」），去掉叠加的 1px ring，
      让海报本身成为唯一视觉焦点。只换装饰值，不改任何几何/间距/断言属性。 */
   --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
-  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css（第 307 轮） */
+  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css */
 }
 
 * { box-sizing: border-box; }
@@ -70,7 +70,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image: var(--bg-glow);
-  /* 第 239 轮：前四层顶部光晕随文档滚动（scroll），后三层下方补光钉在视口（fixed）。 */
+  /* 前四层顶部光晕随文档滚动（scroll），后三层下方补光钉在视口（fixed）。 */
   background-attachment: scroll, scroll, scroll, scroll, fixed, fixed, fixed;
   background-repeat: no-repeat;
   color: var(--text);
@@ -82,7 +82,7 @@ body {
 
 a { color: var(--accent); }
 
-/* 第 80 轮 A2：胶片颗粒（纯 CSS，两层错位点阵叠加出噪点感，不用任何图片素材）。
+/* A2：胶片颗粒（纯 CSS，两层错位点阵叠加出噪点感，不用任何图片素材）。
    固定在视口上、pointer-events:none —— 只负责质感，绝不参与点击与布局；
    z-index 压在页眉（10）之下，页眉保持干净。 */
 body::before {
@@ -120,18 +120,18 @@ code {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
-  /* 2026-10-24 第 56 轮：18px → 20px，与首页 .site-header 的 20px 28px 对齐。
+  /* 2026-10-24 18px → 20px，与首页 .site-header 的 20px 28px 对齐。
      这样复制过来的史蒂夫 top / right 偏移与首页**逐像素相同**，页眉总高同为 173px。 */
   padding: 20px 28px;
-  /* 第 80 轮 A2：放映机光晕要在页眉这一条上也看得见 —— 页眉自身是 0.82 的黑底，
+  /* A2：放映机光晕要在页眉这一条上也看得见 —— 页眉自身是 0.82 的黑底，
      body 上那层金晕透过来只剩 18%，所以这里再叠一层同形状的暖光（不新增素材）。 */
   background:
     radial-gradient(560px 128px at 50% -30px, rgba(232, 176, 75, 0.30), transparent 72%),
-    /* 第 239 轮：顶光向下延续一层淡渐变，与下方固定光衔接出层次。 */
+    /* 顶光向下延续一层淡渐变，与下方固定光衔接出层次。 */
     linear-gradient(180deg, rgba(232, 176, 75, 0.11), transparent 100%),
     var(--header-bg);
   backdrop-filter: blur(10px);
-  /* 第 132 轮（方案 A+）：去掉 1px 实边框，改用 ::after 伪元素画两端渐隐的细线 ——
+  /* 去掉 1px 实边框，改用 ::after 伪元素画两端渐隐的细线 ——
      与首页 .site-header 逐像素同构。实边框占 1px 布局高度，导致本页页眉 173px、
      首页 172px，切换页面时整页内容上下跳 1px。去掉后两页页眉同为 172px。 */
   border-bottom: 0;
@@ -169,13 +169,13 @@ code {
   text-align: center;
   font-family: 'Black Rose', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: normal;
-  /* 2026-10-24 第 58 轮：52px -> 70px，与首页 style.css:262 的 .site-title 三档同值，
+  /* 2026-10-24 52px -> 70px，与首页 style.css:262 的 .site-title 三档同值，
      两页标题视觉重量对齐。三档（桌面 / ≤860 / ≤480）必须一起改，verify58 会逐档比对 computed。 */
   font-size: 70px;
   letter-spacing: 2px;
   color: var(--text-strong);
   text-shadow: 0 0 26px rgba(232, 176, 75, 0.18);
-  /* 2026-10-24 第 64 轮：点击标题回到页面顶部（鼠标/键盘都可用） */
+  /* 2026-10-24 点击标题回到页面顶部（鼠标/键盘都可用） */
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -183,18 +183,18 @@ code {
 }
 .w-title:hover { color: var(--accent); }
 .w-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
-/* 第 133 轮：.w-title 固定宽度（消除字体替换跳动）写在文件末尾的 @media 块里 ——
+/* .w-title 固定宽度（消除字体替换跳动）写在文件末尾的 @media 块里 ——
    此处不能另起 @media：verify85 取「首个 @media 之前的 baseCss」、verify67 取
    「首个 min-width:861 块」，在此插块会截断它们要看的规则（本轮已踩过）。 */
 
 /* 史蒂夫：与首页 style.css 的 .header-avatar **逐条同值**（同一素材、同一尺寸、同一套反馈），
-   2026-10-24 第 56 轮复制到观影页，职责 = 网格视图 ⇄ 时间轴视图 的切换器
+   2026-10-24 此前复制到观影页，职责 = 网格视图 ⇄ 时间轴视图 的切换器
    （原「网格 / 时间轴」文字按钮组已按用户确认删除）。
    想改这里先看 style.css:279 的 .header-avatar，两处必须同步，否则两页会出现「同图不同手感」。 */
-/* ⚠️ 第 86 轮例外：头像与站名的 transition / focus-visible 圆角**故意不参与 P2-3/P3 归一**。
-   第 56 轮 verify56 把「watch 页头像与首页 .header-avatar 的声明集完全相同」钉成了契约
+/* ⚠️ 此前例外：头像与站名的 transition / focus-visible 圆角**故意不参与 P2-3/P3 归一**。
+   此前 verify56 把「watch 页头像与首页 .header-avatar 的声明集完全相同」钉成了契约
    （A5 逐字断言三条反馈态、A7 逐条比对声明集），而 index 线另有安排、不会跟着 token 化。
-   归一让位于契约 —— 与第 85 轮「时间轴 21/18.5 不许归一」同理。 */
+   归一让位于契约 —— 与此前「时间轴 21/18.5 不许归一」同理。 */
 .w-avatar {
   width: 132px; height: 132px;
   background: url("img/steve-ceb15b8a.webp") center / contain no-repeat;
@@ -211,9 +211,9 @@ code {
 .w-bar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px; flex-wrap: wrap;
-  /* 第 211 轮：底 padding 6 -> 0。筛选栏底到海报顶的总间距 = 本值 + .w-main 顶 padding。
-     第 212 轮：顶 padding 26 -> 13（栏内按钮距栏顶 13px），底仍为 0。
-     第 213 轮：顶 padding 13 -> 10（栏内按钮距栏顶 10px），底仍为 0；
+  /* 底 padding 6 -> 0。筛选栏底到海报顶的总间距 = 本值 + .w-main 顶 padding。
+     顶 padding 26 -> 13（栏内按钮距栏顶 13px），底仍为 0。
+     顶 padding 13 -> 10（栏内按钮距栏顶 10px），底仍为 0；
                .w-main 顶 18 -> 12，故筛选栏底到第一排海报顶 = 0 + 12 = 12px。
                窄屏两档（≤860 / ≤560）保持各自原值，本次只改桌面档。 */
   padding: 10px 28px 0;
@@ -237,10 +237,10 @@ code {
 .w-seg-btn:hover { color: var(--text); }
 .w-seg-btn.is-on { color: var(--accent); background: var(--accent-wash); font-weight: 600; }
 .w-seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* 第 219 轮：按压微反馈与头部图标同款（Apple scale(0.95)）。瞬时生效、不进 transition，
+/* 按压微反馈与头部图标同款（Apple scale(0.95)）。瞬时生效、不进 transition，
    不创建持久变换 → 不影响静态几何与任何 rect 断言。 */
 .w-seg-btn:active { transform: scale(.95); }
-/* 第 72 轮：「共 N 部」计数条 → 排序切换（评分 / 观看时间），视觉与左侧筛选条同款。
+/* 「共 N 部」计数条 → 排序切换（评分 / 观看时间），视觉与左侧筛选条同款。
    单独起规则而不并进 .w-seg：静态断言按「首个 .w-seg {} 片段」取声明，合并会污染它。 */
 .w-sort {
   display: flex; gap: 4px;
@@ -261,11 +261,11 @@ code {
 .w-sort-btn:hover { color: var(--text); }
 .w-sort-btn.is-on { color: var(--accent); background: var(--accent-wash); font-weight: 600; }
 .w-sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* 第 219 轮：按压微反馈，与 .w-seg-btn 同款（Apple scale(0.95)）。 */
+/* 按压微反馈，与 .w-seg-btn 同款（Apple scale(0.95)）。 */
 .w-sort-btn:active { transform: scale(.95); }
 
 /* 🔴 [hidden] 兜底：.w-sort-btn 自己写了 appearance/背景等，
-   单靠 [hidden] 的 UA 样式在部分情况下会被盖掉 —— 第 91 轮就是这样漏出一个
+   单靠 [hidden] 的 UA 样式在部分情况下会被盖掉 —— 此前就是这样漏出一个
    「显示着但点了没反应」的死排序条。显式写死，别再让它回潮。 */
 .w-sort [hidden] { display: none; }
 
@@ -278,9 +278,9 @@ code {
 }
 
 /* ================= 网格视图（豆瓣式海报墙）================= */
-/* 第 213 轮：顶 padding 18 -> 12。与 .w-bar 底 padding 0 相加，筛选栏底到第一排海报顶 = 12px。
-   底部 96 沿用第 60 轮：滚到底时最后一行不会被右下角加号（底部占 82px）压住。
-   第 235 轮：用户要求页脚「更新于…共 N 部…」那行到上方间距缩小为 20px——底部 padding 96 -> 7
+/* 顶 padding 18 -> 12。与 .w-bar 底 padding 0 相加，筛选栏底到第一排海报顶 = 12px。
+   底部 96 沿用滚到底时最后一行不会被右下角加号（底部占 82px）压住。
+   用户要求页脚「更新于…共 N 部…」那行到上方间距缩小为 20px——底部 padding 96 -> 7
    （网格视图加号已隐藏、时间轴加号是 fixed 贴视口右下角，均不受文档流 padding 影响，
    实测间距 = 本值 7 + .w-foot 顶 padding 8 + 行内 ≈ 20px）。窄屏媒体查询里的 84px 保持不动，
    那里页脚竖排末行仍需躲开固定加号。 */
@@ -288,13 +288,13 @@ code {
 
 .w-grid {
   display: grid;
-  /* 2026-10-24 第 60 轮：海报放大到 1.5 倍。minmax 156 -> 234（156×1.5）；
+  /* 2026-10-24 海报放大到 1.5 倍。minmax 156 -> 234（156×1.5）；
      列间距 20 -> 12，让常见桌面宽度仍保持 5 列 —— 1440 实测列宽 267.19（1.48×）、
      1280 实测 235.19（1.49×）。行间距 26 -> 34 同步放大，大图上下才不贴。
      注意：auto-fill + 1fr 的列数只能取整，所以「恰好 1.5 倍」只在部分宽度成立。
-     第 211 轮：行间距 34 -> 28（列间距 12 不动），两排海报之间收紧 6px。
-     第 212 轮：行间距 28 -> 18（列间距 12 不动），两排海报之间再收紧 10px。
-     第 213 轮：行间距 18 -> 16（列间距 12 不动），两排海报之间再收紧 2px。 */
+     行间距 34 -> 28（列间距 12 不动），两排海报之间收紧 6px。
+     行间距 28 -> 18（列间距 12 不动），两排海报之间再收紧 10px。
+     行间距 18 -> 16（列间距 12 不动），两排海报之间再收紧 2px。 */
   grid-template-columns: repeat(auto-fill, minmax(234px, 1fr));
   gap: 16px 12px;
   align-items: start;
@@ -304,8 +304,8 @@ code {
 .poster {
   display: flex; flex-direction: column; gap: 9px;
   min-width: 0;
-  /* 第 216 轮曾加 user-select:none 想禁整卡框选，但连带片名/短评也无法选中；
-     第 217 轮按用户要求移除——禁框选只保留在顶栏短评 .w-quote，海报卡文字恢复正常可选。
+  /* 此前曾加 user-select:none 想禁整卡框选，但连带片名/短评也无法选中；
+     此前按用户要求移除——禁框选只保留在顶栏短评 .w-quote，海报卡文字恢复正常可选。
      图片拖动仍由 .poster-pic img 的 -webkit-user-drag:none 禁止。 */
 }
 .poster-pic {
@@ -325,10 +325,10 @@ code {
   display: block;
   transition: transform var(--t-3) var(--ease), opacity var(--t-3) var(--ease);
   opacity: 0;
-  -webkit-user-drag: none;   /* 第 216 轮：禁浏览器默认图片拖动（与 .w-home img 同做法） */
+  -webkit-user-drag: none;   /* 禁浏览器默认图片拖动（与 .w-home img 同做法） */
 }
 .poster-pic img.is-loaded { opacity: 1; }
-/* 第 163 轮：缓存命中的图片（插入 DOM 时已 complete）直接显示、不过 opacity 过渡。
+/* 缓存命中的图片（插入 DOM 时已 complete）直接显示、不过 opacity 过渡。
    刷新时图片本就在 SW/HTTP 缓存里，再淡入 320ms 就是「图片区闪一下」的元凶
    （逐帧实测：图片 68ms 就绪、却要 300ms 后才 visible）。
    只去掉 opacity 过渡，transform 保留给 hover 缩放。首次访问的图片仍走 is-loaded 淡入。 */
@@ -340,11 +340,11 @@ code {
 }
 .poster:hover .poster-pic img { transform: scale(1.05); }
 
-/* 第 66 轮：左上角「电影 / 剧集」角标已按需求删除（.poster-kind 规则整条移除） */
-/* 评分：金色纯文字，第 90 轮从海报右下角搬进标题行，紧跟片名
-   第 85 轮 P1-3 曾加 1px 金描边 + 内高光 + 半透明黑胶囊；第 89 轮先改成模糊软边，
+/* 左上角「电影 / 剧集」角标已按需求删除（.poster-kind 规则整条移除） */
+/* 评分：金色纯文字，此前从海报右下角搬进标题行，紧跟片名
+   P1-3 曾加 1px 金描边 + 内高光 + 半透明黑胶囊；此前先改成模糊软边，
    随后用户要求「**完全删除背景填充，只保留金色评分数字**」→ 底盘整条删掉；
-   第 90 轮用户再要求「★和金色评分数字移到影视剧名称旁边，保持一定空格」→ 从海报
+   此前用户再要求「★和金色评分数字移到影视剧名称旁边，保持一定空格」→ 从海报
    里挪到标题行，成为片名后的第二个 flex 子项。零填充最终态原样保留：没有任何底色 /
    描边 / 投影 / 伪元素，只剩纯金文字（★ + 数字）+ 字形自带的紧暗晕。
    ⚠️ text-shadow 必须留：它只跟着字形走、不形成任何块状区域，不是「背景填充」；
@@ -368,27 +368,27 @@ code {
   transition: color var(--t-2) var(--ease), text-shadow var(--t-2) var(--ease);
 }
 .poster-score i { font-style: normal; font-size: 9px; opacity: .7; }
-/* B（第 89 轮保留）：鼠标停在卡片上 / 键盘聚焦到卡内才把字色点亮回原亮金，
+/* B（保留）：鼠标停在卡片上 / 键盘聚焦到卡内才把字色点亮回原亮金，
    只动字色和字形暗晕，**绝不引入任何背景**。触屏没有 hover，靠默认态保证可读。 */
 .poster:hover .poster-score, .poster:focus-within .poster-score {
   color: var(--accent);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.68), 0 0 2px rgba(0, 0, 0, 0.5);
 }
 
-/* 第 66 轮：片名与观看日期同一排 —— 片名占左侧可折行、日期靠右且不换行；
+/* 片名与观看日期同一排 —— 片名占左侧可折行、日期靠右且不换行；
    上映年份不再出现在网格视图，短评因此上移一行紧贴片名。
-   第 90 轮：这一排变成「片名 → 评分 → 日期」三件；评分紧跟片名（不再压在海报上），
+   这一排变成「片名 → 评分 → 日期」三件；评分紧跟片名（不再压在海报上），
    日期继续靠右。gap 8px 是三件之间共用的最小空格，评分再自带 4px 左外边距。 */
 .poster-head {
   display: flex; align-items: baseline; gap: 8px;
   min-width: 0;
 }
-/* 第 85 轮 P1-2：片名改「桌面单行省略、窄屏两行」。
+/* P1-2：片名改「桌面单行省略、窄屏两行」。
    实测 1440 下 121 部里只有 2 部（《青春猪头少年不会梦到兔女郎学姐》《紫罗兰永恒花园外传：永远与自动手记人偶》）
    会折成两行，而那一排的短评起始位置就比同排其它卡片低整整一行（19.6px）→ 行高参差。
    改单行后同排短评严格对齐；这两部的全名仍可在时间轴 / 编辑弹窗里读到。
    ≤480 例外：那里有 23 部会折行，单行会砍掉一半信息，故在 480 块里恢复两行 clamp。
-   ⚠️ 第 90 轮：flex 从 1 1 auto 改成 **0 1 auto**（只缩不涨）。若继续 grow，片名会把
+   ⚠️ flex 从 1 1 auto 改成 **0 1 auto**（只缩不涨）。若继续 grow，片名会把
    评分一路推到行尾紧挨日期，短片名下评分离名字几十甚至上百像素，就不是「名称旁边」了。
    长片名仍照旧先走省略号，评分是 0 0 auto 永远完整可见。 */
 .poster-name {
@@ -399,7 +399,7 @@ code {
   flex: 0 1 auto; min-width: 0;
 }
 .poster-date {
-  flex: 0 0 auto; margin-left: auto;   /* 第 90 轮：片名不再撑满，日期靠 auto 外边距贴右 */
+  flex: 0 0 auto; margin-left: auto;   /* 片名不再撑满，日期靠 auto 外边距贴右 */
   font-size: 12px; color: var(--text-dim);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -415,7 +415,7 @@ code {
 }
 
 /* ================= 时间轴视图 ================= */
-/* 第 68 轮：时间轴内容改为与网格卡片同一条左轨（.w-main 的 padding-left）。
+/* 时间轴内容改为与网格卡片同一条左轨（.w-main 的 padding-left）。
    轴线不再占用内容区，而是画在页面留白里，距内容左轨由 --tl-axis 控制。 */
 .w-tl { position: relative; padding-left: 0; --tl-axis: 12px; }
 .w-tl[hidden] { display: none; }
@@ -436,7 +436,7 @@ code {
 .tl-month {
   position: relative;
   display: flex; align-items: center; gap: 10px;
-  padding: 16px 0 10px 0;   /* 第 68 轮：左内边距归 0，与内容左轨对齐 */
+  padding: 16px 0 10px 0;   /* 左内边距归 0，与内容左轨对齐 */
   font-size: 14px; font-weight: 600; letter-spacing: .6px;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -451,15 +451,15 @@ code {
 }
 
 .tl-item {
-  position: relative;   /* 第 80 轮 A3：金色竖线的定位基准 */
+  position: relative;   /* A3：金色竖线的定位基准 */
   display: flex; gap: 18px; align-items: center;   /* 文字块比缩略图矮时垂直居中，不贴着图顶 */
-  padding: 14px 16px 14px 0;   /* 第 68 轮：缩略图落到内容左轨（与网格卡片同一 x） */
+  padding: 14px 16px 14px 0;   /* 缩略图落到内容左轨（与网格卡片同一 x） */
   border-radius: var(--r-md);
   transition: background var(--t-1) var(--ease), transform var(--t-2) var(--ease);
 }
-/* 2026-10-24 第 60 轮：条目之间留缝 —— 原来靠 padding 首尾相接，视觉上挤成一整块 */
+/* 2026-10-24 条目之间留缝 —— 原来靠 padding 首尾相接，视觉上挤成一整块 */
 .tl-item + .tl-item { margin-top: 6px; }
-/* 第 80 轮 A3：hover 与网格卡片动效统一 —— 网格是「上浮 4px + 图放大 + 金边」，
+/* A3：hover 与网格卡片动效统一 —— 网格是「上浮 4px + 图放大 + 金边」，
    时间轴对应「右移 3px + 缩略图放大 + 左侧金线亮起」，同一套节奏，切换视图不换手感。 */
 .tl-item:hover { background: rgba(255, 255, 255, 0.035); transform: translateX(3px); }
 .tl-item::after {
@@ -476,7 +476,7 @@ code {
 }
 .tl-item:hover::after { opacity: .85; transform: scaleY(1); }
 .tl-item:focus-visible::after { opacity: .85; transform: scaleY(1); }
-/* 第 69 轮：整条时间轴记录可点击 → 打开编辑弹窗 */
+/* 整条时间轴记录可点击 → 打开编辑弹窗 */
 .tl-item { cursor: pointer; }
 .tl-item:focus-visible {
   outline: 2px solid var(--accent);
@@ -485,7 +485,7 @@ code {
 
 .tl-thumb {
   flex: 0 0 auto;
-  /* 第 62 轮：文字块回到单行（约 41px）比缩略图矮，撤掉第 61 轮的贴顶，交回 .tl-item 的 align-items:center 居中 */
+  /* 文字块回到单行（约 41px）比缩略图矮，撤掉此前的贴顶，交回 .tl-item 的 align-items:center 居中 */
   width: 76px;
   aspect-ratio: 2 / 3;
   border-radius: var(--r-sm);
@@ -495,23 +495,23 @@ code {
   transition: border-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease);
 }
 .tl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--t-3) var(--ease); }
-/* 第 80 轮 A3：时间轴的缩略图也响应 hover（与网格卡片 img 的 1.05 同一手感，幅度小一档） */
+/* A3：时间轴的缩略图也响应 hover（与网格卡片 img 的 1.05 同一手感，幅度小一档） */
 .tl-item:hover .tl-thumb { border-color: var(--accent-line); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5); }
 .tl-item:hover .tl-thumb img { transform: scale(1.04); }
 
-/* 2026-10-24 第 62 轮：横向一行。名称与英文名同占一列（.tl-head，英文名在中文名正下方），
+/* 2026-10-24 横向一行。名称与英文名同占一列（.tl-head，英文名在中文名正下方），
    其余五项与名称基线对齐排在同一行；装不下时按 flex-wrap 依次折行（窄屏兜底）。
-   2026-10-24 第 64 轮：时间轴文字再统一 +4px —— 名称 21 / 英文名与副信息 18.5 / 评语 19。 */
+   2026-10-24 时间轴文字再统一 +4px —— 名称 21 / 英文名与副信息 18.5 / 评语 19。 */
 .tl-body {
   min-width: 0; flex: 1 1 auto;
-  display: flex; flex-wrap: nowrap; align-items: center;   /* 第 63 轮：改为垂直居中（原 baseline）；桌面不折行，超长评语走省略 */
+  display: flex; flex-wrap: nowrap; align-items: center;   /* 改为垂直居中（原 baseline）；桌面不折行，超长评语走省略 */
   gap: 6px 18px;
 }
 /* 名称 + 英文名：上下堆叠的一小列，宽度按内容收缩 */
 .tl-head {
-  /* 第 63 轮：中英文之间 1px → 12px（≈0.7 倍中文字号），两行之间有明显留白；
+  /* 中英文之间 1px → 12px（≈0.7 倍中文字号），两行之间有明显留白；
      整块作为 .tl-body 的一个子项垂直居中。
-     第 65 轮：flex 0 0 auto → 0 1 auto —— 真实数据里存在超长英文名
+     flex 0 0 auto → 0 1 auto —— 真实数据里存在超长英文名
      （three-billboards-outside-ebbing-missouri），不让它收缩就会把页面顶宽。 */
   display: flex; flex-direction: column; gap: 12px;
   flex: 0 1 auto; min-width: 0;
@@ -521,10 +521,10 @@ code {
   font-size: 21px; font-weight: 600; line-height: 1.3;
   color: var(--text-strong);
   word-break: break-word;
-  /* 第 86 轮 P3：hover 时片名转金（见下方 .tl-item:hover .tl-name），原先没有过渡是瞬变 */
+  /* P3：hover 时片名转金（见下方 .tl-item:hover .tl-name），原先没有过渡是瞬变 */
   transition: color var(--t-1) var(--ease);
 }
-/* 第 69 轮：悬停时片名变金，提示「整条可点」（放在 .tl-name 主规则之后，避免污染「取首个 .tl-name {…} 取 font-size」的静态断言） */
+/* 悬停时片名变金，提示「整条可点」（放在 .tl-name 主规则之后，避免污染「取首个 .tl-name {…} 取 font-size」的静态断言） */
 .tl-item:hover .tl-name { color: var(--accent); }
 
 /* 英文名：始终紧贴中文名正下方 */
@@ -537,13 +537,13 @@ code {
 /* 日期 / 类别 / 上映时间 / 评级：横向并排，顺序固定 */
 .tl-meta {
   margin: 0;
-  display: flex; flex-direction: row; align-items: center; gap: 14px;   /* 第 63 轮：同 baseline 视觉等价，统一写 center */
-  flex: 0 1 auto; flex-wrap: wrap; min-width: 0;   /* 第 64 轮：字号变大后窄屏放不下，四项按需折行；第 65 轮改 0 1 以允许收缩 */
+  display: flex; flex-direction: row; align-items: center; gap: 14px;   /* 同 baseline 视觉等价，统一写 center */
+  flex: 0 1 auto; flex-wrap: wrap; min-width: 0;   /* 字号变大后窄屏放不下，四项按需折行；此前改 0 1 以允许收缩 */
   font-size: 18.5px; line-height: 1.35;
   color: var(--text-dim);
   font-variant-numeric: tabular-nums;
 }
-/* 第 67 轮：>860px 改为「表格式列网格」—— 名称 / 观看时间 / 类别 / 上映时间 / 评级 / 评语
+/* >860px 改为「表格式列网格」—— 名称 / 观看时间 / 类别 / 上映时间 / 评级 / 评语
    各占一列且列宽固定，于是每条记录的同名字段严格落在同一个 x 上（跨条目竖向一一对应），
    整体从正文左缘起排。名称列容得下最宽的中文片名（紫罗兰永恒花园 剧场版 = 216.3px）；
    英文名一旦超出列宽就自动折行（允许两行），不截断、也不影响其他列的对齐。
@@ -564,7 +564,7 @@ code {
   }
 }
 @media (min-width: 1180px) {
-  /* 第 100 轮：年度影视改成海报网格，列宽由文件末尾 .st-top-list 的
+  /* 年度影视改成海报网格，列宽由文件末尾 .st-top-list 的
      auto-fill minmax(234px, 1fr) 统一决定（与 .w-grid 同规格），不再单独排两列。 */
   .tl-body {
     grid-template-columns: 224px 352px minmax(0, 1fr);
@@ -579,7 +579,7 @@ code {
 .tl-meta .tl-score { color: var(--accent); font-weight: 600; }
 .tl-meta .tl-score i { font-style: normal; font-size: 16px; opacity: .85; }
 /* 评语吃剩余宽度，单行超长则省略。
-   第 83 轮：全页不再有 title 悬停气泡（这条评语原来靠 title 看全文），
+   全页不再有 title 悬停气泡（这条评语原来靠 title 看全文），
    要读全文请点开该条目在编辑弹窗里看。 */
 .tl-note {
   margin: 0;
@@ -627,10 +627,10 @@ code {
   color: var(--t-text-dim);
 }
 .w-foot .ambience-switch { margin-left: 0; }
-/* 第 311 轮：页脚只留氛围圆点；原更新于/总数/返回链接文本与 .w-foot a/.w-foot-sep 已删除。 */
+/* 页脚只留氛围圆点；原更新于/总数/返回链接文本与 .w-foot a/.w-foot-sep 已删除。 */
 
 /* ================= 手动添加（加号 / 对话框 / 轻提示） =================
-   2026-10-24 第 57 轮：纯静态站没有后端，所以「保存」= 用本机保存的
+   2026-10-24 纯静态站没有后端，所以「保存」= 用本机保存的
    fine-grained PAT 调 GitHub Contents API 提交进仓库（见 watch.js 的 add 段）。
    视觉沿用影院黑 token：面板 --panel、描边 --card-border、强调色 --accent。 */
 
@@ -647,8 +647,8 @@ code {
   transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease);
 }
 .w-fab svg { display: block; }
-/* 第 197 轮：JS 用 hidden 控制显隐，但 .w-fab 自带 display:grid 会盖掉 UA 的
-   [hidden] {display:none}，这里显式兜底（第 91 轮同类踩坑）。 */
+/* JS 用 hidden 控制显隐，但 .w-fab 自带 display:grid 会盖掉 UA 的
+   [hidden] {display:none}，这里显式兜底（同类踩坑）。 */
 .w-fab[hidden] { display: none; }
 .w-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 16px 34px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 176, 75, .55); }
 .w-fab:active { transform: scale(.95); }
@@ -680,7 +680,7 @@ code {
   font-family: 'Black Rose', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: normal; font-size: 24px; letter-spacing: 1px;
   color: var(--text-strong);
-  /* 第 69 轮：编辑《片名》可能很长 → 单行省略，别把右上角 ✕ 挤走 */
+  /* 编辑《片名》可能很长 → 单行省略，别把右上角 ✕ 挤走 */
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .w-add-x {
@@ -724,8 +724,8 @@ code {
 .w-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
 .w-textarea { resize: vertical; min-height: 58px; }
 select.w-input { cursor: pointer; }
-/* 第 78 轮：排序是 0~5 的个位数，不必占满整行；标签提示另起一行，输入框靠左收窄 */
-/* 第 102 轮：删排序输入的 118px 定宽 —— 拉长到与年份一致（铺满 .w-row-3 列宽） */
+/* 排序是 0~5 的个位数，不必占满整行；标签提示另起一行，输入框靠左收窄 */
+/* 删排序输入的 118px 定宽 —— 拉长到与年份一致（铺满 .w-row-3 列宽） */
 
 /* 海报选择 */
 .w-pick { display: flex; gap: 12px; align-items: flex-start; }
@@ -743,7 +743,7 @@ select.w-input { cursor: pointer; }
 .w-pick-ph { font-size: 12px; color: var(--text-faint); }
 .w-pick-tip { flex: 1 1 auto; min-width: 0; }
 .w-pick-tip p { margin: 7px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-faint); }
-/* 第 86 轮 P2-2：原生 file input 的按钮文案「Choose File」与右侧「No file chosen」是浏览器内置的
+/* P2-2：原生 file input 的按钮文案「Choose File」与右侧「No file chosen」是浏览器内置的
    英文，CSS 改不了字 → 视觉隐藏 input，用 <label for> 自绘按钮 + 文件名。
    ⚠️ 用 clip 而不是 display:none —— 保证 Playwright setInputFiles / 键盘 Tab 仍能作用到它；
    ⚠️ 编辑模式下 JS 会给 input 置 hidden，靠下面的兄弟选择器一并收起按钮与文件名（纯 CSS 联动，不加 JS 分支）。 */
@@ -789,7 +789,7 @@ select.w-input { cursor: pointer; }
 
 .w-token-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .w-token-row .w-input { flex: 1 1 auto; min-width: 0; }
-/* 第 171 轮：默认不落盘，勾选才记住本机 */
+/* 默认不落盘，勾选才记住本机 */
 .w-token-remember { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
 .w-token-remember input { accent-color: var(--accent); }
 
@@ -811,7 +811,7 @@ select.w-input { cursor: pointer; }
 .w-btn-ghost { background: transparent; border-color: var(--card-border); color: var(--text); }
 .w-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-/* 第 80 轮 P6：删除按钮 —— 只在「编辑模式」出现，靠左独立，与「取消 / 保存」拉开距离，
+/* P6：删除按钮 —— 只在「编辑模式」出现，靠左独立，与「取消 / 保存」拉开距离，
    第一次点击只是「举起手」（变成「确认删除？」），5 秒内再点一次才真的发出请求。 */
 .w-btn-danger {
   background: transparent;
@@ -862,15 +862,15 @@ select.w-input { cursor: pointer; }
   .w-header { padding: 14px 16px; gap: 10px; }   /* 横向 18 -> 16，与首页 ≤860px 的 14px 16px 对齐 */
   /* 2026-10-24：这里原本写死 .w-home 60px，放大后取消该覆盖，
      图标与首页一样在 ≤860px 保持 132（间距靠 padding/gap 收紧，不再缩图标）。 */
-  /* 2026-10-24 第 58 轮：原先这里把 .w-title 缩到 34px（44px），
+  /* 2026-10-24 原先这里把 .w-title 缩到 34px（44px），
      但首页 .site-title 在 ≤860px 不缩、仍 70px（它只在 ≤480px 缩到 44px），
      所以整条覆盖删除，让 .w-title 在 860~481px 也保持 70px。 */
-  /* 第 62 轮：≤860 允许折行，评语长时整段换行而不是被压成省略号 */
+  /* ≤860 允许折行，评语长时整段换行而不是被压成省略号 */
   .tl-body { flex-wrap: wrap; }
-  /* 第 84 轮 P0-3：窄屏文字块会折成 3~4 段、总高约 170px，缩略图若继续垂直居中，
+  /* P0-3：窄屏文字块会折成 3~4 段、总高约 170px，缩略图若继续垂直居中，
      会落在「片名」和「短评」之间、与片名错位。窄屏改为顶对齐（桌面保持居中不动）。 */
   .tl-item { align-items: flex-start; }
-  .w-tl { --tl-axis: 8px; }   /* 第 68 轮：窄屏留白 18px，轴线离轨 8px 仍够放 9px 圆点 */
+  .w-tl { --tl-axis: 8px; }   /* 窄屏留白 18px，轴线离轨 8px 仍够放 9px 圆点 */
   .w-bar { padding: 18px 18px 4px; }
   .w-main { padding: 14px 18px 84px; }   /* 同上，窄屏加号占底部 66px */
   .w-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 12px; }
@@ -878,31 +878,31 @@ select.w-input { cursor: pointer; }
   .w-stats .st-song-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 10px; }
   .poster-note { display: none; }       /* 窄屏优先保证海报与标题，短评移入详情不显示 */
   .w-foot {
-    /* 第 311 轮：页脚只剩一颗小圆点，居中单行；底 padding 64px 仍让开右下角加号。 */
+    /* 页脚只剩一颗小圆点，居中单行；底 padding 64px 仍让开右下角加号。 */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
     padding: 8px 18px 64px;
   }
-  /* 第 80 轮 P6：页脚一行要装「提示 + 删除 + 取消 + 保存」四件，窄屏下提示会被挤成
+  /* P6：页脚一行要装「提示 + 删除 + 取消 + 保存」四件，窄屏下提示会被挤成
      一字一行（竖排）并把弹窗顶得很高 —— 让提示独占一行，按钮另起一行。
      ⚠️ 必须写在这个已有的 860 块里：verify60/62 是按「文件里第一个 860 块」取内容的，
      另起一个 @media 会把它们要看的那块挤到第二位，断言全落空。 */
   .w-add-foot { flex-wrap: wrap; }
   .w-add-msg { flex: 1 1 100%; }
-  /* 第 91 轮 A4：年报面板在 ≤860 收成两列卡片 / 单列图表。
+  /* A4：年报面板在 ≤860 收成两列卡片 / 单列图表。
      ⚠️ 年报基础样式写在文件末尾（晚于本块），必须加 .w-stats 前缀提高特异性，
         否则同特异性的基础规则会反过来把断点覆盖掉（实测 390 下卡片退回 4 列）。 */
   .w-stats .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .w-stats .st-panels { grid-template-columns: minmax(0, 1fr); }
-  /* 🔴 第 94 轮面板改 12 栅格后，断点里必须把跨度复位：基础规则写在文件末尾、
+  /* 🔴 此前面板改 12 栅格后，断点里必须把跨度复位：基础规则写在文件末尾、
      同特异性会反向覆盖，所以这里要带 [data-panel] 提一级特异性 */
   .w-stats .st-panel[data-panel] { grid-column: auto; }
 }
 
 @media (max-width: 480px) {
-  /* 第 84 轮 P0-1：页眉改两行式。
+  /* P0-1：页眉改两行式。
      原来标题挤在 auto 1fr auto 的中间列里只剩 162px，44px 花体需要 288px → 折三行，
      页眉高达 240px（占 844 屏高的 28%）。改成「第一行 logo + 头像、第二行标题独占整行」后，
      标题可用宽 354px > 288px，单行放下，页眉降到 183px。
@@ -911,7 +911,7 @@ select.w-input { cursor: pointer; }
      ⚠️ 字号仍是 44px/1px，且 grid 定位必须合并进下面那条 .w-title 声明里 ——
      verify58 A3 按「块内第一条 .w-title 规则」取 font-size，拆成两条会取到没有字号的空规则。 */
   .w-header { grid-template-columns: auto 1fr auto; padding: 12px 16px 10px; row-gap: 2px; }
-  /* 第 84 轮 P0-2：两组控件实测 274 + 167，390 下可用宽只有 354 —— 必然换行，
+  /* P0-2：两组控件实测 274 + 167，390 下可用宽只有 354 —— 必然换行，
      而 space-between 在单元素行上退化成左对齐，两行都贴左、右侧空一块。
      改成各占满一行、按钮等分，换行后依然左右对称。 */
   .w-bar { gap: 10px; padding: 16px 18px 4px; }   /* 横向 18 与 .w-main 同值，保持左轨对齐 */
@@ -925,64 +925,64 @@ select.w-input { cursor: pointer; }
   .w-avatar { grid-row: 1; grid-column: 3; width: 88px; height: 88px; } /* 与首页 .header-avatar 的 88px 同值 */
   .w-title { grid-row: 2; grid-column: 1 / -1; font-size: 44px; letter-spacing: 1px; }   /* 首页 ≤480px 也是 44px，不缩 */
   .w-grid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 24px 10px; }
-  /* 第 85 轮 P1-2：窄屏恢复两行 clamp —— 390 下 121 部里有 23 部会折行，
-     单行省略会让一半片名只剩前半截（第 83 轮已删掉悬停气泡，没别的地方看全名） */
+  /* P1-2：窄屏恢复两行 clamp —— 390 下 121 部里有 23 部会折行，
+     单行省略会让一半片名只剩前半截（已删掉悬停气泡，没别的地方看全名） */
   .poster-name {
     font-size: 13px;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
     white-space: normal; word-break: break-word; overflow: hidden;
-    /* 第 90 轮：flex-wrap 下若片名 basis 是 max-content（整句不换行的宽度，长名 300px+），
+    /* flex-wrap 下若片名 basis 是 max-content（整句不换行的宽度，长名 300px+），
        换行算法会让它**独占第一行**，把评分挤到第二行（实测全库有 20+ 张、gap 掉到 -213）。
        给它一个上限 = 列宽 − 64px（评分最宽 35 + 左右 gap 16 + margin 4 + 余量 9），
        于是「片名 + 评分」必然同排；短片名仍按内容宽度，评分照样紧跟名字 12px。 */
     max-width: calc(100% - 64px);
   }
-  /* 第 90 轮：评分进标题行后，390 下约 172px 的列宽装不下「片名 + 评分 + 日期」三件
+  /* 评分进标题行后，390 下约 172px 的列宽装不下「片名 + 评分 + 日期」三件
      —— 实测片名会被压到 42px 左右，两行只剩 6 个字。这里让日期独占第二行右对齐，
      第一行仍是「片名 + 评分」相邻（用户要的「名称旁边」在窄屏也成立），
      片名可用宽回到 ~108px，反而比改前更宽。row-gap 收到 2px 少占一行高度。
      ⚠️ 必须写在这个已有的 480 块里，别另起 @media —— 旧套件按「第一个断点块」取内容。 */
   .poster-head { flex-wrap: wrap; gap: 2px 8px; }
   .poster-date {
-    font-size: 11px;                 /* 第 66 轮：窄屏日期再收一档，给片名留宽度 */
+    font-size: 11px;                 /* 窄屏日期再收一档，给片名留宽度 */
     flex: 1 1 100%; margin-left: 0; text-align: right;
   }
-  .tl-item { padding: 12px 8px 12px 0; gap: 14px; }   /* 第 68 轮：同左轨 */
+  .tl-item { padding: 12px 8px 12px 0; gap: 14px; }   /* 同左轨 */
   .tl-thumb { width: 66px; }
-  /* 第 62 轮：窄屏一行装不下，评语整段折到下一行（其余仍横向并排） */
-  .tl-note { flex: 1 1 100%; white-space: normal; text-wrap: pretty; }   /* 第 84 轮 P0-3：pretty 专治段末孤字 */
-  /* 第 64 轮：字号 +4 后 18.5px 的四项在 390px 下宽于正文，改为独占一行并在行内折行 */
+  /* 窄屏一行装不下，评语整段折到下一行（其余仍横向并排） */
+  .tl-note { flex: 1 1 100%; white-space: normal; text-wrap: pretty; }   /* P0-3：pretty 专治段末孤字 */
+  /* 字号 +4 后 18.5px 的四项在 390px 下宽于正文，改为独占一行并在行内折行 */
   .tl-meta { flex: 1 1 100%; }
-  /* 第 65 轮：窄屏英文名可能比正文长（超长原名），让名称块独占一行、内部自行折行 */
+  /* 窄屏英文名可能比正文长（超长原名），让名称块独占一行、内部自行折行 */
   .tl-head { flex: 1 1 100%; }
-  /* 第 91 轮 A4：年报按钮与筛选按钮等分同一行（不新增行，海报起点不变）；
-     第 92 轮：它搬到右排胶囊里，跟着 .w-sort 那一行走（3 等分），左排回到 4 档；
+  /* A4：年报按钮与筛选按钮等分同一行（不新增行，海报起点不变）；
+     它搬到右排胶囊里，跟着 .w-sort 那一行走（3 等分），左排回到 4 档；
      年报面板在 390 下再收一档，Top5 隐藏日期列 */
   .w-stats .st-cards { gap: 8px; }
   .w-stats .st-card { padding: 12px; flex-wrap: wrap; }
   .w-stats .st-v { font-size: 22px; }
-  .w-stats .st-plot { gap: 3px; height: 110px; }   /* 第 94 轮：.st-bars 拆成图区与轴区后，尺寸落在两区上 */
+  .w-stats .st-plot { gap: 3px; height: 110px; }   /* .st-bars 拆成图区与轴区后，尺寸落在两区上 */
   .w-stats .st-axis { gap: 3px; }
   .w-stats .st-bar-lab { font-size: 9px; }
   .w-stats .st-top-list { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px 10px; }
   .w-stats .st-song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
 }
 
-/* ================= 第 91 轮 A4：观影统计 / 年报 =================
+/* ================= A4：观影统计 / 年报 =================
    全部沿用影院黑已有 token，不引入新主题、不改任何既有选择器的声明。
    ⚠️ 响应式规则一律合进文件里**既有的** 860 / 480 块：verify84 守着「全文件只有
    1 个 860 块」，verify90 按「第一个 480 块」取内容，另起 @media 会集体误红。
    ⚠️ 圆角只能用 verify86 白名单里的 5 档令牌 / 50% / 2px。
-   第 204 轮修订 I：原「年度报告」按钮的样式已随按钮一起删除（开/关改由史蒂夫头像承担）。 */
+   此前修订 I：原「年度报告」按钮的样式已随按钮一起删除（开/关改由史蒂夫头像承担）。 */
 
 .w-stats[hidden] { display: none; }
-/* 第 96 轮：去掉 max-width: 1180px —— 海报网格是满宽的，年报缩在中间一列看着像另一套版式。
+/* 去掉 max-width: 1180px —— 海报网格是满宽的，年报缩在中间一列看着像另一套版式。
    现在跟 .w-main 同宽铺满；12 栅格与 6 卡的 auto-fit 自己会分配宽度，不需要外层限宽。 */
 .w-stats { width: 100%; }
-/* 第 153 轮：年份筛选删除；第 174 轮：「观影统计 · 全部年份」标题删除，.st-head/.st-title 一并移除。 */
+/* 年份筛选删除；「观影统计 · 全部年份」标题删除，.st-head/.st-title 一并移除。 */
 
 .st-cards {
-  /* 第 94 轮 4 卡 → 6 卡：用 auto-fit 而不是写死 repeat(6)，
+  /* 此前 4 卡 → 6 卡：用 auto-fit 而不是写死 repeat(6)，
      1216px 以下自动退成 4 列（6 张卡在 861~1100 宽度下会挤压溢出，
      而全文件只准有 1 个 860 断点，不能为它再开一个） */
   display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -1001,7 +1001,7 @@ select.w-input { cursor: pointer; }
 .st-u { font-size: 12px; color: var(--text-faint); }
 
 .st-panels {
-  /* 第 101 轮：按用户要求删掉「类型构成 / 高频标签」，改成一行四卡 ——
+  /* 按用户要求删掉「类型构成 / 高频标签」，改成一行四卡 ——
      月度分布 / 评分区间 / 国别构成 / 逐年趋势。用户追加要求「缩小两块饼、
      增大两张柱状图」：跨度配成 4 / 2 / 2 / 4，合计仍 12 栏（12 栅格里唯一
      温和的对称整数解），不会掉行留空档。柱状图 12 / 9 根需要更多横向空间，
@@ -1043,7 +1043,7 @@ select.w-input { cursor: pointer; }
 }
 .st-bar i.is-empty { min-height: 3px; background: var(--text-faint); opacity: .5; }  /* 美观 #3：没看也是信息 */
 @keyframes st-grow { from { transform: scaleY(.04); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
-/* 第 195 轮（A5）：支持的浏览器改为滚动驱动 —— 柱随进入视口逐根长出，不再一次性全播。
+/* 支持的浏览器改为滚动驱动 —— 柱随进入视口逐根长出，不再一次性全播。
    用 @supports 包住且保留上面的 st-grow 作回退；reduced-motion 由文件末尾全局兜底归零。 */
 @supports (animation-timeline: view()) {
   .st-bar i {
@@ -1059,13 +1059,13 @@ select.w-input { cursor: pointer; }
 .st-rows { display: flex; flex-direction: column; gap: 10px; }
 .st-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: 12px; }
 .st-row-k { color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 第 108 轮清理：删掉 .st-row-track / ::after / i 三族（12 行）。
-   第 101 轮把「类型 / 标签」两个面板删掉后，轨道就没有任何模板再渲染它了 ——
+/* 此前清理：删掉 .st-row-track / ::after / i 三族（12 行）。
+   此前把「类型 / 标签」两个面板删掉后，轨道就没有任何模板再渲染它了 ——
    watch.js 里搜不到 st-row-track、verify94 B7 也早已断言运行时轨道数为 0，
    只剩下这段「美观 #6 刻度跑道」的样式在空转。判据同步反转为「CSS 里必须没有它」。 */
 .st-row-v { color: var(--text-strong); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ---- 第 311 轮：评分区间 / 国别构成只留图例（饼图已删） ----
+/* ---- 评分区间 / 国别构成只留图例（饼图已删） ----
    图例复用 .st-row 家族（.st-row--pie 只换列模板）；颜色圆点沿用原色板。 */
 .st-rows--pie { display: flex; flex-direction: column; gap: 9px; }
 .st-row--pie { grid-template-columns: 9px minmax(0, 1fr) 28px 40px; gap: 6px; }
@@ -1074,23 +1074,23 @@ select.w-input { cursor: pointer; }
 .st-row--pie.is-zero { opacity: .38; }
 
 .st-empty { margin: 8px 0 0; font-size: 12px; color: var(--text-faint); }
-/* 第 95 轮：面板标题右侧的计数提示（「N 部待补」）。
-   第 101 轮：按用户要求删掉国别构成的说明脚注，.st-note 样式一并删除。 */
+/* 面板标题右侧的计数提示（「N 部待补」）。
+   按用户要求删掉国别构成的说明脚注，.st-note 样式一并删除。 */
 .st-hint { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--text-faint); }
 .st-empty-main { padding: 40px 0; text-align: center; font-size: 13px; }
 
 .st-top { margin-top: 14px; }
-/* 第 100 轮：年度影视改成与网格视图同规格的海报墙 —— 只展示海报 + 年份，
+/* 年度影视改成与网格视图同规格的海报墙 —— 只展示海报 + 年份，
    片名与评分按用户要求删掉；列宽与间距三档（234 / 200 / 156）跟 .w-grid 一致。
-   第 232 轮：按用户要求删掉海报下方的年份数字、行间距 28→12（列距不变）。 */
+   按用户要求删掉海报下方的年份数字、行间距 28→12（列距不变）。 */
 .st-top-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(234px, 1fr)); gap: 12px 12px; }
 .st-top-item { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .st-top-img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--img-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2) var(--ease); }
 .st-top-item:hover .st-top-img { transform: translateY(-4px); border-color: var(--accent-line); box-shadow: var(--card-hover-shadow); }
 
-/* 第 104 轮：年度歌单 —— 封面 / 歌曲名称 / 歌手，每年 10 首正好一行。
+/* 年度歌单 —— 封面 / 歌曲名称 / 歌手，每年 10 首正好一行。
    与「年度影视」同级的独立 section，不进 .st-panels 的 12 栏栅格。 */
-/* 第 104 轮：歌单是独立栏目，不复用 .st-panel 类 —— 旧套件按 .st-panel 遍历
+/* 歌单是独立栏目，不复用 .st-panel 类 —— 旧套件按 .st-panel 遍历
    「统计面板顺序」（月度/区间/国别/逐年/年度影视），多一块会破坏既有契约。
    所以卡片外观照抄一份，DOM 上互不干扰。 */
 .st-songs {
@@ -1106,7 +1106,7 @@ select.w-input { cursor: pointer; }
 .st-song-year-k { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 .st-song-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 18px 10px; }
 .st-song { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-/* 第 233 轮：歌名与歌手同处一行；第 234 轮：歌手紧跟歌名右侧（中间隔 gap 6px ≈ 1~2 空格），
+/* 歌名与歌手同处一行；歌手紧跟歌名右侧（中间隔 gap 6px ≈ 1~2 空格），
    不再顶到行尾；两者的字号/颜色沿用原样式不变。 */
 .st-song-meta { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; min-width: 0; }
 .st-song-cover { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: var(--r-md); background: linear-gradient(145deg, rgba(232, 176, 75, .12), rgba(103, 105, 191, .16)), var(--img-bg); border: 1px solid var(--card-border); overflow: hidden; }
@@ -1122,7 +1122,7 @@ select.w-input { cursor: pointer; }
 }
 
 /* ==========================================================================
-   第 128 轮 · Watch 页六项视觉精修（2026-11-21）—— 不含视觉层级（用户要求）
+   此前 · Watch 页六项视觉精修（2026-11-21）—— 不含视觉层级（用户要求）
    全部为追加规则，前面的冻结值/断言值一字未动：
      .st-panel data-panel 跨度 4/2/2/4、12 栏栅格、860 复位、圆角令牌；
      .w-grid minmax(234px,1fr) + gap 34px 12px；歌单列数 10/5/2；
@@ -1154,12 +1154,12 @@ select.w-input { cursor: pointer; }
   text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 0 10px var(--gold-soft);
 }
 
-/* ③ 字体（第 205 轮，用户要求）：短评改用「不太牺牲阅读性的艺术字」。
+/* ③ 字体（，用户要求）：短评改用「不太牺牲阅读性的艺术字」。
    中文走楷体族（Kaiti SC / 华文楷体 / Windows 楷体），比宋体多一点手写气质但仍是正经正文字；
    保留 Songti SC / STSong 作兜底（verify128 A2 也守着这个字面量）。
    英文单独走 Palatino/Baskerville 衬线斜体，并由 .w-note-en 放大 1.14 倍——
    同字号下拉丁字的视觉高度确实比汉字小一圈，不补偿会显得英文短评矮半头。
-   字号 13px（第 218 轮，原 12）/ 行高 1.55 / 颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
+   字号 13px（，原 12）/ 行高 1.55 / 颜色 --text-soft / 两行 clamp 全部保留（verify85/86 守着）。 */
 .poster-note, .tl-note, .w-flip-note, .w-quote {
   font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'STSong', serif;
 }
@@ -1176,7 +1176,7 @@ select.w-input { cursor: pointer; }
 
 /* ⑤ 组件风格：录入弹窗顶部一条金色高光条（伪元素，不占布局），
    与放映机光晕语言呼应；dialog 的 border/shadow/radius 原样不动。
-   第 238 轮：删掉 .w-add 的 position:relative —— 它覆盖了 dialog 原生 fixed，
+   删掉 .w-add 的 position:relative —— 它覆盖了 dialog 原生 fixed，
    使 showModal() 时浏览器 scroll-into-view 把背景滚到顶。原生 fixed 本身就是
    ::before(absolute) 的 containing block，高光条照常显示。
    年报歌单卡片 hover 时加一层柔金内高光（box-shadow 装饰，不动边框）。 */
@@ -1187,16 +1187,16 @@ select.w-input { cursor: pointer; }
 }
 .st-songs:hover { box-shadow: var(--card-shine), 0 4px 18px rgba(0, 0, 0, .18); }
 
-/* ⑥ 动效（第 171 轮清理）：第 128 轮加入的入场淡入动画，在第 154/155 轮
+/* ⑥ 动效（清理）：此前加入的入场淡入动画，在第 154/155 轮
    为修「切换闪一下」先后从年报面板、歌单、网格海报上摘除，此后全站零应用。
    既无元素使用，其 @keyframes 定义也一并删除；柔和过渡改由图片自身的
    .is-loaded 淡入承担，缓存命中图走 .is-instant 即时显示，reduced-motion 下同样不重放动画。 */
 
-/* 第 133 轮：给「My Watch List」加固定宽度，消除切换页面 / 字体替换瞬间的水平跳动。
+/* 给「My Watch List」加固定宽度，消除切换页面 / 字体替换瞬间的水平跳动。
    背景：本页字体 font-display:block，字体到位前先用回退字体（PingFang SC）渲染，
    回退字体与 Black Rose 花体宽度不同；.w-title 是 justify-self:center 的自适应宽度，
    宽度一变、居中点就挪 → 用户反馈「Watch List 标题跳一下再变位置」。
-   首页 .site-title 早在第 93 轮就用 `width: 6.73em` 锁死盒子（按「My Game Time」
+   首页 .site-title 早在此前就用 `width: 6.73em` 锁死盒子（按「My Game Time」
    实测 471.1px ÷ 70 得出），所以首页不跳；这里给本页补同款保护：
    「My Watch List」实测 464.2px ÷ 70 = 6.63em，取 6.64em（464.8px，留 0.6px 余量防亚像素挤字）。
    ⚠️ 只在 ≥861px（单行页眉）启用；窄屏标题独占一行、列宽有限，强加固定宽会撑破。
@@ -1207,9 +1207,9 @@ select.w-input { cursor: pointer; }
   .w-title { width: 6.64em; white-space: nowrap; }
 }
 
-/* 第 199 轮：排序/筛选切换的入场动效（替代第 198 轮的「容器压暗」）。
+/* 排序/筛选切换的入场动效（替代此前的「容器压暗」）。
    用户明确不喜欢切换时整体变黑，故完全不碰透明度/亮度。
-   🔴 第 199 轮修订：初版给前 15 张做了 0/35/70ms 错峰 + scale(.985)，
+   🔴 此前修订：初版给前 15 张做了 0/35/70ms 错峰 + scale(.985)，
       导致同一行卡片不同步到位、还有呼吸感，用户反馈「切换后海报抖动一下」。
       现改为：**全部同时、只 8px 上浮、无缩放、200ms**，整屏一起柔和落定，无错位。
    ⚠️ 不作用于 .tl-item：它在时间轴会被 motion.js 挂 .rv（opacity+translateY 0.42s），
@@ -1221,7 +1221,7 @@ select.w-input { cursor: pointer; }
 }
 
 /* ============================================================
-   第 204 轮（2026-12-12）：观影页四个视图 + 两个浮层
+   观影页四个视图 + 两个浮层
    ------------------------------------------------------------
    用户「全部上线」。五件事：视图菜单、手札、放映厅、翻一部、那年今日。
    配色只取本文件已有变量（--panel / --border-hi / --accent / --accent-wash /
@@ -1229,7 +1229,7 @@ select.w-input { cursor: pointer; }
    ============================================================ */
 
 /* ── 那年今日 ── */
-/* ── 短评浮层（第 204 轮修订 H：海报为主，去掉大片空白）──
+/* ── 短评浮层（修订 H：海报为主，去掉大片空白）──
    改前三列布局固定 820px 宽，右栏只有标题/一行短评/标签/按钮，
    下方与右侧全是空 —— 内容撑不满固定宽度就会留白。
    改法：卡片宽度**由内容决定**（poster 高度定宽），右栏用 space-between
@@ -1272,7 +1272,7 @@ select.w-input { cursor: pointer; }
 .w-flip-x:active { transform: scale(.92); }
 
 /* 海报：以高度定尺寸，方形/竖版都按原比例吃满，成为浮层的视觉主体 */
-/* 第 204 轮修订 M（用户）：浮层海报比例要跟网格一致 —— 网格是 2/3 + cover，
+/* 此前修订 M（用户）：浮层海报比例要跟网格一致 —— 网格是 2/3 + cover，
    浮层原来是「高度定尺、宽度按图片原比例」，于是每部片子宽窄不一。
    改成同样 2/3 的框 + object-fit: cover，无论原图是 2:3、1:1 还是宽幅，
    呈现出来的都是同一块矩形。 */
@@ -1300,7 +1300,7 @@ select.w-input { cursor: pointer; }
   display: flex; flex-direction: column; justify-content: center;
   padding: 2px 0;
 }
-/* 第 207 轮（用户）：标签与「再翻一部」在刷新/翻页时上下漂移。
+/* 标签与「再翻一部」在刷新/翻页时上下漂移。
    根因是右栏 justify-content:center，而上方标题（1 或 2 行）与短评（1 或 2 行）
    高度可变，整块居中就把下方顶上顶下。做法：把标题与短评各固定为「两行高度」
    （min-height 跟随各自 line-height，em 单位移动端自动适配），
@@ -1343,13 +1343,13 @@ select.w-input { cursor: pointer; }
   .w-flip-card, .w-flip-pic img, .w-flip-scrim { animation: none; }
 }
 
-/* ── 年份卷轴的卷首（第 204 轮，接在时间轴每年开头）── */
-/* 第 224 轮：删年份卷首上方的白色横线（border-top）——用户要求「视图模式下
+/* ── 年份卷轴的卷首（，接在时间轴每年开头）── */
+/* 删年份卷首上方的白色横线（border-top）——用户要求「视图模式下
    每一年上方的白色横线」全部去掉；年份之间的 margin/padding 留着，靠间距分隔，
    视觉上仍是「2025 年 · N 部 · 均分 X」独立成行，只是不再有横线。
-   第 225 轮：普通年份的上下外边距/内边距缩小到与首年一致——margin-top 46→6、
+   普通年份的上下外边距/内边距缩小到与首年一致——margin-top 46→6、
    padding-top 16→2；所有年份间距从此统一，:first-child 覆盖规则已成冗余、删除。
-   第 226 轮：年份卷首字体改成与月份标题相同的橙金色（text-strong → accent #e8b04b）。 */
+   年份卷首字体改成与月份标题相同的橙金色（text-strong → accent #e8b04b）。 */
 .tl-year-head {
   display: flex; flex-direction: column; gap: 9px;
   margin: 6px 0 4px; padding: 2px 0 12px;
@@ -1363,14 +1363,14 @@ select.w-input { cursor: pointer; }
 /* ── 手札 / 翻一部 的补充 ── */
 body.w-flip-lock { overflow: hidden; }
 
-/* 🔴 第 204 轮踩坑：凡自带 display 的容器都会盖掉浏览器对 [hidden] 的默认隐藏
+/* 🔴 此前踩坑：凡自带 display 的容器都会盖掉浏览器对 [hidden] 的默认隐藏
    （UA 的 display:none 优先级低于作者样式），必须显式写 [hidden]。
    现在只剩 .w-flip 需要，已在它自己的规则里写了。 */
 
 /* 标题带 UA 默认外边距，会把卡片撑高、与相邻内容错半行。 */
 .w-flip-title { margin: 0; }
 
-/* ── 筛选行里那句短评（第 204 轮修订 D，占原「那年今日」的位置）──
+/* ── 筛选行里那句短评（修订 D，占原「那年今日」的位置）──
    与类型胶囊同一水平线、同一基线；无背景、无边框、无内边距。
    左侧那道 2px 竖线是原来卷首的标记，缩到筛选行高度（13px）后当引文符号用。 */
 .w-quote {
@@ -1379,9 +1379,9 @@ body.w-flip-lock { overflow: hidden; }
   /* 第 214/215/218 轮：字号 14 ->16（214）->14（215 回退）->18px（218）；line-height 仍 1，
      height:1em 锁行盒的裁切修复保留——英文 span 放大 1.14em 时字形可溢出但不撑高布局。 */
   font-size: 18px; color: var(--text-dim); line-height: 1; height: 1em;
-  /* 第 204 轮修订 J（用户「放大短评的字体」）：12.5 → 14，与类型胶囊同排时更清楚 */
-  /* 第 204 轮修订 G：现在可点（单击换句、双击看片），给一点可点的反馈 */
-  /* 第 216 轮：短评可点但不可框选，避免拖动时误选中文字（截图里整句被蓝色高亮） */
+  /* 此前修订 J（用户「放大短评的字体」）：12.5 → 14，与类型胶囊同排时更清楚 */
+  /* 此前修订 G：现在可点（单击换句、双击看片），给一点可点的反馈 */
+  /* 短评可点但不可框选，避免拖动时误选中文字（截图里整句被蓝色高亮） */
   user-select: none; -webkit-user-select: none;
   cursor: pointer;
   transition: color .16s;
@@ -1401,7 +1401,7 @@ body.w-flip-lock { overflow: hidden; }
 }
 .w-quote-t {
   min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  /* 第 214 轮：英文斜体放大到 1.14em 后，y/g 的下伸部被 line-height:1 的盒切掉
+  /* 英文斜体放大到 1.14em 后，y/g 的下伸部被 line-height:1 的盒切掉
      （实测 scrollHeight 18 > clientHeight 16）。用内边距给字形留出上下伸空间，
      再用等量负外边距抵消，筛选行高度与基线都不变。 */
   padding-block: 5px;

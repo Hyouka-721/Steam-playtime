@@ -27,7 +27,9 @@ test('会话态优先、落盘需显式勾选（第 171 轮）', () => {
   assert.match(js, /function captureToken\(\)/);
   assert.match(js, /if \(tokenRememberEl && tokenRememberEl\.checked\) \{\s*try \{ localStorage\.setItem\(TOKEN_KEY, typed\); \}/);
   // 三个提交入口都要先 capture，否则输入了却没点「使用」会判成无 Token
-  assert.equal((js.match(/captureToken\(\);\s*\/\/ 第 171 轮/g) || []).length, 3);
+  // 第 324 轮：注释归档去掉了行尾轮次标记，断言改为不依赖注释的调用计数
+  const calls = js.split('\n').filter((l) => /^\s*captureToken\(\);/.test(l));
+  assert.equal(calls.length, 3);
 });
 
 test('取消勾选与「清除」都会移除本机副本（第 171 轮）', () => {

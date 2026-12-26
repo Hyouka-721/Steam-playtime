@@ -24,8 +24,8 @@ const tipBlock = (css.match(/\.lw-tip \{[\s\S]*?\}/) || [''])[0];
 ok('A1 柱状图气泡改用米色主题变量、不再黑色底',
   /background: var\(--panel-hi\)/.test(tipBlock) && /color: var\(--text-strong\)/.test(tipBlock) &&
   !/#14141a/.test(tipBlock));
-ok('A2 #rp-fan 位于 rp-summary-head 内且初始隐藏',
-  /<div class="rp-summary-head">[\s\S]*?<div class="rp-fan" id="rp-fan" aria-hidden="true" hidden><\/div>[\s\S]*?<\/div>\s*<!-- 第 257 轮/.test(html));
+ok('A2 #rp-fan 位于 rp-summary-head 内且初始隐藏（注释归档后改用稳定结构锚点「左列上下叠」）',
+  /<div class="rp-summary-head">[\s\S]*?<div class="rp-fan" id="rp-fan" aria-hidden="true" hidden><\/div>[\s\S]*?<\/div>\s*<!-- 左列上下叠/.test(html));
 ok('A3 渲染函数与样式齐全',
   /function renderReplayFan\(\)/.test(js) && /renderReplayFan\(\);/.test(js) &&
   /\.rp-fan \{[\s\S]*?display: flex/.test(rcss) && /\.rp-fan img:nth-child\(4\)/.test(rcss) &&

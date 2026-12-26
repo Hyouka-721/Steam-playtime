@@ -1,11 +1,11 @@
 /* Steam 游戏时长统计 —— 多主题（3 套，全浅色）配色系统，点击站标随机切换，
    选择记入 localStorage，刷新 / 重新进入沿用（2026-10-18 起不再刷新随机换） */
-/* 第 244 轮：首页固定暖阳米单主题，主题切换与液体动画已整体移除 */
+/* 首页固定暖阳米单主题，主题切换与液体动画已整体移除 */
 
 /* ⑥ 暖阳米：米白底 + 暖橙强调（浅色） */
 :root, [data-theme="cream"] {
   --bg: #fbf7f1;
-  /* 第 97 轮：背景层加强。原来 alpha 只有 0.13 / 0.12 / 0.07，620px 就衰减完，
+  /* 背景层加强。原来 alpha 只有 0.13 / 0.12 / 0.07，620px 就衰减完，
      实拍几乎等于纯色 —— 用户要的「层次感」其实一直没生效。
      现在半径 760→980 / 680→860 / 900→1100、alpha 提到 0.20 / 0.16 / 0.10，
      并补第 4 层冷调（蓝灰 0.05）放在右下，与左上暖光形成冷暖对角，
@@ -13,7 +13,7 @@
   --bg-layers:
     radial-gradient(980px 560px at 10% -8%, rgba(217, 118, 47, 0.20), transparent 64%),
     radial-gradient(860px 500px at 92% 0%, rgba(245, 158, 66, 0.16), transparent 62%),
-    /* 第 100 轮：加一条**斜向线性渐变**当「方向光」。原来 4 层全是径向，
+    /* 加一条**斜向线性渐变**当「方向光」。原来 4 层全是径向，
        光从四面八方平均照过来，所以画面发平 —— 缺的不是层数，是方向。
        它夹在远景光斑与近景反射之间，静态绘制，不增加滚动成本。 */
     linear-gradient(165deg, transparent 0 34%, rgba(217, 118, 47, 0.045) 50%, transparent 66%),
@@ -21,7 +21,7 @@
     radial-gradient(720px 460px at 78% 62%, rgba(120, 150, 190, 0.05), transparent 66%);
   --panel: #fdf0df;
   --panel-2: #fae7d0;
-  /* 第 97 轮：面板分三档，让「主内容 / 默认 / 说明」有视觉重量差（见 .panel-hi / .panel-lo） */
+  /* 面板分三档，让「主内容 / 默认 / 说明」有视觉重量差（见 .panel-hi / .panel-lo） */
   --panel-hi: #fff8ee;
   --panel-lo: rgba(253, 240, 223, 0.62);
   /* 卡片顶部 1px 高光：浅色下靠它表现「厚度」，比加阴影更干净 */
@@ -32,19 +32,19 @@
   --text: #241c15; --text-dim: #564a3f; --text-faint: #7d6e5f; --text-strong: #1a120c;
   --accent: #d9762f; --accent-2: #b85c1c;
   --warn: #b45309; --ok: #15803d;
-  /* 第 173 轮饼图专用色板：六个色相拉开，Others 用中性灰 */
+  /* 此前饼图专用色板：六个色相拉开，Others 用中性灰 */
   --pie-1: #d2691e;
   --tint-1: rgba(217, 118, 47, 0.06);
   --tint-2: rgba(217, 118, 47, 0.12);
   --tint-border: rgba(217, 118, 47, 0.45);
   --ring: rgba(217, 118, 47, 0.22);
   --radius: 10px;
-  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css（第 307 轮） */
+  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css */
   --card-bg: linear-gradient(170deg, #fdf3e4, #f8e8d2);
   --card-border: #eee5d9;
   --card-shadow: 0 1px 2px rgba(217, 118, 47, 0.07), 0 6px 18px rgba(180, 90, 40, 0.10);
   --card-hover-shadow: 0 12px 28px rgba(180, 90, 40, 0.16);
-  /* 第 100 轮：阴影从无彩色 rgba(60,40,20) 换成主题色同源，卡片像被暖光照着。
+  /* 阴影从无彩色 rgba(60,40,20) 换成主题色同源，卡片像被暖光照着。
      另加「内嵌区块受光面」—— 与 --card-shine 同一套语言，形成面板 → 内嵌的两级深度。 */
   --inset-shine: inset 0 1px 0 rgba(255, 255, 255, 0.55);
   --header-bg: rgba(255, 250, 243, 0.8);
@@ -55,7 +55,7 @@
   --gold: var(--medal-1);
   /* 胶囊图外发光的柔和金（保留：主题差异留档，当前描边改用 --ring-* 渐变） */
   --gold-glow: rgba(197, 138, 0, 0.32);
-  /* 全成就胶囊图「多色流动渐变描边」的四角色（2026-10-19 第 28 轮，用户指定）。
+  /* 全成就胶囊图「多色流动渐变描边」的四角色（2026-10-19 此前，用户指定）。
      一次声明，环形层与光晕层共用；主题无关（用户给的是固定色值），
      四色亮度都足够高，深色底上仍然清晰。 */
   --ring-c1: #F9D50D;  /* 左上 */
@@ -63,17 +63,17 @@
   --ring-c3: #72B7F2;  /* 右下 */
   --ring-c4: #99E79B;  /* 左下 */
   /* 描边环厚度与外光晕半径。
-     第 30 轮起环**移到图片外侧**（图片内缩 --ring-w），所以环厚不再是"吃掉图片"的厚度，
+     环**移到图片外侧**（图片内缩 --ring-w），所以环厚不再是"吃掉图片"的厚度，
      而是容器比图片大出的一圈；--ring-w 同时决定胶囊整体外框大小（见 --cap-box-*）。 */
   --ring-w: 2px;
-  /* 第 30 轮：环移到图片**外侧**后，柔光不再需要"稀释环与浅色页面的对比"，
+  /* 环移到图片**外侧**后，柔光不再需要"稀释环与浅色页面的对比"，
      它的唯一职责变成在深色主题下给环外缘一圈过渡。
      6px→3px：原来的 3px 模糊 + 3px 外扩会在环外铺出约 12px 的淡色雾，
      2px 的环带被这层雾整个淹掉（实测上边环带外 12px 内全是 (244,237,196) 的奶黄）。
      现在收窄到 1.5px 模糊、1.5px 外扩，雾只贴住环外沿。 */
   --ring-glow: 3px;
   /* 外框圆角。
-     ⚠ 第 32 轮：这个值不是随手取的，它由「环带必须贴住图片圆角」唯一确定。
+     ⚠ 这个值不是随手取的，它由「环带必须贴住图片圆角」唯一确定。
      推导（设 w = 环厚，R = 外框圆角，r = 图片圆角，图片内缩 w）：
        图片左上圆角圆心在 (w + r, w + r)，半径 r
        45° 射线上（射线点 (t,t)）求交点：2(t − w − r)² = r²
@@ -87,12 +87,12 @@
      代入 r = 8、w = 2 → **R = 10px**，且这是唯一解：
        R = 12 时环带内缘在 6.97，图片边缘在 6.14 → 脱开 0.83px
        R = 16 时脱开 2.49px（实测就是"环与封面之间露一条浅缝"）
-     所以第 30 轮写的 10px 本身是对的 —— 并不是它导致圆角露灰，
+     所以此前写的 10px 本身是对的 —— 并不是它导致圆角露灰，
      真正的原因是另外两层（backdrop 的 +1px、glow 的 blur 越界），见下方注释。 */
   --cap-box-r: 10px;
   /* 图片自身的圆角（沿用原胶囊的 8px） */
   --cap-img-r: 8px;
-  /* ── 第 30 轮：渐变环改为「容器背景层」，图片内缩、环在外侧 ──
+  /* ── 渐变环改为「容器背景层」，图片内缩、环在外侧 ──
      外框尺寸 = 原胶囊尺寸 + 2×环厚。原 130×60 / 100×46。
      这是唯一会随 --ring-w 变化的尺寸，改环厚时无需再动别处。 */
   --cap-box-w: 134px;
@@ -101,7 +101,7 @@
      旋转任意角度都能盖满环带；窄屏 104×50 → 115.4，见媒体查询。
      注意这是外框尺寸（含环），不是图片尺寸 —— 改 --ring-w 时须同步。 */
   --spin-size: 148.6px;
-  /* 环下深色底衬：第 30 轮起环在图片外侧、不再压在封面上，
+  /* 环下深色底衬：环在图片外侧、不再压在封面上，
      底衬的唯一作用是深色主题下把浅色环与页面底色隔开。
      这里改成**只垫环带内侧**的窄描边（见 .ring-backdrop 的 inset），
      不再整圈铺满 —— 否则会从环的透明缝隙里透出，把四色染灰（实测左边环
@@ -112,7 +112,7 @@
   --badge-bg: rgba(255, 255, 255, 0.92); --badge-text: #241c15;
   --tl-line: linear-gradient(180deg, rgba(217, 118, 47, 0.5), transparent);
   --scroll-thumb: #dccdbb;
-  /* 第 141 轮补修5：滚动条轨道独立取色（= 本主题背景色）。
+  /* 此前补修5：滚动条轨道独立取色（= 本主题背景色）。
      原先轨道是 transparent，透出 html 背景 —— html 背景要到动画结束才切，
      所以「滑块立刻变色、轨道背后的背景却滞后」= 用户看到的跳变。 */
   --scroll-track: #fbf7f1;
@@ -121,34 +121,34 @@
   --chart-legend-off: #c0b2a3;
   --chart-cum-a: #e08b3f; --chart-cum-b: #b85c1c; --chart-line: #8a4a12;
   --chart-cum-a2: #d9762f; --chart-cum-b2: #9c4f16; --chart-line2: #5f7f2f;
-  /* 背景氛围层配色（流星）：第 108 轮改为低饱和暖灰金。
+  /* 背景氛围层配色（流星）：改为低饱和暖灰金。
      原 #e8964a 是高饱和琥珀橙，在浅米底上对比过强、像亮线划屏；
      现值更淡更灰，配合 fx.js 下调后的峰值透明度，只在余光里可感。 */
   --fx-meteor: #c9ad8e;
   /* 动效 token 见 tokens.css */
 }
 
-/* ⑩ 背景层：暖阳米底 + 斜向暖光 + 底部反射（第 244 轮起首页单主题）。
+/* ⑩ 背景层：暖阳米底 + 斜向暖光 + 底部反射（首页单主题）。
    顶部打光与斜向方向光保留，让页面有纵深；观影页 watch.html 是独立的暗色界面，
    它的 --bg-glow / 点阵纹理由 watch.css 自带，与本页无关。 */
 
 * { box-sizing: border-box; }
 
-/* 第 97 轮：字号阶梯（6 档）。
+/* 字号阶梯（6 档）。
    代码里原本散着 19.5 / 17.5 / 16 / 14.5 / 13.5 / 13 / 12.5 / 12 八个值，很容易继续长出新值。
    这里定义 6 档作为**后续新代码的统一入口**；存量样式暂不整体改写 ——
    热力图那几档只有 1~2px 余量（格子里的「49 min」正好贴裁切线），
    贸然替换会裁字，需要逐屏核对才能动。改字号时优先引用变量。 */
 :root {
   --fs-xl: 24px;    /* 跨页大数字 */
-  --fs-lg: 19.5px;  /* 月份块标题（第 94 轮用户调过） */
+  --fs-lg: 19.5px;  /* 月份块标题（用户调过） */
   --fs-md: 16px;    /* 面板标题 / 正文基准 */
   --fs-sm: 14.5px;  /* 次级信息、榜单时长 */
   --fs-xs: 13px;    /* 辅助说明、日期 */
   --fs-2xs: 12.5px; /* 角标、标签 */
 }
 
-/* 第 310 轮性能：原 html, body 直接挂 background-attachment: fixed，每次滚动都会
+/* 此前性能：原 html, body 直接挂 background-attachment: fixed，每次滚动都会
    强制整屏重绘带噪点 + 5 层渐变（1440×900 实测滚动掉帧）。改为独立的 fixed 合成层
    html::before 承载同一组背景，视觉不变，滚动时只走合成器；内容默认叠在它上面。 */
 html { background-color: var(--bg); }
@@ -159,7 +159,7 @@ html::before {
   z-index: -1;
   pointer-events: none;
   background-color: var(--bg);
-  /* 第 97 轮：在最底层铺一层 140×140 的 SVG 噪点（5% 不透明度）。
+  /* 在最底层铺一层 140×140 的 SVG 噪点（5% 不透明度）。
      大半径径向渐变在 8bit 色深下会出色带，噪点能吃掉它，同时给一点纸张颗粒感，
      和花体字、手绘插画的调性一致。用 data URI 而不是图片文件：为这点质感多一个
      请求不划算（这个站刚为「少一个请求」做过 A/B）。 */
@@ -181,7 +181,7 @@ a { color: var(--accent); }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 6px; }
-/* 第 141 轮补修5：轨道不再 transparent（那会透出 html 背景、导致配色滞后半秒），
+/* 此前补修5：轨道不再 transparent（那会透出 html 背景、导致配色滞后半秒），
    改为显式取 --scroll-track（= 本主题背景色），动画期与滑块一起被内联锁定。 */
 ::-webkit-scrollbar-track { background: var(--scroll-track, transparent); }
 
@@ -193,7 +193,7 @@ a { color: var(--accent); }
   padding: 20px 28px;
   background: var(--header-bg);
   backdrop-filter: blur(8px);
-  /* 第 97 轮：去掉 1px 硬边线。它把页面切成「页眉」「内容」两段，
+  /* 去掉 1px 硬边线。它把页面切成「页眉」「内容」两段，
      滚动时那条线一直在。改用伪元素画两端渐隐的细线（见下方 ::after），
      页眉就像浮在内容之上。 */
   border-bottom: 0;
@@ -205,7 +205,7 @@ a { color: var(--accent); }
   background: linear-gradient(90deg, transparent, var(--border) 14%, var(--border) 86%, transparent);
   pointer-events: none;
 }
-/* 第 100 轮：页眉底部 20px 的柔光带 —— 内容从光里穿出来，比再加两层径向渐变更能做出纵深。
+/* 页眉底部 20px 的柔光带 —— 内容从光里穿出来，比再加两层径向渐变更能做出纵深。
    颜色取 --tint-1（主题强调色 6%），换主题自动跟着变。 */
 .site-header::before {
   content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: 20px;
@@ -242,7 +242,7 @@ a { color: var(--accent); }
   font-family: 'Black Rose', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   justify-self: center; text-align: center;
   cursor: pointer;
-  /* 第 82 轮：站名不再是「可选中的文本」—— 双击不再出现蓝色选区、拖拽不再拖走文字、
+  /* 站名不再是「可选中的文本」—— 双击不再出现蓝色选区、拖拽不再拖走文字、
      长按不再弹出系统选择菜单；点它仍然执行「返回顶部」。 */
   user-select: none; -webkit-user-select: none;
   -webkit-user-drag: none; -webkit-touch-callout: none;
@@ -254,7 +254,7 @@ a { color: var(--accent); }
      首页 --text-strong 是深棕、--accent 是橙，故用深棕字 + 悬停变强调色；
      观影页 watch.html 是暗色底、用白字，两页各自的变量与配色独立。
      ⚠️ text-shadow / transition 只影响绘制，不参与布局，不会影响 .site-title 的
-     6.73em 定宽与 CLS（见下方第 93 轮注释）。 */
+     6.73em 定宽与 CLS（见下方此前注释）。 */
   text-shadow: 0 0 26px rgba(232, 176, 75, 0.18);
   transition: color var(--t-1) cubic-bezier(0.22, 0.68, 0.28, 1);
 }
@@ -263,7 +263,7 @@ a { color: var(--accent); }
 .site-title:hover { color: var(--accent); }
 .site-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 
-/* 第 93 轮：给标题一个「按真字体量出来」的固定宽度，消掉字体切换带来的 CLS。
+/* 给标题一个「按真字体量出来」的固定宽度，消掉字体切换带来的 CLS。
    背景：花体字 woff2 到位前，标题先按回退字体渲染（PingFang SC / 微软雅黑），
    比花体字**更宽**；而 .site-header 的中间列是 `auto`，列宽一变就把左右两张
    插画挤动了（线上实测 CLS 0.0006；把字体延迟 1.5s 模拟慢网可达 0.0562）。
@@ -286,8 +286,8 @@ a { color: var(--accent); }
 /* 2026-10-18 首屏优化：.subtitle / .header-meta 已无引用（旧页头元素），删除 */
 /* 头像：CSS 背景呈现，不可拖动/另存。
    2026-10-18 换成 Minecraft 史蒂夫+狼（264×255 / 64 色，后改外部 WebP）。
-   第 242 轮主题移除后改纯装饰；第 245 轮曾任氛围快捷开关；
-   第 248 轮起是「玩了什么」月度回顾入口（点击/回车/空格打开 #view-replay）。
+   此前主题移除后改纯装饰；此前曾任氛围快捷开关；
+   是「玩了什么」月度回顾入口（点击/回车/空格打开 #view-replay）。
    指针态 / hover 缩放 / active 回弹 / focus-visible 键盘焦点环沿用至今，
    与观影页 .w-avatar 同一套手感（132px 同尺寸元素、同一 scale 系数）。
    注意：contain 保证等比不拉伸；去掉 scaleX(-1) 保持原图朝向。 */
@@ -297,19 +297,19 @@ a { color: var(--accent); }
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
   justify-self: end;
   cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
-  /* 第 56 轮跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免）。
-     第 245 轮：cursor:pointer / hover / active / focus-visible 随氛围快捷开关恢复。 */
+  /* 此前跨页契约：与 watch.css .w-avatar 逐字一致，verify86 A13 钉死（裸时长豁免）。
+     cursor:pointer / hover / active / focus-visible 随氛围快捷开关恢复。 */
   transition: transform .18s ease;
 }
 .header-avatar:hover { transform: scale(1.05); }
 .header-avatar:active { transform: scale(0.96); }
 .header-avatar:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
-/* 第 244 轮：主题切换提示 .toast / @keyframes toast-in 已删（首页无 toast 调用；
+/* 主题切换提示 .toast / @keyframes toast-in 已删（首页无 toast 调用；
    观影页用的是独立的 .w-toast，不受影响）。 */
 
-/* ---- 导航卡片（第 175 轮 C 版：累计主卡 + 四张带口径副行的小卡） ---- */
+/* ---- 导航卡片（C 版：累计主卡 + 四张带口径副行的小卡） ---- */
 /* 2026-10-17：dock 栏 ↔ 统计卡区 ↔ 下方展示区的三区间距调大 */
-/* 第 175 轮：列的强弱关系按 C 版重排 —— 累计时长升为主卡（1.5 份），
+/* 列的强弱关系按 C 版重排 —— 累计时长升为主卡（1.5 份），
    「39 / 55」最短的游戏库收 0.9 份，其余等宽。
    ⚠️ 高度是硬预算：卡区每长 1px，fitRankRows 的可用高就少 1px。
    1440×860 实测只剩约 20px 余量（行高 54.3，下限 54），所以整块要压在 ~154px 内，
@@ -326,27 +326,27 @@ a { color: var(--accent); }
 /* 主卡数字用容器查询单位：字号跟着**这一列**的宽度走，
    否则 1081 宽时「1473 h 34 min」@27px 会比列宽多出 ~48px（五列下主卡只有 269px）。 */
 
-/* 第 181 轮（用户）：分钟数字与小时数字同字重 —— 参考图里「21」与「1,464」
-   粗细一致、只是字号小；第 182 轮随 .lv-h 一起降到 500。 */
+/* 分钟数字与小时数字同字重 —— 参考图里「21」与「1,464」
+   粗细一致、只是字号小；此前随 .lv-h 一起降到 500。 */
 
-/* 第 184 轮（用户）：四张小卡的大数字与主卡同字号同字重（500 / 负字距 / 44px 档），
+/* 四张小卡的大数字与主卡同字号同字重（500 / 负字距 / 44px 档），
    颜色为深墨（同一语义变量）；小字同色，弱化只靠字号。
    🔴 字号用视口单位不用 cqw：小卡没有 container-type（cqw 会退化成视口宽的 1%，爆字号）。
    等高网格里主卡（label+44px 数字）仍是最高的卡，卡区高度预算不受影响。 */
 
-/* 第 186 轮（用户）：次级数字（58、55）与主卡分钟数字（.lv-m clamp 13~22px）同大小；
+/* 次级数字（58、55）与主卡分钟数字（.lv-m clamp 13~22px）同大小；
    小卡没有 container-type，主卡的 cqw 在这里会退化成视口宽 1%，所以用视口单位 1.53vw（1.5 在 1440 下不触顶）。 */
 
-/* 第 194 轮（用户从六版实验中选定 G）：统计卡浅色主题专属层级 —— 数字粗大挑大梁。
-   第 210 轮（用户）：次级字体（cv-small / cv-mid，如 49 min、12-14）在亮色下被压成
+/* 统计卡浅色主题专属层级 —— 数字粗大挑大梁。
+   次级字体（cv-small / cv-mid，如 49 min、12-14）在亮色下被压成
    400 字重 + 淡化灰，显得比暗色细一档；用户要求改成与暗色相同 —— 故移除原弱化覆盖，
    回退到基础规则（font-weight 500 / --text-strong），两主题次级字完全一致。
    主数字 cv-big 的加粗加大用户未提及，保留不动。 */
 
 /* 主卡占满整行（≤1080）时：数字改按视口定尺 —— 容器单位在「内容定宽」的元素上
-   会自己咬自己（第 175 轮实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
+   会自己咬自己（实测：整行时 cqw 退化成按内容宽算，字号失控）。 */
 
-/* 第 303 轮：主栏距上方与左右间距统一由 28px 改为 16px（窄屏上内边距 22→16px） */
+/* 主栏距上方与左右间距统一由 28px 改为 16px（窄屏上内边距 22→16px） */
 .view { display: none; padding: 16px 16px 10px; }
 .view.active { display: block; }
 
@@ -355,23 +355,23 @@ a { color: var(--accent); }
   background: var(--panel); border: 1px solid var(--border);
   /* ⚠️ 上下内边距保持 18，不跟页眉统一到 20：verify49 有五条精确几何断言
      （面板上内边距、首行上移量、面板高度、两侧内边距、边框到首行）
-     都以 18 为基准，且它们是第 49 轮「不许靠改 padding 补偿」的守卫。
+     都以 18 为基准，且它们是此前「不许靠改 padding 补偿」的守卫。
      这一项的统一收益不值得动守卫。 */
   border-radius: var(--radius); padding: 18px 20px; margin-bottom: 20px;
   box-shadow: var(--card-shadow);
-  /* 面板底色柔和过渡（第 97 轮固有视觉，与主题切换无关）。 */
+  /* 面板底色柔和过渡（固有视觉，与主题切换无关）。 */
   transition: background-color var(--t-3) var(--ease), border-color var(--t-3) var(--ease);
 }
-/* 第 97 轮：面板分三档，靠**明度差**而不是边框来分主次 ——
+/* 面板分三档，靠**明度差**而不是边框来分主次 ——
    之前统计卡、榜单、说明卡全是同一种浅桃色 + 1px 边框，视觉重量一模一样，
    眼睛分不出「先说这个」。 */
 .panel-main { background: var(--panel-hi); }
-/* 第 240 轮：影院黑下排行榜主面板压暗融入背景（与统计卡同一口径），不动全局
+/* 影院黑下排行榜主面板压暗融入背景（与统计卡同一口径），不动全局
    --panel-hi 以免影响弹窗/其他面板；只覆盖 .panel-main 的底色/描边/阴影。 */
 
 .panel-lo { background: var(--panel-lo); box-shadow: none; }
 
-/* 第 173 轮：热力图标题已删，概要移到左侧，与右侧年份选择器同一行 */
+/* 热力图标题已删，概要移到左侧，与右侧年份选择器同一行 */
 
 .hint { font-size: 13px; color: var(--text-dim); }
 
@@ -387,19 +387,18 @@ select:hover { border-color: var(--border-hi); }
      .lg-item / .diag / .subtitle / .header-meta / .drill-tip /
      .btn-icon / .warn-text / .glist / .gname / .gbar* / .gmin /
      .tag.multi / .seg —— 均无 HTML/JS 引用，属旧版控件残留；
-     2026-12-15 第220轮清掉残留的 .seg 空壳规则，select 声明原样保留） */
+     2026-12-15 此前清掉残留的 .seg 空壳规则，select 声明原样保留） */
 
 /* ---- 游戏列表 ---- */
 /* 表头（游戏 / 游戏时长 / 最近游玩时间 + 下划线）已按用户要求移除（2026-10-17）。
-   列表顶部内边距 18px 原是为三只装饰图留的高度，第 82 轮装饰图整体移除后
+   列表顶部内边距 18px 原是为三只装饰图留的高度，此前装饰图整体移除后
    **刻意保留同值**：首行位置与行高都按它算，改小会让整榜上移、连带影响那些按
-   「面板顶 → 首行顶 = 37px」写死的断言。（第 87 轮删掉那枚日历图标后，
+   「面板顶 → 首行顶 = 37px」写死的断言。（删掉那枚日历图标后，
    这个空档已没有任何元素占用，若日后想收紧版面，改这里即可。） */
-/* 第 117 轮（用户：首屏要完整露出 8 款、不能切出第 9 款的边）：
-   行距 4 → 8，随后按用户要求回退到 **6**；行高由 app.js 的 fitRankRows() 按视口反解后
+/* 行距 4 → 8，随后按用户要求回退到 **6**；行高由 app.js 的 fitRankRows() 按视口反解后
    写进 --rank-row-h，让折线永远落在「行与行之间」。窄屏（≤860）是两行式布局，不参与这套算法。 */
-/* 第 304 轮：总时长区与榜单首行间距 24px → 12px（.lh-hero 下内边距归零，由此处承担）
-   第 308 轮：行间距 6 → 3px，列表顶部到首行留白 12 → 6px */
+/* 总时长区与榜单首行间距 24px → 12px（.lh-hero 下内边距归零，由此处承担）
+   行间距 6 → 3px，列表顶部到首行留白 12 → 6px */
 .rank-list { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
 
 /* ---- 骨架屏（2026-10-18 首屏优化）----
@@ -409,14 +408,14 @@ select:hover { border-color: var(--border-hi); }
 .sk-row {
   display: grid; grid-template-columns: 44px 130px minmax(150px, 260px) minmax(140px, 1fr) 150px 110px;
   gap: 14px; align-items: center;
-  /* 第 142 轮：行高压到 65px 档时，上下留白随之收紧，封面 60px 不被裁切；
+  /* 行高压到 65px 档时，上下留白随之收紧，封面 60px 不被裁切；
      高行高时回到 7px，与旧版观感一致。骨架与真行同式，换真行零跳动（CLS 0）。 */
   padding: clamp(0px, calc((var(--rank-row-h, 76px) - 62px) / 2), 7px) 12px;
   /* 骨架也吃同一个行高，数据到位换真行时零跳动（CLS 红线 0.000） */
   min-height: var(--rank-row-h, 0px);
 }
 .sk-block {
-  /* 第 134 轮（方案 A）：骨架延迟**出现**而不是延迟动画 ——
+  /* 骨架延迟**出现**而不是延迟动画 ——
      sk-appear 用 opacity 0→1 + .35s 延迟 + fill-mode both，延迟期内完全不可见。
      数据在 .35s 内到位（内联 BOOT + 本地 CDN 通常如此）→ 骨架从没出现，直接是真实内容，
      彻底消除用户反馈的「白块 / 柱子残影」；慢网才在 .35s 后淡入，仍保留加载提示。
@@ -434,7 +433,7 @@ select:hover { border-color: var(--border-hi); }
 .sk-min { width: 72px; height: 13px; margin-left: auto; }
 .sk-date { width: 58px; height: 11px; margin-left: auto; }
 /* 概览卡数值占位：与 .card-value 同高，避免渲染后卡片高度跳动。
-   第 134 轮（方案 A）：与 .sk-block 同步加 sk-appear（.35s 延迟 + both），数据先到位就不出现白块。 */
+   与 .sk-block 同步加 sk-appear（.35s 延迟 + both），数据先到位就不出现白块。 */
 
 @keyframes sk-shimmer {
   0% { background-position: 100% 0; }
@@ -448,10 +447,10 @@ select:hover { border-color: var(--border-hi); }
 .rank-list[hidden] { display: none; }
 .rank-item {
   display: grid;
-  /* 第 102 轮（回退后按用户要求重定）：进度条回到**弹性列 1fr**、日期回到**固定 110px**。
+  /* 进度条回到**弹性列 1fr**、日期回到**固定 110px**。
      用户两次反馈的诉求是同一件事的两面：
        · 「柱子更长，延展到右侧」 → 第 97/98 轮把它封顶到 420px 就截断了，1440 下本来能到 472px；
-       · 「游玩时间与最近游玩日期贴近」 → 第 101 轮把日期列改成 minmax(110px,1fr) 当弹性列，
+       · 「游玩时间与最近游玩日期贴近」 → 此前把日期列改成 minmax(110px,1fr) 当弹性列，
          日期被推到面板右缘，和时长之间裂出 50 多 px 的缝。
      现在：进度条吃满所有剩余（1440 实测 472px），时长 150 与日期 110 紧邻（只隔 14px 的 gap），
      日期右对齐当右边界锚点。
@@ -463,14 +462,14 @@ select:hover { border-color: var(--border-hi); }
   gap: 14px; align-items: center;
   /* 行高下限由 fitRankRows() 按视口写入；没写时退回内容高度（0 = 不设下限） */
   min-height: var(--rank-row-h, 0px);
-  /* 第 142 轮：与 .sk-row 同式。行高反解到 65~76px 时上下留白自动收紧，
+  /* 与 .sk-row 同式。行高反解到 65~76px 时上下留白自动收紧，
      让 1920×950 那一档也能完整放下 8 行；≥76px 时仍是原来的 7px。 */
   padding: clamp(0px, calc((var(--rank-row-h, 76px) - 62px) / 2), 7px) 12px;
   border-radius: 9px; background: transparent; border: 1px solid transparent;
   position: relative;
   transition: background var(--t-1), border-color var(--t-1);
 }
-/* 第 97 轮：hover 原来只有 0.06 alpha 的底色，几乎看不见。现在底色升到 tint-2、
+/* hover 原来只有 0.06 alpha 的底色，几乎看不见。现在底色升到 tint-2、
    序号变强调色、左侧滑入一条 3px 竖条 —— 长列表里能明确「我在看哪一行」。 */
 .rank-item::before {
   content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px;
@@ -480,14 +479,14 @@ select:hover { border-color: var(--border-hi); }
 }
 .rank-item:hover { background: var(--tint-2); border-color: var(--border); }
 .rank-item:hover::before { transform: scaleY(1); }
-/* 第 313 轮：按用户要求去掉封面悬停上浮放大；行悬停只保留底色/描边/左侧竖条/序号变色 */
+/* 按用户要求去掉封面悬停上浮放大；行悬停只保留底色/描边/左侧竖条/序号变色 */
 /* 前三名保留奖牌色，不给 hover 的强调色盖掉 */
 .rank-item:hover .rank-no:not(.r1):not(.r2):not(.r3) { color: var(--accent); }
 .rank-item.zero { opacity: .55; }
 /* 排名序号：靠左对齐、放大；前三名金 / 银 / 铜 */
 .rank-no {
   color: var(--text-faint); font-variant-numeric: tabular-nums;
-  /* 第 98 轮：17 → 16，与 .rank-name 同档。原来序号比游戏名还大，行首反而更抢眼。
+  /* 17 → 16，与 .rank-name 同档。原来序号比游戏名还大，行首反而更抢眼。
      强调改由字重承担（600 → 700）。前三名仍是 22px 的奖牌数字，那是刻意的例外。 */
   text-align: left; font-size: 16px; font-weight: 700; letter-spacing: .5px;
 }
@@ -500,20 +499,20 @@ select:hover { border-color: var(--border-hi); }
   background: var(--sunken); display: block;
 }
 .rank-capsule.is-icon { width: 30px; height: 30px; object-fit: contain; margin: 15px 0; }
-/* 全成就解锁：胶囊图描一圈「多色流动渐变」（2026-10-19 第 28 轮，替换原纯金描边）
+/* 全成就解锁：胶囊图描一圈「多色流动渐变」（2026-10-19 此前，替换原纯金描边）
    ─────────────────────────────────────────────────────────────────────────────
    ■ 为什么不用渐变 border / border-image（用户要求"不依赖背景图或滤镜，用代码实现"）
      border-image 不吃 border-radius → 直角环框与圆角胶囊不贴合；
      渐变 border 要通过 padding-box/border-box 之差留空，会改盒模型、占布局。
    ■ 做法：单独一层「环」。结构由 app.js 渲染：
        <span class="rank-capsule-wrap"><img class="rank-capsule"> …环…</span>
-     · wrap 是 grid 直接子项，尺寸 = 图片 + 2×环厚（第 30 轮：134×64，图片 130×60），
+     · wrap 是 grid 直接子项，尺寸 = 图片 + 2×环厚（134×64，图片 130×60），
        再用 margin:-2px 把多出的 2px 从布局里收回 → 网格列宽、行高、序号位置全不变。
      · 环用 4 个绝对定位子元素，均在 wrap 内，**不参与布局、不进网格**。
      · 环体 = padding:2px + mask 挖空中心 → 只剩 2px 环；
-       第 30 轮起内圆角同步设为「外 10px / 内 8px」，与图片圆角同心。
-     · **环在图片外侧**（第 30 轮）：图片用 inset:2px 内缩，环只占最外那 2px，
-       图片不被任何层覆盖 —— 详见下方「第 30 轮重构」一节。
+       内圆角同步设为「外 10px / 内 8px」，与图片圆角同心。
+     · **环在图片外侧**：图片用 inset:2px 内缩，环只占最外那 2px，
+       图片不被任何层覆盖 —— 详见下方「此前重构」一节。
    ■ 为什么"环"不直接画在 img 上：img 是 grid 直接子项，给它加 ::before/::after
      会变成 grid item 多吃一列。多套一层 wrap 既保住布局，也避免给 img 加壳。
 
@@ -532,11 +531,11 @@ select:hover { border-color: var(--border-hi); }
      2) glow 层：同色渐变 + blur 柔光，在深底上把环"托"出来；
      3) 四色最小亮度 #72B7F2 的 L≈70%，与深底 #1b1730 对比度 > 6:1，无需换深色版。
 
-   ⚠ 第 30 轮起，本节的「环压在图片边缘之上」结构已被下方新结构取代，
-     保留这段说明是为了记住四色/流动的设计理由；尺寸与定位一律以第 30 轮为准。 */
+   ⚠ ，本节的「环压在图片边缘之上」结构已被下方新结构取代，
+     保留这段说明是为了记住四色/流动的设计理由；尺寸与定位一律以此前为准。 */
 
 /* ══════════════════════════════════════════════════════════════════════════
-   第 30 轮重构：渐变环从「压在图片边缘之上」改为「容器的背景层」，
+   此前重构：渐变环从「压在图片边缘之上」改为「容器的背景层」，
    图片内缩 2px，环完整地环绕在图片**外侧**。
    ──────────────────────────────────────────────────────────────────────────
    ■ 为什么改（旧实现的三个结构性问题）
@@ -545,7 +544,7 @@ select:hover { border-color: var(--border-hi); }
      因为 img 是 `width/height:100%` 铺满容器，这一圈直接从图片上"抠掉"：
        1) 图片内容被裁掉一圈（几何上少 2px，等于视觉上被削边）
        2) 图片圆角 8px、环外框圆角 9px，两个圆角不同心 → 弧上环带宽度不匀，
-          这是上一轮（第 29 轮）角部发暗的根源
+          这是上一轮角部发暗的根源
        3) 环与图片边缘之间没有任何间隙，颜色直接贴着封面 → 对比强烈时显脏
    ■ 新结构（纯 CSS，DOM 不变）
        .rank-capsule-wrap            外框 134×64，圆角 10px，**透明**，只负责定位与尺寸
@@ -610,7 +609,7 @@ select:hover { border-color: var(--border-hi); }
   z-index: 0;
 }
 /* ══════════════════════════════════════════════════════════════════════════
-   第 32 轮：环的四层统一几何 —— 这套环形写法在第 29/30/31 轮连续出错，
+   环的四层统一几何 —— 这套环形写法在第 29/30/31 轮连续出错，
    根源都是"每层各自算一遍圆角半径，且每次少减一个环厚"。
    本轮把它收成一条公式，四层全部从它派生。
    ──────────────────────────────────────────────────────────────────────────
@@ -653,8 +652,8 @@ select:hover { border-color: var(--border-hi); }
 }
 /* 1) 深色底衬 —— 只垫在**环带正下方**，绝不越过环带内边界。
    ─────────────────────────────────────────────────────────────────────
-   ⚠ 第 31 轮修正（"圆角外灰色色块"的真正根源，就是下面这个 +1px）：
-     第 30 轮我在这里写了 `padding: calc(var(--ring-w) + 1px)`，本意是"让底衬
+   ⚠ 此前修正（"圆角外灰色色块"的真正根源，就是下面这个 +1px）：
+     此前我在这里写了 `padding: calc(var(--ring-w) + 1px)`，本意是"让底衬
      向图片内侧探 1px、在环与封面之间压一道暗线"。但图片用的是 `inset: 2px`，
      它只盖住 2px 以内的区域 —— 底衬探出去的那 1px 落在**图片外侧的接缝里**，
      没有任何东西覆盖它，于是直接暴露成一条 1 CSS px 宽的灰线。
@@ -668,7 +667,7 @@ select:hover { border-color: var(--border-hi); }
    现在 padding 与圆角内半径都严格对齐环带内边界：
        外半径 = cap-box-r（10px），内半径由 padding 自动推导（= 8px）
    与 .ring-clip 完全一致 → 底衬只出现在环带那 ~2px 里，被不透明的 .ring-base
-   完整盖住。第 32 轮实测过 padding 1.5px / 2px 两种，结果无差别
+   完整盖住。此前实测过 padding 1.5px / 2px 两种，结果无差别
    （真正决定接缝的是上方 glow 的 padding，不是这里）。 */
 .ring-backdrop {
   inset: 0;
@@ -685,12 +684,12 @@ select:hover { border-color: var(--border-hi); }
 /* 2) 外柔光：环**外缘**向外晕开一点点，在环与页面底色之间做过渡。
    ─────────────────────────────────────────────────────────────────────
    历史（三轮反覆，一并记下，别再犯）：
-     第 30 轮 `inset:-glow/2 + padding:ring-w+glow/2`
+     此前 `inset:-glow/2 + padding:ring-w+glow/2`
          → 内边界几何落在 3.5px，但 mask 在 content-box 上有圆角，弧上被裁进封面。
-     第 31 轮 `inset:-glow + padding:ring-w+glow`
+     此前 `inset:-glow + padding:ring-w+glow`
          → 直边上的灰带治好了，但内半径写成 `cap-box-r − ring-w − glow`，
            与 `padding` 不满足同心条件，弧上被裁成 0 宽 → 45° 附近露页面底色。
-     第 32 轮（本轮）按统一公式重推：
+     本轮按统一公式重推：
          d = −glow = −3px        → R_外 = 10 − (−3) = 13px
          内边界 = wrap 内缩 ring-w → R_内 = 8px
          padding = R_外 − R_内 = 13 − 8 = **5px** = ring-w + glow
@@ -702,7 +701,7 @@ select:hover { border-color: var(--border-hi); }
      mask 先把柔光裁成一条带，blur 再把这条带的**两条边各自向两侧抹开 glow/2**。
      所以 mask 的几何内边界要比"想要的可见内边界"再往里让 glow/2。
    ─────────────────────────────────────────────────────────────────────
-   ■ 第 32 轮定稿方案：**不用 blur，改用「mask 内侧渐隐」**
+   ■ 此前定稿方案：**不用 blur，改用「mask 内侧渐隐」**
      前三轮所有 bug 的共同点是 `filter: blur()` —— 它作用在 mask 之后，
      会把 mask 的边界向外抹开 glow/2，于是无论把几何算得多准，
      总有一侧会越界（压在封面或压在环带上）。这是个无解的结构问题，
@@ -714,7 +713,7 @@ select:hover { border-color: var(--border-hi); }
           0→2px（环带位置）完全透明，2→5px 才是可见外晕。
      这样柔光在几何上就不可能压到环带或封面，四个角与四条边完全一致。
    ─────────────────────────────────────────────────────────────────────
-   ■ 第 32 轮定稿：glow 必须盖满「环带外侧到图片之间」这整段，不留空洞
+   ■ 此前定稿：glow 必须盖满「环带外侧到图片之间」这整段，不留空洞
      先说清一个反复踩坏的事实：mask 的 content-box 边界在 Chrome 里会被
      取整到 1/8 像素。实测 padding:2px 的环带内边界落在 **1.50~1.75px**
      （DPR=1/2/3/4 各测一遍，值随 DPR 变），不是 2.00px。
@@ -734,12 +733,12 @@ select:hover { border-color: var(--border-hi); }
      对照：glow padding 取 2px/3px 时，1.75 之后立刻是纯页面底色（实测
      (253,240,223) 连成一片）→ 就是用户截图里那条灰带。
    ═══════════════════════════════════════════════════════════════════════
-   ■■ 拟合验证（DPR=8 实测，第 32 轮收尾）：环到底有没有"贴合"？
+   ■■ 拟合验证（DPR=8 实测，此前收尾）：环到底有没有"贴合"？
      把环带外缘当成一个待拟合的圆，最小二乘拟合结果：
         TL 圆心 (9.99, 9.67)  R = 9.99      BR 圆心 (10.03, 10.19)  R = 9.90
      理论圆心 (10, 10)、理论半径 10 → **半径偏差 < 0.11px，圆心偏差 ≤ 0.33px**。
      逐点残差全部在 ±0.05px 内，说明它确实是一个规规矩矩的圆角矩形，
-     没有任何一条边被拉直、压扁或错位（这是第 31 轮斜杠语法写坏时最先失真的地方）。
+     没有任何一条边被拉直、压扁或错位（这是此前斜杠语法写坏时最先失真的地方）。
      环厚（沿角部 52 条径向射线量）：**mean 2.010 / sd 0.053 / min 1.90 / max 2.10**
      ——正好是 --ring-w: 2px，离散度只有 ±1/8 像素（Chrome 的栅格化步长）。
      内缘 r mean 8.08、外缘 r mean 10.09，两者 sd 都是 0.19 且**同向漂移**
@@ -763,10 +762,10 @@ select:hover { border-color: var(--border-hi); }
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
-/* 3) 流动层（2026-10-19 第 28 轮方案，第 30 轮重写底色）
+/* 3) 流动层（2026-10-19 此前方案，此前重写底色）
       三层叠起来看：
         ring-base  —— 常驻底色，四色**精确**落在四角（用户要求的主色分布）。
-                      第 30 轮改为「双线性插值」实现：两条横向渐变分别给出
+                      改为「双线性插值」实现：两条横向渐变分别给出
                       上行的 c1→c2、下行的 c4→c3，再用纵向 mask 按高度混合。
                       不旋转、不呼吸，所以四角色永远是准的，且完全不透底。
         ring-b、ring-a —— 两张不断旋转的 2 色渐变（绿↔绿 / 黄↔蓝），
@@ -784,7 +783,7 @@ select:hover { border-color: var(--border-hi); }
 
 /* ── 底色：四角双线性插值 ─────────────────────────────────────────────
    为什么不用 conic-gradient：非正方形（134×64）里角度随宽高比畸变，
-   实测四色整体转过约 90°，故从第 28 轮起就不用它了。
+   实测四色整体转过约 90°，故从就不用它了。
 
    为什么不用「四层角锚定 radial 叠加」：四层各自 `transparent 72%`，
    层间互相透光，底下又压着深色 backdrop → 环带饱和度被吃掉约 40%
@@ -809,7 +808,7 @@ select:hover { border-color: var(--border-hi); }
      下边两个角由 lower 完整接管，中间 45%→100% 平滑过渡。 */
 .ring-base {
   overflow: hidden;
-  /* 第 32 轮：`border-radius: inherit` 不保险 —— 它继承的是**已解析值**，
+  /* `border-radius: inherit` 不保险 —— 它继承的是**已解析值**，
      而父层 .ring-clip 的 10px 会在弧上被 mask 的 content-box 再裁一次，
      两者不是同一套坐标系。这里直接把 wrap 的外径写死，四层用同一个数。 */
   border-radius: var(--cap-box-r);
@@ -859,7 +858,7 @@ select:hover { border-color: var(--border-hi); }
 @keyframes ring-spin     { from { transform: rotate(0deg); }   to { transform: rotate(180deg); } }
 @keyframes ring-spin-rev { from { transform: rotate(90deg); }  to { transform: rotate(270deg); } }
 /* 呼吸：两端 opacity 同为 .18，峰值 .5。
-   第 30 轮把峰值从 .85 降到 .5 —— 原因是第 28 轮环压在图片边缘上、底色本来就
+   此前把峰值从 .85 降到 .5 —— 原因是此前环压在图片边缘上、底色本来就
    被深色 backdrop 压暗，流动层需要很高 alpha 才看得出流动；现在环外挂到图片外侧、
    底色是纯净实色，.85 的覆盖会把它整个冲掉：
    实测 TL 从 Δ16（纯底色）被冲到 Δ57、BR 从 Δ31 冲到 Δ102，四角全糊成浅黄绿。
@@ -874,7 +873,7 @@ select:hover { border-color: var(--border-hi); }
 
 .rank-name {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-strong);
-  /* 第 102 轮（2026-11-03）：进度条左端向左延展 30px 后会探进名称列 16px
+  /* 进度条左端向左延展 30px 后会探进名称列 16px
      （30 − 14 的 column-gap），必须在名称右侧留出同等空档，否则进度条会盖住长名字的尾巴。
      实测全站最长的「Wallpaper Engine：壁纸引擎在玩」文字宽 251.3px，
      留 22px 后文字最多到 238px，与进度条左端（244px 处）还有 6px 间隙。 */
@@ -885,15 +884,15 @@ select:hover { border-color: var(--border-hi); }
    （.ach-name 自带 color 且在本文件更靠后，单类选择器会被它按「后来居上」盖掉）。 */
 .is-gold { color: var(--gold); }
 /* 进度条不设 overflow:hidden：填充 span 自带 border-radius，不依赖外层裁剪。 */
-/* 第 97 轮：轨道加内阴影（沉入感）、填充加 1px 顶部高光（玻璃质感）——
+/* 轨道加内阴影（沉入感）、填充加 1px 顶部高光（玻璃质感）——
    成本几乎为零，但进度条不再是一片平涂的色块。
-   第 102 轮（2026-11-03）：用户要求「柱子最左端往左延 30px、右端往右延 20px，
+   用户要求「柱子最左端往左延 30px、右端往右延 20px，
    总长度随之增大」→ 用**负外边距**实现：它是 stretch 的 grid item，
    宽度 = 网格区宽度 −（margin-left + margin-right），所以 -30/-20 让盒子两边各长出
    30px / 20px，而**网格轨道一点都不变**（不会挤压名称列或时长列，也不产生横向溢出）。
    左端会探进名称列 16px（30 − 14 gap）→ 已给 .rank-name 加 padding-right: 22px 让位；
    右端探进时长列 6px（20 − 14 gap），而时长文字在 150px 列里居中、离列左缘还有 30px+，不相撞。 */
-/* 第 178 轮（用户选定 E2）：放弃第 177 轮的拟物微立体，改「流光渐变 + 重渐隐」风格化。
+/* 放弃此前的拟物微立体，改「流光渐变 + 重渐隐」风格化。
    高度回 7px；填充用 inline background-color（app.js 已拆属性）打底，CSS 叠加
    左深右亮流光渐变，末端 62% 起羽化淡出（重渐隐拖尾）。轨道、圆角、负边距延展不动。 */
 .rank-bar {
@@ -909,11 +908,11 @@ select:hover { border-color: var(--border-hi); }
     rgba(255, 255, 255, 0.42) 96%, rgba(255, 255, 255, 0.55) 100%);
   -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%);
   mask-image: linear-gradient(90deg, #000 62%, transparent 100%);
-  /* 第 133 轮：去掉 `transition: width .5s ease`。柱子宽度只在渲染时按数据设一次、
+  /* 去掉 `transition: width .5s ease`。柱子宽度只在渲染时按数据设一次、
      之后不再变化，这条过渡没有真实用途；但在骨架→真实内容替换、或视图重渲染时
      会让柱子"从窄长到宽"地生长半秒，正是用户反馈的「柱子残影」。 */
 }
-/* 第 102 轮（回退后，2026-11-03）：用户要求「游戏时长右移 20px」，随后又要求「再往右 20px」，
+/* 用户要求「游戏时长右移 20px」，随后又要求「再往右 20px」，
    累计 translateX(40px)。用 transform 而不是 padding/margin：
    加 padding-left 会把内容盒挤窄（150-40=110，最长「1395 h 11 min」约 88px 还够，
    但一旦以后字号变大就有折行风险），translateX 只挪绘制位置，不参与布局，
@@ -925,21 +924,21 @@ select:hover { border-color: var(--border-hi); }
   font-weight: 600; font-size: 14.5px;
   transform: translateX(40px);
 }
-/* 第 101 轮：日期右对齐 —— 原来居中，右边还挂着面板的剩余空间，整行像「没排满」。
+/* 日期右对齐 —— 原来居中，右边还挂着面板的剩余空间，整行像「没排满」。
    右对齐后日期成为整行的右边界锚点。
-   第 102 轮回退后：日期下面那行相对时间（「9 天前」）已按用户要求删除，
+   此前回退后：日期下面那行相对时间（「9 天前」）已按用户要求删除，
    对应的 `[data-rel]::after` 规则与 app.js 里的 relDay/daysAgoOf 一并移除，
    现在日期就是单行纯日期。 */
 .rank-last { font-variant-numeric: tabular-nums; color: var(--text-faint); text-align: right; font-size: 13px; position: relative; }
-/* 第 87 轮：首行日期上方那枚「游玩日历」小图标（.cal-icon-btn 的 24×24 按钮、
+/* 首行日期上方那枚「游玩日历」小图标（.cal-icon-btn 的 24×24 按钮、
    --cal-lift 那套 32px 上抬与 focus-visible 规则）已随「入口并入下钻热力图」整体删除。
    .rank-last 上的 position:relative 是历史残留（已无绝对定位子元素），留着无害。 */
-/* 第 98 轮：去掉右边 4px 的 margin —— 它让这段右对齐文字比面板内容右缘多缩 4px，
+/* 去掉右边 4px 的 margin —— 它让这段右对齐文字比面板内容右缘多缩 4px，
    与左边 49.0 的基准不对称（审计里是全页唯一偏离基准的内容块）。 */
-/* 第 311 轮：删除榜单脚注说明行（.list-foot / .list-foot-dim） */
+/* 删除榜单脚注说明行（.list-foot / .list-foot-dim） */
 
-/* ---- 第 311 轮：剩余游戏折叠区改为轻量小字（无底色块、无边框） ----
-   第 312 轮：由居中小字改为左对齐，文字与榜单行内容左缘（12px）对齐 ---- */
+/* ---- 剩余游戏折叠区改为轻量小字（无底色块、无边框） ----
+   由居中小字改为左对齐，文字与榜单行内容左缘（12px）对齐 ---- */
 .idle-toggle {
   display: flex; align-items: center; justify-content: flex-start; cursor: pointer;
   margin: 8px 0 4px; padding: 4px 12px; width: fit-content;
@@ -974,14 +973,14 @@ select:hover { border-color: var(--border-hi); }
   letter-spacing: 1px;
 }
 .tl-month-ph { min-height: 29px; }
-/* 第 91 轮（用户）：周日期整体 +2px（13 → 15），基准是原来的 13px。.
+/* 周日期整体 +2px（13 → 15），基准是原来的 13px。.
    左列 116px（≤860 收 78px）放得下「10.26-11.1」，见 verify91 的溢出轨。 */
-/* 第 99 轮（用户要求）：15 → 14.5px。第 91 轮曾从 13 提到 15，
+/* 15 → 14.5px。此前曾从 13 提到 15，
    现在往回收 0.5px —— 时间轴左列这行日期比里程碑正文（14px）只大 0.5，
    与「正文 14 / 数字 16」的两档关系更顺。 */
 .tl-week { font-size: 14.5px; color: var(--text-faint); margin-top: 2px; font-variant-numeric: tabular-nums; }
-/* 第 118 轮：周日期下方补该周总时长，沿用时间轴角标那把 hoursShort 的写法。
-   第 119 轮（用户）：去掉「合计」字样，放大加粗、字体与年份 .tl-month 完全一致
+/* 周日期下方补该周总时长，沿用时间轴角标那把 hoursShort 的写法。
+   去掉「合计」字样，放大加粗、字体与年份 .tl-month 完全一致
    —— 同族 / 同号 / 同字重 / 同字距 / 同色，只保留 tabular-nums 让数字对齐。 */
 .tl-week-total {
   margin-top: 3px;
@@ -1027,7 +1026,7 @@ select:hover { border-color: var(--border-hi); }
   padding: 0 7px; border-radius: 5px; line-height: 1.7;
   pointer-events: none;
 }
-/* 第 319 轮：周内累计里程碑（游戏时长突破 Xh）标签及样式已按用户要求删除 */
+/* 周内累计里程碑（游戏时长突破 Xh）标签及样式已按用户要求删除 */
 
 /* ---- 每日记录 ---- */
 
@@ -1053,7 +1052,7 @@ select:hover { border-color: var(--border-hi); }
 
 /* ---- 数据页 ---- */
 
-/* 第 173 轮：导出按钮并进导出面板，靠右与周环比/占比图同一行 */
+/* 导出按钮并进导出面板，靠右与周环比/占比图同一行 */
 
 .btn {
   background: var(--t-surface-2); color: var(--t-text); border: 1px solid var(--t-border);
@@ -1065,11 +1064,11 @@ select:hover { border-color: var(--border-hi); }
 .btn:active { transform: scale(.96); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* 第 173 轮：健康度整行六格，避免半栏时挤成 4+2 或拉高留空。
-   第 190 轮：健康度并入「关于数据」面板（标题上方），margin-bottom 补与说明文字的间距。 */
+/* 健康度整行六格，避免半栏时挤成 4+2 或拉高留空。
+   健康度并入「关于数据」面板（标题上方），margin-bottom 补与说明文字的间距。 */
 
-/* 第 173 轮：数据页「游戏时长占比」环形图 + 图例（前 5 名，其余合并 Others）
-   第 173 轮美化：六个色相拉开、扇区之间留缝、中心挖空不放文字；图例只留名称与百分比。 */
+/* 数据页「游戏时长占比」环形图 + 图例（前 5 名，其余合并 Others）
+   此前美化：六个色相拉开、扇区之间留缝、中心挖空不放文字；图例只留名称与百分比。 */
 
 /* 紧凑版：放在本周目标右侧，整体缩小；图例单列 6 行，去掉分隔线 */
 
@@ -1081,13 +1080,13 @@ select:hover { border-color: var(--border-hi); }
 
 }
 
-/* 第 97 轮：行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，
+/* 行高 1.6 → 1.75、段间距与列表项间距放大 —— 14.5px 的字配 1.6 行高，
    连续七八行读起来很累，说明区从「说明书」变成「能读的文字」。 */
 
-/* 第 173 轮：要点改双列 + 自绘圆点，压缩高度、避免一大段密文 */
+/* 要点改双列 + 自绘圆点，压缩高度、避免一大段密文 */
 
 /* 第 301/302 轮：左侧文字距上方内容与右侧氛围控件距顶统一为 8px，页脚总高 60px；
-   第 314 轮：两项顶距统一收缩为 6px（顶内边距 6px + 顶部对齐），页脚总高改为 40px
+   两项顶距统一收缩为 6px（顶内边距 6px + 顶部对齐），页脚总高改为 40px
    （min-height 40px + 底内边距归零，窄屏换行时自然撑高）；
    #view-replay.active 的 calc(100vh - 172px - 40px) 同步匹配，页面仍精确铺满视口。 */
 .site-footer {
@@ -1097,8 +1096,8 @@ select:hover { border-color: var(--border-hi); }
 .dot { opacity: .5; }
 /* 观影记录入口（页脚）。2026-10-24 起是全站唯一入口（header 里的三连挂图标已移除） */
 
-/* 第 136 轮：删掉 .fx-switch / .fx-label 家族（5 条规则）。
-   第 125 轮起页脚氛围控件已换成 .ambience-switch（样式全在 rain.css:69 起，
+/* 删掉 .fx-switch / .fx-label 家族（5 条规则）。
+   页脚氛围控件已换成 .ambience-switch（样式全在 rain.css:69 起，
    display / gap / 按钮 padding / 窄屏对齐一应俱全），这组旧规则既无 HTML/JS 引用、
    又被后加载的 rain.css 完全覆盖 —— 纯死码。校验：grep 全仓 0 引用、无套件守它。 */
 
@@ -1107,7 +1106,7 @@ select:hover { border-color: var(--border-hi); }
   .view { padding: 16px 16px 8px; }
   .tabs { padding: 12px 16px 0; }
   .site-header { padding: 14px 16px; }
-  /* 第 83 轮 #5：窄屏从「六列挤成四列、进度条与日期直接丢掉」改成两行 ——
+  /* 此前 #5：窄屏从「六列挤成四列、进度条与日期直接丢掉」改成两行 ——
      首行 序号 / 封面 / 片名 / 时长，进度条整条落在第二行。信息维度一个不少。 */
   /* 两行布局：首行 序号/封面/片名，次行 进度条 + 时长。
      不能写成 4 列 —— 34+100+84 三列定宽后，窄屏上片名只剩 30px，等于没了。 */
@@ -1132,7 +1131,7 @@ select:hover { border-color: var(--border-hi); }
 
   .tl-item { grid-template-columns: 78px 30px 1fr; }
   .tl-month { font-size: 19px; }
-  /* 第 119 轮：时长跟随年份一起缩到 19px，窄屏仍与 .tl-month 同款同号 */
+  /* 时长跟随年份一起缩到 19px，窄屏仍与 .tl-month 同款同号 */
   .tl-week-total { font-size: 19px; }
   .tl-month-ph { min-height: 23px; }
   .tl-node { min-height: 56px; }
@@ -1166,30 +1165,30 @@ select:hover { border-color: var(--border-hi); }
   #fx-canvas { display: none; }
 }
 
-/* ================= 第 83 轮新增组件 ================= */
+/* ================= 新增组件 ================= */
 
-/* 第 312 轮：删除 #10 .hero-bg 悬停整页底纹（喧宾夺主），只保留行内微反馈 */
+/* 删除 #10 .hero-bg 悬停整页底纹（喧宾夺主），只保留行内微反馈 */
 
 /* #12 全成就勋章墙 */
 
-/* 第 191 轮：勋章下方只留「全成就时时长 + 日期」两行（游戏名按用户要求删除）
-   第 192 轮：日期负 margin 收紧与时长行的间距（6px→3px）
-   第 193 轮：再收紧一档（3px→1px）；不动 .badge 的 6px 总间距 */
+/* 勋章下方只留「全成就时时长 + 日期」两行（游戏名按用户要求删除）
+   日期负 margin 收紧与时长行的间距（6px→3px）
+   再收紧一档（3px→1px）；不动 .badge 的 6px 总间距 */
 
 /* #15 阶段报告 */
 
 /* #21 周目标与节奏 */
 
-/* 第 173 轮：本周目标 + 占比图同一行（图在右侧，整块缩小） */
+/* 本周目标 + 占比图同一行（图在右侧，整块缩小） */
 
-/* 第 173 轮：周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
+/* 周环比不再撑满整行，图紧跟在本周文案右侧，避免中间大片空白 */
 
-/* 第 173 轮：导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
+/* 导出内部左右两栏——左统计 2×2，右图表 + 按钮，填满整栏 */
 
 /* 饼图 SVG 内留了 10% 边距（r88/110），132px 框实际只画到约 106px；
    圆环按 116px 渲染，外径约 107px，与饼图视觉尺寸一致 */
 
-/* 第 173 轮：本周超过上周时，多出的圈用内圈继续画 */
+/* 本周超过上周时，多出的圈用内圈继续画 */
 
 /* #11 视图切换过渡（View Transitions API，不支持的浏览器自动忽略） */
 @media (prefers-reduced-motion: no-preference) {
@@ -1199,11 +1198,11 @@ select:hover { border-color: var(--border-hi); }
 
 /* ============================================================
 /* ============================================================
-   第 242 轮：主题切换与液体揭示动画整体移除（首页固定暖阳米单主题）。
+   主题切换与液体揭示动画整体移除（首页固定暖阳米单主题）。
    原双层 DOM 揭示层 #liquid-reveal、clipPath、liquid-vt 冻结规则、
    lr-id-* 克隆兜底样式均已删除；观影页 watch.html 是独立纯暗色界面，不受影响。
    ============================================================ */
-/* 🔴 第 141 轮补修4：不要用 scrollbar-color！
+/* 🔴 此前补修4：不要用 scrollbar-color！
    一旦设置标准的 scrollbar-color，Chrome 会弃用 `::-webkit-scrollbar {width:10px}`
    自定义样式、切换到系统原生滚动条（Windows 约 17px 宽）→ 滚动条占位宽度突变 →
    整页内容横向位移（用户「点击切换主题时画面微小位移」的真凶）。
@@ -1216,7 +1215,7 @@ select:hover { border-color: var(--border-hi); }
 }
 
 /* ============================================================
-   游玩热力图 · 一年点阵（第 111 轮，2026-11-07 重做）
+   游玩热力图 · 一年点阵（，2026-11-07 重做）
    参考「听歌统计」插件的点阵热力图：7 行（周一→周日）× 每周一列，
    一个圆角方块 = 一天；深浅四档按「相对本年度峰值」分。
    ⚠️ 取代旧的「两个月并排日历」（.heat-pair / .heat-mb / .heat-cal / .hc）。
@@ -1225,12 +1224,12 @@ select:hover { border-color: var(--border-hi); }
   /* 点的大小随视口缩放：1440 下 12.4px、1088 下 9.4px，53 列都放得下不用横向滚动 */
   --hx: clamp(8px, 0.86vw, 13px);
   --hx-gap: calc(var(--hx) * 0.30);
-  /* 第 113 轮（用户：两行之间的间隔缩小、更紧密）：行距单独取列距的一半，
-     列距仍按第 112 轮定下的 --hx-gap 走。 */
+  /* 行距单独取列距的一半，
+     列距仍按此前定下的 --hx-gap 走。 */
   --hx-rowgap: calc(var(--hx-gap) * 0.5);
-  /* 第 112 轮：月份之间的额外间隙列（JS 按实测宽度反解，默认给个等价初值） */
+  /* 月份之间的额外间隙列（JS 按实测宽度反解，默认给个等价初值） */
   --hx-mgap: calc(var(--hx) * 0.9);
-  /* 第 258 轮：删除星期列，点阵与月份标签占满全宽 */
+  /* 删除星期列，点阵与月份标签占满全宽 */
   /* 奶油（默认）：暖沙 → 焦糖四档；未采集比底色再浅一点 */
   --hx-na: #efe4d4;
   --hx-l0: #e9ddcb;
@@ -1243,7 +1242,7 @@ select:hover { border-color: var(--border-hi); }
 }
 /* 影院黑：深灰 → 亮蓝四档，取自参考截图的蓝阶；未采集比底色更深 */
 
-/* 第 259 轮：点阵按上半年 / 下半年拆成两段独立 7 行网格，月份刻度对齐各月起点 */
+/* 点阵按上半年 / 下半年拆成两段独立 7 行网格，月份刻度对齐各月起点 */
 .hx-half + .hx-half { margin-top: 26px; }
 .hx-months {
   display: grid; gap: var(--hx-gap); height: 20px; align-items: end; margin-bottom: 6px;
@@ -1269,7 +1268,7 @@ select:hover { border-color: var(--border-hi); }
 .hx-c.is-sel { outline: 2px solid var(--accent); outline-offset: 1.5px; }
 .hx-c:focus-visible { outline: 2px solid var(--accent); outline-offset: 1.5px; }
 
-/* 悬停气泡：第 270 轮由「深色小卡」改为与全站一致的暖阳米色卡片
+/* 悬停气泡：此前由「深色小卡」改为与全站一致的暖阳米色卡片
    （奶油底 + 暖棕描边 + 深墨主文字 + 浅棕次文字，与主界面柱状图 .lw-tip 同款） */
 .hx-tip {
   /* 默认落在格子**下方** 9px：点阵只有 7 行高，往上弹会压到面板标题。
@@ -1289,7 +1288,7 @@ select:hover { border-color: var(--border-hi); }
 .hx-day { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel-hi); border: 1px solid var(--border); overflow: hidden; }
 
 .hx-day-list { display: flex; flex-direction: column; gap: 8px; }
-/* 第 112 轮：当日列表改成与主页榜单一致的**横图行**（复用 .rank-capsule-wrap 134×64），
+/* 当日列表改成与主页榜单一致的**横图行**（复用 .rank-capsule-wrap 134×64），
    并铺满面板宽度 —— 原来 max-width:880 让右侧空了一大块。
    列与主页 .rank-item 同构：封面 / 名称 / 进度条 / 时长，末尾不留尾巴。 */
 .hx-row {
@@ -1301,7 +1300,7 @@ select:hover { border-color: var(--border-hi); }
 .hx-nm { font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hx-bar { height: 7px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .hx-bar > span { display: block; height: 100%; border-radius: 4px; background: var(--bar-grad);
-  /* 第 178 轮：与 .rank-bar > span 同款流光渐变 + 重渐隐（hx-bar 无 inline 色，
+  /* 与 .rank-bar > span 同款流光渐变 + 重渐隐（hx-bar 无 inline 色，
      底色用 --pie-1 随主题走，不再依赖被流光 image 盖住的 --bar-grad） */
   background-color: var(--pie-1);
   background-image: linear-gradient(90deg,
@@ -1329,15 +1328,15 @@ select:hover { border-color: var(--border-hi); }
 }
 
 /* ==========================================================================
-   第 127 轮 · 七项视觉精修（2026-11-21）
+   此前 · 七项视觉精修（2026-11-21）
    全部为追加规则，前面的冻结值（panel padding18 / head margin14 / 6.73em
    标题宽 / 卡片 27px 与列宽 / 主题白名单）一字未动。改哪个的原则：
    只动不参与布局几何的属性（伪元素装饰 / box-shadow / opacity / 字距 /
    font-variant-numeric / 颜色），布局项用 auto-fit 自适应并用套件兜底。
    ========================================================================== */
 
-/* ① 视觉层级：导航卡顶部强调短线 —— 第 129 轮按用户要求删除（曾在第 127 轮加入）。
-   数据视图保留（第 130 轮确认：数据卡不删，阶段报告等信息只归数据卡）。 */
+/* ① 视觉层级：导航卡顶部强调短线 —— 此前按用户要求删除（曾在此前加入）。
+   数据视图保留（确认：数据卡不删，阶段报告等信息只归数据卡）。 */
 
 /* ③ 字体：数字统一开 lining-nums（等宽 tabular 已开，加等高字形不改字宽，
    零折行风险），时长/评分读数视觉更齐整。 */
@@ -1358,8 +1357,8 @@ select:hover { border-color: var(--border-hi); }
   .view.active > .panel { animation: none; }
 }
 
-/* 第 143 轮：低视口下 8 行仍要站得住。
-   第 142 轮只收紧了上下留白，但封面本体固定 60px：视口再矮一点时，
+/* 低视口下 8 行仍要站得住。
+   此前只收紧了上下留白，但封面本体固定 60px：视口再矮一点时，
    fitRankRows() 反解出的 54~60px 行高会被封面撑回 62px，于是又掉回 7 行。
    这里只在桌面端、且只作用于 #lt-list：封面外框高度跟着 --rank-row-h 收缩，
    高行高时仍锁在原来的 134×64（图片 130×60），观感零变化。
@@ -1373,7 +1372,7 @@ select:hover { border-color: var(--border-hi); }
   }
 }
 
-/* 第 195 轮（A4）：全局 reduced-motion 兜底 —— 与 watch.css 第 171 轮同款。
+/* 全局 reduced-motion 兜底 —— 与 watch.css 此前同款。
    原有 1846 行仅关 .view.active>.panel 的 fade；这里补齐所有动画/过渡时长归零，
    骨架 shimmer 也停住（verify6 只要求 sk-block 的规则存在，不冲突）。 */
 @media (prefers-reduced-motion: reduce) {
@@ -1385,7 +1384,7 @@ select:hover { border-color: var(--border-hi); }
 }
 
 /* ============================================================
-   第 200 轮（2026-12-10）：卡片层次微调（方案 B 落地）
+   卡片层次微调（方案 B 落地）
    ------------------------------------------------------------
    来源：experiments/skins/skin-b-depth.css 四选一验证，用户选定 B 并同意上线。
    落地时按「主题变量化」重写，不再写死暖色：
@@ -1411,14 +1410,14 @@ select:hover { border-color: var(--border-hi); }
 .rank-item::before { top: 12px; bottom: 12px; width: 2.5px; }
 
 /* ============================================================
-   第 202 轮（2026-12-11）：单游戏档案抽屉
+   单游戏档案抽屉
    ------------------------------------------------------------
-   历史：第 115 轮曾把「单游戏下钻」整条线删掉，但原因不是这个功能没价值，
+   历史：此前曾把「单游戏下钻」整条线删掉，但原因不是这个功能没价值，
    而是**旧版坏了** —— 用户当时反馈「从累计拐点进某款游戏时没反应、不可点击」，
    旧实现的入口是个隐形热区。本版改为从榜单整行进入，并给足可见反馈：
 
    · .rank-item[role="button"]  cursor:pointer
-   · :hover 已有背景/描边变化（第 97 轮），这里再补 :focus-visible 描边
+   · :hover 已有背景/描边变化，这里再补 :focus-visible 描边
    · 行尾新增一枚「›」提示（.rank-item::after），明确这行可以点开
 
    抽屉从右侧滑入（不遮住榜单左半，仍能看到自己在哪一行），
@@ -1436,7 +1435,7 @@ select:hover { border-color: var(--border-hi); }
 
 .gd {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 121;
-  /* 第 272 轮：桌面加宽到 540px，柱图与成就行更舒展（移动端仍 100vw） */
+  /* 桌面加宽到 540px，柱图与成就行更舒展（移动端仍 100vw） */
   width: min(540px, 100vw);
   display: flex; flex-direction: column;
   background: var(--panel); border-left: 1px solid var(--border);
@@ -1449,7 +1448,7 @@ select:hover { border-color: var(--border-hi); }
 
 .gd-scroll { overflow-y: auto; padding: 20px 22px 36px; }
 
-/* 第 276 轮：抽屉关闭键 .gd-close 已移除；头部不再为它右侧留白 */
+/* 抽屉关闭键 .gd-close 已移除；头部不再为它右侧留白 */
 .gd:focus { outline: none; }
 
 .gd-head { display: flex; gap: 12px; align-items: flex-start; }
@@ -1479,9 +1478,9 @@ select:hover { border-color: var(--border-hi); }
 }
 .gd-kpi-x { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
 
-/* 第 206 轮：把「时长/价格」与「日期」并到同一行、按文字基线（视觉底部）对齐。
-   :has(.gd-kpi-x) 命中所有带日期的卡 —— 第 206 轮仅「单日峰值」，
-   第 208 轮起「购买信息」也带日期（价格大字 + 日期小字），两张卡共用此规则；
+/* 把「时长/价格」与「日期」并到同一行、按文字基线（视觉底部）对齐。
+   :has(.gd-kpi-x) 命中所有带日期的卡 —— 此前仅「单日峰值」，
+   「购买信息」也带日期（价格大字 + 日期小字），两张卡共用此规则；
    不带日期的「累计时长 / 记录内」不受影响。flex-basis:100% 让标签独占首行，
    column-gap:7px 就是值与日期之间的那个空格。字体 / 字号 / 颜色一律不动。 */
 .gd-kpi:has(.gd-kpi-x) {
@@ -1497,7 +1496,7 @@ select:hover { border-color: var(--border-hi); }
 }
 .gd-sec-t span { font-weight: 400; color: var(--text-faint); font-size: 11.5px; }
 
-/* 第 274 轮：抽屉柱状图与主界面 .lw-bar 同款 —— 暖金半透明渐变、右侧本周实心强调，
+/* 抽屉柱状图与主界面 .lw-bar 同款 —— 暖金半透明渐变、右侧本周实心强调，
    去掉柱下日期标注，所有柱子统一贴着同一底线生长（零时长周为 3px 极矮基线）。 */
 .gd-bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 104px; }
 .gd-bar-col {
@@ -1520,7 +1519,7 @@ select:hover { border-color: var(--border-hi); }
   padding: 6px 0; border-bottom: 1px solid var(--border);
   font-size: 13px;
 }
-/* 第 221 轮：抽屉成就图标 —— 复用成就页 .ach-icon 的方形 icon，
+/* 抽屉成就图标 —— 复用成就页 .ach-icon 的方形 icon，
    此处收敛到 24px（成就页是 44px），保持抽屉行紧凑；失败降级占位同尺寸。 */
 .gd-ach-icon, .gd-ach-icon-ph {
   width: 24px; height: 24px; border-radius: 5px;
@@ -1549,7 +1548,7 @@ select:hover { border-color: var(--border-hi); }
   outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px;
 }
 body.gd-lock { overflow: hidden; }
-/* 第 308 轮：打开单游戏抽屉时 body.gd-lock 会把经典滚动条一起隐藏，原实现内容区
+/* 打开单游戏抽屉时 body.gd-lock 会把经典滚动条一起隐藏，原实现内容区
    1430 → 1440，居中标题右移约 5px、右侧头像与榜单右缘跳 10px（背景抽动）。
    仅在「确实存在占位滚动条」时由 app.js 给 html 加 gd-gutter，锁定期间预留同宽槽位，
    几何零位移；覆盖式滚动条（槽宽 0）与不滚动页面不加，避免无谓留白。 */
@@ -1560,7 +1559,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
   .gd-cap { width: 108px; height: 50px; }
 }
 
-/* 第 203 轮：名称与「在玩」标签分开成两个盒 —— 原来两者同在一个 ellipsis 容器里，
+/* 名称与「在玩」标签分开成两个盒 —— 原来两者同在一个 ellipsis 容器里，
    长名会把标签连同省略号一起切掉（「欧洲卡车模拟2…」后面那枚只剩半个「在」）。
    现在只有名字会截断，标签永远完整；桌面端同样受益。 */
 .rank-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -1568,9 +1567,9 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .rank-name .tag.playing { flex: none; }
 
 /* ============================================================
-   第 203 轮（2026-12-11）：移动端独立布局（用户：第四项）
+   移动端独立布局（用户：第四项）
    ------------------------------------------------------------
-   第 271 轮：底部 tab 栏（.mtabs 全部规则 + body 底部留白）已按用户要求整体删除 ——
+   底部 tab 栏（.mtabs 全部规则 + body 底部留白）已按用户要求整体删除 ——
    移动端与桌面端保持一致，统一用页眉右上角史蒂夫头像切换「时长 / 玩了什么」。
    以下保留移动端其余排版规则：卡片区只留主卡、抽屉底部安全区、窄屏进度条两行布局等。
    ============================================================ */
@@ -1589,7 +1588,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 }
 
 /* ============================================================
-   第 255 轮：主界面超大艺术字总时长 —— 与游戏详情并入同一栏（#lt-main .panel-main）
+   主界面超大艺术字总时长 —— 与游戏详情并入同一栏（#lt-main .panel-main）
    · 取消独立背景填充与「累计游戏时长」字样，数字直接居左落在榜单面板顶部，
      与下方 .rank-item 的 12px 左右内边距对齐，列宽与榜单一致。
    · 艺术字：复用站点同款 Black Rose 花体字（已验证含 0-9 与 h/min 字形），
@@ -1603,7 +1602,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
   justify-content: space-between;
   gap: 24px;
   text-align: left;
-  /* 第 304 轮：下内边距 6→0，与 .rank-list 上内边距 12px 合计间距 12px */
+  /* 下内边距 6→0，与 .rank-list 上内边距 12px 合计间距 12px */
   padding: 18px 12px 0;
   margin: 0;
   background: none;
@@ -1615,7 +1614,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
   white-space: nowrap;
   line-height: 1.1;
   font-weight: 500;
-  /* 第 304 轮：总时长「1518h34min」不可选定（双击不选区、拖拽不拖字、长按不选单） */
+  /* 总时长「1518h34min」不可选定（双击不选区、拖拽不拖字、长按不选单） */
   user-select: none; -webkit-user-select: none;
   -webkit-user-drag: none; -webkit-touch-callout: none;
 }
@@ -1623,7 +1622,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
   font-size: clamp(88px, 12vw, 176px);
   font-weight: 500;
   letter-spacing: -0.01em;
-  /* 第 298 轮：Black Rose 字体的「8」右上花饰超出字形 advance width，
+  /* Black Rose 字体的「8」右上花饰超出字形 advance width，
      会被 background-clip: text 的 border-box 裁掉；左右各扩 .15em 绘制区并用负 margin 抵消，
      不改变 h/min 的布局位置，渐变光影完整保留。 */
   padding: 0 .15em;
@@ -1650,7 +1649,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 }
 
 /* ============================================================
-   第 256 轮：GameTime 全面排版优化（不改上方冻结几何守卫）
+   GameTime 全面排版优化（不改上方冻结几何守卫）
    · 榜单字阶抬一档：序号/游戏名 16→17px、前三名 22→24px、时长 14.5→15.5px；
      列宽、行高、.panel 18px padding 与 6.73em 标题全部不动。
    · 移动端 ≤480px 页眉紧凑化：图标 88→62px、标题 44→30px，
@@ -1667,8 +1666,8 @@ html.gd-gutter { scrollbar-gutter: stable; }
 }
 
 /* ============================================================
-   第 266 轮：数据工具选项（下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json）
-   第 267 轮：由右下角固定悬浮层改为仅在页脚展示，与页脚文字同字号、同色、同悬停样式。
+   数据工具选项（下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json）
+   由右下角固定悬浮层改为仅在页脚展示，与页脚文字同字号、同色、同悬停样式。
    ============================================================ */
 .corner-tools {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-3);
@@ -1684,7 +1683,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .corner-tools button:hover, .corner-tools a:hover { color: var(--accent); border-bottom-color: var(--tint-border); }
 .corner-tools button:focus-visible, .corner-tools a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 5px; }
 
-/* 第 311 轮：数据工具与分隔点平时隐藏，悬停页脚或键盘聚焦时淡入 */
+/* 数据工具与分隔点平时隐藏，悬停页脚或键盘聚焦时淡入 */
 .site-footer #corner-tools, .site-footer .tools-sep { opacity: 0; pointer-events: none; transition: opacity var(--t-1) var(--ease); }
 .site-footer:hover #corner-tools, .site-footer:focus-within #corner-tools { opacity: 1; pointer-events: auto; }
 .site-footer:hover .tools-sep, .site-footer:focus-within .tools-sep { opacity: .5; pointer-events: none; }
@@ -1703,16 +1702,16 @@ html.gd-gutter { scrollbar-gutter: stable; }
   .site-footer #corner-tools { display: inline-flex; }
   .site-footer .tools-sep { display: inline; }
 }
-/* 第 300 轮的 translateY(8px) 已由第 301 轮撤除，改由页脚顶内边距 8px + 顶部对齐统一间距。 */
+/* 此前的 translateY(8px) 已由此前撤除，改由页脚顶内边距 8px + 顶部对齐统一间距。 */
 
 /* ============================================================
-   第 268 轮：主界面总时长右侧节奏柱状图（方案 B）；第 313 轮改为近 12 个自然月
+   主界面总时长右侧节奏柱状图（方案 B）；改为近 12 个自然月
    · 无标题文字、无坐标轴；12 根柱子（最右为当前月，实心强调色），零时长月用矮基线；
    · 悬停 / 键盘聚焦柱子显示当月游玩总时长气泡（与点阵气泡同款暖阳米色小卡）。
    ============================================================ */
 .lh-weeks {
   position: relative;
-  /* 第 272 轮：由固定 430px 改为弹性撑满右侧（上限 760px），消除总时长与柱图之间 437px 空档 */
+  /* 由固定 430px 改为弹性撑满右侧（上限 760px），消除总时长与柱图之间 437px 空档 */
   flex: 1 1 auto;
   display: flex;
   align-items: flex-end;
@@ -1721,7 +1720,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
   min-width: 430px;
   max-width: 760px;
   margin-left: auto;
-  /* 第 271 轮：高度不再固定 122px —— align-self: stretch 让柱图区与左侧大数字等高，
+  /* 高度不再固定 122px —— align-self: stretch 让柱图区与左侧大数字等高，
      右侧更饱满、与数字底对齐；高度由 flex 行决定，首屏占位稳定（不产生 CLS）。 */
   align-self: stretch;
   height: auto;
@@ -1747,13 +1746,13 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .lw-tip {
   position: absolute;
   left: 0;
-  /* 第 271 轮：柱图区与数字等高后，气泡改落在容器顶部内侧，避免弹到面板外 */
+  /* 柱图区与数字等高后，气泡改落在容器顶部内侧，避免弹到面板外 */
   top: 4px;
   z-index: 30;
   transform: translateX(-50%);
   padding: 7px 11px;
   border-radius: 8px;
-  /* 第 269 轮：黑色深卡改成与页面一致的暖阳米色小卡（奶油底 + 暖棕描边 + 深墨文字） */
+  /* 黑色深卡改成与页面一致的暖阳米色小卡（奶油底 + 暖棕描边 + 深墨文字） */
   background: var(--panel-hi);
   color: var(--text-strong);
   border: 1px solid var(--border-hi);
@@ -1773,7 +1772,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 }
 
 /* ============================================================
-   第 270 轮：单游戏详情柱状图的自定义悬停气泡（替代原生 title）
+   单游戏详情柱状图的自定义悬停气泡（替代原生 title）
    样式与点阵 .hx-tip、主界面 .lw-tip 同一套暖阳米色卡片；
    位置固定在柱图上方，水平跟随柱子并做左右钳制，避免贴边被裁。
    ============================================================ */
@@ -1800,7 +1799,7 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .gd-tip span { color: var(--text-faint); }
 
 /* ============================================================
-   第 271 轮：流畅度与占位一组改进
+   流畅度与占位一组改进
    · 首屏数字占位：骨架态 .lh-value 预留最终大数字高度，榜单不再被撑开的 hero 下推（降 CLS）
    · 封面图占位 + 160ms 淡入：真实图加载完成由 app.js 挂 .is-loaded（排除透明占位 gif）
    · 单游戏抽屉成就列表：屏外行跳过渲染（content-visibility），读取中骨架占位
@@ -1827,8 +1826,8 @@ html.gd-gutter { scrollbar-gutter: stable; }
   .gd-ach-sk i { animation: none; }
 }
 
-/* 第 273 轮：抽屉成就读取文字提示（加载中显示在骨架上方） */
+/* 抽屉成就读取文字提示（加载中显示在骨架上方） */
 .gd-ach-loading { font-size: 12px; color: var(--text-faint); margin: 0 0 8px; }
 
-/* 第 307 轮：replay.css 按需加载前的窄屏保底，避免 #rp-fan 在首屏 DOM 中短暂露出 */
+/* replay.css 按需加载前的窄屏保底，避免 #rp-fan 在首屏 DOM 中短暂露出 */
 @media (max-width: 860px) { #rp-fan { display: none; } }

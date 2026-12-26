@@ -4,12 +4,10 @@
    · 网格视图：豆瓣式海报墙（2:3 固定比例，避免不同尺寸图把网格拉歪）
    · 时间轴视图：按 watched_at 倒序 + 年月分组
    · 两种视图共用同一份内存数据，只是渲染函数不同
-   第 75 轮（性能 + 默认态）：
    · 海报响应式变体：poster_320 / poster_480（可选，缺省回退 base），
      网格用 srcset + sizes 按 DPR/栏宽选图；时间轴缩略图直接用 320 变体
    · 默认态改为「网格视图 + 评分序」，且不再跨刷新持久化
      （用户明确要求默认展示网格、默认按评分排序；会话内切换仍生效）
-   第 91 轮（A3 上映日期 / A4 年报 / A8 兼容双轨分片 / A9 防重复）：
    · A8：data/watch.json 仍是**权威写入源**；data/watch/manifest.json + <年>.json
      是它的按年投影。首屏优先并行读分片，任一步失败自动回退整份主文件，
      所以 30 个既有套件、GitHub 网页直接编辑 JSON 的路径都不受影响。
@@ -23,7 +21,7 @@
   var SHARD_MANIFEST = SHARD_DIR + 'manifest.json';
   var GH_SHARD_DIR = 'docs/data/watch/';                  // A8：Contents API 里的对应路径
   var KIND_KEY = 'watch-kind';
-  // 第 75 轮：LAYOUT_KEY / SORT_KEY 已废弃——视图与排序不写 localStorage，
+  // LAYOUT_KEY / SORT_KEY 已废弃——视图与排序不写 localStorage，
   // 每次加载都回到默认（网格 + 评分序）。kind（筛选类别）仍持久化。
   var EAGER_N = 6;          // 前 N 张图改为 eager + high，其余懒加载
   // 网格卡片实测渲染宽：390→170 / 860→265 / 1280→233 / 1440→265（5 列）
@@ -32,26 +30,26 @@
   var gridEl = document.getElementById('w-grid');
   var tlEl = document.getElementById('w-tl');
   var emptyEl = document.getElementById('w-empty');
-  /* 第 311 轮：页脚只留氛围圆点，w-updated / w-total / syncCount 已删除。 */
-  // 2026-10-24 第 56 轮：网格 / 时间轴改由史蒂夫头像单选切换（原 .w-layout-btn 组已删除），
+  /* 页脚只留氛围圆点，w-updated / w-total / syncCount 已删除。 */
+  // 2026-10-24 网格 / 时间轴改由史蒂夫头像单选切换（原 .w-layout-btn 组已删除），
   // 头像同时负责 aria-pressed 与 title / aria-label 的动态同步。
   var avatarEl = document.getElementById('w-avatar');
   var kindBtns = Array.prototype.slice.call(document.querySelectorAll('.w-seg-btn'));
-  // 第 72 轮：排序切换取代原「共 N 部」计数条（.w-count 已删），只作用于网格视图
+  // 排序切换取代原「共 N 部」计数条（.w-count 已删），只作用于网格视图
   var sortEl = document.getElementById('w-sort');
-  /* 第 204 轮：「视图」「翻一部」复用了 .w-sort-btn 的样式，但**不是**排序按钮 ——
+  /* 「视图」「翻一部」复用了 .w-sort-btn 的样式，但**不是**排序按钮 ——
      按 data-sort 精确取，否则非网格视图里它们会被排序逻辑一起隐藏（实测就是这样丢的）。 */
   var sortBtns = Array.prototype.slice.call(document.querySelectorAll('.w-sort-btn')).filter(function (b) {
     return b.hasAttribute('data-sort');
   });
-  // 第 91 轮 A4：年报视图（独立开关，不参与 layout 的 grid|timeline 两态）
+  // A4：年报视图（独立开关，不参与 layout 的 grid|timeline 两态）
   var statsEl = document.getElementById('w-stats');
   var titleListEl = document.getElementById('w-title-list');
-  /* 第 204 轮修订 D：筛选行里的那句短评 */
+  /* 此前修订 D：筛选行里的那句短评 */
   var quoteEl = document.getElementById('w-quote');
-  var quoteTextEl = document.getElementById('w-quote-t');   // 第 91 轮 A9：已有片名联想
-  /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部
-     第 306 轮：#w-view-btn 已删除，三视图切换统一由 #w-avatar 承担 */
+  var quoteTextEl = document.getElementById('w-quote-t');   // A9：已有片名联想
+  /* 手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部
+     #w-view-btn 已删除，三视图切换统一由 #w-avatar 承担 */
 
   var flipEl = document.getElementById('w-flip');
   var flipCardEl = document.getElementById('w-flip-card');
@@ -63,18 +61,18 @@
   var flipReturnFocus = null;
 
   var ALL = [];             // 全量数据（已按观影时间倒序，同日按上传时间正序）
-  /* 第 306 轮：三视图切换全部由史蒂夫头像按 网格 → 时间轴 → 年度总结 循环驱动；
+  /* 三视图切换全部由史蒂夫头像按 网格 → 时间轴 → 年度总结 循环驱动；
      内部仍以 layout('grid'|'timeline') + statsOn 两套状态驱动既有渲染与快照逻辑。 */
   var layout = 'grid';
   var barQuote = '';        // 筛选行里那句短评
   var barQuoteItem = null;  // 这句短评属于哪部片子（双击开它的海报用）
   var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
-  var sort = 'rating';      // 第 75 轮：默认评分序（time|rating），不持久化
-  var statsOn = false;      // 第 91 轮 A4：年报是否展开
-  /* 第 153 轮：年份筛选已删（用户要求固定展示全部年份），不再有 statsYear 状态。 */
-  var dupArmed = false;     // 第 91 轮 A9：重名两段式确认
-  /* 第 104 轮：年度歌单。数据与观影记录相互独立，放在 data/songs.json；
+  var sort = 'rating';      // 默认评分序（time|rating），不持久化
+  var statsOn = false;      // A4：年报是否展开
+  /* 年份筛选已删（用户要求固定展示全部年份），不再有 statsYear 状态。 */
+  var dupArmed = false;     // A9：重名两段式确认
+  /* 年度歌单。数据与观影记录相互独立，放在 data/songs.json；
      用户稍后按年份录入（每年 10 首），页面不编造任何歌曲。 */
   var SONGS_URL = 'data/songs.json';
   var SONGS = [];           // normalizeSongs 之后的年份分组（按年份倒序）
@@ -86,7 +84,7 @@
     });
   }
 
-  /* 第 205 轮：短评中英文分体渲染。
+  /* 短评中英文分体渲染。
      中文/日文走楷体族，连续的拉丁词单独包 .w-note-en 走自己的衬线斜体并放大 1.14 倍；
      "Into the Unknown" / "Till all are one" 这类纯英文短评因此不会比中文短评矮一号。
      先按原文切片再逐片 esc()，保留原有转义强度，不接受短评里的裸 HTML。 */
@@ -110,7 +108,7 @@
     return m[1] + '-' + (m[2] || '00') + '-' + (m[3] || '00');
   }
 
-  /* ---------- 第 72 轮：排序 ----------
+  /* ---------- 排序 ----------
      added_at = 上传时间（录入这条记录的时间，ISO 8601 本地串，如 2026-10-25T12:46:43+08:00）。
      同日记录按上传时间正序（先上传居前）；解析不了的时间串按 0 处理（排最前，兼容旧数据）。 */
   function stampKey(s) {
@@ -121,7 +119,7 @@
     var n = Number(it && it.rating);
     return isFinite(n) && n > 0 ? n : -1;   // 无评分沉底
   }
-  /* ---------- 第 78 轮：手动「排序」值 ----------
+  /* ---------- 手动「排序」值 ----------
      order ∈ [0,5] 的整数，越小越靠前；缺字段 / 空串 / 非整数 / 越界 一律当 3。
      默认值在「读取时」生效（不要求数据里一定有这个字段），所以老数据零迁移。 */
   var ORDER_DEFAULT = 3;
@@ -174,13 +172,13 @@
     return m[2] ? m[1] + ' 年 ' + parseInt(m[2], 10) + ' 月' : m[1] + ' 年';
   }
 
-  // 第 73 轮：新增「番剧」类别（动画剧集），kind 三选一 movie|series|anime
+  // 新增「番剧」类别（动画剧集），kind 三选一 movie|series|anime
   function kindLabel(k) {
     return k === 'series' ? '剧集' : k === 'anime' ? '番剧' : '电影';
   }
 
-  /* 第 66 轮：统一保留一位小数 —— 9 显示成 9.0、8.5 仍是 8.5，整数不再省略小数位
-     第 207 轮（用户）：满分 10 是例外，保持「10」而不是「10.0」。
+  /* 统一保留一位小数 —— 9 显示成 9.0、8.5 仍是 8.5，整数不再省略小数位
+     满分 10 是例外，保持「10」而不是「10.0」。
      注意 toFixed(1) 字面量保留（verify66 A7 / verify90 A3 守着它），只在满分时短路。 */
   function fmtScore(r) {
     var n = Number(r);
@@ -193,7 +191,7 @@
     return '<span class="' + (cls || 'poster-score') + '"><i>★</i>' + s + '</span>';
   }
 
-  // 第 66 轮：网格视图不再显示上映年份，观看日期挪到片名同排右侧 → subLine 退休；
+  // 网格视图不再显示上映年份，观看日期挪到片名同排右侧 → subLine 退休；
   // 上映字段（时间轴用）优先取完整日期 release_date，没有才退回 year
   function releaseText(it) {
     if (it.release_date) return String(it.release_date);
@@ -212,7 +210,7 @@
       if (img.complete && img.naturalWidth > 0) {
         img.classList.add('is-loaded', 'is-instant');
       } else {
-        /* 第 163 轮：缓存命中的图片常在插入时 complete 仍为 false，要等 load 事件。
+        /* 缓存命中的图片常在插入时 complete 仍为 false，要等 load 事件。
            判据用 Resource Timing 的 transferSize：缓存命中 = 0 字节传输 → 直接显示
            跳过淡入；真实网络加载（transferSize>0）→ is-loaded 柔和淡入。
            注意必须在 class 变化前决定：load 回调里同时加 is-loaded + is-instant，
@@ -236,7 +234,7 @@
   }
 
   /* ---------- 网格视图 ---------- */
-  // 第 75 轮：响应式候选。变体由 scripts/watch-variants.mjs 生成（只缩不放，
+  // 响应式候选。变体由 scripts/watch-variants.mjs 生成（只缩不放，
   // WebP q80），JSON 里记 poster_320 / poster_480；老数据没有这两个字段时
   // 只列 base 一档，行为与之前完全一致。
   function posterSrcset(it) {
@@ -263,7 +261,7 @@
           '</div>' +
           '<div class="poster-head">' +
             '<h3 class="poster-name">' + esc(it.title) + '</h3>' +
-            /* 第 90 轮：评分从海报右下角搬进标题行，紧跟片名（空格由 CSS 的
+            /* 评分从海报右下角搬进标题行，紧跟片名（空格由 CSS 的
                gap 8px + margin-left 4px 固定，不靠裸空格字符）；
                时间轴仍走 tl-score，不受这次迁移影响。 */
             scoreHtml(it.rating) +
@@ -285,7 +283,7 @@
       map[k].push(it);
     });
 
-    /* 第 204 轮「年份卷轴」：时间轴已按月分组，这里在每年开头再插一卷。
+    /* 此前「年份卷轴」：时间轴已按月分组，这里在每年开头再插一卷。
        卷首不放统计，放一句「当年最长的那条短评」—— 九年就是九卷。 */
     var byYear = {};
     list.forEach(function (it) {
@@ -293,7 +291,7 @@
       if (!y) return;
       (byYear[y] = byYear[y] || []).push(it);
     });
-    /* 第 204 轮修订 D：原来这里每年抽一句短的当卷首，现已移到顶部筛选行，
+    /* 此前修订 D：原来这里每年抽一句短的当卷首，现已移到顶部筛选行，
        时间轴只剩元信息。 */
     var metaOf = {};
     Object.keys(byYear).forEach(function (y) {
@@ -313,7 +311,7 @@
       var head = '';
       if (y && y !== lastYear) {
         lastYear = y;
-        /* 第 204 轮修订 D：卷首那句短评已挪到顶部筛选行（user 指定），
+        /* 此前修订 D：卷首那句短评已挪到顶部筛选行（user 指定），
            这里只留「年 · 部数 · 均分」这一行元信息。 */
         head = '<div class="tl-year-head">' +
                  '<div class="tl-year-meta">' + esc(metaOf[y] || y) + '</div>' +
@@ -324,10 +322,10 @@
           '<article class="tl-item" data-id="' + esc(it.id || '') + '"' +
             ' role="button" tabindex="0" aria-label="编辑《' + esc(it.title) + '》">' +
             '<div class="tl-thumb">' +
-              // 第 75 轮：缩略图只用 320 变体（卡片 114px，2x 也够）；老数据没有则回退 base
+              // 缩略图只用 320 变体（卡片 114px，2x 也够）；老数据没有则回退 base
               '<img src="' + esc(it.poster_320 || it.poster) + '" alt="' + esc(it.title) + '" loading="lazy" decoding="async">' +
             '</div>' +
-            /* 2026-10-24 第 62 轮：改为横向一行 —— 名称与英文名同占一列（英文名在中文名正下方），
+            /* 2026-10-24 改为横向一行 —— 名称与英文名同占一列（英文名在中文名正下方），
                日期 / 类别 / 上映时间 / 评级 / 评语 与名称同一行依次排列，
                顺序仍是 名称 → 英文名 → 日期 → 类别 → 上映时间 → 评级 → 评语。 */
             '<div class="tl-body">' +
@@ -351,7 +349,7 @@
     wireImages(tlEl);
   }
 
-  /* ---------- 第 204 轮：手札 / 放映厅 / 翻一部 / 那年今日 ---------- */
+  /* ---------- 手札 / 放映厅 / 翻一部 / 那年今日 ---------- */
 
   /* 手札：短评当主角。海报退成指甲盖大小，只作识别用。 */
   /* 放映厅：一次只放一部。左右翻，键盘 ← → 也能翻。 */
@@ -403,7 +401,7 @@
     if (x) x.focus();
   }
 
-  /* 第 204 轮修订 J（用户）：开合浮层时后面的页面会横向「跳一下」——
+  /* 此前修订 J（用户）：开合浮层时后面的页面会横向「跳一下」——
      根因是锁定滚动（overflow:hidden）把 10px 滚动条收掉，整页向右撑开。
      这里量出滚动条实际占宽，用 padding-right 补回去，关闭时再撤掉。 */
   function lockScroll() {
@@ -425,7 +423,7 @@
     }
     flipReturnFocus = null;
   }
-  /* 视图状态同步（第 306 轮）：史蒂夫头像是三视图唯一入口，按
+  /* 视图状态同步：史蒂夫头像是三视图唯一入口，按
      网格 → 时间轴 → 年度总结 → 网格 循环；aria-pressed 保留「是否年度总结」
      的历史契约，aria-label 明确告知下一次点击会到哪个视图。 */
   function syncViewUi() {
@@ -437,10 +435,10 @@
     }
   }
 
-  /* ---------- 第 91 轮 A4：观影统计 / 年报 ----------
+  /* ---------- A4：观影统计 / 年报 ----------
      全部数字都由 ALL 现场派生，不往 watch.json 里加任何字段，也不发额外请求。
      跟随顶部「类型」筛选。
-     第 153 轮：用户要求删掉年份筛选，年报固定只展示全部年份的数据。 */
+     用户要求删掉年份筛选，年报固定只展示全部年份的数据。 */
   function statYears() {
     var set = {};
     ALL.forEach(function (it) {
@@ -449,11 +447,11 @@
     });
     return Object.keys(set).sort().reverse();
   }
-  /* 第 153 轮：年份筛选删除后，统计范围恒等于当前列表（跟随类型筛选）的全部记录。 */
+  /* 年份筛选删除后，统计范围恒等于当前列表（跟随类型筛选）的全部记录。 */
   function statsScope() {
     return visible();
   }
-  /* 第 94 轮：柱状图拆成「图区 + 轴区」两行 —— 原来刻度标签和柱子挤在同一列里，
+  /* 柱状图拆成「图区 + 轴区」两行 —— 原来刻度标签和柱子挤在同一列里，
      基线只能画在标签下面（视觉上柱子是飘的）。拆开后 .st-plot 的 border-bottom
      就是一条真正的基线，轴区用同一套 grid 轨道对齐，标签一个不差。
      empty 柱给 is-empty（美观 #3）：0 条不再是「看不见」，而是 3px 灰桩 = 这个月没看。 */
@@ -472,13 +470,13 @@
       }).join('') + '</div>' +
     '</div>';
   }
-  /* ---------- 第 97 轮：评分区间 / 国别构成改饼图 ----------
+  /* ---------- 评分区间 / 国别构成改饼图 ----------
      用户要求「改成饼图」。纯 SVG 手绘，零依赖、零请求。
-     ① 第 100 轮：片与片之间不再留缝（原来 1.1° 的缝靠面板底色透出来，用户看到的
+     ① 片与片之间不再留缝（原来 1.1° 的缝靠面板底色透出来，用户看到的
         「黑色分隔区域」就是它）—— 现在首尾相接画满整圆，仍是零描边；
      ② 0 值的档位不画片（画不出面积），但图例照列 —— 口径不能因为视觉实现而丢档；
      ③ 图例复用 .st-row 家族、只换列模板（.st-row--pie），旧套件数 .st-row 的判据不用动。 */
-  /* 第 97 轮配色重做（用户：「颜色种类过少，数据项之间缺乏足够的视觉区分度」，
+  /* 此前配色重做（用户：「颜色种类过少，数据项之间缺乏足够的视觉区分度」，
      第二轮追加：「评分区间的颜色差异不够大」）。
      两套色板都在 OKLCH 里设计，再用 Viénot/Brettel 的二色觉矩阵做**红绿色盲模拟**校验
      （ΔE 用 CIE76，三视图 = 正常 / 绿盲 / 红盲取最差值）：
@@ -500,9 +498,9 @@
                         '#985F85', '#B0C888', '#976C00', '#359B75', '#0097BC'];
   var OTHER_COLOR = '#8C8CAA';
   var COUNTRY_MIN = 10;   /* 少于 10 部的国别合并成「其他」 */
-  /* 第 99 轮：年度影视 —— 用户每年钦点一部「年度最佳」，2018~2026 共 9 条。
+  /* 年度影视 —— 用户每年钦点一部「年度最佳」，2018~2026 共 9 条。
      纯编辑清单（不是按评分现算的 Top5），面板里按片名去 ALL 里找海报/评分补全。
-     第 152 轮：2026 代表作由《给阿嬷的情书》改为《东京爱情故事》（用户指定）。 */
+     2026 代表作由《给阿嬷的情书》改为《东京爱情故事》（用户指定）。 */
   var YEAR_PICKS = [
     { y: '2026', t: '东京爱情故事' },
     { y: '2025', t: '士兵突击' },
@@ -514,7 +512,7 @@
     { y: '2019', t: '我想吃掉你的胰脏' },
     { y: '2018', t: '阿甘正传' }
   ];
-  /* 第 311 轮（用户）：评分区间 / 国别构成只留图例，饼图 SVG 已删除。
+  /* 评分区间 / 国别构成只留图例，饼图 SVG 已删除。
      图例复用 .st-row 家族（.st-row--pie），颜色圆点沿用原色板，口径不变。 */
   function stLegend(pairs) {
     var total = 0;
@@ -560,7 +558,7 @@
     });
     BUCKET_COLORS.forEach(function (c, i) { if (buckets[i]) buckets[i].c = c; });
 
-    /* 第 95 轮：国别构成。按国别累计（合拍片在各出品国各计一次，合计可超总数），
+    /* 国别构成。按国别累计（合拍片在各出品国各计一次，合计可超总数），
        没填的条目单独计数，用来提示「还有多少部待补」。 */
     var countryMap = {};
     items.forEach(function (it) {
@@ -568,7 +566,7 @@
         if (c) countryMap[c] = (countryMap[c] || 0) + 1;
       });
     });
-    /* 第 97 轮：长尾合并。真实数据 10 个国别里有 6 个只有 1~2 部 —— 逐个画片只是一圈 2° 的
+    /* 长尾合并。真实数据 10 个国别里有 6 个只有 1~2 部 —— 逐个画片只是一圈 2° 的
        碎屑，图例还白占 4 行。所以「少于 COUNTRY_MIN 部」的一律折成「其他」一项。
        🔴 但样本还小的时候（一个 ≥10 部的都没有）不能把整张饼涂成一块灰：那种情况退回
        「按数量取前 8 名」的老口径，面板才有信息量。 */
@@ -592,9 +590,9 @@
     var noCountry = items.filter(function (it) {
       return !(Array.isArray(it.countries) && it.countries.length);
     }).length;
-    /* 第 99 轮：高分 Top 5 → 年度影视。用户每年钦点一部（2018~2026 共 9 条），
+    /* 高分 Top 5 → 年度影视。用户每年钦点一部（2018~2026 共 9 条），
        按 YEAR_PICKS 的声明顺序排；在 ALL 里按片名找海报补全。
-       第 100 轮：按用户要求只展示「海报 + 年份」，片名与评分不再渲染，
+       按用户要求只展示「海报 + 年份」，片名与评分不再渲染，
        海报尺寸/比例/圆角/边框/阴影与网格视图 .poster-pic 相同。 */
     var picks = YEAR_PICKS.map(function (p) {
       var hit = null;
@@ -602,7 +600,7 @@
       return { year: p.y, title: p.t, it: hit };
     });
 
-    /* 第 94 轮：逐年趋势。口径上**不吃年份下拉** —— 选某一年时高亮那根柱子，
+    /* 逐年趋势。口径上**不吃年份下拉** —— 选某一年时高亮那根柱子，
        而不是把趋势图缩成孤零零一根；类型筛选照常跟随。 */
     var trendItems = visible();
     var yMap = {};
@@ -610,18 +608,18 @@
       var ym = /^(\d{4})/.exec(String(it.watched_at || ''));
       if (ym) yMap[ym[1]] = (yMap[ym[1]] || 0) + 1;
     });
-    /* 第 153 轮：不再有选中年份，逐年趋势所有柱子一律不高亮（on 恒 false）。 */
+    /* 不再有选中年份，逐年趋势所有柱子一律不高亮（on 恒 false）。 */
     var yearPairs = Object.keys(yMap).sort().map(function (y) {
       return { k: y, v: yMap[y], on: false };
     });
     var yearMax = 1;
     yearPairs.forEach(function (p) { if (p.v > yearMax) yearMax = p.v; });
 
-    /* 第 102 轮：评分中位数卡删除，中位数计算随之移除；≥8 分占比保留。 */
+    /* 评分中位数卡删除，中位数计算随之移除；≥8 分占比保留。 */
     var highCount = rated.filter(function (it) { return Number(it.rating) >= 8; }).length;
     var highPct = rated.length ? highCount / rated.length * 100 : 0;
 
-    /* 第 103 轮：删三部「最佳」（用户要求），加「观影密度」「峰值月份」，7 卡 → 6 卡。
+    /* 删三部「最佳」（用户要求），加「观影密度」「峰值月份」，7 卡 → 6 卡。
        密度 = 有记录天数 ÷ 首末条跨度天数（含首尾）；峰值月份与月度分布面板同口径
        （跨年合并的「几月」），并列时取排在前面的月份。auto-fit 栅格自己会排。 */
     var dayList = Object.keys(daySet).sort();
@@ -639,15 +637,15 @@
       { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
       { k: '峰值月份', v: topMonthN ? topMonthK : '—', u: topMonthN ? topMonthN + ' 部' : '' }
     ];
-    /* 第 94 轮删副标题/「统计年份」字样；第 153 轮整块年份下拉删除；
-       第 174 轮按用户要求删掉「观影统计 · 全部年份」标题，年报直接以卡片开头。 */
+    /* 此前删副标题/「统计年份」字样；此前整块年份下拉删除；
+       此前按用户要求删掉「观影统计 · 全部年份」标题，年报直接以卡片开头。 */
     var cardHtml = '<div class="st-cards">' + cards.map(function (c) {
       return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
         '<b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div>';
     }).join('') + '</div>';
     /* 每个面板都挂 data-panel：套件按面板取数（[data-panel="months"] .st-bar），
        以后再加面板就不用改旧判据了。⚠️ DOM 顺序决定栅格自动排布：
-       第 101 轮按用户要求删掉「类型构成 / 高频标签」，改成一行四卡 ——
+       此前按用户要求删掉「类型构成 / 高频标签」，改成一行四卡 ——
        月度分布 / 评分区间 / 国别构成 / 逐年趋势，各占 3 栏共 12 栏。
        国别构成的说明脚注也按用户要求删掉（合并规则本身不变）。 */
     var panels = '<div class="st-panels">' +
@@ -667,10 +665,10 @@
     var topHtml = '<section class="st-panel st-top" data-panel="top"><h3>年度影视</h3>' +
       '<ol class="st-top-list">' + picks.map(function (p) {
         var it = p.it;
-        /* 第 158 轮：年度影视海报补 srcset + sizes（第 75 轮只给网格海报做了，
+        /* 年度影视海报补 srcset + sizes（只给网格海报做了，
            年报这 9 张一直单档 poster_320，DPR2 下模糊）。
            栅格列宽与 .w-grid 完全一致（234/200/156），直接复用 SIZES_ATTR 与 posterSrcset。
-           第 232 轮：按用户要求删掉海报下方的年份数字（2026/2025…），只留纯海报。 */
+           按用户要求删掉海报下方的年份数字（2026/2025…），只留纯海报。 */
         var topSrcset = it ? posterSrcset(it) : '';
         return '<li class="st-top-item">' +
           (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
@@ -680,9 +678,9 @@
         '</li>';
       }).join('') + '</ol>' +
     '</section>';
-    /* 第 104 轮：年度歌单 —— 放在「年度影视」下方，与 .st-panels 的四块统计无关
+    /* 年度歌单 —— 放在「年度影视」下方，与 .st-panels 的四块统计无关
        （旧套件数的是 .st-panels .st-panel，这里单独成 section，不挂 data-panel）。
-       第 153 轮：年份下拉删除后，固定按年份倒序展示所有分组。 */
+       年份下拉删除后，固定按年份倒序展示所有分组。 */
     var songGroups = SONGS;
     var songTotal = songGroups.reduce(function (n, g) { return n + g.songs.length; }, 0);
     var songsHtml = '<section class="st-songs" data-songs="annual" data-count="' + songTotal + '">' +
@@ -696,7 +694,7 @@
                   '<span class="st-song-cover">' +
                     (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
                   '</span>' +
-                  /* 第 233 轮：歌名与歌手同处一行（歌手靠右），两者的字号/颜色沿用原样式不变 */
+                  /* 歌名与歌手同处一行（歌手靠右），两者的字号/颜色沿用原样式不变 */
                   '<span class="st-song-meta">' +
                     '<span class="st-song-title">' + esc(s.title) + '</span>' +
                     '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
@@ -712,7 +710,7 @@
       : '<p class="st-empty st-empty-main">这个范围内还没有观影记录</p>' + songsHtml;
   }
 
-  /* ---------- 第 91 轮 A9：录入防重复 ----------
+  /* ---------- A9：录入防重复 ----------
      重看同一部作品是**合法场景**（数据里《河西走廊》就录过两次），所以这里只做
      「联想 + 提示 + 两段式确认」，绝不硬阻止。归一化只去空白/大小写/常见标点，
      不做模糊匹配 —— 片名相近但不同的两部作品不该被误报。 */
@@ -721,7 +719,7 @@
       .replace(/\s+/g, '')
       .replace(/[：:·・,，.。!！?？'“”"《》\-—_]/g, '');
   }
-  /* sameId = 本次录入会命中的 baseId。第 72 轮起「同 id 且同片名」是**更新**，
+  /* sameId = 本次录入会命中的 baseId。「同 id 且同片名」是**更新**，
      压根不会产生第二条记录，所以不算重复 —— 不豁免会让正常的重录 / 补录被拦住。 */
   function findDuplicate(title, excludeId, sameId) {
     var key = normTitle(title);
@@ -763,7 +761,7 @@
   }
 
   /* ---------- 总渲染 ---------- */
-  /* 第 164 轮：首屏快照。用户点刷新按钮时，watch.js 尚未执行完的那 500ms 里
+  /* 首屏快照。用户点刷新按钮时，watch.js 尚未执行完的那 500ms 里
      海报墙是空的（逐帧实测：1536ms 时 w-grid 存在但 0 张、2058ms 才 136 张）。
      每次 paint 完成后把三个视图的 HTML 存进 sessionStorage，watch.html 在
      watch.js 之前的内联脚本立即恢复 —— 刷新零空白。只用 sessionStorage。 */
@@ -787,7 +785,7 @@
     } finally {
       savePaintSnapshot();   // 所有 early return 分支都会存（含年报态 / 空态）
     }
-    /* 第 204 轮修订 D：筛选行那句短评跟着绘制刷新（幂等，只在首次抽签）。
+    /* 此前修订 D：筛选行那句短评跟着绘制刷新（幂等，只在首次抽签）。
        必须放在 try/finally 之后 —— verify164 A3 校验 paintInner 与 savePaintSnapshot 之间无插入。 */
     renderQuote();
   }
@@ -797,15 +795,15 @@
     var list = visible();
     var total = ALL.length;
 
-    // 第 72 轮：排序切换只作用于网格视图；时间轴恒按观影时间倒序（月份分组的前提）。
-    // 第 92 轮：右排胶囊改成「年报 / 返回列表 + 两个排序按钮」共用，容器本身永不隐藏
+    // 排序切换只作用于网格视图；时间轴恒按观影时间倒序（月份分组的前提）。
+    // 右排胶囊改成「年报 / 返回列表 + 两个排序按钮」共用，容器本身永不隐藏
     //（否则年报展开时按钮跟着容器一起消失，用户退不出来）。只把两个排序按钮按
     //「网格 且 非年报」隐藏 —— 它们本来也只在网格里有意义。
     // ⚠️ 这里必须用 hidden 属性 + CSS 的 .w-sort [hidden]{display:none} 兜底：
-    //   .w-sort-btn 自己写了 display 相关样式时，[hidden] 的 UA 样式会被盖掉（第 91 轮
+    //   .w-sort-btn 自己写了 display 相关样式时，[hidden] 的 UA 样式会被盖掉（此前
     //   就踩过这个坑：JS 设了 hidden、按钮照样显示，成了一个点了没反应的死控件）。
     if (sortEl) {
-      /* 第 204 轮：这里原本重取 .w-sort-btn，会把「视图 / 翻一部」一起隐藏
+      /* 这里原本重取 .w-sort-btn，会把「视图 / 翻一部」一起隐藏
          （它们只借用样式、不是排序按钮）。按 data-sort 精确取。 */
       var sortBtnNodes = sortEl.querySelectorAll('.w-sort-btn[data-sort]');
       for (var sbi = 0; sbi < sortBtnNodes.length; sbi++) {
@@ -817,13 +815,13 @@
     gridEl.hidden = !(!statsOn && layout === 'grid' && total > 0);
     tlEl.hidden = !(!statsOn && layout === 'timeline' && total > 0);
     if (statsEl) statsEl.hidden = !statsOn;
-    /* 第 197 轮（用户）：添加记录按钮只在时间轴视图显示 —— 网格下它会压在海报上，
+    /* 添加记录按钮只在时间轴视图显示 —— 网格下它会压在海报上，
        挡住卡片内容。年报是同级的第三个视图，也一并隐藏。
        ⚠️ 必须配 CSS `.w-fab[hidden]{display:none}` 兜底（.w-fab 自带 display 时
-       [hidden] 的 UA 样式会被盖掉，见第 91 轮踩坑）。 */
+       [hidden] 的 UA 样式会被盖掉，此前踩坑）。 */
     if (fabEl) fabEl.hidden = statsOn || layout !== 'timeline';
 
-    /* 第 204 轮：视图菜单随绘制同步勾选态；年报展开时收起菜单，避免叠在报表上 */
+    /* 视图菜单随绘制同步勾选态；年报展开时收起菜单，避免叠在报表上 */
     syncViewUi();
 
     // 年报是与网格 / 时间轴并列的第三个视图，有自己的 empty 态
@@ -840,9 +838,9 @@
     else renderTimeline(list.slice().sort(cmpTime));
   }
 
-  // 第 306 轮：年报是三视图循环的第三态，由史蒂夫头像负责（见文件末尾的 cycleView）。
+  // 年报是三视图循环的第三态，由史蒂夫头像负责（见文件末尾的 cycleView）。
 
-  /* 第 104 轮：封面加载失败 → 隐藏破图、露出 .st-song-cover 的音符占位。
+  /* 封面加载失败 → 隐藏破图、露出 .st-song-cover 的音符占位。
      image 的 error 不冒泡，必须捕获阶段监听；用委托，年报重绘后不用重新绑定。 */
   if (statsEl) {
     statsEl.addEventListener('error', function (e) {
@@ -856,7 +854,7 @@
 
   /* ---------- 视图 / 筛选切换（状态持久化） ---------- */
   // 头像的可见状态：aria-pressed = 「时间轴是否开启」；
-  // 第 83 轮：全页不再有 title 悬停气泡，「点下去会发生什么」只由 aria-label 承载
+  // 全页不再有 title 悬停气泡，「点下去会发生什么」只由 aria-label 承载
   // （与首页 syncThemeUi() 的写法保持一致）。
   /* 白名单两态（grid | timeline）。四态版本已随「删手札/放映厅」撤掉，
      但白名单保留 —— 旧版会把任何非 timeline 值静默压成 grid，白名单能挡住拼写错误。
@@ -864,7 +862,7 @@
   /* 筛选行那句短评：随机取一条，每次加载只抽一次。
      太短的（「？」「心灵的力量」）撑不起一句；太长的在筛选行会被截断 ——
      所以优先 ≤28 字，全是长句时才放宽。 */
-  /* 筛选行那句短评（第 204 轮修订 G）：
+  /* 筛选行那句短评（修订 G）：
      单击换一句、双击打开这一句对应的那部片子。
      随机只在「抽签」时发生，结果缓存在 barQuote/barQuoteItem 里 ——
      paint() 随筛选/排序反复执行，重抽会让句子来回跳。 */
@@ -901,12 +899,12 @@
     layout = allowed[next] ? next : 'grid';
     var silent = opts === true || (opts && opts.silent);
     syncViewUi();
-    // 第 75 轮：不再写 localStorage（默认每次加载都是网格，见文件头说明）
+    // 不再写 localStorage（默认每次加载都是网格，见文件头说明）
     if (!silent) paint();
   }
 
-  /* 第 199 轮：排序/筛选切换改为**瞬切 + 整屏同步轻微上浮**。
-     用户先否掉了第 198 轮的容器压暗（画面变黑），又反馈初版错峰+缩放会「抖一下」——
+  /* 排序/筛选切换改为**瞬切 + 整屏同步轻微上浮**。
+     用户先否掉了此前的容器压暗（画面变黑），又反馈初版错峰+缩放会「抖一下」——
      现已改为全部同时、只 8px 上浮、无缩放（200ms），整屏一起柔和落定。 */
   function flipPaint() {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -934,7 +932,7 @@
     if (!silent) flipPaint();
   }
 
-  // 第 72 轮：排序切换（time|rating）——第 75 轮起默认 rating 且不持久化
+  // 排序切换（time|rating）——默认 rating 且不持久化
   function setSort(next, silent) {
     sort = next === 'rating' ? 'rating' : 'time';
     sortBtns.forEach(function (b) {
@@ -945,7 +943,7 @@
     if (!silent) flipPaint();
   }
 
-  /* 第 306 轮（用户）：史蒂夫头像成为三视图切换的唯一按钮，按
+  /* 史蒂夫头像成为三视图切换的唯一按钮，按
      网格视图 → 时间轴视图 → 年度总结 → 网格视图 的顺序循环；
      键盘 Enter / 空格同样可用（事件与 preventDefault 写法照搬首页 bindFlip）。
      内部继续复用 layout / statsOn 两套渲染状态，不动 paint / 快照等既有契约。 */
@@ -965,12 +963,12 @@
   kindBtns.forEach(function (b) {
     b.addEventListener('click', function () { setKind(b.getAttribute('data-kind')); });
   });
-  // 第 72 轮：排序按钮（网格视图专用）
+  // 排序按钮（网格视图专用）
   sortBtns.forEach(function (b) {
     b.addEventListener('click', function () { setSort(b.getAttribute('data-sort')); });
   });
 
-  // 第 69 轮：时间轴条目可点击编辑（事件委托，避免每次重绘都重新绑定）。
+  // 时间轴条目可点击编辑（事件委托，避免每次重绘都重新绑定）。
   // 点击 / Enter / 空格 → 打开 #w-add 的「编辑模式」，预填该条记录。
   function closestItem(node) {
     while (node && node !== tlEl) {
@@ -1021,7 +1019,7 @@
      纯静态站没有后端，所以这里的「保存」= 用本机保存的 fine-grained PAT 调
      GitHub Contents API，把海报与 docs/data/watch.json 一起提交进仓库，
      Pages 约 15~40 秒后全设备可见。
-     · Token 第 171 轮起默认只在本次会话有效（sessionToken）；勾选「记住本机」才写 localStorage（键 watch-gh-token）
+     · Token 默认只在本次会话有效（sessionToken）；勾选「记住本机」才写 localStorage（键 watch-gh-token）
      · 压图 / 内容哈希命名 / 同 id 即更新 / 倒序重排 —— 与 scripts/watch-add.mjs 同一套规则
      · 不选海报时自动生成一张带片名的 2:3 深色占位图，保证网格视图不缺图 */
   var GH = { owner: 'Hyouka-721', repo: 'Steam-playtime', branch: 'main' };
@@ -1031,7 +1029,7 @@
   var POSTER_DIR = 'docs/img/watch';
   var POSTER_W = 640;
   var POSTER_Q = 0.8;
-  // 第 75 轮：随主图一起生成响应式变体（只缩不放；网格 srcset 按 DPR/栏宽选图）
+  // 随主图一起生成响应式变体（只缩不放；网格 srcset 按 DPR/栏宽选图）
   var VARIANT_WIDTHS = [320, 480];
 
   var fabEl = document.getElementById('w-fab');
@@ -1039,9 +1037,9 @@
   var formEl = document.getElementById('w-add-form');
   var msgEl = document.getElementById('w-add-msg');
   var submitEl = document.getElementById('w-add-submit');
-  var deleteBtn = document.getElementById('w-add-delete');   // 第 80 轮 P6：编辑模式的删除按钮
+  var deleteBtn = document.getElementById('w-add-delete');   // P6：编辑模式的删除按钮
   var fileEl = document.getElementById('add-poster');
-  var fileNameEl = document.getElementById('add-poster-name');   // 第 86 轮 P2-2：自绘按钮旁的文件名
+  var fileNameEl = document.getElementById('add-poster-name');   // P2-2：自绘按钮旁的文件名
   var previewEl = document.getElementById('add-preview');
   var previewPhEl = document.getElementById('add-poster-ph');
   var tokenEl = document.getElementById('add-token');
@@ -1049,7 +1047,7 @@
   var tokenRememberEl = document.getElementById('add-token-remember');
   var toastEl = document.getElementById('w-toast');
 
-  /* 第 171 轮：默认「用时输入、不持久化」——输入的 PAT 只进 sessionToken，
+  /* 默认「用时输入、不持久化」——输入的 PAT 只进 sessionToken，
      刷新即失效；勾选「记住本机」才写 localStorage。旧用户已存的 token 仍可读，
      勾选框会按已存状态回显，避免悄悄丢掉便利。 */
   var sessionToken = '';
@@ -1153,7 +1151,7 @@
       return canvasToWebp(cv);
     });
   }
-  // 第 75 轮：从主图 blob 渲染 320/480 变体（主图不够宽的档位跳过，不放大）
+  // 从主图 blob 渲染 320/480 变体（主图不够宽的档位跳过，不放大）
   function variantsFromBase(pic) {
     return createImageBitmap(pic.blob).then(function (bmp) {
       var jobs = [];
@@ -1234,7 +1232,7 @@
 
   /* ---- 表单交互 ---- */
   var previewUrl = '';
-  /* 第 171 轮：录入成功后塞进 ALL 的 blob URL 也要显式释放。它们跟随当前页面
+  /* 录入成功后塞进 ALL 的 blob URL 也要显式释放。它们跟随当前页面
      生命周期，刷新后会被正式上传路径替换；统一登记，pagehide 时一次性回收，
      避免长时间停留在录入页反复添加时累积未完成释放的 Blob。 */
   var ephemeralUrls = [];
@@ -1254,7 +1252,7 @@
     previewEl.src = previewUrl;
     previewEl.hidden = false;
     previewPhEl.hidden = true;
-    if (fileNameEl) fileNameEl.textContent = f.name;   // 第 86 轮 P2-2
+    if (fileNameEl) fileNameEl.textContent = f.name;   // P2-2
   }
   function openAdd() {
     resetAddChrome();
@@ -1262,7 +1260,7 @@
     syncTokenState();
     var d = document.getElementById('add-watched');
     if (d && !d.value) d.value = localDateValue(new Date());
-    // 第 78 轮：新增时排序预填默认值 3（不是留空，让用户一眼看见可改）
+    // 新增时排序预填默认值 3（不是留空，让用户一眼看见可改）
     var o = document.getElementById('add-order');
     if (o) o.value = String(ORDER_DEFAULT);
     if (!dlgEl) return;
@@ -1279,7 +1277,7 @@
     else dlgEl.removeAttribute('open');
   }
 
-  /* ---- 第 69 轮：编辑模式 ---- */
+  /* ---- 编辑模式 ---- */
   var editingId = '';
   var addTitleEl = document.getElementById('w-add-title');
   var posterFieldEl = document.getElementById('add-poster-field');
@@ -1288,7 +1286,7 @@
   var ADD_TITLE = '添加观影记录';
   var ADD_SUBMIT = '提交';
 
-  /* ---- 第 80 轮 P6：删除（两段式确认）----
+  /* ---- P6：删除（两段式确认）----
      第一次点「删除这条」只是把按钮变成「确认删除？」（5 秒后自动放下），
      第二次点才真的发请求 —— 不弹原生 confirm（样式突兀、部分环境还会被拦）。
      只删除 data/watch.json 里的这一条，海报文件保留：既能从 git 历史恢复，
@@ -1335,7 +1333,7 @@
     if (deleteBtn) deleteBtn.hidden = true;   // 只有编辑模式才显示删除
     resetDeleteArm();
     resetDupArm();
-    // 第 91 轮 A9：编辑过一条再点加号，原来的片名/评分会残留在表单里，
+    // A9：编辑过一条再点加号，原来的片名/评分会残留在表单里，
     // 既容易误录、又会让「防重复」提示对着旧片名报。这里统一清空（顺手修掉老问题）。
     FIELD_IDS.forEach(function (id) { setField(id, ''); });
     resetPreview();
@@ -1352,11 +1350,11 @@
     return el ? String(el.value == null ? '' : el.value).trim() : '';
   }
 
-  /* 第 95 轮：国别
+  /* 国别
      数据形态是 countries: ["美国", "英国"]（数组）—— 合拍片单值会丢信息。
      ⚠️ 手填 124 条必然出现「美国 / 美 / US / USA」四种写法，所以这里做**归一化**：
         别名表统一收敛，输出永远只有规范名；同一部里重复的国别去重。
-     ⚠️ 第 98 轮改口径：大陆与台湾一律并进「中国」（用户：「中国大陆与中国台湾 合并成中国」）。
+     ⚠️ 此前改口径：大陆与台湾一律并进「中国」（用户：「中国大陆与中国台湾 合并成中国」）。
         港澳仍是独立规范名「中国香港 / 中国澳门」—— 两地电影产业单列，且现有数据里没有它们。 */
   var COUNTRY_ALIAS = {
     '中国': '中国', '中国大陆': '中国', '大陆': '中国', '内地': '中国',
@@ -1416,7 +1414,7 @@
     return Array.isArray(it.countries) ? it.countries.join(', ') : '';
   }
 
-  /* 第 78 轮：读「排序」输入框
+  /* 读「排序」输入框
      · 留空            → 默认 3（合法）
      · 0~5 的整数字符串 → 取该值
      · 其它（小数 / 越界 / 负数 / 非数字）→ 非法，调用方负责提示并阻断保存
@@ -1438,8 +1436,8 @@
     if (el) { el.focus(); if (el.select) el.select(); }
   }
 
-  /* 第 100 轮：上映日期录入入口已按用户要求删除（HTML 无 #add-release、FIELD_IDS 不再含它）。
-     releaseText() 对历史数据里 release_date 的兜底读取仍保留 —— 那是第 66 轮的时间轴展示契约，
+  /* 上映日期录入入口已按用户要求删除（HTML 无 #add-release、FIELD_IDS 不再含它）。
+     releaseText() 对历史数据里 release_date 的兜底读取仍保留 —— 那是此前的时间轴展示契约，
      与录入界面无关（现有 124 条数据里 0 条有该字段，行为不变）。 */
   // 片名一改就撤掉上一次的「确认重复添加」，避免用户对着 A 片名确认、却提交了 B 片名
   var titleInputEl = document.getElementById('add-title');
@@ -1458,7 +1456,7 @@
 
     if (addTitleEl) addTitleEl.textContent = '编辑《' + it.title + '》';
     if (submitEl) submitEl.textContent = '保存修改';
-    if (deleteBtn) { deleteBtn.hidden = false; resetDeleteArm(); }   // 第 80 轮 P6
+    if (deleteBtn) { deleteBtn.hidden = false; resetDeleteArm(); }   // P6
 
     setField('add-title', it.title);
     setField('add-en', it.title_en || '');
@@ -1467,7 +1465,7 @@
     // date 控件只认 YYYY-MM-DD；「2026」「2026-10」这种粗粒度留空，保存时回退原值
     setField('add-watched', /^\d{4}-\d{2}-\d{2}$/.test(String(it.watched_at || '')) ? it.watched_at : '');
     setField('add-rating', it.rating == null ? '' : it.rating);
-    // 第 78 轮：排序值预填 —— 老数据没有 order 字段，这里直接显示默认值 3
+    // 排序值预填 —— 老数据没有 order 字段，这里直接显示默认值 3
     setField('add-order', orderVal(it));
     setField('add-country', countryText(it));
     setField('add-tags', Array.isArray(it.tags) ? it.tags.join(', ') : '');
@@ -1499,7 +1497,7 @@
 
     var title = fieldVal('add-title');
     if (!title) { setMsg('片名不能为空', 'err'); return; }
-    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
+    captureToken();   // 输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1514,21 +1512,21 @@
 
     var en = fieldVal('add-en');
     var kind = fieldVal('add-kind');
-    kind = (kind === 'series' || kind === 'anime') ? kind : 'movie';   // 第 73 轮：番剧
+    kind = (kind === 'series' || kind === 'anime') ? kind : 'movie';   // 番剧
     var watched = fieldVal('add-watched') || String(old.watched_at || '');
     var yearRaw = fieldVal('add-year');
     var ratingRaw = fieldVal('add-rating');
     var tagsRaw = fieldVal('add-tags');
     var note = fieldVal('add-note');
-    var countryRead = readCountryField();   // 第 95 轮：国别（归一化 + 去重）
-    // 第 78 轮：排序值校验（非法 → 提示并阻断保存，绝不静默改成默认值）
+    var countryRead = readCountryField();   // 国别（归一化 + 去重）
+    // 排序值校验（非法 → 提示并阻断保存，绝不静默改成默认值）
     var orderRead = readOrderField();
     if (!orderRead.ok) { rejectOrder(); return; }
     var next = { id: old.id, title: title, kind: kind, watched_at: watched, poster: posterPath };
-    if (old.added_at) next.added_at = old.added_at;   // 第 72 轮：编辑只改字段，上传时间保持首次录入
+    if (old.added_at) next.added_at = old.added_at;   // 编辑只改字段，上传时间保持首次录入
     if (old.poster_w) next.poster_w = old.poster_w;
     if (old.poster_h) next.poster_h = old.poster_h;
-    // 第 75 轮：变体字段随编辑保留（刚添加的条目内存里是 blob URL，真实路径在 __poster<N>Path）
+    // 变体字段随编辑保留（刚添加的条目内存里是 blob URL，真实路径在 __poster<N>Path）
     VARIANT_WIDTHS.forEach(function (w) {
       var real = old['__poster' + w + 'Path'] ||
         (String(old['poster_' + w] || '').indexOf('blob:') === 0 ? '' : old['poster_' + w]);
@@ -1537,8 +1535,8 @@
     if (en) next.title_en = en;
     if (yearRaw) next.year = Number(yearRaw) || yearRaw;
     if (ratingRaw !== '' && !isNaN(Number(ratingRaw))) next.rating = Number(ratingRaw);
-    next.order = orderRead.v;   // 第 78 轮：显式落库（留空时写默认 3，便于日后直接从数据读）
-    /* 第 95 轮：国别。与 tags 不同 —— 编辑时表单已预填，留空代表用户主动清空，
+    next.order = orderRead.v;   // 显式落库（留空时写默认 3，便于日后直接从数据读）
+    /* 国别。与 tags 不同 —— 编辑时表单已预填，留空代表用户主动清空，
        所以**显式不写**该字段（对象逐字段重建，不写即删除）。 */
     if (countryRead.v.length) next.countries = countryRead.v;
     if (tagsRaw) next.tags = tagsRaw.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -1592,14 +1590,14 @@
       });
   }
 
-  /* 第 80 轮 P6：删除一条记录 —— 从仓库 JSON 里摘掉这条（按原 id 匹配）后整份回写。
+  /* P6：删除一条记录 —— 从仓库 JSON 里摘掉这条（按原 id 匹配）后整份回写。
      用 PUT 覆盖而不是 DELETE 文件：JSON 是共享文件，删不掉也不该删；
      海报与变体文件一律保留（可能被同作品的重看条目共用，也能从 git 历史恢复）。 */
   function submitDelete(id) {
     var old = null;
     for (var i = 0; i < ALL.length; i++) if (ALL[i] && ALL[i].id === id) { old = ALL[i]; break; }
     if (!old) { setMsg('找不到这条记录，请刷新页面后重试', 'err'); return; }
-    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
+    captureToken();   // 输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1649,7 +1647,7 @@
     var titleEl = document.getElementById('add-title');
     var title = titleEl ? titleEl.value.trim() : '';
     if (!title) { setMsg('片名不能为空', 'err'); if (titleEl) titleEl.focus(); return; }
-    captureToken();   // 第 171 轮：输入的 token 先进会话态，按需落盘
+    captureToken();   // 输入的 token 先进会话态，按需落盘
     if (!getToken()) {
       setMsg('还没设置 GitHub Token —— 展开最下方「GitHub Token」填一次即可', 'err');
       var box = document.getElementById('add-token-box');
@@ -1670,9 +1668,9 @@
     var tagsRaw = tagsEl ? tagsEl.value.trim() : '';
     var noteEl = document.getElementById('add-note');
     var note = noteEl ? noteEl.value.trim() : '';
-    var countryAdd = readCountryField();   // 第 95 轮：国别（在链式请求前读，避免上传期间表单被改）
+    var countryAdd = readCountryField();   // 国别（在链式请求前读，避免上传期间表单被改）
 
-    /* 第 91 轮 A9：重名两段式确认（必须在算出 slug 之后）。
+    /* A9：重名两段式确认（必须在算出 slug 之后）。
        · 编辑模式排除自身（只是改个名字不该被自己挡住），但不豁免 baseId
        · 新增时豁免 baseId 命中的那条「同 id 同片名 = 更新」记录
        · 重看是合法场景，第一次拦下并说明，第二次直接放行 */
@@ -1683,10 +1681,10 @@
       if (dup) { dupBlock(dup, title); return; }
     }
 
-    // 第 69 轮：编辑模式走另外一条路径（保留原 id 与海报，只改表单字段）
+    // 编辑模式走另外一条路径（保留原 id 与海报，只改表单字段）
     if (editingId) { submitEdit(); return; }
 
-    // 第 78 轮：新增路径的排序值校验（编辑路径在 submitEdit 里校验，避免重复提示）
+    // 新增路径的排序值校验（编辑路径在 submitEdit 里校验，避免重复提示）
     var orderRead = readOrderField();
     if (!orderRead.ok) { rejectOrder(); return; }
     // id 延迟到拿到仓库数据后解析：同 id 同片名 = 更新；同 id 不同片名 = 追 -2/-3 后缀
@@ -1702,7 +1700,7 @@
     (file ? posterFromFile(file) : posterPlaceholder(title))
       .then(function (p) {
         pic = p;
-        return variantsFromBase(p);          // 第 75 轮：320/480 变体
+        return variantsFromBase(p);          // 320/480 变体
       })
       .then(function (vs) {
         variants = vs || [];
@@ -1725,7 +1723,7 @@
           'data(watch): 海报 ' + posterName, null);
       })
       .then(function () {
-        // 第 75 轮：依次上传变体（内容哈希命名，已存在则跳过；任一步失败则整体失败重试）
+        // 依次上传变体（内容哈希命名，已存在则跳过；任一步失败则整体失败重试）
         var chain = Promise.resolve();
         variants.forEach(function (v) {
           chain = chain.then(function () {
@@ -1746,7 +1744,7 @@
       .then(function (cur) {
         var data = cur ? JSON.parse(b64ToText(cur.content)) : { updated_at: '', items: [] };
         if (!Array.isArray(data.items)) data.items = [];
-        // 第 72 轮：同 id 且同片名 = 更新（上传时间沿用首次录入）；同 id 但不同片名 =
+        // 同 id 且同片名 = 更新（上传时间沿用首次录入）；同 id 但不同片名 =
         // 追 -2 / -3 换新 id，避免同日两部都没英文名（slug 都回落 item）时后者把前者覆盖掉
         var baseId = watched + '-' + slug;
         var id = baseId, upd = null, n = 2;
@@ -1764,13 +1762,13 @@
           added_at: (upd && upd.added_at) || localStamp(new Date()),
           poster: posterPath, poster_w: pic.w, poster_h: pic.h
         };
-        // 第 75 轮：变体路径写进 json（没有变体的老条目/窄图则没有这两个字段）
+        // 变体路径写进 json（没有变体的老条目/窄图则没有这两个字段）
         variants.forEach(function (v) { item['poster_' + v.w] = v.rel; });
         if (en) item.title_en = en;
         if (yearRaw) item.year = Number(yearRaw) || yearRaw;
         if (ratingRaw !== '' && !isNaN(Number(ratingRaw))) item.rating = Number(ratingRaw);
-        item.order = orderRead.v;   // 第 78 轮：排序值（0~5，默认 3）
-        /* 第 95 轮：国别。同 id 重录（upd 命中）时若这次没填，沿用已有值 ——
+        item.order = orderRead.v;   // 排序值（0~5，默认 3）
+        /* 国别。同 id 重录（upd 命中）时若这次没填，沿用已有值 ——
            「+」录入不会预填，用户不该因为重录把国别弄丢。 */
         if (countryAdd.v.length) item.countries = countryAdd.v;
         else if (upd && Array.isArray(upd.countries) && upd.countries.length) item.countries = upd.countries;
@@ -1791,10 +1789,10 @@
       })
       .then(function (item) {
         // 本机立刻可见：海报先用 blob URL 顶着，Pages 生效后刷新即为正式路径
-        item.__posterPath = item.poster;          // 第 69 轮：留一份真实路径给「编辑」用
+        item.__posterPath = item.poster;          // 留一份真实路径给「编辑」用
         item.poster = URL.createObjectURL(pic.blob);
-        ephemeralUrls.push(item.poster);          // 第 171 轮：登记，退出页面时释放
-        // 第 75 轮：变体同样先顶 blob URL，真实路径留底（__poster<N>Path）供编辑回写
+        ephemeralUrls.push(item.poster);          // 登记，退出页面时释放
+        // 变体同样先顶 blob URL，真实路径留底（__poster<N>Path）供编辑回写
         variants.forEach(function (v) {
           item['__poster' + v.w + 'Path'] = item['poster_' + v.w];
           item['poster_' + v.w] = URL.createObjectURL(v.blob);
@@ -1806,7 +1804,7 @@
         paint();
         if (formEl) formEl.reset();
         resetPreview();
-        resetDupArm();          // 第 91 轮 A9：别把「确认重复添加」留到下一次打开
+        resetDupArm();          // A9：别把「确认重复添加」留到下一次打开
         closeAdd();
         toast('已提交 · 约 15~40 秒后全设备生效', 'ok');
       })
@@ -1819,7 +1817,7 @@
       });
   }
 
-  /* ---------- 第 204 轮修订 G：短评句 —— 单击换句 / 双击看片 ----------
+  /* ---------- 此前修订 G：短评句 —— 单击换句 / 双击看片 ----------
      浏览器的事件顺序是 click → click → dblclick，直接各绑一个会在双击时先换两次句子。
      做法：单击先等 240ms；第二次点击到达就把定时器撤掉，交给 dblclick 开海报。 */
   var quoteTimer = null;
@@ -1898,7 +1896,7 @@
   });
   syncTokenState();
 
-  /* 第 171 轮：录入用的 blob URL 在页面退出时统一回收（含刷新 / 关闭标签页）。
+  /* 录入用的 blob URL 在页面退出时统一回收（含刷新 / 关闭标签页）。
      用 pagehide 而非 unload：前者在 bfcache 与移动端都可靠触发，也不影响往返缓存。 */
   window.addEventListener('pagehide', function () {
     for (var i = 0; i < ephemeralUrls.length; i++) {
@@ -1907,7 +1905,7 @@
     ephemeralUrls.length = 0;
   });
 
-  /* ---------- 第 91 轮 A8：兼容双轨分片 ----------
+  /* ---------- A8：兼容双轨分片 ----------
      watch.json 仍是**权威源**；manifest.json + <年>.json 是它的按年投影，
      结构由 scripts/watch/shard-lib.mjs 定义，两边必须逐字一致：
        manifest = { version:1, source:'watch.json', updated_at, total,
@@ -1973,7 +1971,7 @@
   /* 分片是仓库文件，只有生产 Pages 上的录入才写回它。
      本地静态服务 / 回归环境里的分片是 scripts/watch/watch-shard.mjs 生成的磁盘文件，
      网页根本改不了，发这些请求只会拖慢录入、还会污染既有套件的 API 请求计数。
-     ?syncshards=1 供第 91 轮回归显式开启，用来验证同步链路本身。
+     ?syncshards=1 供此前回归显式开启，用来验证同步链路本身。
      即使没同步，首屏对账发现 manifest.updated_at 落后也会自动回退整份主文件，
      用户看到的数据永远是对的。 */
   function shardsSyncEnabled() {
@@ -1985,7 +1983,7 @@
     syncShards(data, years).catch(shardWarn);
   }
 
-  /* ---------- 第 104 轮：年度歌单数据 ----------
+  /* ---------- 年度歌单数据 ----------
      独立 JSON（不走分片、不进 SW）：歌单和观影记录不是一份数据，用户稍后手工录入，
      刷新即见 —— 所以 no-store，别吃 Pages 的 10 分钟缓存。
      结构：{ years: [ { year: '2026', songs: [ { title, artist, cover } ] } ] }
@@ -2076,7 +2074,7 @@
   }
 
 
-  /* 第 310 轮性能：时间轴（143 条）与年报首次显示时要做一次性文字排版，实测首切分别
+  /* 此前性能：时间轴（143 条）与年报首次显示时要做一次性文字排版，实测首切分别
      约 170ms / 50ms 的长帧；空闲时在零高度隐藏容器里预排一次再清空，只把字形/行盒
      缓存热起来，不改 DOM 状态、快照与几何契约，首次点史蒂夫切换即可瞬时完成。
      预排时不加载图片（display:none），避免多打一组懒加载请求。 */
@@ -2113,7 +2111,7 @@
   }
 
   /* ---------- 启动 ---------- */
-  // 第 75 轮：视图/排序用固定默认值（网格 + 评分序），不再读 localStorage；
+  // 视图/排序用固定默认值（网格 + 评分序），不再读 localStorage；
   // 只有筛选类别 kind 还持久化。遗留的 watch-layout / watch-sort 键不再读取。
   var savedKind = null;
   try { savedKind = localStorage.getItem(KIND_KEY); } catch (e) {}
@@ -2123,10 +2121,10 @@
 
   // 加了 no-cache：每次向服务器做一次协商（GitHub Pages 会给 304），
   // 改完 json 刷新即见，不必等 CDN 的 10 分钟缓存过期
-  // 第 104 轮：歌单是独立数据，不阻塞首屏（失败只留空态，观影页照常能用）
+  // 歌单是独立数据，不阻塞首屏（失败只留空态，观影页照常能用）
   loadSongs();
 
-  /* 第 162 轮：首屏数据内联（window.__WATCH_BOOT，由 inline-watch.mjs 构建期写入）。
+  /* 首屏数据内联（window.__WATCH_BOOT，由 inline-watch.mjs 构建期写入）。
      策略与 index 的 __BOOT 不同——watch 用户会经网页加号直推新片（只改 json 不重跑
      build），内联数据可能落后。所以：
        ① 有内联数据 → 立刻用它渲染海报墙（零请求、零空白等待）；
@@ -2154,7 +2152,7 @@
     })
     .catch(function (err) {
       emptyEl.hidden = false;
-      /* 第 170 轮：错误路径也判空——HTML 结构稍变时，这里原本会在错误处理中
+      /* 错误路径也判空——HTML 结构稍变时，这里原本会在错误处理中
          二次抛 TypeError，用户连「数据加载失败」都看不到。 */
       var t = emptyEl.querySelector('.w-empty-title');
       var tip = emptyEl.querySelector('.w-empty-tip');

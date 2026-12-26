@@ -15,18 +15,17 @@ const ok = (n, c, x) => {
 };
 
 const rd = (f) => fs.readFileSync('docs/' + f, 'utf8');
-const html = rd('index.html'), wat = rd('watch.html'), home = rd('home.html');
+const html = rd('index.html'), wat = rd('watch.html');
 const app = rd('app.js'), style = rd('style.css'), wcss = rd('watch.css'), rp = rd('replay.js');
 const tokens = rd('tokens.css'), sw = rd('sw.js');
 
 console.log('== A 静态 ==');
-ok('A1 版本串自动注入：stamp:check 通过且三页引用均为内容哈希',
+ok('A1 版本串自动注入：stamp:check 通过且两页引用均为内容哈希（第 324 轮门户页已删）',
   (() => { try { execFileSync('node', ['scripts/build/version-stamp.mjs', '--check'], { stdio: 'pipe' }); return true; } catch { return false; } })() &&
-  [html, wat, home].every((h) => checkRefs(h).ok) &&
+  [html, wat].every((h) => checkRefs(h).ok) &&
   !/src="app\.js\?v=\d+"/.test(html));
-ok('A2 设计 token 统一收敛：三页引入 tokens.css，两页不再重复定义结构 token',
+ok('A2 设计 token 统一收敛：两页引入 tokens.css，两页不再重复定义结构 token',
   /href="tokens\.css\?v=[a-z0-9]+"/.test(html) && /href="tokens\.css\?v=[a-z0-9]+"/.test(wat) &&
-  /href="tokens\.css\?v=[a-z0-9]+"/.test(home) &&
   /--r-md: 12px;/.test(tokens) && /--sp-2: 8px;/.test(tokens) &&
   /--t-surface: var\(--panel\)/.test(tokens) && /--ease: cubic-bezier/.test(tokens) &&
   !/--r-md: 12px;/.test(style) && !/--r-md: 12px;/.test(wcss));

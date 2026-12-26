@@ -1,11 +1,11 @@
 /* ============================================================
-   玩了什么 · 三栏并列汇总展示（第 253 轮建立，第 256 轮全面排版优化）
+   玩了什么 · 三栏并列汇总展示（建立，此前全面排版优化）
    最近游玩（点阵）/ 游戏时间轴 / 数据 三块并列，去除面板背景填充，放大字体，
-   统一字阶、留白与三栏内容密度；第 283 轮恢复点阵点击下钻（展开当天所玩的游戏）。
+   统一字阶、留白与三栏内容密度；恢复点阵点击下钻（展开当天所玩的游戏）。
    独立文件 + .rp- 前缀，不碰 style.css 的位置敏感块与冻结几何守卫。
    ============================================================ */
 
-/* 第 260 轮建立、第 303 轮同步：左右边距与主界面严格对齐 ——
+/* 此前建立、此前同步：左右边距与主界面严格对齐 ——
    .view 左右 16px（桌面与窄屏统一）+ .rp-root 21px = 37px，
    与主界面 .view 16px + .panel 20px + 1px 边框 = 37px 完全相等；
    同时去掉 1500px 上限，超宽屏也不再因居中而错位。 */
@@ -14,7 +14,7 @@
   padding: 4px 21px 40px;
   color: var(--text);
 }
-/* 第 317 轮：去掉标题/扇形与下方点阵/时间轴之间的整行横线；
+/* 去掉标题/扇形与下方点阵/时间轴之间的整行横线；
    底内边距 +1px 补回原 1px 边框高度，整体位置与留白不变 */
 .rp-summary-head {
   display: flex;
@@ -25,11 +25,11 @@
   border-bottom: 0;
   margin-bottom: 22px;
 }
-/* 第 311 轮：删除「STEAM REPLAY」英文眉标及其 .rp-kicker 样式，只保留手写体「玩了什么」。 */
+/* 删除「STEAM REPLAY」英文眉标及其 .rp-kicker 样式，只保留手写体「玩了什么」。 */
 .rp-title {
   position: relative;
   display: inline-block;
-  /* 第 283 轮：用户要「玩了什么」改艺术字 —— 换行楷书法字族（与门户页诗句同源，
+  /* 用户要「玩了什么」改艺术字 —— 换行楷书法字族（与门户页诗句同源，
      笔画舒展带连笔），字重 400 避免浏览器合成加粗变脏；渐变光影与下方手绘曲线原样保留 */
   font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;
   font-size: clamp(48px, 5vw, 68px);
@@ -58,7 +58,7 @@
 }
 .rp-summary-titles { min-width: 0; }
 
-/* ---- 第 269 轮：标题区右侧「最近玩过」封面扇形叠放（方案 D）----
+/* ---- 标题区右侧「最近玩过」封面扇形叠放（方案 D）----
    4 张封面略微旋转、错位叠放，白边 + 暖色阴影，像一叠手账贴纸；纯装饰不承载点击。
    由 app.js 的 renderReplayFan() 按最近游玩时间填充，≤860px 隐藏以免挤压标题。 */
 .rp-fan {
@@ -90,7 +90,7 @@
   .rp-fan { display: none; }
 }
 
-/* ---- 两列布局（第 257 轮建立，第 259 轮加竖分隔线区分「汇总 / 编年」）---- */
+/* ---- 两列布局（建立，此前加竖分隔线区分「汇总 / 编年」）---- */
 .rp-cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -122,32 +122,32 @@
 
 /* ---- 左栏：点阵 ---- */
 
-/* 第 289 轮：缩小行与行间距、月份标签下边距与上下半年两段间距，让下方格子整体上移 */
+/* 缩小行与行间距、月份标签下边距与上下半年两段间距，让下方格子整体上移 */
 .rp-root .hx { --hx-rowgap: calc(var(--hx-gap) * 0.25); }
 .rp-root .hx-months { margin-bottom: 3px; }
 .rp-root .hx-half + .hx-half { margin-top: 12px; }
 .rp-root .hx-ml { font-size: 12.5px; }
 
-/* 第 295 轮：图例 .hx-foot/.hx-legend 已删除，下方明细整体上移 */
-/* 第 283 轮：恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
+/* 图例 .hx-foot/.hx-legend 已删除，下方明细整体上移 */
+/* 恢复点阵可点击态（未采集的 .lna 无 role，仍为默认光标） */
 .rp-root .hx-c[role="button"] { cursor: pointer; }
-/* 第 285 轮：当日明细去背景填充与外框，与去背景的汇总页融为一体；
-   第 296 轮：删除日期/周几/合计头与 × 收起键，游戏列表直接紧接点阵。 */
+/* 当日明细去背景填充与外框，与去背景的汇总页融为一体；
+   删除日期/周几/合计头与 × 收起键，游戏列表直接紧接点阵。 */
 .rp-root .hx-day {
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   padding: 0;
-  /* 第 298 轮：明细与点阵间距改为 16px */
+  /* 明细与点阵间距改为 16px */
   margin-top: 16px;
-  /* 第 290 轮：明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
+  /* 明细高度按左列剩余空间受 max-height 约束（app.js hxDayFit），
      仅游戏列表内部滚动，点阵/数据卡/时间轴固定不动 */
   display: flex;
   flex-direction: column;
 }
-/* 第 293 轮：展开当日明细时数据卡暂时让位（收起即恢复），把整段左列空间留给游戏列表；
-   第 294 轮：六栏退役后 #health 恒空，空壳自动隐藏不占 flex gap */
+/* 展开当日明细时数据卡暂时让位（收起即恢复），把整段左列空间留给游戏列表；
+   六栏退役后 #health 恒空，空壳自动隐藏不占 flex gap */
 #view-replay .rp-stack.is-day-open #rp-sec-data, #view-replay #rp-sec-data:has(#health:empty) { display: none; }
 .rp-root .hx-day-list {
   flex: 1 1 auto;
@@ -155,7 +155,7 @@
   overflow-y: auto;
   padding-right: 6px;
 }
-/* 第 292 轮：隐藏汇总界面两个滚动条外观（游戏列表 + 右列时间轴），保留滚轮/触控滚动 */
+/* 隐藏汇总界面两个滚动条外观（游戏列表 + 右列时间轴），保留滚轮/触控滚动 */
 #view-replay .hx-day-list, #view-replay #rp-sec-timeline {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -163,24 +163,24 @@
 #view-replay .hx-day-list::-webkit-scrollbar, #view-replay #rp-sec-timeline::-webkit-scrollbar {
   display: none;
 }
-/* ---- 右列：时间轴（第 259 轮：月份切换加分隔线、字阶拉开层次）---- */
+/* ---- 右列：时间轴（月份切换加分隔线、字阶拉开层次）---- */
 .rp-root .timeline { padding-top: 2px; }
 .rp-root .tl-item { grid-template-columns: 88px 26px 1fr; position: relative; }
 .rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) {
-  /* 第 275 轮：按用户要求删除月份之间的分隔横线，只保留月份字的呼吸间距 */
+  /* 按用户要求删除月份之间的分隔横线，只保留月份字的呼吸间距 */
   padding-top: 18px;
 }
-/* 第 277 轮：左列（月份占位 + 周区间 + 周总时长）不参与行高计算 ——
+/* 左列（月份占位 + 周区间 + 周总时长）不参与行高计算 ——
    否则左列比其他列矮/高会吞掉或撑大周间距，右列卡片之间无法统一到 12px。
    内容溢出可见，排在下一行左列开头（月份占位留白）之上不会重叠。 */
-/* 第 278 轮：方案二 —— 顶部内边距 2px→0、周时长 margin-top 2px→0 且 line-height 1.2→1.05，
+/* 方案二 —— 顶部内边距 2px→0、周时长 margin-top 2px→0 且 line-height 1.2→1.05，
    左列整体更紧凑，周时长底部再上移约 7px，彻底避开下一周图标 */
 .rp-root .tl-left { padding: 0 4px 0 0; height: 0; }
 /* 跨月时上一周左列文字会溢出到本月顶部间距里；把月份标题及周日期下移（相对卡片顶部 5px），
    既让「2026.12 / 周区间 / 周时长」整块上移 5px 避开下一周图标，也与上一周周时长保持呼吸空间（右列卡片间距仍严格 18px） */
 .rp-root .tl-item:has(.tl-month:not(.tl-month-ph)) .tl-left { padding-top: 3px; }
 .rp-root .tl-month { font-size: 24px; font-weight: 500; letter-spacing: 0; color: var(--accent-2); }
-/* 第 279 轮：没有月份标题的周不再保留 28px 占位，周区间直接上移到时间轴闪光点高度；
+/* 没有月份标题的周不再保留 28px 占位，周区间直接上移到时间轴闪光点高度；
    配合 margin-top 6px 让周区间文字中线与圆点中心对齐。 */
 .rp-root .tl-month-ph { display: none; }
 .rp-root .tl-month-ph + .tl-week { margin-top: 6px; }
@@ -190,8 +190,8 @@
 .rp-root .tl-dot { top: 11px; width: 10px; height: 10px; box-shadow: 0 0 0 2px var(--ring); }
 .rp-root .tl-item:first-child .tl-node::before { top: 15px; }
 .rp-root .tl-item:last-child .tl-node::before { bottom: calc(100% - 15px); }
-/* 第 314 轮：海报整体放大到原尺寸的 1.2 倍；第 321 轮常规相邻两周基础间距 16→14px；
-   第 322 轮按用户要求改为 13px */
+/* 海报整体放大到原尺寸的 1.2 倍；此前常规相邻两周基础间距 16→14px；
+   此前按用户要求改为 13px */
 .rp-root .tl-body { padding: 0 0 13px 2px; }
 .rp-root .tl-games { gap: 8px; }
 .rp-root .tl-game { border-radius: 7px; box-shadow: none; }
@@ -200,7 +200,7 @@
 .rp-root .tl-game.sm { width: 88.8px; height: 40.8px; }
 .rp-root .tl-game.is-icon img { width: 30px; height: 30px; }
 .rp-root .tl-badge { font-size: 11px; padding: 0 5px; border-radius: 4px; right: 3px; bottom: 3px; }
-/* 第 319 轮：里程碑标签已删除；跨月前一周底部留白清零（仅保留下一月 18px 顶部间距） */
+/* 里程碑标签已删除；跨月前一周底部留白清零（仅保留下一月 18px 顶部间距） */
 .rp-root .tl-item:has(+ .tl-item .tl-month:not(.tl-month-ph)) .tl-body { padding-bottom: 0; }
 .rp-root .tl-item:last-child .tl-body { padding-bottom: 0; }
 
@@ -223,9 +223,9 @@
 }
 
 /* ---- 第 272/273 轮：桌面端「玩了什么」优化 ----
-   1) 第 272 轮数据小卡改 3 列 × 2 行；第 289 轮按用户要求恢复六栏一行（收紧内边距与数字字阶防折行）；
+   1) 此前数据小卡改 3 列 × 2 行；此前按用户要求恢复六栏一行（收紧内边距与数字字阶防折行）；
    2) 标题右侧扇形整体左移 6px，修正旋转外扩导致右缘超出内容边界 7px 的问题；
-   3) 第 273 轮：整个视图锁定在视口内 —— 标题+扇形（.rp-summary-head）与左列（点阵+数据卡）
+   3) 整个视图锁定在视口内 —— 标题+扇形（.rp-summary-head）与左列（点阵+数据卡）
       固定不动，只有右列时间轴（#rp-sec-timeline）在自身容器内滚动。 */
 
 @media (max-width: 860px) {
@@ -233,7 +233,7 @@
 .rp-fan { padding: 4px 10px 4px 0; }
 
 @media (min-width: 1101px) {
-  /* 第 302 轮：视口高度 = 吸顶页眉 172 + 视图 + 页脚；第 314 轮页脚总高 60→40px */
+  /* 视口高度 = 吸顶页眉 172 + 视图 + 页脚；此前页脚总高 60→40px */
   #view-replay.active {
     height: calc(100vh - 172px - 40px);
     padding: 8px 16px 0;
@@ -245,20 +245,20 @@
     flex-direction: column;
     padding: 0 21px;
   }
-  /* 第 285 轮：「玩了什么」标题放大 14px，收紧标题区与左列留白补偿高度，
+  /* 「玩了什么」标题放大 14px，收紧标题区与左列留白补偿高度，
      保持默认态数据卡完整可见、无需滚动 */
-  /* 第 315 轮：标题区下方留白 4→24px，让点阵与时间轴整体下移，
+  /* 标题区下方留白 4→24px，让点阵与时间轴整体下移，
      避开「玩了什么」与右侧扇形封面（扇形旋转后底缘约落在标题区下 9px 处）；
-     第 316 轮：再下移 24px（→48px）；第 320 轮：上移 12px（→36px）；第 321 轮：再上移 6px（→30px）；
-     第 322 轮：按用户要求再上移 8px（→22px）；第 323 轮：再上移 2px（→20px） */
+     再下移 24px（→48px）；上移 12px（→36px）；再上移 6px（→30px）；
+     按用户要求再上移 8px（→22px）；再上移 2px（→20px） */
   #view-replay .rp-summary-head {
     flex: none;
     padding: 2px 0 5px;
     margin-bottom: 20px;
   }
-  /* 第 291 轮：「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
+  /* 「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
      用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位；
-     第 318 轮：按用户要求「玩了什么」与扇形封面一起下移 12px ——
+     按用户要求「玩了什么」与扇形封面一起下移 12px ——
      标题撤掉 -12px 上移（→ 0），扇形容器 +12px，两者同幅下移且不动下方布局 */
   #view-replay .rp-fan { transform: translateY(12px); }
   #view-replay .rp-cols {
@@ -268,7 +268,7 @@
     align-items: stretch;
   }
   /* 左列自然高度收敛在 1440×900 的可用高度内（约 529px）；更矮的笔记本屏退回自身滚动，不致裁切 */
-  /* 第 290 轮：左列彻底固定不滚，超过 2 款游戏时只在 #hx-day .hx-day-list 内滚动 */
+  /* 左列彻底固定不滚，超过 2 款游戏时只在 #hx-day .hx-day-list 内滚动 */
   #view-replay .rp-stack {
     position: static;
     min-height: 0;

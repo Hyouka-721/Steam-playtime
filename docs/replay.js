@@ -1,5 +1,5 @@
 /* ============================================================
-   玩了什么 · 汇总视图专属模块（第 307 轮按需加载）
+   玩了什么 · 汇总视图专属模块（按需加载）
    首屏不下载本文件；首次进入 #view-replay 时由 app.js 注入并
    调用 window.__REPLAY__.mount(api) 注入宿主工具与状态。
    包含：一年点阵 + 当日明细（renderDrill）、游戏时间轴（renderTimeline）、
@@ -15,7 +15,7 @@ window.__REPLAY__ = {
     return day ? day.total_minutes ?? 0 : null;
   }
 
-  /* ---------- 统计口径（第 116 轮，用户：自 10.13 起缺数据的日子一律按 0 分钟补齐） ----------
+  /* ---------- 统计口径（，用户：自 10.13 起缺数据的日子一律按 0 分钟补齐） ----------
      范围 = [meta.tracking_since, meta.last_snapshot_date]：
        · 范围内缺记录 → 明确按 0 分钟处理（.l0 灰点，可点，气泡「游玩时长：0 min」，当日列表「这天没有游玩记录」）
        · 范围外（开始统计之前 / 最新快照之后还没到的日子）→ 仍是 .lna「尚未记录」，不可点
@@ -65,7 +65,7 @@ window.__REPLAY__ = {
     const root = $('hx-root');
     if (!tip || !root || !cell) return;
     const ds = cell.dataset.date;
-    /* 第 220 轮：同一格子里移动鼠标会反复触发 mouseover，每次都重写 innerHTML +
+    /* 同一格子里移动鼠标会反复触发 mouseover，每次都重写 innerHTML +
        两次 getBoundingClientRect（强制同步布局）。气泡可见且日期没变时直接跳过，
        同值早退（原 setHero 的同款思路）。重绘时 hxTipHide 会隐藏气泡，守卫自然失效。 */
     if (!tip.hidden && state.hxTipDate === ds) return;
@@ -92,9 +92,9 @@ window.__REPLAY__ = {
     state.hxTipDate = null;
   }
 
-  /* 第 290 轮：桌面固定布局下，按左列剩余空间给当日明细设 max-height，
+  /* 桌面固定布局下，按左列剩余空间给当日明细设 max-height，
      让超出 2 款的游戏只在 .hx-day-list 内滚动，点阵/时间轴固定不动。
-     第 293 轮：展开时数据卡让位隐藏，avail 直接按点阵下方整段空间算，
+     展开时数据卡让位隐藏，avail 直接按点阵下方整段空间算，
      下限 120px 保证至少完整容纳一行游戏（60px）加日期头。 */
   function hxDayFit() {
     const box = $('hx-day'), stack = document.querySelector('.rp-stack');
@@ -113,12 +113,12 @@ window.__REPLAY__ = {
   }
 
   /** 点阵下方：某一天的明细（点击格子后展开；再点同一天 = 收起）
-      第 112 轮：图标与排版改成与主页榜单行一致的**横图胶囊**（复用 capsuleHtml），
+      图标与排版改成与主页榜单行一致的**横图胶囊**（复用 capsuleHtml），
       并铺满面板宽度（原来 max-width 880 让右侧空了一大块）。 */
   function renderHxDay() {
     const box = $('hx-day');
     if (!box) return;
-    /* 第 118 轮（用户：切换日期时详情要平滑且布局稳定）：先记住旧高度，
+    /* 先记住旧高度，
        内容同步替换后再把容器高度从旧值过渡到新值，避免行数变化时整块突然抽高/塌陷。 */
     const oldH = box.hidden ? 0 : box.getBoundingClientRect().height;
     const ds = state.drill.sel;
@@ -147,7 +147,7 @@ window.__REPLAY__ = {
         }).join('')
       : `<p class="hx-none">${day || hxMinutes(ds) !== null ? '这天没有游玩记录。' : '这天还没有采集到数据。'}</p>`;
 
-    /* 第 296 轮：按用户要求删除日期/周几/合计头与 × 收起键，只保留游戏列表，
+    /* 按用户要求删除日期/周几/合计头与 × 收起键，只保留游戏列表，
        列表直接紧接点阵；收起仍可再点同一格或按 Esc。 */
     box.innerHTML = `<div class="hx-day-list">${rows}</div>`;
     box.hidden = false;
@@ -156,7 +156,7 @@ window.__REPLAY__ = {
     observeCapsules(box);
     hxDayFit();
 
-    /* 第 285 轮：展开/收起明细会改变左列高度，可能带出（或收掉）竖向滚动条，
+    /* 展开/收起明细会改变左列高度，可能带出（或收掉）竖向滚动条，
        使 #hx-root 可用宽度变化；按当前容器宽度重算格子与列间距，消除横向滚动条。 */
     const geo = $('hx-root')?.dataset.geo;
     if (geo) {
@@ -187,7 +187,7 @@ window.__REPLAY__ = {
   }
 
   /* ---------- 点阵几何：铺满面板宽度 + 月份之间留额外间隙 ----------
-     第 112 轮：用户反馈「点阵右侧留白过多」，要求「加大月份之间的间隙、适当增大列间距」。
+     用户反馈「点阵右侧留白过多」，要求「加大月份之间的间隙、适当增大列间距」。
      做法：不再用固定的 --hx（12.4px），而是按容器实测宽度反解出「格子边长 / 列间距 /
      月份间隙」三个值，让 53 列 + 11 个月份间隙刚好铺满。列模板由 JS 拼成
      `var(--hx) … var(--hx-mgap) …`，月份边界处插入一个更窄的「间隙列」（7 个 .hx-mgap 占满一列）。
@@ -195,18 +195,17 @@ window.__REPLAY__ = {
   function hxFit(cols, spaces) {
     const root = $('hx-root');
     if (!root) return;
-    /* 第 258 轮：星期列已删，点阵可用全宽 */
+    /* 星期列已删，点阵可用全宽 */
     const W = Math.max(220, root.clientWidth);
     const total = cols + spaces;
-    /* 第 112 轮（用户：加大月份间隙、增大列间距、减少右侧留白）：
-       不让格子吃掉全部余量 —— 先按「间距 ≈ 0.65 倍格子」定出边长（7~14px），
+    /* 不让格子吃掉全部余量 —— 先按「间距 ≈ 0.65 倍格子」定出边长（7~14px），
        剩下的宽度全摊给列间距；这样既铺满，又不会变成一排大方块。 */
-    /* 第 259 轮：拆成上下半年两段后列数减半，收紧间距系数并把上限提到 18px，
+    /* 拆成上下半年两段后列数减半，收紧间距系数并把上限提到 18px，
        让每格较全年单段显著放大（1440 下约 15px、390 下约 7.5px） */
-    /* 第 285 轮：列间距收紧（0.45→0.30）、格子上限 18→24；展开当日明细后若左列出现
+    /* 列间距收紧（0.45→0.30）、格子上限 18→24；展开当日明细后若左列出现
        竖向滚动条，renderHxDay 会按新宽度重算本函数，避免旧宽度顶出横向滚动条。
-       第 287 轮：用户反馈点偏大，间距系数 0.30→0.55 缩小格子边长；
-       第 288 轮：按用户要求再调到 0.75；第 289 轮：0.75→0.80
+       用户反馈点偏大，间距系数 0.30→0.55 缩小格子边长；
+       按用户要求再调到 0.75；0.75→0.80
        （1440 约 11.8px、1080 约 17.8px），点阵仍铺满容器、零横向溢出。 */
     const denom = cols + 0.7 * spaces + 0.80 * (total - 1);
     const c = Math.max(4, Math.min(24, W / denom));
@@ -245,7 +244,7 @@ window.__REPLAY__ = {
       days.push({ ds, min });
     }
 
-    /* ② 第 259 轮：点阵本身按上半年(1~6月) / 下半年(7~12月) 拆成两段独立
+    /* ② 点阵本身按上半年(1~6月) / 下半年(7~12月) 拆成两段独立
        7 行网格 —— 每段约 26 列而非全年 53 列，每个点因此放大约 60%。
        每段内仍按周排列、月份边界插间隙列，月份刻度对齐各自月份起点。 */
     let maxCols = 0, maxSpaces = 0;
@@ -292,7 +291,7 @@ window.__REPLAY__ = {
         if (ds === today) cls.push('is-today');
         if (ds === state.drill.sel) cls.push('is-sel');
         const live = min !== null;
-        /* 第 283 轮：恢复点击下钻的可访问性语义（第 253 轮纯展示时摘掉） */
+        /* 恢复点击下钻的可访问性语义（纯展示时摘掉） */
         const label = !live
           ? `${hxDateLabel(ds)}，尚未采集`
           : min > 0
@@ -327,7 +326,7 @@ window.__REPLAY__ = {
     /* ③ 两段共用同一套格子/间距变量，按实测宽度反解尺寸铺满 */
     hxFit(maxCols, maxSpaces);
 
-    /* ⑦ 年份选择器（第 261 轮：概览文字「2026 年 · 70 天有记录 · …」按用户要求删除） */
+    /* ⑦ 年份选择器（概览文字「2026 年 · 70 天有记录 · …」按用户要求删除） */
     const sel = $('hx-year');
     if (sel) {
       const ys = hxYears();
@@ -395,7 +394,7 @@ window.__REPLAY__ = {
     }
 
     const asc = [...weeks.values()].sort((a, b) => a.start.localeCompare(b.start));
-    /* 第 319 轮：按用户要求删除「游戏时长突破 Xh」里程碑标签及每 500h 累计跨档计算。 */
+    /* 按用户要求删除「游戏时长突破 Xh」里程碑标签及每 500h 累计跨档计算。 */
 
     const cap = (g, cls) => {
       const icon = ICON(g.appid, (state.meta.games_lifetime ?? {})[g.appid]?.img_icon_url);
@@ -426,9 +425,9 @@ window.__REPLAY__ = {
             return cap(g, cls);
           })
           .join('');
-        /* 第 118 轮（用户）：周日期下方补该周总游玩时间。
+        /* 周日期下方补该周总游玩时间。
            格式沿用时间轴角标同一把 hoursShort（2.7h / 45min），不另起口径。
-           第 119 轮（用户）：删掉「合计」前缀，左列只留时长，字体跟年份同一套。 */
+           删掉「合计」前缀，左列只留时长，字体跟年份同一套。 */
         const weekTotal = list.reduce((a, g) => a + (g.minutes ?? 0), 0);
         return `<div class="tl-item">
           <div class="tl-left">
@@ -446,14 +445,14 @@ window.__REPLAY__ = {
   }
 
   // ---------- ④ 数据页 ----------
-  /* 第 173 轮：游戏时长占比图。
+  /* 游戏时长占比图。
      口径 = Steam 终身累计（meta.games_lifetime 的 lifetime_minutes）——用户明确要求
      「所有游戏时长」而不是最近每日记录；取前 5，其余合并为 Others。
      美化：六个专用色相拉开，扇区留缝、中心挖空不放文字；图例只留名称 + 百分比，
      不写 title 属性（verify82 守全站零 title）。SVG 用 viewBox 缩放。 */
 
     function bindHx() {
-    const hxGrid = $('hx-root');  // 第 259 轮：事件委托到根，覆盖上下两段点阵
+    const hxGrid = $('hx-root');  // 事件委托到根，覆盖上下两段点阵
     if (hxGrid) {
       hxGrid.addEventListener('mouseover', (e) => {
         const c = e.target.closest('.hx-c');
@@ -471,8 +470,8 @@ window.__REPLAY__ = {
         if (hxMinutes(ds) === null) return false;
         state.drill.sel = state.drill.sel === ds ? null : ds;  // 同一天再点 = 收起
         renderDrill();
-        /* 第 113 轮：只有「明细完全在视口外」才轻推一下；第 296 轮日期头已删，直接以明细为基准。
-           第 273 轮后桌面端整页不滚、左列 .rp-stack 自身滚动，故优先滚左列。 */
+        /* 只有「明细完全在视口外」才轻推一下；此前日期头已删，直接以明细为基准。
+           后桌面端整页不滚、左列 .rp-stack 自身滚动，故优先滚左列。 */
         const box = $('hx-day');
         if (box && !box.hidden) {
           const r = box.getBoundingClientRect();
@@ -481,7 +480,7 @@ window.__REPLAY__ = {
             const dy = Math.min(r.top - 96, r.top - vh + 96);
             if (dy > 0) {
               const stack = document.querySelector('.rp-stack');
-              /* 第 290 轮：桌面左列已固定不滚（overflow:hidden），仅窄屏可滚左列时轻推 */
+              /* 桌面左列已固定不滚（overflow:hidden），仅窄屏可滚左列时轻推 */
               if (stack && getComputedStyle(stack).overflowY === 'auto' &&
                   stack.scrollHeight > stack.clientHeight + 1) {
                 stack.scrollBy({ top: dy, behavior: 'smooth' });

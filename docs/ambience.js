@@ -1,7 +1,7 @@
 /* ============================================================================
  * 氛围总控 · ambience.js   v=2
  * ---------------------------------------------------------------------------
- * 第 311 轮：三态按钮组缩成一颗小圆点（#ambience-seg 自身就是按钮）。
+ * 三态按钮组缩成一颗小圆点（#ambience-seg 自身就是按钮）。
  *   点击按 关 → 流星 → 雨滴 → 关 循环；悬停/聚焦时只显示当前名称。
  *   状态仍只存一个键：localStorage['ambience.mode'] = 'off' | 'meteor' | 'rain'，
  *   两页共用；旧数据迁移顺序不变（'fx-mode' → 'rain.enabled'）。
@@ -21,7 +21,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mode = 'off';
   var bootTimer = 0, bootTries = 0;
-  /* 第 171 轮：两个引擎分别记账，谁先到谁先应用，彼此不阻塞。 */
+  /* 两个引擎分别记账，谁先到谁先应用，彼此不阻塞。 */
   var fxSeen = false, rainSeen = false;
 
   function valid(v) { return v === 'off' || v === 'meteor' || v === 'rain'; }

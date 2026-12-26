@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch List</title>
-<!-- 第 88 轮：站点图标换成用户素材的「电影胶片」，favicon 去掉了暖白盘（用户要求）
+<!-- 站点图标换成用户素材的「电影胶片」，favicon 去掉了暖白盘（用户要求）
      16/32/48 = 标签页与书签，**纯透明**；亮蓝圆盘 (#2F88FF) + 黑环 + 白色圆孔，深浅标签条上都看得清。
      180 / 192 / 512 = iOS 桌面与 Android 主屏，必须铺实底（iOS 会把透明填成黑底）→ 纯白，保住黑环轮廓。
      文件名里的 97e35b7b 是源图哈希 —— 换素材就换文件名，不用动缓存版本号。
@@ -15,14 +15,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-watch-192-97e35b7b.png">
 <link rel="icon" type="image/png" sizes="512x512" href="img/icon-watch-512-97e35b7b.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon-watch-97e35b7b.png">
-<!-- 第 246 轮：花体字 base64 抽成两页共享的 font.css?v=5d93f21d（原内联在 watch.css，
+<!-- 花体字 base64 抽成两页共享的 font.css?v=a177d404（原内联在 watch.css，
      两页各存一份 14.7KB；共享后浏览器缓存命中，第二页零下载）。 -->
-<link rel="stylesheet" href="tokens.css?v=1454ddc4">
-<link rel="stylesheet" href="font.css?v=5d93f21d">
-<link rel="stylesheet" href="watch.css?v=d51a2e15">
-<link rel="stylesheet" href="rain.css?v=4637d578">
-<!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
-<link rel="stylesheet" href="motion.css?v=c7d2ec15">
+<link rel="stylesheet" href="tokens.css?v=20cde3ad">
+<link rel="stylesheet" href="font.css?v=a177d404">
+<link rel="stylesheet" href="watch.css?v=628a7108">
+<link rel="stylesheet" href="rain.css?v=9384981d">
+<!-- 流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
+<link rel="stylesheet" href="motion.css?v=4a5d8952">
 <!-- WATCH_BOOT_START -->
   <!-- 首屏数据内联（scripts/build/inline-watch.mjs 生成，请勿手改）：
        观影条目直接写进 HTML，刷新零请求秒渲染海报墙。
@@ -38,21 +38,21 @@
 <header class="w-header">
   <!-- 小黄人：与首页同一个形象，负责「退出观影记录」回到游戏时长页
        （首页上它负责进入，于是这个图标在全站就是两页之间的切换器） -->
-  <a class="w-home" href="index.html?stay=1" aria-label="退出观影记录，回到游戏时长">
+  <a class="w-home" href="index.html" aria-label="退出观影记录，回到游戏时长">
     <img src="img/minion-0ef9a202.webp" alt="小黄人" width="460" height="420" decoding="async">
   </a>
-  <!-- 2026-10-24 第 64 轮：标题兼作「回到顶部」按钮（页面滚很长时才用得上）。
-       第 66 轮：去掉 title 属性 —— 鼠标悬停会弹原生「回到页面顶部」提示，按需求移除；
+  <!-- 2026-10-24 标题兼作「回到顶部」按钮（页面滚很长时才用得上）。
+       去掉 title 属性 —— 鼠标悬停会弹原生「回到页面顶部」提示，按需求移除；
        无障碍语义仍在 aria-label 上，点击 / Enter / 空格的行为不变。
-       第 72 轮：页眉文案回到「My Watch List」，而 <title>（浏览器标签/站名）保持
+       页眉文案回到「My Watch List」，而 <title>（浏览器标签/站名）保持
        「Watch List」不变 —— 两处从此分工：页眉是品牌全称，站名是简称。 -->
   <h1 class="w-title" id="w-title" role="button" tabindex="0"
       aria-label="回到页面顶部">My Watch List</h1>
-  <!-- 史蒂夫：2026-10-24 第 56 轮从首页复制过来，**位置与尺寸与首页 .header-avatar 完全一致**
+  <!-- 史蒂夫：2026-10-24 此前从首页复制过来，**位置与尺寸与首页 .header-avatar 完全一致**
        （第三个 grid 单元、justify-self:end、132×132、≤480px 88×88、同一张素材、同一套 hover/active/focus 反馈）。
-       首页上它切换浅色主题，这里它是三视图切换的唯一入口（见第 306 轮注释）。
-       第 83 轮：全页不再有 title 悬停气泡，语义统一由 aria-label 承载（与首页一致）。 -->
-  <!-- 第 306 轮（用户）：史蒂夫头像成为三视图切换的**唯一按钮**，按
+       首页上它切换浅色主题，这里它是三视图切换的唯一入口（此前注释）。
+       全页不再有 title 悬停气泡，语义统一由 aria-label 承载（与首页一致）。 -->
+  <!-- 史蒂夫头像成为三视图切换的**唯一按钮**，按
        网格视图 → 时间轴视图 → 年度总结 → 网格视图 的顺序循环；右排「视图」按钮已删除。
        不动它的 role / tabindex / 点击区域与尺寸（verify56 C9 等历史契约仍成立），
        aria-pressed 继续表示「是否处于年度总结」，aria-label 指向下一视图。 -->
@@ -65,29 +65,29 @@
     <button type="button" class="w-seg-btn is-on" data-kind="all" aria-pressed="true">全部</button>
     <button type="button" class="w-seg-btn" data-kind="movie" aria-pressed="false">电影</button>
     <button type="button" class="w-seg-btn" data-kind="series" aria-pressed="false">剧集</button>
-    <!-- 第 73 轮：新增「番剧」类别（动画剧集），筛选条从三档变四档 -->
+    <!-- 新增「番剧」类别（动画剧集），筛选条从三档变四档 -->
     <button type="button" class="w-seg-btn" data-kind="anime" aria-pressed="false">番剧</button>
   </div>
-  <!-- 第 204 轮修订 D（用户）：把时间轴每年卷首那句短评挪到这里 ——
+  <!-- 此前修订 D（用户）：把时间轴每年卷首那句短评挪到这里 ——
        也就是修订 C 删掉「那年今日」后留下的位置：类型胶囊右侧、
        与胶囊同一水平线、无背景无边框，只剩一道细竖线 + 一句话。 -->
-  <!-- 第 204 轮修订 G：单击换一句、双击看这一句所属的片子。
+  <!-- 此前修订 G：单击换一句、双击看这一句所属的片子。
        做成可聚焦的按钮语义：键盘 Enter / 空格同样换句。 -->
   <div class="w-quote" id="w-quote" role="button" tabindex="0" hidden
        aria-label="换一句短评（双击可看这部电影）">
     <span class="w-quote-t" id="w-quote-t"></span>
   </div>
-  <!-- 第 72 轮：原「共 N 部」计数条改为排序切换（仅网格视图生效，时间轴恒按观影时间倒序）。
+  <!-- 原「共 N 部」计数条改为排序切换（仅网格视图生效，时间轴恒按观影时间倒序）。
        默认「观看时间」= 观影日期倒序，同日按上传时间正序（先上传居前）；
        「评分」= 高评分在前，无评分沉底。选择记 localStorage('watch-sort')。
 
-       第 92 轮：年报按钮从 .w-seg（左排）搬进这条右排胶囊，左排回到 4 个类型档位。
+       年报按钮从 .w-seg（左排）搬进这条右排胶囊，左排回到 4 个类型档位。
        - 网格视图：年报 + 观看时间 + 评分（三个并排）
        - 时间轴视图：只剩「年报」（两个排序按钮 hidden —— 排序本来就只对网格生效）
        - 年报展开：只剩「返回列表」（同一个按钮换文案，否则用户没法退出）
        所以右排容器本身**永不隐藏**，只隐藏里面的 .w-sort-btn。
 
-       第 306 轮（用户）：三视图切换全部收归史蒂夫头像，右排只留两个排序按钮（「视图」按钮已删）。
+       三视图切换全部收归史蒂夫头像，右排只留两个排序按钮（「视图」按钮已删）。
        ⚠️ 别给这两排再套一层 .w-bar-right：≤480 既有契约要求 .w-seg / .w-sort 各自
        flex:1 1 100% 撑满两行，多包一层会让首屏多出一行、海报起点从 330 推到 360。 -->
   <div class="w-sort" id="w-sort" role="group" aria-label="视图与排序">
@@ -99,7 +99,7 @@
 <main class="w-main">
   <!-- 网格视图 -->
   <section class="w-grid" id="w-grid" aria-label="海报墙"></section>
-  <!-- 第 164 轮：首屏快照恢复。watch.js 渲染完会把海报墙 / 时间轴的 HTML 存进
+  <!-- 首屏快照恢复。watch.js 渲染完会把海报墙 / 时间轴的 HTML 存进
        sessionStorage；这里在 watch.js 之前先恢复 —— 刷新时页面不会先空 500ms
        再整片出现（用户点刷新按钮看到的「海报墙整片消失再出现」）。
        数据到位后由 watch.js 原地覆盖。只用 sessionStorage，关标签页即清。 -->
@@ -126,7 +126,7 @@
   </script>
   <!-- 时间轴视图 -->
   <section class="w-tl" id="w-tl" aria-label="观影时间轴" hidden></section>
-  <!-- 第 91 轮 A4：纯前端派生统计，不新增任何数据字段；内容由 watch.js 的 renderStats() 填充 -->
+  <!-- A4：纯前端派生统计，不新增任何数据字段；内容由 watch.js 的 renderStats() 填充 -->
   <section class="w-stats" id="w-stats" aria-label="观影统计与年报" hidden></section>
 
   <!-- 空态：同时充当录入指引，避免用户不知道数据从哪来 -->
@@ -146,7 +146,7 @@
 </main>
 
 <footer class="w-foot">
-  <!-- 第 311 轮：页脚只留氛围圆点（更新于 / 总数 / 返回链接均已删） -->
+  <!-- 页脚只留氛围圆点（更新于 / 总数 / 返回链接均已删） -->
   <span class="ambience-switch" data-mode="meteor">
     <button type="button" class="ambience-dot" id="ambience-seg" aria-label="氛围：流星（点击切换）" aria-pressed="true">
       <span class="ambience-name" aria-hidden="true">流星</span>
@@ -157,7 +157,7 @@
 <!-- 手动添加：右下角加号 → 原生 <dialog> 表单 → 直接提交进 GitHub 仓库
      纯静态站没有后端，所以提交走 GitHub Contents API（Token 由用户在本机填一次）。
      表单字段与 scripts/watch-add.mjs 的参数一一对应，压图 / 哈希命名 / 去重合并规则也完全一致；
-     第 75 轮起海报除 640 主图外还会一起生成并上传 320 / 480 两张响应式变体。 -->
+     海报除 640 主图外还会一起生成并上传 320 / 480 两张响应式变体。 -->
 <button class="w-fab" id="w-fab" type="button" aria-label="添加观影记录">
   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
 </button>
@@ -178,7 +178,7 @@
             <span class="w-pick-ph" id="add-poster-ph">未选择</span>
           </div>
           <div class="w-pick-tip">
-            <!-- 第 86 轮 P2-2：原生 file input 的「Choose File / No file chosen」是浏览器内置英文，
+            <!-- P2-2：原生 file input 的「Choose File / No file chosen」是浏览器内置英文，
                  改不了字 → 视觉隐藏它，用 <label for> 自绘「选择海报」+ 文件名 -->
             <div class="w-file-row">
               <input class="w-file" type="file" id="add-poster" accept="image/*">
@@ -192,7 +192,7 @@
 
       <div class="w-field">
         <label class="w-label" for="add-title">片名<span class="w-req">必填</span></label>
-        <!-- 第 91 轮 A9：用原生 datalist 做「已有片名联想」—— 输入时就能看见库里已有的
+        <!-- A9：用原生 datalist 做「已有片名联想」—— 输入时就能看见库里已有的
              相近片名，从源头减少重复录入；候选由 watch.js 在每次 paint() 后填充。 -->
         <input class="w-input" type="text" id="add-title" placeholder="奥本海默" autocomplete="off" list="w-title-list">
         <datalist id="w-title-list"></datalist>
@@ -228,7 +228,7 @@
         </div>
       </div>
 
-      <!-- 第 100 轮：删除「上映日期」字段及其界面（第 91 轮 A3 加的入口）；
+      <!-- 删除「上映日期」字段及其界面（A3 加的入口）；
            排序 / 国别 / 标签并到同一行，复用 w-row-3（≤480 自动回单列）。
            国别与标签 label 的说明文字按用户要求一并删除。 -->
       <div class="w-row w-row-3">
@@ -265,7 +265,7 @@
     <footer class="w-add-foot">
       <p class="w-add-msg" id="w-add-msg" role="status"></p>
       <div class="w-add-actions">
-        <!-- 第 80 轮 P6：只在「编辑模式」出现的删除按钮（两段式确认，见 watch.js removeArmed）。
+        <!-- P6：只在「编辑模式」出现的删除按钮（两段式确认，见 watch.js removeArmed）。
              删除只动 JSON 里这一条，海报文件保留 —— 不会牵连共用同一张图的重看条目。 -->
         <button class="w-btn w-btn-danger" id="w-add-delete" type="button" hidden>删除这条</button>
         <button class="w-btn w-btn-ghost" id="w-add-cancel" type="button">取消</button>
@@ -276,7 +276,7 @@
 </dialog>
 
 <div class="w-toast" id="w-toast" role="status" hidden></div>
-<!-- 第 204 轮「翻一部」：随机翻出看过的一部，海报放大、短评完整展开。
+<!-- 此前「翻一部」：随机翻出看过的一部，海报放大、短评完整展开。
      不是检索工具，是制造重逢 —— 137 条短评现在只有机会露出第一行。 -->
 <div class="w-flip" id="w-flip" hidden>
   <div class="w-flip-scrim" id="w-flip-scrim"></div>
@@ -293,14 +293,14 @@
   </div>
 </div>
 
-<script src="watch.js?v=7fe3a2e6"></script>
+<script src="watch.js?v=8ff70a90"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
-<script src="motion.js?v=f350e4c5" defer fetchpriority="low"></script>
-<script src="fx.js?v=b5d89aa2" defer fetchpriority="low"></script>
-<script src="ambience.js?v=002abf11" defer fetchpriority="low"></script>
-<script src="rain.js?v=ec1fc066" async fetchpriority="low"></script>
+<script src="motion.js?v=3e13f251" defer fetchpriority="low"></script>
+<script src="fx.js?v=35cefa31" defer fetchpriority="low"></script>
+<script src="ambience.js?v=332037b8" defer fetchpriority="low"></script>
+<script src="rain.js?v=659f73a3" async fetchpriority="low"></script>
 <script>
-/* 第 75 轮：注册 Service Worker（docs/sw.js）。
+/* 注册 Service Worker（docs/sw.js）。
    海报是内容哈希命名的不可变资源，Pages 只给 max-age=600，刷新超 10 分钟就要
    102 张图逐一协商；SW 只对 img/watch/*.webp 走 cache-first，二次访问零网络，
    其余请求（html/css/js/watch.json）一律不拦截。file:// 等非安全上下文注册失败，静默忽略。 */

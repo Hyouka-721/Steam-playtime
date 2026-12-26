@@ -27,11 +27,10 @@ ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光
   /\.ambience-switch\[data-mode="rain"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
   /\.ambience-dot:hover::before \{ opacity: \.75; transform: scale\(1\.12\); \}/.test(rain) &&
   !/width: 8px;[^}]*opacity: \.38/.test(rain) && !/opacity: \.9;/.test(rain));
-ok('A3 版本串（replay.css / rain.css / home / watch）已同步',
+ok('A3 版本串（replay.css / rain.css / watch）已同步（第 324 轮门户页已删）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
   new RegExp(String.raw`rain\.css\?v=${V('rain.css')}`).test(html) &&
-  new RegExp(String.raw`rain\.css\?v=${V('rain.css')}`).test(fs.readFileSync('docs/watch.html', 'utf8')) &&
-  new RegExp(String.raw`rain\.css\?v=${V('rain.css')}`).test(fs.readFileSync('docs/home.html', 'utf8')));
+  new RegExp(String.raw`rain\.css\?v=${V('rain.css')}`).test(fs.readFileSync('docs/watch.html', 'utf8')));
 
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const errs = [];

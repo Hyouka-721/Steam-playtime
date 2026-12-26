@@ -10,7 +10,7 @@
  * · 颜色取自当前主题的 CSS 变量 --fx-meteor，随主题切换自动刷新
  * ---------------------------------------------------------------------------
  * 2026-10-18：按用户要求移除雨 / 雪两种效果，仅保留流星。
- * 2026-11-05 第 108 轮：视觉优化（不改风格 / 布局 / 功能）。
+ * 2026-11-05 视觉优化（不改风格 / 布局 / 功能）。
  *   目标从「橙色亮线划屏」改为「背景深处偶尔飘过一缕极淡暖光」：
  *   · 远 / 中 / 近三档层次 + 极淡静态微光尘底噪
  *   · 速度、亮度、尾迹长度全面下调，并按视口宽度缩放（窄屏更稀更短）
@@ -18,11 +18,11 @@
  *   · 内容区亮度衰减：核心内容上方自动更淡，避免划过文字 / 柱条
  *   · 每颗粒子出生时锁定颜色 → 主题切换时在屏粒子不突变
  *   · 每帧绘制次数受同屏上限约束；微光尘预渲染到离屏画布，只做一次 drawImage
- * 2026-11-05 第 109 轮：用户要求「流星的密度提高」。
+ * 2026-11-05 用户要求「流星的密度提高」。
  *   只回调生成节奏（生成率约翻倍、同屏上限 6→10、静默期缩短、最小间隔缩短），
  *   亮度 / 速度 / 尾迹 / 层次 / 渐隐 / 内容避让一律不动 —— 密度提高但仍是「极淡暖光」。
  *   窄屏仍按视口缩放；同屏上限 10 仍明显低于改造前的 18。
- * 2026-11-05 第 110 轮：用户要求「密度再翻倍，速度略微提高，不透明度提高，峰值亮度提高」。
+ * 2026-11-05 用户要求「密度再翻倍，速度略微提高，不透明度提高，峰值亮度提高」。
  *   四项分别落在 CONFIG.meteor 与 drawMeteor()：
  *   · 密度：生成率 [2.20,4.20]、同屏上限 20、最小间隔 0.16、静默 [0.02,0.10]
  *   · 速度：[240,460] → [280,530]（约 +17%，仍远低于改造前的 560–1050）
@@ -44,24 +44,24 @@
     // ---- 流星 ----
     meteor: {
       colorVar: '--fx-meteor',
-      spawnPerSec: [2.20, 4.20], // 第 110 轮：密度再翻倍（109 轮 1.10–2.10）
-      maxAlive: 20,              // 第 110 轮：同屏上限 10→20（仍按视口再缩）
-      speed: [280, 530],         // 第 110 轮：速度略微提高（109 轮 240–460；改造前 560–1050）
+      spawnPerSec: [2.20, 4.20], // 密度再翻倍（109 轮 1.10–2.10）
+      maxAlive: 20,              // 同屏上限 10→20（仍按视口再缩）
+      speed: [280, 530],         // 速度略微提高（109 轮 240–460；改造前 560–1050）
       length: [70, 170],         // 尾迹 px（原 110–260）
       thickness: [0.7, 1.5],     // 头部线宽 px（原 1.0–2.2）
-      alpha: [0.26, 0.46],       // 第 110 轮：峰值亮度提高（109 轮 0.20–0.36；改造前 0.35–0.72）
+      alpha: [0.26, 0.46],       // 峰值亮度提高（109 轮 0.20–0.36；改造前 0.35–0.72）
       halo: 4.6,                 // 外发光更宽
-      haloAlpha: 0.38,           // 第 110 轮：不透明度提高（109 轮 0.28）
+      haloAlpha: 0.38,           // 不透明度提高（109 轮 0.28）
       angleDeg: 30,              // 与水平线夹角，向左下划落
       angleJitter: 6,            // 方向轻微散布，不再全部平行
       ttl: [1.6, 2.6],           // 生命周期秒：保证单颗可见 ≥1.2s
       fadeInFrac: 0.14,          // 前段淡入
       fadeOutFrac: 0.32,         // 后段淡出（原来只有淡入，边缘会突断）
-      minGap: 0.16,              // 第 110 轮：最小生成间隔再减半（仍防扎堆）
-      silence: [0.02, 0.10],     // 第 110 轮：静默期再缩短，保留呼吸节奏
+      minGap: 0.16,              // 最小生成间隔再减半（仍防扎堆）
+      silence: [0.02, 0.10],     // 静默期再缩短，保留呼吸节奏
       spawnTop: [-0.14, 0.42],   // 出生 y 区间（视口高度比例），偏上
       spawnSideBias: 0.62,       // 偏向左右留白的概率
-      avoidAlpha: 0.82,          // 第 110 轮：不透明度提高 → 内容区衰减放松（109 轮 0.72）
+      avoidAlpha: 0.82,          // 不透明度提高 → 内容区衰减放松（109 轮 0.72）
     },
 
     /** 远 / 中 / 近三档：权重与速度 / 长度 / 粗细 / 亮度倍率
@@ -124,7 +124,7 @@
   function readColor() {
     colors.meteor = hexToRgb(cssVar(CONFIG.meteor.colorVar));
   }
-  /* 第 244 轮：refreshColors() 已删 —— 它只服务主题切换时的配色刷新。
+  /* refreshColors() 已删 —— 它只服务主题切换时的配色刷新。
      首页固定暖阳米单主题、观影页本就纯影院黑，两页都不再切主题，此函数成死代码。
      底噪仍由 resize() → buildDust() 正常生成，流星配色由启动时的 readColor() 读取。 */
 
@@ -203,7 +203,7 @@
   }
 
   function aliveCap() {
-    // 第 110 轮：直接随视口缩放，1440 → 20 颗，390 → 8 颗，窄屏仍保持稀疏
+    // 直接随视口缩放，1440 → 20 颗，390 → 8 颗，窄屏仍保持稀疏
     return Math.max(2, Math.round(CONFIG.meteor.maxAlive * scale));
   }
 
@@ -269,8 +269,8 @@
       // 让流星在深色背景里是一缕可辨的暖光，而不是一个几乎看不见的小点。
       const g = ctx.createLinearGradient(p.x, p.y, tailX, tailY);
       g.addColorStop(0, rgba(p.col, alpha));
-      g.addColorStop(0.28, rgba(p.col, alpha * 0.92)); // 第 110 轮：衰减放缓，尾迹更实
-      g.addColorStop(0.65, rgba(p.col, alpha * 0.52)); // 第 110 轮：同上（109 轮 0.42）
+      g.addColorStop(0.28, rgba(p.col, alpha * 0.92)); // 衰减放缓，尾迹更实
+      g.addColorStop(0.65, rgba(p.col, alpha * 0.52)); // 同上（109 轮 0.42）
       g.addColorStop(1, rgba(p.col, 0));
       ctx.strokeStyle = g;
       // ① 最外层宽光晕：负责「融进背景」
@@ -279,16 +279,16 @@
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tailX, tailY); ctx.stroke();
       // ② 中层实体光带：给尾迹可见宽度，但不抬高头部峰值
       ctx.lineWidth = p.thick * 2.4;
-      ctx.globalAlpha = 0.62; // 第 110 轮：不透明度提高（109 轮 0.45）
+      ctx.globalAlpha = 0.62; // 不透明度提高（109 轮 0.45）
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tailX, tailY); ctx.stroke();
       // ③ 细主线：只保留极窄的亮脊
       ctx.globalAlpha = 1;
       ctx.lineWidth = p.thick;
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tailX, tailY); ctx.stroke();
       // 头部改为两层柔光晕，不再是实心「针尖」
-      ctx.fillStyle = rgba(p.col, alpha * 0.22); // 第 110 轮：0.18→0.22
+      ctx.fillStyle = rgba(p.col, alpha * 0.22); // 0.18→0.22
       ctx.beginPath(); ctx.arc(p.x, p.y, p.thick * 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = rgba(p.col, alpha * 0.46); // 第 110 轮：0.38→0.46
+      ctx.fillStyle = rgba(p.col, alpha * 0.46); // 0.38→0.46
       ctx.beginPath(); ctx.arc(p.x, p.y, p.thick * 1.2, 0, Math.PI * 2); ctx.fill();
     }
   }
@@ -421,7 +421,7 @@
     }, 160);
   });
 
-  /* 第 244 轮：主题切换监听（MutationObserver on data-theme）已删 ——
+  /* 主题切换监听（MutationObserver on data-theme）已删 ——
      首页固定暖阳米、观影页纯影院黑，全站无主题切换，此监听永不触发。 */
 
   // 系统「减少动态效果」开关变化 → 立即生效

@@ -5,12 +5,12 @@
   const $ = (id) => document.getElementById(id);
   const ICON = (appid, hash) =>
     hash ? `https://media.steampowered.com/steamcommunity/public/images/apps/${appid}/${hash}.jpg` : null;
-  // 游戏横幅大图：第 84 轮起本地化到 docs/img/covers/<appid>.webp
+  // 游戏横幅大图：本地化到 docs/img/covers/<appid>.webp
   // （scripts/fetch-covers.mjs 生成，460 宽 q78，53 张合计约 1MB）。
   // 保留 CDN 地址做兜底：新入库、还没跑过脚本的游戏仍能显示封面。
   const CAPSULE_CDN = (appid) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`;
   const CAPSULE = (appid) => `img/covers/${appid}.webp`;
-  /* 第 93 轮：320 宽变体（scripts/cover-variants.mjs 生成，省约 47% 体积）。
+  /* 320 宽变体（scripts/cover-variants.mjs 生成，省约 47% 体积）。
      用 x 描述符而不是 w 描述符 —— 原图宽度不保证恒为 460（用户换过封面），
      而 x 描述符只表达「这是几倍图」，不依赖真实像素宽。
      榜单封面显示 130×60，所以 1x 拿 320、2x 拿原图刚好。 */
@@ -31,7 +31,7 @@
   function hydrateCapsule(img) {
     if (capsuleSeen.has(img)) return;
     capsuleSeen.add(img);
-    // 第 93 轮：先用 srcset 让浏览器按 DPR 选（1x 拿 320 变体、2x 拿原图），
+    // 先用 srcset 让浏览器按 DPR 选（1x 拿 320 变体、2x 拿原图），
     // 再设 src 作为最老浏览器的兜底。注意 srcset 必须先于 src 设，
     // 否则部分浏览器会先把 1x 的那张下载下来再被 srcset 覆盖。
     const set = img.dataset.srcset;
@@ -73,7 +73,7 @@
     ach: null,        // 成就数据：首屏只有 stats（轻量摘要），明细按需加载后才有 games
     achReady: false,  // 成就**明细**（games / achievements）是否已加载
     achLoading: null, // 明细加载中的 Promise（并发去重）
-    achGames: new Map(),      // 第 272 轮：按 appid 单独拉取的成就缓存（单游戏抽屉用）
+    achGames: new Map(),      // 按 appid 单独拉取的成就缓存（单游戏抽屉用）
     achGameLoading: new Map(), // 同 appid 并发去重
     days: new Map(),  // 'YYYY-MM-DD' -> day（全量；日历二级界面按日期直接取用）
     allDates: [],     // 有记录的日期索引（升序）
@@ -92,7 +92,7 @@
     const r = n % 60;
     return r === 0 ? `${h} h` : `${h} h ${r} min`;
   }
-  /* 第 179 轮（用户）：主卡数字改大字号排版 —— 小时数字大、分钟数字小、无区隔逗号
+  /* 主卡数字改大字号排版 —— 小时数字大、分钟数字小、无区隔逗号
      （参考 v2c-hero：「1464h 21min」，不是「1,464 h 21 min」）。返回 HTML 结构
      （.lv-h / .lv-m / .lv-u），由 countUp 的 asHTML 模式写入；榜单行的 hm 不变。 */
   function hmHero(m) {
@@ -194,7 +194,7 @@
     el.querySelector('#btn-reload')?.addEventListener('click', () => location.reload());
   }
 
-  // ---------- 主题（第 242 轮：首页固定暖阳米单主题）----------
+  // ---------- 主题（首页固定暖阳米单主题）----------
   /* 用户放弃影院黑，主题切换与液体揭示动画整套移除：
      首页 data-theme 由 <head> 内联脚本写死 cream，不再有 cinema / 随天色切换 / 按钮切换。
      paintRankColors / rankColor 保留（固定 cream 后自动走浅色档）。
@@ -293,7 +293,7 @@
     return state.achLoading;
   }
 
-  /* 第 272 轮：单游戏抽屉按 appid 拉成就明细（data/achievements/{appid}.json，几 KB~几十 KB），
+  /* 单游戏抽屉按 appid 拉成就明细（data/achievements/{appid}.json，几 KB~几十 KB），
      不再为一个游戏下载整包 400KB；老快照没有拆分文件时回退整包 ensureAchDetail。 */
   function ensureAchGame(appid) {
     const key = String(appid);
@@ -330,9 +330,9 @@
     const asOf = state.meta.last_snapshot_date;
     clearCardSkeleton(); // 有值了就把占位块撤掉（HTML 里预置的 sk-value 类）
 
-    // 第 253 轮：四张统计卡废除，首页只留超大总游玩时长（hmHero 结构化大数字）
+    // 四张统计卡废除，首页只留超大总游玩时长（hmHero 结构化大数字）
     countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true, state.meta.generated_at);
-    // 第 268 轮：总时长右侧节奏柱状图；第 313 轮改为近 12 个自然月
+    // 总时长右侧节奏柱状图；改为近 12 个自然月
     renderMonths();
 
     const dr = $('data-range');
@@ -343,7 +343,7 @@
     }
   }
 
-  /* 第 268 轮：主界面总时长右侧的节奏柱状图；第 313 轮改为近 12 个自然月。
+  /* 主界面总时长右侧的节奏柱状图；改为近 12 个自然月。
      · 不显示标题/刻度/坐标轴，只有 12 根柱子（当前月为最右一根，实心强调色）；
      · 口径取「游戏时间轴」同源数据：每日记录的 total_minutes + 仅用于时间轴的
        历史补录 meta.timeline_extra，按自然月汇总（两者与时间轴展示口径一致）；
@@ -431,7 +431,7 @@
     if (tip) tip.hidden = true;
   }
 
-  /* 第 148 轮：首屏快照。用户要的是“刷新只更新数字”，而不是整页先空再重建。
+  /* 首屏快照。用户要的是“刷新只更新数字”，而不是整页先空再重建。
      每次渲染完成后把五张卡的最终文本与榜单 HTML 存进 sessionStorage；
      index.html 在 app.js 之前用内联脚本恢复，app.js 到位后再原地覆盖。
      这样即使 app.js / 数据要等几秒，页面也不会先变成空白。
@@ -440,7 +440,7 @@
   function savePaintSnapshot() {
     try {
       const s = state.meta?.stats ?? {};
-      const cards = [hmHero(s.lifetime_minutes ?? 0)]; // 第 253 轮：只剩超大总时长
+      const cards = [hmHero(s.lifetime_minutes ?? 0)]; // 只剩超大总时长
       const list = $('lt-list');
       if (!list || list.querySelector('.sk-row')) return;
       sessionStorage.setItem(PAINT_KEY, JSON.stringify({ schema: 1, cards, list: list.innerHTML }));
@@ -462,7 +462,7 @@
     return map;
   }
 
-  /* 第 203 轮（用户：「只做第三项的色阶切换」）：颜色不再按名次发固定色，
+  /* 颜色不再按名次发固定色，
      改为编码「近 14 天活跃度」—— 条长说累计，颜色说最近，两个维度不再冗余。
 
      旧实现 topPalette 按名次取色（#ff9243 / #33a1ff / …），颜色纯属装饰，
@@ -485,7 +485,7 @@
     return Math.max(0, Math.min(1, t));
   }
 
-  /** 色阶取样：第 242 轮首页固定暖阳米单主题，色阶只用浅色档（白底上压明度才不刺眼）。
+  /** 色阶取样：此前首页固定暖阳米单主题，色阶只用浅色档（白底上压明度才不刺眼）。
    *  原 dark 深色档随影院黑一并移除（观影页独立，不走本文件）。 */
   function rankColor(t) {
     const hue = 212 + t * 174;
@@ -502,11 +502,11 @@
   }
 
   const barStyle = (pct) => `width:${pct}%`;
-  /* 榜单行序号的头三枚奖牌类名（第 203 轮把 noCls 从旧调色板块里挪出来，
+  /* 榜单行序号的头三枚奖牌类名（把 noCls 从旧调色板块里挪出来，
      它和配色无关，只是给 .rank-no 加 r1/r2/r3） */
   const noCls = (i) => (i < 3 ? ` r${i + 1}` : '');
 
-  /* 「最近游玩」首行日期上方的「游玩日历」入口图标 —— **第 87 轮已删除**：
+  /* 「最近游玩」首行日期上方的「游玩日历」入口图标 —— **此前已删除**：
      它负责的「点日期看当天玩了哪些游戏、各多久」已并入「游戏时长」下钻里的
      月历热力图（点格子打开当日明细浮层），所以这个绝对定位的小按钮、它的
      CSS（.cal-icon-btn / --cal-lift 那一套对位算法）与 #recent-list 的点击委托
@@ -543,7 +543,7 @@
       const icon = ICON(g.appid, g.img_icon_url);
       const pct = Math.max(g.lifetime_minutes > 0 ? 1.5 : 0, (g.lifetime_minutes / max) * 100);
       const playing = (recent.get(g.appid) ?? 0) > 0;
-      /* 2026-11-03（第 102 轮回退后）：日期下面那行相对时间（「9 天前」）已按用户要求删除。
+      /* 2026-11-03（回退后）：日期下面那行相对时间（「9 天前」）已按用户要求删除。
          原来的 daysAgoOf / relDay 两个函数与 .rank-last 的 data-rel 属性一并移除，
          CSS 侧的 .rank-last[data-rel]::after 也删了 —— 日期恢复成单行纯日期。 */
       // 2026-10-20：累计榜已不再挂载日历入口（该入口收敛到「最近游玩」，
@@ -563,11 +563,11 @@
       // （见 style.css .rank-capsule-wrap / .ring-*）。img 自身不加任何类，
       // 宽高与 object-fit 保持原样，网格列宽、行高、序号位置全不受影响。
       const isPerfect = perfect.has(String(g.appid));
-      /* 第 202 轮：已游玩的行成为「档案抽屉」的入口。
+      /* 已游玩的行成为「档案抽屉」的入口。
          只给有游玩记录的行加 role/tabindex —— 未启动的 0 游戏不开抽屉，
          否则 55 行里会混进一批点了只显示 0 的空壳，且键盘要 Tab 过更多行。 */
       const clickable = g.lifetime_minutes > 0;
-      /* 第 203 轮：条色不再是按名次的固定色，改为「近 14 天活跃度」色阶。
+      /* 条色不再是按名次的固定色，改为「近 14 天活跃度」色阶。
          data-t 存归一值，渲染后由 paintRankColors() 按当前主题上色。 */
       const daysAgo = daysAgoOf(g);
       const t = rankT(daysAgo, maxDays);
@@ -581,8 +581,8 @@
         </div>`;
     };
 
-    /* 第 307 轮：榜单分层 —— 默认只展开头部 RANK_TOP 名，长尾按需折叠。
-       第 309 轮：默认前 10 → 15 名；其余已游玩长尾与从未启动游戏合并进同一个
+    /* 榜单分层 —— 默认只展开头部 RANK_TOP 名，长尾按需折叠。
+       默认前 10 → 15 名；其余已游玩长尾与从未启动游戏合并进同一个
        #tail-list，由唯一折叠栏「其余 N ▾ / 收起 ▴」统一展开/收起，序号仍连续。
        折叠区行仍一次性渲染（hidden），展开时才由 observeCapsules 登记图片请求。 */
     const RANK_TOP = 15;
@@ -602,15 +602,14 @@
     }
 
     box.innerHTML = html;
-    paintRankColors();   // 第 203 轮：按当前主题给色阶上色（必须在 innerHTML 之后）
+    paintRankColors();   // 按当前主题给色阶上色（必须在 innerHTML 之后）
     observeCapsules(box); // 登记新渲染出的胶囊图（视口临近才真正下载）
     if (foldCount) bindFoldToggle('tail-toggle', 'tail-list', `其余 ${foldCount} ▾`, '收起 ▴');
     fitRankRows();
-    savePaintSnapshot(); // 第148轮：渲染完成即存首屏快照，下次刷新先恢复再更新
+    savePaintSnapshot(); // 渲染完成即存首屏快照，下次刷新先恢复再更新
   }
 
   /* ---------- 首屏「恰好 N 款」：按视口反解榜单行高 ----------
-     第 117 轮（用户：第 9 款的海报会露出边缘，要首屏完整展示 8 款、不出现第 9 款的碎片）：
      不写死行高，而是「让折线落在行与行之间」——
        ① 先试 8 行：行高 = (折线可用高度 − 7×行距) / 8；
        ② 行高落在观感带 [74, 100] 内 → 就是 8 行；
@@ -620,10 +619,10 @@
   /* ⚠️ pad 必须 ≤ gap：这样「最后一行底 + gap」才会落到折线以下，
      否则下一行会从折线上冒出一条几像素的边（正是用户截图里的问题）。
      第 117b 轮：gap 8 → 6（用户要求回退），pad 同步收到 4，留 2px 余量防亚像素舍入。 */
-  /* 第 308 轮：行距 6 → 3px（与 .rank-list gap 同步）；pad 4 → 2 保持「pad ≤ gap」
+  /* 行距 6 → 3px（与 .rank-list gap 同步）；pad 4 → 2 保持「pad ≤ gap」
      且留 1px 余量，否则第 9 行会从视口底部冒出一条边。首帧 HTML 内联脚本同步改。 */
   const RANK_FIT = { rows: 8, gap: 3, min: 54, max: 100, pad: 2 };
-  /* 第 307 轮：#c-lifetime 的 900ms 数字滚动会让 #lh-hero 高度短暂塌缩，
+  /* #c-lifetime 的 900ms 数字滚动会让 #lh-hero 高度短暂塌缩，
      期间按第一行顶边反解行高会得到偏大的值；动画结束再重算，避免闪跳与 CLS。 */
   let heroCountAnimating = false;
 
@@ -685,7 +684,7 @@
      近两周总时长仍由「最近游玩」概览卡展示，数据来源与口径不变。 */
 
   // ---------- ①c 二级界面（下钻）：按月热力图 ----------
-  /** 2026-10-31 第 86 轮：原来的「累计柱状 + 每日折线」（ECharts，按需还要联网拉 ~1MB）
+  /** 2026-10-31 原来的「累计柱状 + 每日折线」（ECharts，按需还要联网拉 ~1MB）
       整体换成**按月热力图**。用户要的是「哪几天玩得多」的强弱，不是精确曲线；
       顺带把 ECharts 这个最大的外部依赖从站点里彻底摘掉。 */
 
@@ -697,11 +696,11 @@
            · games[] = [{appid, name, minutes, is_new}] 就是点击后那天的列表
            · 该日无对象 = 还没采集到（.lna 空心点），与「有记录但 0 分钟」区分开
      ⚠️ 与旧「两个月并排日历」是完全不同的 DOM（.hx-*）：旧套件里断言 .hc / .heat-mb /
-        .heat-nav / .hm-title 的会失效 —— 第 111 轮起由 verify111 守新契约。 */
+        .heat-nav / .hm-title 的会失效 —— 由 verify111 守新契约。 */
 
   /** 某天的总分钟数；返回 null = 那天没有记录
-      （第 115 轮：删除「下钻单个游戏」后不再有「某款游戏那天玩了多久」的口径） */
-  /* 第 307 轮：一年点阵、当日明细与 renderDrill 已移入按需加载的 replay.js */
+      （删除「下钻单个游戏」后不再有「某款游戏那天玩了多久」的口径） */
+  /* 一年点阵、当日明细与 renderDrill 已移入按需加载的 replay.js */
   const achDate = (ts) => {
     if (!ts) return null;
     return new Date(ts * 1000 + 8 * 3600 * 1000).toISOString().slice(0, 10);
@@ -721,7 +720,7 @@
   /* ---------- 高亮判定（2026-10-19）----------
      两条规则：
        ① 成就名：全球完成率**严格小于** 10% → 文字金色（.is-gold）
-       ② 游戏胶囊图：全部成就已解锁 → 描一圈多色流动渐变（第 28 轮起，
+       ② 游戏胶囊图：全部成就已解锁 → 描一圈多色流动渐变（，
           由原来的纯金 box-shadow 改为 .rank-capsule-wrap 内的 .ring-* 环层）
      判定集中在这里，阈值具名，避免条件散落各处。 */
 
@@ -769,7 +768,7 @@
     return out;
   }
 
-  /* 胶囊图 DOM（2026-10-19 第 28 轮）：外面套一层 .rank-capsule-wrap。
+  /* 胶囊图 DOM（2026-10-19 此前）：外面套一层 .rank-capsule-wrap。
      为什么套：全成就的「多色流动渐变环」由多个绝对定位子元素组成，
      而 img 本身是 grid 的直接子项——直接在 img 上加 ::before/::after
      会让它变成 grid item、多占一列，整个列表错位。
@@ -805,7 +804,7 @@
 
   /* 旧游戏时长占比环形图（renderGameShare / PIE_COLORS / pieArc）已随数据报告面板删除。 */
 
-  /** 第 264 轮：从 meta.generated_at（UTC ISO）取北京时间「小时:分钟」 */
+  /** 从 meta.generated_at（UTC ISO）取北京时间「小时:分钟」 */
   function dataUpdateHM(iso) {
     if (!iso) return '—';
     const t = Date.parse(iso);
@@ -815,7 +814,7 @@
     return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
   }
 
-  /* 第 294 轮：六栏数据卡全部退役，仅保留「最新快照日 + 数据更新时间」的数字，
+  /* 六栏数据卡全部退役，仅保留「最新快照日 + 数据更新时间」的数字，
      合并成页脚一句「数据更新于MM-DD HH:MM」，取代原固定文案「数据每日 23:30…」。 */
   function renderHealth() {
     const el = $('footer-updated');
@@ -826,7 +825,7 @@
     }
   }
 
-  /* 第 269 轮：「玩了什么」标题右侧的「最近玩过」封面扇形叠放（方案 D）。
+  /* 「玩了什么」标题右侧的「最近玩过」封面扇形叠放（方案 D）。
      取最近游玩日期最晚的至多 4 款已玩游戏，封面用已本地化的 CAPSULE 资源；
      纯装饰、不承载点击；图片懒加载 —— 「玩了什么」视图默认隐藏，切过去才真正请求封面。 */
   function renderReplayFan() {
@@ -839,13 +838,13 @@
       .slice(0, 4);
     if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
-    /* 第 305 轮：扇形图片内容区仅 144×64px，1x 屏走 320 变体（460→320 二次有损）会让
+    /* 扇形图片内容区仅 144×64px，1x 屏走 320 变体（460→320 二次有损）会让
        封面文字边缘发糊（锐度实测 3322 vs 460 原图 5904）。扇形单独固定用 460 原图，
        不加 srcset；榜单/时间轴仍走 CAPSULE_SET 的 320 变体省流量。 */
     box.innerHTML = list.map((g) =>
       `<img src="${CAPSULE(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="eager" decoding="async">`
     ).join('');
-    /* 第 272 轮：4 张封面等全部就绪后再一起淡入，避免逐张出现、右缘已左修正对齐 */
+    /* 4 张封面等全部就绪后再一起淡入，避免逐张出现、右缘已左修正对齐 */
     const imgs = [...box.querySelectorAll('img')];
     let left = imgs.length;
     const ready = () => {
@@ -870,7 +869,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    // 第 266 轮：click 后立刻 revoke 会让浏览器来不及取走 blob，改为延迟释放
+    // click 后立刻 revoke 会让浏览器来不及取走 blob，改为延迟释放
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
@@ -901,7 +900,7 @@
   /** 一周从周一起算，与 renderTimeline 的 weekStart 保持一致 */
   const todayStr = () => ymd(new Date());
 
-  // ================= 第 83 轮新增模块 =================
+  // ================= 新增模块 =================
   /* 用户 2026-10-31 点名的一批体验改动：#7 热力图 / #8 封面主色进度条 / #10 悬停底纹
      #11 数字滚动+视图过渡 / #12 勋章墙 / #14 临门一脚推荐 / #15 阶段报告
      #18 单游戏详情升级 / #19 深链 / #21 周目标与节奏。
@@ -909,8 +908,8 @@
 
   /** 数字滚动：从 0 滚到 to。尊重 prefers-reduced-motion；0 值直接落地。
       fmt 收到的是浮点数，由调用方决定怎么格式化（整数 / 一位小数 / 时间串）。
-     第 179 轮：asHTML=true 时走 innerHTML（主卡大数字排版是结构化 HTML）。
-     第 195 轮（A2）：version = 数据版本（meta.generated_at）。同版本重复渲染直接落地
+     asHTML=true 时走 innerHTML（主卡大数字排版是结构化 HTML）。
+     version = 数据版本（meta.generated_at）。同版本重复渲染直接落地
      ——首屏快照恢复时数字已在位、不再从 0 重滚；只有新快照到达（版本变化）才重播。 */
   const countVersions = new WeakMap();
   function countUp(el, to, fmt, asHTML, version) {
@@ -935,10 +934,10 @@
     requestAnimationFrame(tick);
   }
 
-  /* 第 312 轮：删除 #10 悬停底纹（#hero-bg / setHero）—— 跟随封面的整页背景色太花哨，
+  /* 删除 #10 悬停底纹（#hero-bg / setHero）—— 跟随封面的整页背景色太花哨，
      改为只在行内做局部反馈（封面微抬 + 行底色/左侧强调条，见 style.css）。 */
 
-  /* 第 262 轮：周目标与环比节奏模块随圆环退役；旧「全成就勋章墙」与阶段报告面板均已删除。 */
+  /* 周目标与环比节奏模块随圆环退役；旧「全成就勋章墙」与阶段报告面板均已删除。 */
 
   /* ---------- #19 深链 ---------- */
   function syncHash() {
@@ -950,7 +949,7 @@
     const h = (location.hash || '').replace(/^#\/?/, '');
     if (!h) return false;
     const key = h.split('/').filter(Boolean)[0];
-    // 第 253 轮：顶层只剩 lifetime / replay 两个视图；旧深链统一落到汇总页
+    // 顶层只剩 lifetime / replay 两个视图；旧深链统一落到汇总页
     if (key === 'lifetime' || key === 'replay' || key === 'recent' || key === 'timeline' || key === 'data' || key === 'ach') {
       switchView(key === 'lifetime' ? 'lifetime' : 'replay', { instant: true });
       return true;
@@ -958,7 +957,7 @@
     return false;
   }
 
-  /* 第 249 轮：史蒂夫头像双向切换「游戏时长 ↔ 玩了什么」，取代原返回按钮 */
+  /* 史蒂夫头像双向切换「游戏时长 ↔ 玩了什么」，取代原返回按钮 */
   function rpSyncSteve() {
     const steve = $('steve-replay');
     if (!steve) return;
@@ -970,7 +969,7 @@
 
   /* ---------- 新增交互的一次性绑定（放在 bind() 之后调用，避免改动原函数体） ---------- */
   function bindMore() {
-    // 第 249 轮：史蒂夫头像在「游戏时长」与「玩了什么」之间双向切换（点击 / Enter / 空格）
+    // 史蒂夫头像在「游戏时长」与「玩了什么」之间双向切换（点击 / Enter / 空格）
     const steve = $('steve-replay');
     if (steve) {
       const toggle = () => switchView(state.view === 'replay' ? 'lifetime' : 'replay');
@@ -981,11 +980,11 @@
       rpSyncSteve();
     }
     const list = $('lt-list');
-    /* 第 115 轮：勋章墙与「临门一脚」里的 [data-appid] 徽章原本点击会下钻到单游戏详情，
+    /* 勋章墙与「临门一脚」里的 [data-appid] 徽章原本点击会下钻到单游戏详情，
        下钻删除后它们只是展示用的标记（悬停不再触发整页背景）。 */
     window.addEventListener('hashchange', () => { applyHash(); });
 
-    /* 第 202 轮：档案抽屉的入口与关闭路径。
+    /* 档案抽屉的入口与关闭路径。
        入口挂在 #lt-list 上做事件委托 —— 榜单是整块重渲的（renderLifetime 会覆盖 innerHTML），
        逐行绑定会随每次重渲失效，委托则一直有效。 */
     if (list) {
@@ -1001,7 +1000,7 @@
         e.preventDefault();
         openGameDrawer(row.dataset.appid);
       });
-      /* 第 271 轮：悬停榜单行停留 150ms 再预取成就明细（避免只是划过就白下 395KB）；
+      /* 悬停榜单行停留 150ms 再预取成就明细（避免只是划过就白下 395KB）；
          ensureAchDetail 幂等，点开抽屉时数据多半已就绪，不再等「读取中」 */
       let achHoverT = 0;
       list.addEventListener('mouseover', (e) => {
@@ -1014,7 +1013,7 @@
       });
       list.addEventListener('mouseleave', () => clearTimeout(achHoverT));
     }
-    /* 第 276 轮：抽屉右上角 × 关闭键已按用户要求移除；点遮罩与 Esc 仍可关闭 */
+    /* 抽屉右上角 × 关闭键已按用户要求移除；点遮罩与 Esc 仍可关闭 */
     const gdScrim = $('gd-scrim');
     if (gdScrim) gdScrim.addEventListener('click', closeGameDrawer);
     document.addEventListener('keydown', (e) => {
@@ -1022,8 +1021,8 @@
     });
   }
 
-  /* ---------- ①e 单游戏档案抽屉（第 202 轮） ----------
-     历史背景：第 115 轮曾删掉过「单游戏下钻」，但原因不是功能没价值，而是旧版坏了 ——
+  /* ---------- ①e 单游戏档案抽屉 ----------
+     历史背景：此前曾删掉过「单游戏下钻」，但原因不是功能没价值，而是旧版坏了 ——
      用户当时的原话是「从累计拐点进某款游戏时没反应、不可点击」，旧入口是个隐形热区。
      本版从榜单整行进入，行本身有 pointer 光标、focus-visible 描边，不再有看不见的热区。
 
@@ -1062,7 +1061,7 @@
     });
   }
 
-  /** 第 270 轮：单游戏详情柱状图的自定义悬停气泡（替代原生 title，米色卡片与全站气泡一致） */
+  /** 单游戏详情柱状图的自定义悬停气泡（替代原生 title，米色卡片与全站气泡一致） */
   function gdTipShow(col) {
     const box = $('gd-bars');
     const tip = $('gd-tip');
@@ -1070,7 +1069,7 @@
     if (!tip.hidden && tip.dataset.start === col.dataset.start) return;
     const min = Number(col.dataset.min) || 0;
     tip.dataset.start = col.dataset.start;
-    /* 第 275 轮：与主界面 .lw-tip 同款时间段格式（MM-DD ~ MM-DD，不显示年份） */
+    /* 与主界面 .lw-tip 同款时间段格式（MM-DD ~ MM-DD，不显示年份） */
     const endDay = addDaysStr(col.dataset.start, 6);
     tip.innerHTML = `<b>${min ? hm(min) : '无记录'}</b><span>${col.dataset.start.slice(5)} ~ ${endDay.slice(5)}</span>`;
     tip.hidden = false;
@@ -1111,7 +1110,7 @@
     cap.onload = () => cap.classList.add('is-loaded');
     cap.src = CAPSULE(appid);
 
-    /* 第 273 轮：第二张卡片「记录内 51 h 8 min」改为「时长占比 36.1%」（字体/位置沿用同一卡片） */
+    /* 第二张卡片「记录内 51 h 8 min」改为「时长占比 36.1%」（字体/位置沿用同一卡片） */
     const grandTotal = Object.values(state.meta.games_lifetime ?? {})
       .reduce((a, g) => a + Math.max(0, g.lifetime_minutes ?? 0), 0) || 1;
     const sharePct = (((meta.lifetime_minutes || 0) / grandTotal) * 100).toFixed(1);
@@ -1124,17 +1123,17 @@
       kpi('累计时长', hm(meta.lifetime_minutes)) +
       kpi('时长占比', sharePct + '%') +
       kpi('单日峰值', peak ? hm(peak[1]) : '—', peak ? peak[0] : '') +
-      /* 第 205 轮：购买日期来自 data/overrides/purchase-dates.json；
-         第 208 轮：改为「购买信息」—— 价格来自 purchase-prices.json（build 下发 purchase_price），
-         大字价格（¥ 与数字间一个空格）与小字日期并到同一行（复用第 206 轮单日峰值的 .gd-kpi-x 同行样式）。
-         第 209 轮：日期改为横线格式 2025-04-14（与单日峰值日期一致）；价格 0（免费）也照样显示 ¥ 0。 */
+      /* 购买日期来自 data/overrides/purchase-dates.json；
+         改为「购买信息」—— 价格来自 purchase-prices.json（build 下发 purchase_price），
+         大字价格（¥ 与数字间一个空格）与小字日期并到同一行（复用此前单日峰值的 .gd-kpi-x 同行样式）。
+         日期改为横线格式 2025-04-14（与单日峰值日期一致）；价格 0（免费）也照样显示 ¥ 0。 */
       kpi('购买信息',
         meta.purchase_price == null ? '—' : '¥ ' + meta.purchase_price,
         meta.purchased_at ? String(meta.purchased_at) : '');
 
     const weeks = gdWeeks(appid, 12);
     const max = Math.max(1, ...weeks.map((w) => w.minutes));
-    /* 第 274 轮：柱状图与主界面 .lw-bar 同款（暖金渐变 + 右侧本周实心强调），
+    /* 柱状图与主界面 .lw-bar 同款（暖金渐变 + 右侧本周实心强调），
        去掉柱下日期标注，所有柱子从同一底线生长；悬停气泡 gdTipShow 仍走 data 属性 */
     $('gd-bars').innerHTML = weeks
       .map((w, i) => {
@@ -1151,7 +1150,7 @@
     $('gd-week-note').textContent = weeks.length ? `合计 ${hm(tracked)}` : '';
 
     const achBox = $('gd-ach'), achNote = $('gd-ach-note');
-    /* 第 272 轮：加载中提示文字 + 骨架（骨架等高防跳动），成就明细按 appid 单独加载 */
+    /* 加载中提示文字 + 骨架（骨架等高防跳动），成就明细按 appid 单独加载 */
     achBox.innerHTML = '<p class="gd-ach-loading">正在读取成就…</p><div class="gd-ach-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
     achNote.textContent = '';
     ensureAchGame(appid).then((rec) => {
@@ -1166,14 +1165,14 @@
         return;
       }
       achNote.textContent = `${rec.unlocked ?? list.length} / ${rec.total ?? list.length} 项`;
-      /* 第 221 轮补完：不再只显示最近 40 项 —— 展示全部成就（最多的一款 177 项，
+      /* 此前补完：不再只显示最近 40 项 —— 展示全部成就（最多的一款 177 项，
          图标走 loading=lazy，滚动到视口才加载，全量渲染无性能问题）。 */
       achBox.innerHTML = list
         .map((a) => {
           const pct = achPctText(a.percent);
           const d = achDate(a.ts);
           const gold = isRareAch(a.percent) ? ' is-gold' : '';
-          /* 第 221 轮：抽屉成就行显示对应图标（数据自带 a.icon，Steam CDN）。
+          /* 抽屉成就行显示对应图标（数据自带 a.icon，Steam CDN）。
              复用成就页的 onerror 降级：图挂了换成同尺寸占位块，不出现破图。 */
           const icon = a.icon
             ? `<img class="gd-ach-icon" src="${escapeHtml(a.icon)}" alt="" loading="lazy"` +
@@ -1193,14 +1192,14 @@
 
     box.classList.add('is-open');
     $('gd-scrim').classList.add('is-open');
-    // 第 308 轮：经典滚动条会占位时先预留槽位再锁滚动，避免抽屉打开瞬间背景横向跳动
+    // 经典滚动条会占位时先预留槽位再锁滚动，避免抽屉打开瞬间背景横向跳动
     if (window.innerWidth - document.documentElement.clientWidth > 0) {
       document.documentElement.classList.add('gd-gutter');
     }
     document.body.classList.add('gd-lock');
     const sc = box.querySelector('.gd-scroll');
     if (sc) sc.scrollTop = 0;
-    box.focus({ preventScroll: true });   // 第 276 轮：× 键移除后焦点落到抽屉本体（tabindex="-1"）
+    box.focus({ preventScroll: true });   // × 键移除后焦点落到抽屉本体（tabindex="-1"）
   }
 
   function closeGameDrawer() {
@@ -1218,7 +1217,7 @@
     gdReturnFocus = null;
   }
   // ---------- tabs / init ----------
-  /* 第 307 轮：汇总视图资源按需加载。首屏只下载主界面所需的 style.css + app.js，
+  /* 汇总视图资源按需加载。首屏只下载主界面所需的 style.css + app.js，
      replay.css / replay.js 在首次进入「玩了什么」时才注入，结果缓存复用。 */
   let replayAssetsP = null;
   let replayMod = null;
@@ -1263,9 +1262,9 @@
   async function switchView(v, opts = {}) {
     if (v === 'replay') await ensureReplayAssets();
     const run = () => {
-      // 第 202 轮：切视图时收起档案抽屉，避免它停在另一个视图的上下文里
+      // 切视图时收起档案抽屉，避免它停在另一个视图的上下文里
       closeGameDrawer();
-      /* 第 247 轮：切视图回到顶部。原先只切 .active 面板、不碰滚动位置，
+      /* 切视图回到顶部。原先只切 .active 面板、不碰滚动位置，
          从长榜单底部切到别的视图时会停在相同 scrollY，落在新视图半截或空白。
          放在 run() 内同步执行，View Transitions 的新快照直接取顶部，无二次跳动。 */
       window.scrollTo(0, 0);
@@ -1274,19 +1273,19 @@
       document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${v}`));
       if (v === 'lifetime') fitRankRows();
       if (v === 'replay') {
-        // 第 252 轮：汇总视图，三块一起渲染（点阵图 / 游戏时间轴 / 数据报告）
+        // 汇总视图，三块一起渲染（点阵图 / 游戏时间轴 / 数据报告）
         if (replayMod) { replayMod.renderDrill(); replayMod.renderTimeline(); }
       }
       syncHash();
     };
     // #11 视图过渡：支持的浏览器用 View Transitions，不支持的（或用户要求减少动效）直接切
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* 第 310 轮性能：进入汇总视图要首次渲染 365 格点阵 + 时间轴 + 报告，整页 VT 快照
+    /* 此前性能：进入汇总视图要首次渲染 365 格点阵 + 时间轴 + 报告，整页 VT 快照
        会额外排一次旧/新画面，实测叠加出 ~186ms 长帧；这里直接切（面板仍有 view-fade
        淡入），返回主界面保留原过渡，避免切换卡顿与双淡入闪烁。 */
     if (opts.instant || v === 'replay' || !document.startViewTransition || reduce) { run(); return; }
     if (state.vt) {
-      // 第 242 轮：液体主题动画已整体移除，state.vt 现在只服务视图切换自身；
+      // 液体主题动画已整体移除，state.vt 现在只服务视图切换自身；
       // 上一次视图过渡未结束时再次切视图，直接切、不叠加动画。
       run(); return;
     }
@@ -1296,12 +1295,12 @@
   }
 
   function bind() {
-    /* 第 242 轮：主题切换按钮（史蒂夫头像 #theme-light）已移除 —— 首页固定暖阳米单主题。
+    /* 主题切换按钮（史蒂夫头像 #theme-light）已移除 —— 首页固定暖阳米单主题。
        左侧小黄人是观影记录入口（<a href="watch.html">，纯导航、无 JS）；
        氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
-    /* 第 307 轮：点阵交互、点阵专用 resize 与 Esc 收起已移入按需加载的 replay.js（bindHx） */
-    /* 第 310 轮性能：resize 每事件都读布局会把拖拽/缩放变成同步布局风暴，合并到每帧一次 */
+    /* 点阵交互、点阵专用 resize 与 Esc 收起已移入按需加载的 replay.js（bindHx） */
+    /* 此前性能：resize 每事件都读布局会把拖拽/缩放变成同步布局风暴，合并到每帧一次 */
     let rankResizeRaf = 0;
     window.addEventListener('resize', () => {
       if (rankResizeRaf) return;
@@ -1311,7 +1310,7 @@
       if (e.key === 'Escape') { lwTipHide(); gdTipHide(); }
     });
 
-    // 第 270 轮：单游戏详情柱状图悬停气泡（#gd 在 app.js 之后才解析，故委托到 document；
+    // 单游戏详情柱状图悬停气泡（#gd 在 app.js 之后才解析，故委托到 document；
     // 内容在 renderGd 中整块重绘，柱列本身每次重建，委托也省去重复绑定）
     document.addEventListener('mouseover', (e) => {
       const col = e.target.closest ? e.target.closest('#gd-bars .gd-bar-col') : null;
@@ -1320,7 +1319,7 @@
       if (tip && !tip.hidden) tip.hidden = true;
     });
 
-    // 第 268 轮：柱状图 —— 悬停 / 聚焦柱子显示当月总时长（内容在 renderMonths 中整块重绘，故走委托）
+    // 柱状图 —— 悬停 / 聚焦柱子显示当月总时长（内容在 renderMonths 中整块重绘，故走委托）
     const lwBox = $('lh-weeks');
     if (lwBox) {
       const lwOnBar = (e) => {
@@ -1336,7 +1335,7 @@
     // 网站名：点击返回顶部（键盘 Enter / 空格同样支持）
     const titleHome = $('site-title');
     if (titleHome) {
-      /* 第 274 轮：「玩了什么」桌面固定布局下页面不滚动、时间轴内部滚动 —— 点击站名时
+      /* 「玩了什么」桌面固定布局下页面不滚动、时间轴内部滚动 —— 点击站名时
          同时把时间轴（及左列）滚回顶部，仍能一键回到最顶端。 */
       const backTop = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1355,29 +1354,28 @@
     }
 
 
-    /* 第 115 轮（用户：「从累计榜点进某款游戏时没反应，不可点击」）：
-       榜单整行不再挂点击（原来点行会下钻到该游戏的热力图）。
+    /* 榜单整行不再挂点击（原来点行会下钻到该游戏的热力图）。
        现在行只是展示 + 行内悬停反馈，cursor 也回到默认。 */
 
-    /* 第 87 轮：「最近游玩」列表原本唯一的交互（首行那枚日历入口）已删除，
+    /* 「最近游玩」列表原本唯一的交互（首行那枚日历入口）已删除，
        该列表现在**没有任何点击行为**，所以这里不再挂监听器（原来那条
        `#recent-list` 委托已整体移除），避免留下一个空委托误导下一轮。 */
 
-    // 第 111 轮：月份翻页（‹ ›）已随「两月并排日历」一起移除，
+    // 月份翻页（‹ ›）已随「两月并排日历」一起移除，
     // 现在由点阵上方的年份选择器切换范围。
 
-    // 第 266 轮：画面右下角三个数据选项（复用已有 csvDaily / csvLifetime；meta.json 走普通链接）
+    // 画面右下角三个数据选项（复用已有 csvDaily / csvLifetime；meta.json 走普通链接）
     const cornerDaily = $('corner-daily');
     if (cornerDaily) cornerDaily.addEventListener('click', () => download('daily-minutes.csv', csvDaily()));
     const cornerLifetime = $('corner-lifetime');
     if (cornerLifetime) cornerLifetime.addEventListener('click', () => download('games-lifetime.csv', csvLifetime()));
 
-    /* 第 271 轮：封面图加载完成后淡入（.is-loaded），占位底色来自各容器 background。
+    /* 封面图加载完成后淡入（.is-loaded），占位底色来自各容器 background。
        · 榜单封面先放透明占位 gif（naturalWidth=1），只对真实封面（naturalWidth>1）加类；
        · document 捕获阶段的 load / error 覆盖懒加载与 data-src 后置图片；
        · MutationObserver 处理缓存命中、插入时已 complete 的图片。 */
     (function initCoverFade() {
-      const SEL = 'img.rank-capsule, .tl-game img, #gd-cap';   // 第 272 轮：扇形封面由 renderReplayFan 统一同步淡入
+      const SEL = 'img.rank-capsule, .tl-game img, #gd-cap';   // 扇形封面由 renderReplayFan 统一同步淡入
       const isCover = (n) => !!(n && n.nodeType === 1 && n.tagName === 'IMG' && n.matches && n.matches(SEL));
       const scan = (root) => {
         if (!root || root.nodeType !== 1) return;
@@ -1413,7 +1411,7 @@
       // 而不是一张全是「—」的空白卡片
       paintSkeletons();
       fitRankRows();   // 骨架期先按视口定好行高，换真行时零跳动
-      // 第 242 轮：主题固定 cream（由 <head> 内联脚本写死），主题切换按钮已移除，无需同步文案。
+      // 主题固定 cream（由 <head> 内联脚本写死），主题切换按钮已移除，无需同步文案。
       if (!(await load())) return;
       clearTimeout(watchdog);
       clearCardSkeleton();
@@ -1422,14 +1420,14 @@
       // 下面这些只依赖 meta（已在 load 里拿到），可立即渲染，
       // 不必等成就明细——这正是"首屏不再等 285KB"的关键
       renderLifetime();
-      /* 第 307 轮：花体数字首次应用 Black Rose 时会撑高 #lh-hero，
+      /* 花体数字首次应用 Black Rose 时会撑高 #lh-hero，
          若 fitRankRows 早于字形就绪就会按偏小的 topDoc 反解出过高行高；
          字体就绪后补算一次，保证首屏仍是整行、0 半行、CLS=0。 */
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => fitRankRows());
       }
       renderHealth();
-      renderReplayFan();  // 第 269 轮：「玩了什么」标题右侧最近玩过封面扇形叠放
+      renderReplayFan();  // 「玩了什么」标题右侧最近玩过封面扇形叠放
       bindMore();
       // 有深链就按深链走（applyHash 内部已切视图）；没有就用默认视图。
       // 首屏不播 View Transition：过渡回调是异步的，会把深链打开的详情面板又关回去。
