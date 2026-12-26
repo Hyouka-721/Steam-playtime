@@ -23,6 +23,28 @@ tests/
 ### unit（10）
 `ambience-ready`、`daily-workflow`、`diff`、`steam`、`sw-cache`、`watch-blob-url`、`watch-country`、`watch-shard`、`watch-songs`、`watch-token`；由 `npm test` 统一运行。
 
+## 分层与「改哪类文件 → 跑哪几个套件」
+
+48 个活跃套件按契约类型分层，**全部保留，不随重构退役**：
+- **视觉契约**：运行时量几何/颜色/字体/图片（如 `verify314/322/323` 的两列 287.2px、周间距 13/18px）；
+- **静态结构/版本契约**：正则检查 HTML/CSS/JS 文本与 `?v=` 哈希（版本断言统一走 `V(file)`）；
+- **数据/构建契约**：`unit/` 下 10 个单测，守 pipeline、分片、歌单、SW 缓存与 Token 逻辑。
+
+按改动范围选跑（拿不准就跑全量本地套件，串行约 2~3 分钟）：
+
+| 改动范围 | 必跑套件 | 备注 |
+|---|---|---|
+| `docs/replay.css` / `replay.js`（汇总视图、时间轴几何） | `verify277/290/292/293/294/295/296/297/298/301/302/314/315/316/317/318/319/320/321/322/323` | 几何断言最密集，改 1px 也可能踩到契约 |
+| `docs/style.css` / `app.js`（榜单、柱图、游戏抽屉、页脚） | `verify268/269/274/275/298/301/302/304/308/310/311/312/319` | 配合 `verify307` 检查 token 与版本串 |
+| `docs/index.html`（内联首帧脚本、`__BOOT`、版本串） | 全部 `tests/index/verify*.mjs` + `npm run stamp:check` | 32 个套件几乎都读 HTML 文本 |
+| `docs/watch.css` / `watch.js` / `watch.html` | `verify104/105/163/164/205/306_watch` + `verify307/310/311/315/324` | 三视图、年报、歌单与返回链接 |
+| `docs/tokens.css` / `font.css` / `rain.*` / `fx.js` / `motion.*` / `ambience.js` | `verify307/310/311/315` + 受影响页面套件 + `npm test` | 共享层，牵动两页 |
+| `docs/sw.js` / `manifest.webmanifest` | `verify307/324` + `npm test`（`sw-cache`） | 改 SW 逻辑需同步 bump 缓存版本号 |
+| `docs/data/*`（数据文件） | `npm test` + `npm run shard:check` | 数据变更不需要 `stamp` |
+| 仅注释 / 文档 | `npm run stamp` → `npm run stamp:check` → `npm test` → 全量本地套件 | 注释变动也会改内容哈希，触发全站 `?v=` 更新 |
+
+> 源码内已不标迭代轮次；历史设计决策见 `开发文档/轮次注释归档.md`。新增回归用 `verify<下一轮号>.mjs`（当前下一轮 325，watch 用 `_watch` 后缀）。
+
 ## 运行
 
 前提：仓库根启动静态服务：
