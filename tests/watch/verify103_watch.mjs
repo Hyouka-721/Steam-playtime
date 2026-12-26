@@ -36,8 +36,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号：watch.css?v=100（css 本轮未动不 bump）/ watch.js?v=72',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html),
+ok('A1 版本号：watch.css?v=100（css 本轮未动不 bump）/ watch.js?v=73',
+  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 cards 数组 6 项整块匹配（…观影密度…峰值月份），密度/峰值计算代码就位、BEST_PICKS 删净',
@@ -72,7 +72,7 @@ const errs = [];
 page.on('pageerror', (e) => errs.push(String(e)));
 await page.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await page.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await page.click('#w-view-btn');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
+await page.click('#w-avatar');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 await page.click('#w-avatar');
 await page.waitForSelector('.st-card', { timeout: 25000 });
@@ -117,8 +117,8 @@ const btnNow = await page.evaluate(() => {
   const a = document.getElementById('w-avatar');
   return { pressed: a.getAttribute('aria-pressed'), label: a.getAttribute('aria-label') };
 });
-ok('B4 年报态：头像 aria-pressed=true、标签「关闭年度报告」（原按钮契约已随删除作废）',
-  btnNow.pressed === 'true' && btnNow.label === '关闭年度报告',
+ok('B4 第 306 轮年报态：头像 aria-pressed=true、标签指向下一视图「切换到网格视图」',
+  btnNow.pressed === 'true' && btnNow.label === '切换到网格视图',
   `pressed=${btnNow.pressed} label=${btnNow.label}`);
 
 ok('B5 1920 无横向溢出 + 零 JS 异常', r.ov <= 0 && errs.length === 0, `ov=${r.ov} err=${errs.length}`);
@@ -132,7 +132,7 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-view-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 await p2.click('#w-avatar');
 await p2.waitForSelector('.st-card', { timeout: 25000 });

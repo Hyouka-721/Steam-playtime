@@ -18,7 +18,7 @@ async function ensureTimeline(page) {
     const done = await page.evaluate(() => {
       const f = document.getElementById('w-fab');
       if (!f || !f.hidden) return true;
-      const vb = document.getElementById('w-view-btn');
+      const vb = document.getElementById('w-avatar');
       if (vb) vb.click();
       return false;
     });
@@ -46,8 +46,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=100 / watch.js?v=72（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=72/.test(html) &&
+ok('A1 版本：watch.css?v=100 / watch.js?v=73（第 171 轮清理 w-fade-in，两文件都改）',
+  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html) &&
   !/watch\.css\?v=52/.test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
@@ -104,7 +104,9 @@ const anim = await page.evaluate(() => {
 ok('B5 海报入场动画已摘除（第 155 轮修筛选闪；原来是 w-fade-in 纯 opacity），不位移',
   anim === null || anim === 'w-fade-in' || anim === 'none', { anim });
 
-/* 第 204 轮修订 I：年报开关在史蒂夫头像上，任何布局都能开 —— 不再依赖时间轴 */
+/* 第 306 轮：史蒂夫头像按 网格 → 时间轴 → 年度总结 循环，连点两次到年报 */
+await page.click('#w-avatar');
+await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
 await page.click('#w-avatar');
 await page.waitForFunction(() => !!document.querySelector('.st-panel h3'), null, { timeout: 15000 });
 await page.waitForTimeout(400);

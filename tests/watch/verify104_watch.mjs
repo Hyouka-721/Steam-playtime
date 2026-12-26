@@ -39,8 +39,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=72（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html),
+ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=73（本轮 css+js 都改，两个都 bump）',
+  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const yearShapeOk = songsJson.years.every((g) =>
@@ -126,7 +126,7 @@ const attach = (p) => p.on('pageerror', (e) => errs.push(String(e)));
 async function openStats(page) {
   await page.goto(SITE + 'watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
   await page.waitForSelector('#w-grid .poster', { timeout: 45000 });
-  await page.click('#w-view-btn');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
+  await page.click('#w-avatar');                       /* 年报按钮只在时间轴出现（第 93 轮契约） */
   await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
   await page.click('#w-avatar');
   await page.waitForSelector('.st-card', { timeout: 25000 });

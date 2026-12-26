@@ -35,7 +35,7 @@ const geo = async (W) => {
   await p.goto(BASE, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(550);
-  await p.click('#w-view-btn');
+  await p.click('#w-avatar');
   await p.waitForTimeout(700);
   const r = await p.evaluate(() => {
     const items = [...document.querySelectorAll('#w-tl .tl-item')];
@@ -118,7 +118,7 @@ await p.route('**/data/watch.json*', (r) => r.fulfill({ status: 200, contentType
   ] }) }));
 await p.goto(BASE, { waitUntil: 'load' });
 await p.waitForTimeout(500);
-await p.click('#w-view-btn');
+await p.click('#w-avatar');
 await p.waitForTimeout(700);
 const edge = await p.evaluate(() => {
   const items = [...document.querySelectorAll('#w-tl .tl-item')];

@@ -58,13 +58,14 @@ ok('A3 watch.js 里没有任何「写 DOM title」的代码（.title= / setAttri
   !/\.title\s*=(?!=)/.test(jsNC) && !/setAttribute\(\s*['"]title['"]/.test(jsNC) && !/\btitle="/.test(jsNC),
   (jsNC.match(/\.title\s*=(?!=)/g) || []).join(' '));
 
-/* 第 204 轮修订 I：syncAvatar 已并入 syncViewUi；头像的 aria-label 现在表年报开/关，
-   布局语义那一路由上方的 syncViewUi 写给「视图」按钮。 */
-ok('A4 状态同步仍在：syncViewUi 负责「视图」按钮的 aria-label 与头像的年报 aria-label',
-  /viewBtnEl\.setAttribute\('aria-label', label\)/.test(jsNC) &&
-  /avatarEl\.setAttribute\('aria-label', statsOn \? '关闭年度报告' : '打开年度报告'\)/.test(jsNC));
+/* 第 306 轮：视图按钮已删，syncViewUi 只给唯一入口头像写 aria-label（指向下一视图）
+   与 aria-pressed（年报态）；保持无 title 气泡契约。 */
+ok('A4 状态同步仍在：syncViewUi 给头像写下一视图 aria-label 与年报 aria-pressed',
+  /avatarEl\.setAttribute\('aria-pressed', statsOn \? 'true' : 'false'\)/.test(jsNC) &&
+  /avatarEl\.setAttribute\('aria-label', nextLabel\)/.test(jsNC) &&
+  !/viewBtnEl/.test(jsNC));
 
-ok('A5 版本号：watch.css?v=100 / watch.js?v=72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html));
+ok('A5 版本号：watch.css?v=100 / watch.js?v=73', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
 
 /* ================= mock ================= */
 const MOCK = {
@@ -103,7 +104,7 @@ const three = await page.evaluate(() => {
     av: g('#w-avatar').getAttribute('title') || g('#w-avatar').hasAttribute('title'),
     fab: g('#w-fab').getAttribute('title') || g('#w-fab').hasAttribute('title'),
     homeLabel: g('.w-home').getAttribute('aria-label'),
-    avLabel: g('#w-view-btn').getAttribute('aria-label'),
+    avLabel: g('#w-avatar').getAttribute('aria-label'),
     fabLabel: g('#w-fab').getAttribute('aria-label'),
   };
 });
@@ -129,19 +130,19 @@ const notes = await page.evaluate(() => ({
 ok('B4 网格短评不再带 title（截断时不再有原文气泡）', notes.grid === 0 && notes.gridTotal > 0,
   `${notes.grid}/${notes.gridTotal} 条带 title`);
 
-await page.click('#w-view-btn');
+await page.click('#w-avatar');
 await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 15000 });
 await page.waitForTimeout(400);
 const tl = await page.evaluate(() => ({
   noteTitle: document.querySelectorAll('#w-tl .tl-note[title]').length,
   noteTotal: document.querySelectorAll('#w-tl .tl-note').length,
   avTitle: document.getElementById('w-avatar').hasAttribute('title'),
-  avLabel: document.getElementById('w-view-btn').getAttribute('aria-label'),
+  avLabel: document.getElementById('w-avatar').getAttribute('aria-label'),
   anyTitle: document.querySelectorAll('[title]').length,
 }));
-ok('B5 切到时间轴后：评语无 title、史蒂夫无 title 且 aria-label 已翻转、全页仍 0 个 title',
+ok('B5 第 306 轮切到时间轴后：评语无 title、史蒂夫无 title 且 aria-label 指向下一视图「切换到年度总结」、全页仍 0 个 title',
   tl.noteTitle === 0 && tl.noteTotal > 0 && tl.avTitle === false &&
-  tl.avLabel === '切换到网格视图' && tl.anyTitle === 0,
+  tl.avLabel === '切换到年度总结' && tl.anyTitle === 0,
   `评语 ${tl.noteTitle}/${tl.noteTotal}｜标签「${tl.avLabel}」｜全页 ${tl.anyTitle}`);
 
 ok('B6 全程零 JS 异常', errs.length === 0, errs.slice(0, 2).join(' | '));

@@ -25,8 +25,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=72（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=72"/.test(wh) &&
+ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
+  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
   !/watch\.css\?v=89"/.test(wh));
 ok('A2 筛选/排序按钮按压反馈 scale(.95)',
   /\.w-seg-btn:active \{ transform: scale\(\.95\); \}/.test(wc) &&
@@ -70,7 +70,8 @@ const m = await p.evaluate(() => {
     bodyOverflow: document.documentElement.scrollWidth > window.innerWidth + 1
   };
 });
-ok('B1 首屏筛选/排序按钮齐全', m.segCount === 4 && m.sortCount === 3, m);
+ok('B1 第 306 轮首屏筛选 4 + 排序 2 按钮齐全（「视图」按钮已删，切换收归头像）',
+  m.segCount === 4 && m.sortCount === 2, m);
 ok('B2 首张海报起点未被按压反馈改动影响（仍被顶栏约束）', m.firstTop > 0 && m.firstTop <= 400, { firstTop: m.firstTop });
 ok('B3 两排间距仍为 16px', m.gridGap === '16px', { gap: m.gridGap });
 ok('B4 无横向溢出、无页面异常', !m.bodyOverflow && errs.length === 0, { overflow: m.bodyOverflow, errs: errs.slice(0, 3) });

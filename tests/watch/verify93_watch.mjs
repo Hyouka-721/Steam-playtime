@@ -36,20 +36,22 @@ const st = () => page.evaluate(() => ({
 
 ok('B1 初始网格态、年报关闭', (await st()).grid && !(await st()).stats);
 
-await page.click('#w-avatar');
+await page.click('#w-avatar');            /* 第 306 轮：网格 → 时间轴 */
+await page.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
+await page.click('#w-avatar');            /* 时间轴 → 年度总结 */
 await page.waitForSelector('.st-top-item', { timeout: 15000 });
 let s = await st();
-ok('B2 点头像开年报：报表独占、头像 pressed=true', s.stats && !s.grid && !s.tl && s.avatar === 'true');
+ok('B2 连点两次头像（网格→时间轴→年度总结）：报表独占、头像 pressed=true', s.stats && !s.grid && !s.tl && s.avatar === 'true');
 
-await page.click('#w-avatar');
+await page.click('#w-avatar');            /* 年度总结 → 网格 */
 await page.waitForTimeout(500);
 s = await st();
-ok('B3 再点头像关年报：回到进入前布局、pressed=false', !s.stats && s.avatar === 'false');
+ok('B3 再点头像离开年度总结：回到网格、pressed=false', !s.stats && s.grid && !s.tl && s.avatar === 'false');
 
-await page.click('#w-view-btn');
+await page.click('#w-avatar');            /* 网格 → 时间轴 */
 await page.waitForTimeout(500);
 s = await st();
-ok('B4 「视图」按钮管布局，与年报互不代偿', !s.stats && (s.grid !== s.tl));
+ok('B4 唯一入口按序循环（网格→时间轴）：布局切换与年度总结互不代偿', !s.stats && s.tl && !s.grid);
 
 ok('B5 全程零 JS 异常', errs.length === 0, errs.slice(0, 2).join(' | '));
 

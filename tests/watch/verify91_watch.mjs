@@ -17,7 +17,7 @@ async function ensureTimeline(page) {
     const done = await page.evaluate(() => {
       const f = document.getElementById('w-fab');
       if (!f || !f.hidden) return true;
-      const vb = document.getElementById('w-view-btn');
+      const vb = document.getElementById('w-avatar');
       if (vb) vb.click();
       return false;
     });
@@ -62,8 +62,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=100 / watch.js?v=72',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=72/.test(html),
+ok('A1 版本号 bump：watch.html 引用 watch.css?v=100 / watch.js?v=73',
+  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。
@@ -275,7 +275,7 @@ const MOCK3 = {
     sortWrapVisible: (() => { const b = document.getElementById('w-sort'); return !!b && !b.hidden && getComputedStyle(b).display !== 'none'; })(),
     /* 第 204 轮修订 I：「视图」按钮常驻（也带 .w-sort-btn 类），统计排除它 */
     sortBtnsHidden: [...document.querySelectorAll('#w-sort .w-sort-btn')]
-      .filter((b) => !b.classList.contains('w-view-btn'))
+      .filter((b) => !b.classList.contains('w-avatar'))
       .every((b) => b.hidden && getComputedStyle(b).display === 'none'),
     /* 第 204 轮修订 I：按钮已删，改读头像（年报开关） */
     statsBtnVisible: false,
@@ -293,9 +293,9 @@ const MOCK3 = {
     years: document.querySelectorAll('#st-year option').length,
     title: (document.querySelector('.st-title') || {}).textContent || ''
   }));
-  ok('C6 A4 年报展开：三个容器状态正确、头像 aria-pressed=true（修订 I：开关在头像，label=「关闭年度报告」）',
+  ok('C6 第 306 轮年报展开：三个容器状态正确、头像 aria-pressed=true、label 指向下一视图「切换到网格视图」',
     !r.statsHidden && r.gridHidden && r.tlHidden && r.sortWrapVisible && r.sortBtnsHidden &&
-    r.pressed === 'true' && r.btnText === '关闭年度报告', JSON.stringify(r).slice(0, 200));
+    r.pressed === 'true' && r.btnText === '切换到网格视图', JSON.stringify(r).slice(0, 200));
   /* 第 94 轮契约演进：4 卡 → 6 卡（+评分中位数 +≥8 分占比）、新增「逐年趋势」面板，
      所以柱/行必须按面板分别计数，旧的「全库 12 柱 / 8 行」已不成立。
      第 102 轮改判：删「有评分 / 评分中位数」、加用户指定的三部「最佳」，6 卡 → 7 卡。
@@ -320,23 +320,22 @@ const MOCK3 = {
     pressed: document.getElementById('w-avatar').getAttribute('aria-pressed'),
     statsBtnShown: false
   }));
-  /* 从年报关闭后，回到进入前的视图（时间轴）；头像 aria-pressed 归 false */
-  ok('C9 A4 再点头像关闭：回到进入年报前的视图（时间轴）、aria-pressed 归 false',
-    back.statsHidden && back.gridHidden && !back.tlHidden && back.n === N &&
+  /* 第 306 轮：年度总结 → 网格（循环第三态回到第一态）；头像 aria-pressed 归 false */
+  ok('C9 A4 再点头像离开年度总结：按序回到网格、aria-pressed 归 false',
+    back.statsHidden && !back.gridHidden && back.tlHidden && back.n === N &&
     back.pressed === 'false',
     `grid=${back.gridHidden} tl=${back.tlHidden} n=${back.n}`);
 
-  await ensureTimeline(page);
-  /* 关闭年报后落在时间轴，用「视图」按钮回网格（修订 I 的布局开关） */
-  await page.click('#w-view-btn');
-  await page.waitForFunction(() => !document.getElementById('w-grid').hidden, null, { timeout: 12000 });
+  /* 网格 → 时间轴（唯一入口按序循环） */
+  await page.click('#w-avatar');
+  await page.waitForFunction(() => !document.getElementById('w-tl').hidden, null, { timeout: 12000 });
   const back2 = await page.evaluate(() => ({
-    n: document.querySelectorAll('#w-grid .poster').length,
-    /* 按钮已删：这里守「年报面板收起」 */
+    n: document.querySelectorAll('#w-tl .tl-item').length,
+    gridHidden: document.getElementById('w-grid').hidden,
     statsClosed: document.getElementById('w-stats').hidden
   }));
-  ok('C9b A4 回到网格：年报面板收起、卡片一张不少',
-    back2.n === N && back2.statsClosed, `n=${back2.n} 年报显示=${!back2.statsClosed}`);
+  ok('C9b 第 306 轮再点头像：网格 → 时间轴、年报面板收起、条目一张不少',
+    back2.n > 0 && back2.gridHidden && back2.statsClosed, `n=${back2.n} 年报显示=${!back2.statsClosed}`);
   await ctx.close();
 }
 

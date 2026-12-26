@@ -113,7 +113,7 @@ for (const W of [1440, 1100, 861, 860, 480, 390]) {
   ok(`B[${W}] 网格观看日期仍贴卡片右缘（右对齐契约未被改动）`,
     Math.abs(g.dateRight - g.cardRight) <= 1.5, `${g.dateRight} vs ${g.cardRight}`);
 
-  await p.click('#w-view-btn');
+  await p.click('#w-avatar');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0
     && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 20000 });
   await p.waitForTimeout(500);

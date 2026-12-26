@@ -22,8 +22,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=72（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=72"/.test(wh) &&
+ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
+  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
   !/watch\.css\?v=91"/.test(wh));
 const headBlock = (wc.match(/\.tl-year-head \{[\s\S]*?\}/) || [''])[0];
 ok('A2 .tl-year-head 间距统一到首年值（margin-top 6 / padding-top 2）',
@@ -46,7 +46,7 @@ const errs = [];
 p.on('pageerror', (e) => errs.push(String(e)));
 await p.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
 await p.waitForFunction(() => document.querySelectorAll('.poster').length > 0, null, { timeout: 20000 });
-const tlBtn = await p.$('button[aria-label*="时间轴"]');
+const tlBtn = await p.$('#w-avatar');
 if (tlBtn) await tlBtn.click();
 await p.waitForFunction(() => document.querySelectorAll('.tl-year-head').length > 0, null, { timeout: 10000 });
 const m = await p.evaluate(() => {

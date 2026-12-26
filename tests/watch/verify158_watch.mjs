@@ -26,8 +26,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=72（本轮只改 js）',
-  /watch\.js\?v=72"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok('A1 版本：watch.js?v=73（本轮只改 js）',
+  /watch\.js\?v=73"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 年度影视海报用了 posterSrcset + SIZES_ATTR',
   /var topSrcset = it \? posterSrcset\(it\) : ''/.test(js) &&
@@ -48,7 +48,7 @@ async function probe(dpr) {
   await p.goto(SITE + 'watch.html?cb=' + Date.now(), { waitUntil: 'load' });
   await p.waitForSelector('#w-avatar', { timeout: 20000 });
   await p.waitForTimeout(1000);
-  await p.click('#w-view-btn');
+  await p.click('#w-avatar');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 20000 });
   await p.click('#w-avatar');
   await p.waitForSelector('.st-top-item', { timeout: 15000 });

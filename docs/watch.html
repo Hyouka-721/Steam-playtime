@@ -49,13 +49,12 @@
       aria-label="回到页面顶部">My Watch List</h1>
   <!-- 史蒂夫：2026-10-24 第 56 轮从首页复制过来，**位置与尺寸与首页 .header-avatar 完全一致**
        （第三个 grid 单元、justify-self:end、132×132、≤480px 88×88、同一张素材、同一套 hover/active/focus 反馈）。
-       首页上它切换浅色主题，这里它切换**网格视图 ⇄ 时间轴视图**；
-       原来的「网格 / 时间轴」两个文字按钮已按用户确认由它取代（grid 视图 = 豆瓣式海报墙，
-       timeline 视图 = 按观影时间倒序）。aria-pressed 表示「时间轴是否开启」。
+       首页上它切换浅色主题，这里它是三视图切换的唯一入口（见第 306 轮注释）。
        第 83 轮：全页不再有 title 悬停气泡，语义统一由 aria-label 承载（与首页一致）。 -->
-  <!-- 第 204 轮修订 F：切换的主入口已是右排「视图」按钮（点一下直接切，不再弹菜单）。
-       头像保留为同一个切换的**快捷方式** —— 不动它的 role / tabindex / aria 与点击区域，
-       因为 63 个回归套件与多轮历史契约都以它为入口（见 verify56 的 C9 点击区覆盖测试）。 -->
+  <!-- 第 306 轮（用户）：史蒂夫头像成为三视图切换的**唯一按钮**，按
+       网格视图 → 时间轴视图 → 年度总结 → 网格视图 的顺序循环；右排「视图」按钮已删除。
+       不动它的 role / tabindex / 点击区域与尺寸（verify56 C9 等历史契约仍成立），
+       aria-pressed 继续表示「是否处于年度总结」，aria-label 指向下一视图。 -->
   <div class="w-avatar" id="w-avatar" role="button" tabindex="0"
        aria-pressed="false" aria-label="切换到时间轴视图"></div>
 </header>
@@ -87,17 +86,12 @@
        - 年报展开：只剩「返回列表」（同一个按钮换文案，否则用户没法退出）
        所以右排容器本身**永不隐藏**，只隐藏里面的 .w-sort-btn。
 
-       第 204 轮修订 I（用户）：原来的「年度报告」按钮已删除，开/关年报改由史蒂夫头像承担；
-       右排只留排序按钮与「视图」按钮（视图只管网格 ⇄ 时间轴，且不再带底色填充）。
+       第 306 轮（用户）：三视图切换全部收归史蒂夫头像，右排只留两个排序按钮（「视图」按钮已删）。
        ⚠️ 别给这两排再套一层 .w-bar-right：≤480 既有契约要求 .w-seg / .w-sort 各自
        flex:1 1 100% 撑满两行，多包一层会让首屏多出一行、海报起点从 330 推到 360。 -->
   <div class="w-sort" id="w-sort" role="group" aria-label="视图与排序">
     <button type="button" class="w-sort-btn is-on" data-sort="time" aria-pressed="true">观看时间</button>
     <button type="button" class="w-sort-btn" data-sort="rating" aria-pressed="false">评分</button>
-    <!-- 第 204 轮修订 F（用户）：菜单删掉，这枚按钮自己就是两态开关 ——
-         点一下在网格 / 时间轴之间切。它接手的是原先史蒂夫头像的职责。 -->
-    <button type="button" class="w-sort-btn w-view-btn" id="w-view-btn"
-            aria-pressed="false" aria-label="切换到时间轴视图">视图</button>
   </div>
 </div>
 
@@ -312,7 +306,7 @@
   </div>
 </div>
 
-<script src="watch.js?v=72"></script>
+<script src="watch.js?v=73"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=5" defer fetchpriority="low"></script>
 <script src="fx.js?v=20" defer fetchpriority="low"></script>

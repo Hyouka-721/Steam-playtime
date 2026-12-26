@@ -38,7 +38,7 @@ const ov = async (W, opts = {}) => {
   await p.goto(BASE, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(600);
-  await p.click('#w-view-btn');
+  await p.click('#w-avatar');
   await p.waitForTimeout(700);
   const r = await p.evaluate(() => {
     const items = [...document.querySelectorAll('#w-tl .tl-item')];

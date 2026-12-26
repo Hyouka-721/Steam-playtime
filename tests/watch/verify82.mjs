@@ -50,8 +50,8 @@ ok('A3 页脚三段顺序：更新于 → 总数 → 回到 Game Time（DOM 顺�
     return i > 0 && j > i && k > j;
   })());
 
-ok('A4 版本号：watch.js?v=72 / watch.css?v=100（js 加计数，css 加窄屏竖排）',
-  /watch\.js\?v=72"/.test(html) && /watch\.css\?v=100"/.test(html));
+ok('A4 版本号：watch.js?v=73 / watch.css?v=100（js 加计数，css 加窄屏竖排）',
+  /watch\.js\?v=73"/.test(html) && /watch\.css\?v=100"/.test(html));
 
 /* ================= mock ================= */
 const MOCK = {
@@ -126,7 +126,7 @@ console.log('\n== B 运行时 ==');
   /* 时间轴视图同样显示 */
   await page.click('.w-seg-btn[data-kind="all"]');
   await page.waitForTimeout(250);
-  await page.click('#w-view-btn');
+  await page.click('#w-avatar');
   await page.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0, null, { timeout: 15000 });
   await page.waitForTimeout(300);
   const tlCount = await countText(page);

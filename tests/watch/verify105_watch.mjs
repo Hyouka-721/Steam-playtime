@@ -124,7 +124,7 @@ page.on('response', (r) => { if (r.url().includes('/img/songs/') && r.status() >
 
 await page.goto(SITE + 'watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await page.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await page.click('#w-view-btn');
+await page.click('#w-avatar');
 await page.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 await page.click('#w-avatar');
 await page.waitForSelector('[data-songs="annual"]', { timeout: 25000 });
@@ -179,7 +179,7 @@ const e2 = [];
 p2.on('pageerror', (e) => e2.push(String(e)));
 await p2.goto(SITE + 'watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
 await p2.waitForSelector('#w-grid .poster', { timeout: 45000 });
-await p2.click('#w-view-btn');
+await p2.click('#w-avatar');
 await p2.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
 await p2.click('#w-avatar');
 await p2.waitForSelector('[data-songs="annual"]', { timeout: 25000 });

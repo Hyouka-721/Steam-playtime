@@ -51,8 +51,9 @@
   /* 第 204 轮修订 D：筛选行里的那句短评 */
   var quoteEl = document.getElementById('w-quote');
   var quoteTextEl = document.getElementById('w-quote-t');   // 第 91 轮 A9：已有片名联想
-  /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部 */
-  var viewBtnEl = document.getElementById('w-view-btn');
+  /* 第 204 轮：手札 / 放映厅 / 视图菜单 / 那年今日 / 翻一部
+     第 306 轮：#w-view-btn 已删除，三视图切换统一由 #w-avatar 承担 */
+
   var flipEl = document.getElementById('w-flip');
   var flipCardEl = document.getElementById('w-flip-card');
   var flipImgEl = document.getElementById('w-flip-img');
@@ -63,8 +64,8 @@
   var flipReturnFocus = null;
 
   var ALL = [];             // 全量数据（已按观影时间倒序，同日按上传时间正序）
-  /* 第 204 轮曾把布局扩到四态，用户随后要求删掉手札与放映厅，现回到两态
-     grid | timeline。头像的 grid ⇄ timeline 切换（含 aria-pressed 布尔契约）一直没变。 */
+  /* 第 306 轮：三视图切换全部由史蒂夫头像按 网格 → 时间轴 → 年度总结 循环驱动；
+     内部仍以 layout('grid'|'timeline') + statsOn 两套状态驱动既有渲染与快照逻辑。 */
   var layout = 'grid';
   var barQuote = '';        // 筛选行里那句短评
   var barQuoteItem = null;  // 这句短评属于哪部片子（双击开它的海报用）
@@ -425,20 +426,15 @@
     }
     flipReturnFocus = null;
   }
-  /* 视图状态同步（第 204 轮修订 F）：交互语义由「视图」按钮承载
-     （aria-pressed = 是否时间轴）；头像已不是控件，只留一份状态镜像 ——
-     无 role 时不进无障碍树，供外部脚本与历史套件读当前视图。 */
+  /* 视图状态同步（第 306 轮）：史蒂夫头像是三视图唯一入口，按
+     网格 → 时间轴 → 年度总结 → 网格 循环；aria-pressed 保留「是否年度总结」
+     的历史契约，aria-label 明确告知下一次点击会到哪个视图。 */
   function syncViewUi() {
-    var timeline = layout === 'timeline';
-    var label = timeline ? '切换到网格视图' : '切换到时间轴视图';
-    if (viewBtnEl) {
-      viewBtnEl.setAttribute('aria-pressed', timeline ? 'true' : 'false');
-      viewBtnEl.setAttribute('aria-label', label);
-    }
     if (avatarEl) {
-      /* 头像现在是年报开关：aria-pressed 表年报是否展开 */
+      var nextLabel = statsOn ? '切换到网格视图'
+        : (layout === 'grid' ? '切换到时间轴视图' : '切换到年度总结');
       avatarEl.setAttribute('aria-pressed', statsOn ? 'true' : 'false');
-      avatarEl.setAttribute('aria-label', statsOn ? '关闭年度报告' : '打开年度报告');
+      avatarEl.setAttribute('aria-label', nextLabel);
     }
   }
 
@@ -879,7 +875,7 @@
     else renderTimeline(list.slice().sort(cmpTime));
   }
 
-  // 年报开关：第 204 轮修订 I 起由史蒂夫头像负责（见文件末尾的 toggleStats）。
+  // 第 306 轮：年报是三视图循环的第三态，由史蒂夫头像负责（见文件末尾的 cycleView）。
 
   /* 第 104 轮：封面加载失败 → 隐藏破图、露出 .st-song-cover 的音符占位。
      image 的 error 不冒泡，必须捕获阶段监听；用委托，年报重绘后不用重新绑定。 */
@@ -984,23 +980,21 @@
     if (!silent) flipPaint();
   }
 
-  // 史蒂夫：点一下在网格 / 时间轴之间切换；键盘 Enter / 空格同样可用
-  // （事件与 preventDefault 写法照搬首页 bindFlip，保证两页交互手感一致）
-  // 第 157 轮：年报展开时点头像直接退出年报、落到网格视图 ——
-  // 原来只切 layout 而 statsOn 仍为 true，paint() 在年报分支直接 return，
-  // 界面纹丝不动，用户得再点一次「年度报告」按钮才退得出来。
-  /* 第 204 轮修订 F：视图切换现在有两个入口 —— 右排「视图」按钮（主）与史蒂夫头像（快捷）。
-     两者共用同一套 toggle，含第 157 轮契约：年报展开时点一下直接退回报表、落到网格。 */
-  /* 第 204 轮修订 I（用户）：年度报告从工具栏搬到史蒂夫头像 —— 点它开 / 关年报。
-     右排「视图」按钮只管网格 ⇄ 时间轴（绑定在文件末尾）。 */
-  var toggleStats = function () {
-    statsOn = !statsOn;
+  /* 第 306 轮（用户）：史蒂夫头像成为三视图切换的唯一按钮，按
+     网格视图 → 时间轴视图 → 年度总结 → 网格视图 的顺序循环；
+     键盘 Enter / 空格同样可用（事件与 preventDefault 写法照搬首页 bindFlip）。
+     内部继续复用 layout / statsOn 两套渲染状态，不动 paint / 快照等既有契约。 */
+  var cycleView = function () {
+    if (statsOn) { statsOn = false; layout = 'grid'; }
+    else if (layout === 'grid') { layout = 'timeline'; }
+    else { statsOn = true; }
+    syncViewUi();
     paint();
   };
   if (avatarEl) {
-    avatarEl.addEventListener('click', toggleStats);
+    avatarEl.addEventListener('click', cycleView);
     avatarEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStats(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleView(); }
     });
   }
   kindBtns.forEach(function (b) {
@@ -1862,13 +1856,6 @@
         submitEl.disabled = false;
       });
   }
-
-  /* ---------- 第 204 轮修订 F：视图按钮 = 两态开关（菜单已删） ---------- */
-  var toggleLayout = function () {
-    if (statsOn) statsOn = false;        // 年报里点「视图」= 先退年报，再切布局
-    setLayout(layout === 'grid' ? 'timeline' : 'grid');
-  };
-  if (viewBtnEl) viewBtnEl.addEventListener('click', toggleLayout);
 
   /* ---------- 第 204 轮修订 G：短评句 —— 单击换句 / 双击看片 ----------
      浏览器的事件顺序是 click → click → dblclick，直接各绑一个会在双击时先换两次句子。

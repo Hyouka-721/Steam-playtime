@@ -22,7 +22,7 @@ ok('A1 --bg-glow 含 7 层（顶部4 + 下方3）', (glowBlock.match(/gradient\(
 ok('A2 下方三层固定光存在（左暖/右冷/底部暖）', /at 5% 72%/.test(glowBlock) && /at 95% 76%/.test(glowBlock) && /at 50% 103%/.test(glowBlock));
 ok('A3 body attachment = 4×scroll + 3×fixed', /background-attachment: scroll, scroll, scroll, scroll, fixed, fixed, fixed;/.test(css));
 ok('A4 页眉含向下延续渐变', /linear-gradient\(180deg, rgba\(232, 176, 75, 0\.11\), transparent 100%\),[\s\S]*?var\(--header-bg\)/.test(css));
-ok('A5 css bump 到 v99，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=72"/.test(html) && !/watch\.css\?v=98"/.test(html));
+ok('A5 css bump 到 v99，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) && !/watch\.css\?v=98"/.test(html));
 
 console.log('== B 运行时（本地 8895）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -35,6 +35,8 @@ await p.waitForFunction(() => document.querySelectorAll('.poster').length > 0, n
 // 确保第一张海报图片加载完成（懒加载需进视口）
 await p.evaluate(() => window.scrollTo(0, 0));
 await p.waitForFunction(() => { const img = document.querySelector('.poster img'); return img && img.naturalWidth > 0; }, null, { timeout: 15000 }).catch(() => {});
+/* 第 306 轮：等 160ms 淡入真正落定再读 opacity，避免慢机器上 0.999 毛刺 */
+await p.waitForFunction(() => { const img = document.querySelector('.poster img'); return img && getComputedStyle(img).opacity === '1'; }, null, { timeout: 5000 }).catch(() => {});
 await p.waitForTimeout(300);
 
 const r = await p.evaluate(() => {

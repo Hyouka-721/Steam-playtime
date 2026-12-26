@@ -54,7 +54,7 @@ async function open(W, H = 900) {
   await p.evaluate(() => { try { localStorage.removeItem('watch-layout'); } catch (e) {} });
   await p.reload({ waitUntil: 'load' });
   await p.waitForFunction(() => document.querySelectorAll('#w-grid .poster').length > 0, null, { timeout: 20000 });
-  await p.click('#w-view-btn');
+  await p.click('#w-avatar');
   await p.waitForFunction(() => document.querySelectorAll('#w-tl .tl-item').length > 0
     && getComputedStyle(document.querySelector('#w-tl')).display !== 'none', null, { timeout: 20000 });
   await p.evaluate(() => document.fonts.ready);

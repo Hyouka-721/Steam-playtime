@@ -1212,3 +1212,15 @@ tests/
 **验收**：`verify305` 7/0、43 个活跃套件全绿、`npm test` 76/0；已推送上线。
 
 **数据快照跨日判据校准（同轮补记）**：推送时发现远端已有 5 个 `chore(data): snapshot 2026-12-25` 提交（内联 `__BOOT` 与数据 JSON 更新，总时长 1518h34min → 1519h30min、生成时刻 12-26 09:01 而快照日仍 12-25）。rebase 到最新远端后，`verify294` 期望日期与 `verify298` 硬编码数字过期，按产品口径改稳健：`verify294` 日期取 `last_snapshot_date`、时刻取 `generated_at` 北京时间（与 `renderHealth()` 一致）；`verify298` 期望文本按 `meta.stats.lifetime_minutes` 实算。校准后 44 个活跃套件全绿、`npm test` 76/0。
+
+### 第 306 轮（2026-12-26）：史蒂夫图标成为 Watchlist 三视图唯一按钮，按序循环，删除「视图」按钮
+
+**用户需求**：将史蒂夫图标改成在网格视图、时间轴视图、年度总结三个界面切换的唯一按钮，按此顺序进行切换。删除视图按钮。推送。
+
+**改法**：`docs/watch.html` 删除 `#w-view-btn`（右排 `.w-sort` 只留「观看时间 / 评分」两个排序按钮），`#w-avatar` 保持 `role="button" tabindex="0"` 与 132×132 点击区不变；`docs/watch.js` 删除 `viewBtnEl`/`toggleLayout`/`toggleStats`，新增 `cycleView()` 按 **网格 → 时间轴 → 年度总结 → 网格** 循环（内部继续复用 `layout`/`statsOn` 驱动既有 paint 与 sessionStorage 快照契约），键盘 Enter/Space 复用同一函数；`syncViewUi()` 给头像写 `aria-pressed`（是否年度总结）与指向下一视图的 `aria-label`；`docs/watch.css` 删 `.w-view-btn` 死规则（视觉零变化，CSS 版本串 100 不动）。bump `watch.js` 72→73，同步 71 个套件版本串。
+
+**判据改判（功能变了，理由写进 ok 文案）**：33 个活跃 watch 套件的视图入口由 `#w-view-btn` / `button[aria-label*="时间轴"]` 改为 `#w-avatar`；`verify102/92/93/96` 改为连点两次到年度总结；`verify103/83/91` 的年报态 `aria-label` 由「关闭年度报告」改为「切换到网格视图」；`verify120` 的时间轴 `aria-pressed` 由 true 改为 false；`verify157/128/219` 按三态循环与右排 2 排序按钮重写；`verify239` 补等 160ms 淡入落定消除 0.999 毛刺。
+
+**新增 `verify306_watch` 14/0**：静态 3（版本串、无 `#w-view-btn` 且头像为唯一入口、cycleView 顺序与键盘复用）+ 运行时 11（1440×900 与 390×844 各按序 4 态断言容器/高亮/排序按钮/加号/aria-label、键盘 Enter/Space 等价推进、零溢出、零异常）。
+
+**验收**：`verify306_watch` 14/0、51 个活跃 watch 套件全绿、44 个活跃 index 套件全绿、`npm test` 76/0；已推送上线。
