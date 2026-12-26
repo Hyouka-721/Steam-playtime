@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 224 / replay 34',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+ok('A1 版本串 app 209 / style 224 / replay 34',
+  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 /* 第 294/296 轮改判：六栏数据卡退役，日期头与 × 一并删除 */
 ok('A2 数据卡空壳自动隐藏、日期头样式清零（第 296 轮）',
   /#view-replay #rp-sec-data:has\(#health:empty\) \{ display: none; \}/.test(rcssNoCmt) &&

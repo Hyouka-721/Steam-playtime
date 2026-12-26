@@ -15,8 +15,8 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 const scss = fs.readFileSync('docs/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 230 / replay 41',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+ok('A1 版本串 app 209 / style 230 / replay 41',
+  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 总时长区与榜单间距 12px（.lh-hero 下内边距 0 + .rank-list 上内边距 12px）',
   /\.lh-hero \{[^}]*padding: 18px 12px 0;/.test(scss) &&
   /\.rank-list \{[^}]*gap: 6px; padding-top: 12px; \}/.test(scss));

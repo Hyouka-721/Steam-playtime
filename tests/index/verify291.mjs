@@ -16,8 +16,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 224 / replay 32',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+ok('A1 版本串 app 209 / style 224 / replay 32',
+  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 桌面端标题区整体上移 12px（transform 不改布局高度）',
   /#view-replay \.rp-summary-titles \{ transform: translateY\(-12px\); \}/.test(rcssNoCmt));
 ok('A3 行楷、渐变光影与下方曲线原样保留',

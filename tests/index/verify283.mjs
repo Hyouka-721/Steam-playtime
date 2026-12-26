@@ -19,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / replay 27',
-  /src="app\.js\?v=208"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+ok('A1 版本串 app 209 / replay 27',
+  /src="app\.js\?v=209"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 /* 第 296 轮改判：日期头与 × 收起键已删除，收起走再点同一格或 Esc */
 ok('A2 当日明细容器与点击/键盘/收起绑定齐全',
   /id="hx-day"/.test(html) && /hxGrid\.addEventListener\('click'/.test(app) &&

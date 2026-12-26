@@ -17,8 +17,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const scssNoCmt = scss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 app 208 / style 228 / replay 40',
-  /src="app\.js\?v=208"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+ok('A1 版本串 app 209 / style 228 / replay 40',
+  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
 ok('A2 页脚 8px 顶距 + 顶部对齐 + min-height 60px',
   /\.site-footer \{[^}]*min-height: 60px; padding: 8px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));

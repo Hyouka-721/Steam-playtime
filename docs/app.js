@@ -1449,8 +1449,11 @@
       .slice(0, 4);
     if (!list.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
+    /* 第 305 轮：扇形图片内容区仅 144×64px，1x 屏走 320 变体（460→320 二次有损）会让
+       封面文字边缘发糊（锐度实测 3322 vs 460 原图 5904）。扇形单独固定用 460 原图，
+       不加 srcset；榜单/时间轴仍走 CAPSULE_SET 的 320 变体省流量。 */
     box.innerHTML = list.map((g) =>
-      `<img src="${CAPSULE(g.appid)}" srcset="${CAPSULE_SET(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="eager" decoding="async">`
+      `<img src="${CAPSULE(g.appid)}" alt="" title="${escapeHtml(g.name)}" loading="eager" decoding="async">`
     ).join('');
     /* 第 272 轮：4 张封面等全部就绪后再一起淡入，避免逐张出现、右缘已左修正对齐 */
     const imgs = [...box.querySelectorAll('img')];
