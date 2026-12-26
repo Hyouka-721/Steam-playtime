@@ -18,11 +18,12 @@ const css = fs.readFileSync('docs/style.css', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 抽屉气泡改为主界面同款时间段且不含年份',
+ok('A1 抽屉气泡保持 MM-DD ~ MM-DD 且不含年份；主界面第 313 轮起改为年月 YYYY.MM',
   /const endDay = addDaysStr\(col\.dataset\.start, 6\);/.test(js) &&
   /<span>\$\{col\.dataset\.start\.slice\(5\)\} ~ \$\{endDay\.slice\(5\)\}<\/span>/.test(js) &&
   !/起那一周/.test(js) &&
-  /<span>\$\{bar\.dataset\.start\.slice\(5\)\} ~ \$\{bar\.dataset\.end\.slice\(5\)\}<\/span>/.test(js));
+  /const label = month\.replace\('-', '\.'\) \+ \(bar\.dataset\.est \? ' · 估算' : ''\);/.test(js) &&
+  /tip\.innerHTML = `<b>\$\{hm\(total\)\}<\/b><span>\$\{label\}<\/span>`;/.test(js));
 ok('A2 时间轴月份间分隔横线已删除（仅保留 padding-top 间距）',
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss) &&
   !/\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{[\s\S]*?border-top/.test(rcss));
@@ -64,10 +65,10 @@ for (const w of [1440, 390]) {
       hasYear: /20\d\d/.test(span), hasQi: /起|那一周/.test(span)
     };
   }, colSel);
-  ok('B ' + w + 'px 抽屉气泡第二行为 MM-DD ~ MM-DD、与主界面同款格式、无年份',
+  ok('B ' + w + 'px 抽屉气泡第二行为 MM-DD ~ MM-DD、无年份；主界面气泡第 313 轮起为 YYYY.MM',
     !gd.hidden && gd.span === gd.expect && /^\d{2}-\d{2} ~ \d{2}-\d{2}$/.test(gd.span) &&
-    !gd.hasYear && !gd.hasQi && /^\d{2}-\d{2} ~ \d{2}-\d{2}$/.test(mainTip) &&
-    gd.span.split(' ~ ').length === mainTip.split(' ~ ').length && gd.b.length > 0,
+    !gd.hasYear && !gd.hasQi && /^\d{4}\.\d{2}$/.test(mainTip) &&
+    gd.b.length > 0,
     { gdSpan: gd.span, expect: gd.expect, mainTip, b: gd.b });
 
   if (w === 1440) {

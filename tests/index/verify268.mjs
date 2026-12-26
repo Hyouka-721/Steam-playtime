@@ -1,7 +1,8 @@
 import { V } from '../tools/versions.mjs';
-/* 第 268 轮：主界面总时长右侧加入近 12 周节奏柱状图（方案 B）
- * 静态：无「近 12 周」字样、#lh-weeks 在 #lh-hero 内、renderWeeks / lwTipShow 存在、样式齐全
- * 运行时(1440/390)：12 根柱子且与本地 daily 数据逐周一致、悬停/聚焦显示当周总时长气泡、移出隐藏、
+/* 第 268 轮：主界面总时长右侧节奏柱状图（方案 B）；第 313 轮改为近 12 个自然月
+ * 静态：无标题文字、#lh-weeks 在 #lh-hero 内、renderMonths / lwTipShow 存在、样式齐全
+ * 运行时(1440/390)：12 根柱子且与时间轴同源数据（daily + timeline_extra）逐月一致、
+ *                  悬停/聚焦显示当月总时长气泡、移出隐藏、
  *                  桌面在数字右侧 / 移动在数字下方、零溢出零异常
  */
 import { createRequire } from 'node:module';
@@ -19,16 +20,16 @@ const css = fs.readFileSync('docs/style.css', 'utf8');
 console.log('== A 静态 ==');
 const heroHtml = (html.match(/<div class="lh-hero"[\s\S]*?<div id="lt-list"/) || [''])[0];
 const jsNoCmt = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
-ok('A1 柱状图区域与脚本无「近 12 周」标题文字', !/近\s*12\s*周/.test(heroHtml.replace(/<!--[\s\S]*?-->/g, '')) && !/近\s*12\s*周/.test(jsNoCmt));
+ok('A1 柱状图区域与脚本无「近 12 周 / 月」标题文字', !/近\s*12\s*[周月]/.test(heroHtml.replace(/<!--[\s\S]*?-->/g, '')) && !/近\s*12\s*[周月]/.test(jsNoCmt));
 ok('A2 #lh-weeks 位于 #lh-hero 内且不初始隐藏（占位防 CLS）',
   /<div class="lh-hero" id="lh-hero">[\s\S]*?<div class="lh-weeks" id="lh-weeks"><\/div>[\s\S]*?<\/div>/.test(html));
-ok('A3 渲染与气泡函数存在', /function renderWeeks\(\)/.test(js) && /function lwTipShow\(/.test(js) &&
-  /renderWeeks\(\);/.test(js.slice(js.indexOf('function renderCards'), js.indexOf('function renderWeeks'))));
+ok('A3 渲染与气泡函数存在', /function renderMonths\(\)/.test(js) && /function lwTipShow\(/.test(js) &&
+  /renderMonths\(\);/.test(js.slice(js.indexOf('function renderCards'), js.indexOf('function renderMonths'))));
 ok('A4 版本串与样式',
   new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html) &&
   /\.lh-weeks \{[\s\S]*?display: flex/.test(css) && /\.lw-bar\.is-cur \{/.test(css) && /\.lw-tip \{[\s\S]*?top: 4px/.test(css));
 
-// 用本地 daily 计算期望的近 12 周（周一为一周起点，与 app.js 的 weekStart 一致）
+// 用本地 daily + meta.timeline_extra 计算期望的近 12 个自然月（与 app.js renderMonths 同口径）
 const days = {};
 const D = 'docs/data/daily';
 for (const f of fs.readdirSync(D)) {
@@ -36,19 +37,35 @@ for (const f of fs.readdirSync(D)) {
   const m = JSON.parse(fs.readFileSync(D + '/' + f, 'utf8'));
   for (const [d, v] of Object.entries(m.days || {})) days[d] = v.total_minutes || 0;
 }
+const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const allDates = Object.keys(days).sort();
-const addD = (ds, n) => { const d = new Date(ds + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const wStart = (ds) => addD(ds, -((new Date(ds + 'T12:00:00Z').getUTCDay() + 6) % 7));
 const last = allDates[allDates.length - 1];
-const cw = wStart(last);
+const sums = new Map();
+for (const [d, v] of Object.entries(days)) {
+  const ym = d.slice(0, 7);
+  sums.set(ym, (sums.get(ym) ?? 0) + v);
+}
+for (const e of meta.timeline_extra ?? []) {
+  const ym = String(e.date ?? '').slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(ym)) continue;
+  sums.set(ym, (sums.get(ym) ?? 0) + (Number(e.minutes) || 0));
+}
+const shiftYm = (ym, delta) => {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+};
+const curYm = last.slice(0, 7);
 const expect = [];
 for (let i = 11; i >= 0; i--) {
-  const s = addD(cw, -7 * i); let t = 0;
-  for (let k = 0; k < 7; k++) t += days[addD(s, k)] || 0;
-  expect.push([s, t]);
+  const ym = shiftYm(curYm, -i);
+  expect.push([ym, Math.round(sums.get(ym) ?? 0)]);
 }
+const known = expect.filter(([ym]) => sums.has(ym));
+const avg = known.length ? known.reduce((a, x) => a + x[1], 0) / known.length : 0;
+for (const it of expect) if (!sums.has(it[0]) && avg > 0) it[1] = Math.round(avg);
 const hmFmt = (m) => m <= 0 ? '0 min' : m < 60 ? `${m} min` : (m % 60 === 0 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 60)} h ${m % 60} min`);
-console.log('期望近 12 周:', JSON.stringify(expect));
+console.log('期望近 12 月:', JSON.stringify(expect));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -70,7 +87,9 @@ for (const w of [1440, 390]) {
     return {
       visible: !box.hidden && br.width > 0 && br.height > 0,
       n: bars.length,
-      weeks: bars.map(b => [b.dataset.start, Number(b.dataset.total)]),
+      months: bars.map(b => [b.dataset.month, Number(b.dataset.total)]),
+      starts: bars.map(b => b.dataset.start),
+      ends: bars.map(b => b.dataset.end),
       labels: bars.map(b => b.getAttribute('aria-label')),
       heights: bars.map(b => Math.round(b.getBoundingClientRect().height)),
       zeroCount: bars.filter(b => b.classList.contains('is-zero')).length,
@@ -83,12 +102,14 @@ for (const w of [1440, 390]) {
     };
   });
   ok('B ' + w + 'px 柱状图可见、12 根、无标题文字、位置正确',
-    r.visible && r.n === 12 && r.weeks.length === 12 && r.curLast && r.zeroCount <= 1 &&
+    r.visible && r.n === 12 && r.months.length === 12 && r.curLast && r.zeroCount <= 1 &&
     !r.hasTitleText && r.boxText.indexOf('~') < 0 && r.overflowX === 0 &&
     (w === 1440 ? r.sideBySide : r.stacked), r);
-  ok('B ' + w + 'px 12 周数据与 daily 逐周一致', JSON.stringify(r.weeks) === JSON.stringify(expect), { got: r.weeks, want: expect });
+  const rangeOk = r.months.every(([ym], i) => r.starts[i] === `${ym}-01` && /^\d{4}-\d{2}-\d{2}$/.test(r.ends[i]) && r.ends[i].startsWith(ym));
+  ok('B ' + w + 'px 12 个月数据与时间轴同源月度汇总一致，日期范围合法',
+    JSON.stringify(r.months) === JSON.stringify(expect) && rangeOk, { got: r.months, want: expect, starts: r.starts, ends: r.ends });
 
-  // 找一根非零且非本周的柱子做悬停测试
+  // 找一根非零且非当月的柱子做悬停测试
   const idx = expect.findIndex(([, t], i) => t > 0 && i < 11);
   const target = expect[idx];
   await p.hover(`#lh-weeks .lw-bar:nth-of-type(${idx + 1})`);
@@ -104,8 +125,8 @@ for (const w of [1440, 390]) {
       inViewport: tr.left >= 0 && tr.right <= innerWidth
     };
   });
-  ok('B ' + w + 'px 悬停显示当周总时长气泡',
-    !tip.hidden && tip.b === hmFmt(target[1]) && tip.s === `${target[0].slice(5)} ~ ${addD(target[0], 6).slice(5)}` &&
+  ok('B ' + w + 'px 悬停显示当月总时长气泡（YYYY.MM）',
+    !tip.hidden && tip.b === hmFmt(target[1]) && tip.s === target[0].replace('-', '.') &&
     tip.text.includes(hmFmt(target[1])) && tip.insideTop && tip.inViewport, { tip, expect: [target[0], target[1], hmFmt(target[1])] });
 
   await p.mouse.move(5, 5);

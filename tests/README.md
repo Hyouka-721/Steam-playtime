@@ -1320,3 +1320,17 @@ tests/
 - 替代特效只留在行内：`style.css` 给 `.rank-capsule-wrap` 加 `transition: transform var(--t-2) var(--ease)`，`.rank-item:hover .rank-capsule-wrap { transform: translateY(-1px) scale(1.035); }`；原有行底色/描边/左侧强调条/序号强调色保留，不触碰页面背景层。
 
 **验收**：新增 `tests/index/verify312.mjs` 11/0（静态 4 + 运行时 6 + 零异常）；`verify311` 23/0、`verify307` 17/17、`verify308` 10/10；`npm test` 76/0；`npm run stamp:check` 0 stale。`verify83_index` 为已退役旧视图套件，与本轮无关。
+
+### 第 313 轮（2026-12-26）：去掉封面悬停放大 + 首页柱状图改为近 12 个自然月
+
+**用户要求**：去掉鼠标悬停游戏行时的封面轻微上浮放大；首页柱状图改成按月统计、展示 12 个月，数据可用游戏时间轴的数据，不确定的允许估算。
+
+**改法**：
+- `style.css`：删除 `.rank-capsule-wrap` 的 `transition: transform` 与 `.rank-item:hover .rank-capsule-wrap { transform: translateY(-1px) scale(1.035); }`；行悬停只保留底色、描边、左侧竖条、序号变色。
+- `app.js`：`renderWeeks()` → `renderMonths()`。以最新数据日期所在月为终点，回溯 12 个自然月（2026-01 ~ 2026-12）；月度时长取时间轴同源口径 = 每日记录 `total_minutes` + `meta.timeline_extra` 历史补录，均按 `YYYY-MM` 汇总；完全没有任何记录的自然月用已有月份均值估算并标 `data-est="1"` / 气泡「估算」；`data-start/end` 为首末日，`aria-label` 与气泡第二行改为 `YYYY.MM`。
+- 现有 12 个月均有真实数据（5190 / 4464 / 10170 / 6240 / 2790 / 3018 / 2946 / 6396 / 4248 / 2162 / 4360 / 3541 分钟），估算分支仅作兜底。
+- 抽屉单游戏柱图仍保持近 12 周不变。
+
+**测试**：
+- 改判 `verify268` 为月度断言（daily + timeline_extra 逐月一致、日期范围、气泡 `YYYY.MM`）；`verify275` 主界面气泡格式改为 `YYYY.MM`；`verify312` A3/B3/B4 与 `verify83_index` B8 改判为「悬停无封面 transform」。
+- 结果：`verify268` 15/0、`verify275` 7/0、`verify269` 9/0、`verify312` 11/0、`verify311` 23/0、`verify307` 17/17、`verify272` 15/0、`verify304` 7/0、`verify310` 12/0；`npm test` 76/0；`npm run stamp:check` 0 stale。

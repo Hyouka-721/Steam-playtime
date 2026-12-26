@@ -188,8 +188,8 @@ const hero = await page.evaluate(() => {
     bodyBg: getComputedStyle(document.body).backgroundImage
   };
 });
-ok('B8 第 312 轮：悬停榜单行不再生成整页封面底纹，只保留行内封面微抬',
-  !hero.exists && !hero.bgLayer && hero.wrapTransform !== 'none' &&
+ok('B8 第 312/313 轮：悬停榜单行不生成整页封面底纹，封面也不放大上移',
+  !hero.exists && !hero.bgLayer && hero.wrapTransform === 'none' &&
   hero.bodyBg === 'none', JSON.stringify(hero));
 
 await page.click('#card-ach');

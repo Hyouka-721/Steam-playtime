@@ -390,7 +390,7 @@
   /* 第 179 轮：主卡的 30 天走势已按用户要求删除（连同 spark SVG / 快照字段），
      统计区只留「标签 + 数字」。 */
 
-  /** 一周从周一起算，首屏 12 周柱图与 CSV 共用（replay.js 的时间轴通过 api 注入本函数） */
+  /** 一周从周一起算，CSV 与时间轴共用（replay.js 的时间轴通过 api 注入本函数） */
   function weekStart(dateStr) {
     const dow = (new Date(`${dateStr}T12:00:00Z`).getUTCDay() + 6) % 7; // 周一=0
     return addDaysStr(dateStr, -dow);
@@ -403,8 +403,8 @@
 
     // 第 253 轮：四张统计卡废除，首页只留超大总游玩时长（hmHero 结构化大数字）
     countUp($('c-lifetime'), s.lifetime_minutes ?? 0, hmHero, true, state.meta.generated_at);
-    // 第 268 轮：总时长右侧近 12 周节奏柱状图
-    renderWeeks();
+    // 第 268 轮：总时长右侧节奏柱状图；第 313 轮改为近 12 个自然月
+    renderMonths();
 
     const dr = $('data-range');
     if (dr) {
@@ -414,24 +414,57 @@
     }
   }
 
-  /* 第 268 轮：主界面总时长右侧的近 12 周节奏柱状图。
-     · 不显示标题/刻度/坐标轴，只有 12 根柱子（本周为最右一根，实心强调色）；
-     · 口径与全站一致：周一为一周起点，周总时长 = 该周每日 total_minutes 之和
-       （与点阵热力图、CSV 同口径，不含仅用于时间轴的历史补录）；
-     · 悬停/键盘聚焦任意柱子 → 气泡显示当周游玩总时长与日期范围。 */
-  function renderWeeks() {
+  /* 第 268 轮：主界面总时长右侧的节奏柱状图；第 313 轮改为近 12 个自然月。
+     · 不显示标题/刻度/坐标轴，只有 12 根柱子（当前月为最右一根，实心强调色）；
+     · 口径取「游戏时间轴」同源数据：每日记录的 total_minutes + 仅用于时间轴的
+       历史补录 meta.timeline_extra，按自然月汇总（两者与时间轴展示口径一致）；
+     · 某个自然月完全没有任何记录时按已有月份均值估算，避免出现无意义的空柱；
+       估算值在气泡/无障碍标签里标「估算」；
+     · 悬停/键盘聚焦任意柱子 → 气泡显示当月游玩总时长与年月。 */
+  function renderMonths() {
     const box = $('lh-weeks');
     if (!box) return;
-    if (!state.allDates.length) { box.hidden = true; box.innerHTML = ''; return; }
-    const last = state.allDates[state.allDates.length - 1];
-    const curWeek = weekStart(last);
+    const extra = state.meta?.timeline_extra ?? [];
+    const last = state.allDates.length
+      ? state.allDates[state.allDates.length - 1]
+      : (state.meta?.last_snapshot_date || '');
+    if (!last) { box.hidden = true; box.innerHTML = ''; return; }
+    const sums = new Map();
+    for (const d of state.allDates) {
+      const day = state.days.get(d);
+      if (!day) continue;
+      const ym = d.slice(0, 7);
+      sums.set(ym, (sums.get(ym) ?? 0) + (day.total_minutes ?? 0));
+    }
+    for (const e of extra) {
+      const ym = String(e?.date ?? '').slice(0, 7);
+      if (!/^\d{4}-\d{2}$/.test(ym)) continue;
+      sums.set(ym, (sums.get(ym) ?? 0) + (Number(e.minutes) || 0));
+    }
+    const shiftYm = (ym, delta) => {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    };
+    const curYm = last.slice(0, 7);
     const items = [];
     for (let i = 11; i >= 0; i--) {
-      const start = addDaysStr(curWeek, -7 * i);
-      const end = addDaysStr(start, 6);
-      let total = 0;
-      for (let k = 0; k < 7; k++) total += state.days.get(addDaysStr(start, k))?.total_minutes ?? 0;
-      items.push({ start, end, total });
+      const ym = shiftYm(curYm, -i);
+      const [y, m] = ym.split('-').map(Number);
+      const daysIn = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const known = sums.has(ym);
+      items.push({
+        ym,
+        start: `${ym}-01`,
+        end: `${ym}-${String(daysIn).padStart(2, '0')}`,
+        total: Math.round(sums.get(ym) ?? 0),
+        known,
+      });
+    }
+    const knownItems = items.filter((x) => x.known);
+    const avg = knownItems.length ? knownItems.reduce((a, x) => a + x.total, 0) / knownItems.length : 0;
+    for (const it of items) {
+      if (!it.known && avg > 0) { it.total = Math.round(avg); it.est = true; }
     }
     const max = Math.max(...items.map((w) => w.total), 1);
     box.hidden = false;
@@ -439,22 +472,25 @@
       const zero = w.total <= 0;
       const h = zero ? 0 : Math.round((0.16 + 0.84 * w.total / max) * 100);
       const cls = 'lw-bar' + (i === items.length - 1 ? ' is-cur' : '') + (zero ? ' is-zero' : '');
-      const range = `${w.start} ~ ${w.end}`;
-      return `<button type="button" class="${cls}" data-total="${w.total}" data-start="${w.start}" data-end="${w.end}"` +
+      const label = w.ym.replace('-', '.') + (w.est ? ' · 估算' : '');
+      return `<button type="button" class="${cls}" data-month="${w.ym}" data-total="${w.total}" data-start="${w.start}" data-end="${w.end}"` +
+        (w.est ? ' data-est="1"' : '') +
         (zero ? '' : ` style="--h:${h}%"`) +
-        ` aria-label="${range}，游玩 ${hm(w.total)}"></button>`;
+        ` aria-label="${label}，游玩 ${hm(w.total)}"></button>`;
     }).join('') + '<div class="lw-tip" id="lw-tip" role="tooltip" hidden></div>';
   }
 
-  /** 柱状图气泡：当周游玩总时长 + 日期范围；固定出现在柱图上方、水平跟随柱子 */
+  /** 柱状图气泡：当月游玩总时长 + 年月；固定出现在柱图上方、水平跟随柱子 */
   function lwTipShow(bar) {
     const box = $('lh-weeks');
     const tip = $('lw-tip');
     if (!box || !tip || !bar) return;
-    if (!tip.hidden && tip.dataset.start === bar.dataset.start) return;
-    tip.dataset.start = bar.dataset.start;
+    const month = bar.dataset.month || bar.dataset.start?.slice(0, 7) || '';
+    if (!tip.hidden && tip.dataset.month === month) return;
+    tip.dataset.month = month;
     const total = Number(bar.dataset.total) || 0;
-    tip.innerHTML = `<b>${hm(total)}</b><span>${bar.dataset.start.slice(5)} ~ ${bar.dataset.end.slice(5)}</span>`;
+    const label = month.replace('-', '.') + (bar.dataset.est ? ' · 估算' : '');
+    tip.innerHTML = `<b>${hm(total)}</b><span>${label}</span>`;
     tip.hidden = false;
     const r = bar.getBoundingClientRect();
     const rr = box.getBoundingClientRect();
@@ -1519,7 +1555,7 @@
       if (tip && !tip.hidden) tip.hidden = true;
     });
 
-    // 第 268 轮：近 12 周柱状图 —— 悬停 / 聚焦柱子显示当周总时长（内容在 renderWeeks 中整块重绘，故走委托）
+    // 第 268 轮：柱状图 —— 悬停 / 聚焦柱子显示当月总时长（内容在 renderMonths 中整块重绘，故走委托）
     const lwBox = $('lh-weeks');
     if (lwBox) {
       const lwOnBar = (e) => {

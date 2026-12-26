@@ -1,7 +1,7 @@
 import { V } from '../tools/versions.mjs';
 /*
- * 第 312 轮验证：折叠条左对齐 + 去掉悬停整页封面底纹，改为行内微反馈
- *   A 静态：无 hero-bg / setHero；.idle-toggle 左对齐；封面悬停 transform 规则
+ * 第 312/313 轮验证：折叠条左对齐 + 去掉悬停整页封面底纹与封面放大特效
+ *   A 静态：无 hero-bg / setHero；.idle-toggle 左对齐；无封面悬停 transform 规则
  *   B 运行时：折叠条与榜单左缘对齐；悬停不生成整页底纹、封面微抬；移开复原；
  *            展开/收起仍正常；切汇总视图无异常；版本串同步
  * 用法：node tests/index/verify312.mjs（需本地服务 8895）
@@ -30,9 +30,9 @@ ok('A2 折叠条左对齐：flex-start、左缘无自动外边距、与行内容
   /\.idle-toggle \{[^}]*margin: 8px 0 4px/.test(scss) &&
   /\.idle-toggle \{[^}]*padding: 4px 12px/.test(scss) &&
   !/\.idle-toggle \{[^}]*margin: 8px auto/.test(scss));
-ok('A3 替代特效只在行内：封面悬停轻微上浮放大（transform，不改页面背景）',
-  /\.rank-capsule-wrap \{ transition: transform var\(--t-2\) var\(--ease\); \}/.test(scss) &&
-  /\.rank-item:hover \.rank-capsule-wrap \{ transform: translateY\(-1px\) scale\(1\.035\); \}/.test(scss) &&
+ok('A3 第 313 轮：封面悬停上浮放大已删除，行悬停只保留底色/描边（no-wrap-hover）',
+  !/\.rank-item:hover \.rank-capsule-wrap/.test(scss) &&
+  !/\.rank-capsule-wrap \{[^}]*transition: transform/.test(scss) &&
   /\.rank-item:hover \{ background: var\(--tint-2\); border-color: var\(--border\); \}/.test(scss));
 ok('A4 版本串已同步（app.js / style.css）',
   new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(idx) &&
@@ -104,10 +104,9 @@ const errs = [];
     hov.hovered && hov.heroLayers === 0 && !hov.heroById &&
     hov.bodyBg === before.bodyBg && hov.htmlBg === before.htmlBg && before.layers === 0,
     { heroLayers: hov.heroLayers, bodyBg: hov.bodyBg, htmlBg: before.htmlBg.slice(0, 40) });
-  ok('B3 替代反馈：悬停行底色/描边仍在，封面轻微放大上移（scale≈1.035）',
-    hov.rowBg !== 'rgba(0, 0, 0, 0)' && parts.length === 6 &&
-    Math.abs(parts[0] - 1.035) < 0.01 && Math.abs(parts[3] - 1.035) < 0.01 &&
-    parts[5] < -0.3 && parts[5] > -2.5, { bg: hov.rowBg, transform: hov.wrapTransform, parts });
+  ok('B3 悬停仅保留行底色/描边，封面不再放大或上移（transform 保持 none）',
+    hov.rowBg !== 'rgba(0, 0, 0, 0)' && hov.wrapTransform === 'none',
+    { bg: hov.rowBg, transform: hov.wrapTransform });
 
   await p.mouse.move(720, 420);
   await p.waitForTimeout(360);
@@ -115,7 +114,7 @@ const errs = [];
     const wrap = document.querySelector('#lt-list .rank-item .rank-capsule-wrap');
     return { transform: getComputedStyle(wrap).transform, hero: !!document.getElementById('hero-bg') };
   });
-  ok('B4 鼠标移开后封面恢复原位，仍无任何整页底纹元素',
+  ok('B4 鼠标移开后封面仍无异动，仍无任何整页底纹元素',
     off.transform === 'none' && !off.hero, off);
 
   await p.click('#tail-toggle');

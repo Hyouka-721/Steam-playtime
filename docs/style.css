@@ -571,9 +571,7 @@ select:hover { border-color: var(--border-hi); }
 }
 .rank-item:hover { background: var(--tint-2); border-color: var(--border); }
 .rank-item:hover::before { transform: scaleY(1); }
-/* 第 312 轮：替代整页封面底纹的行内微反馈 —— 悬停时封面轻微上浮放大，不再改页面背景 */
-.rank-capsule-wrap { transition: transform var(--t-2) var(--ease); }
-.rank-item:hover .rank-capsule-wrap { transform: translateY(-1px) scale(1.035); }
+/* 第 313 轮：按用户要求去掉封面悬停上浮放大；行悬停只保留底色/描边/左侧竖条/序号变色 */
 /* 前三名保留奖牌色，不给 hover 的强调色盖掉 */
 .rank-item:hover .rank-no:not(.r1):not(.r2):not(.r3) { color: var(--accent); }
 .rank-item.zero { opacity: .55; }
@@ -1992,9 +1990,9 @@ html.gd-gutter { scrollbar-gutter: stable; }
 /* 第 300 轮的 translateY(8px) 已由第 301 轮撤除，改由页脚顶内边距 8px + 顶部对齐统一间距。 */
 
 /* ============================================================
-   第 268 轮：主界面总时长右侧近 12 周节奏柱状图（方案 B）
-   · 无标题文字、无坐标轴；12 根柱子（最右为本周，实心强调色），零时长周用矮基线；
-   · 悬停 / 键盘聚焦柱子显示当周游玩总时长气泡（与点阵气泡同款深色小卡）。
+   第 268 轮：主界面总时长右侧节奏柱状图（方案 B）；第 313 轮改为近 12 个自然月
+   · 无标题文字、无坐标轴；12 根柱子（最右为当前月，实心强调色），零时长月用矮基线；
+   · 悬停 / 键盘聚焦柱子显示当月游玩总时长气泡（与点阵气泡同款暖阳米色小卡）。
    ============================================================ */
 .lh-weeks {
   position: relative;
