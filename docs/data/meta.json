@@ -2,8 +2,8 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-26T13:01:21.185Z",
-  "generated_at_local": "2026-12-26",
+  "generated_at": "2026-12-26T16:01:18.354Z",
+  "generated_at_local": "2026-12-27",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-26",
   "steamid_hash": "a8474caf",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 91384,
-    "lifetime_hours": 1523.1,
+    "lifetime_minutes": 91455,
+    "lifetime_hours": 1524.3,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 9660,
-    "total_hours": 161,
+    "total_minutes": 9731,
+    "total_hours": 162.2,
     "tracked_days": 74,
     "active_days": 73,
     "current_streak": 66,
     "longest_streak": 66,
-    "week_minutes": 692,
+    "week_minutes": 763,
     "played_games": 9,
     "best_day": {
       "date": "2026-12-05",
@@ -59,7 +59,7 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "total_minutes": 1075,
+      "total_minutes": 1110,
       "first_day": "2026-10-13",
       "last_day": "2026-12-26"
     },
@@ -107,7 +107,7 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "total_minutes": 97,
+      "total_minutes": 133,
       "first_day": "2026-12-26",
       "last_day": "2026-12-26"
     },
@@ -144,7 +144,7 @@
       "name": "泰拉瑞亚",
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "lifetime_minutes": 12108,
-      "last_played": "2026-12-14",
+      "last_played": "2026-12-26",
       "purchased_at": "2026-03-21",
       "purchase_price": 13.5
     },
@@ -161,7 +161,7 @@
       "appid": "227300",
       "name": "欧洲卡车模拟2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "lifetime_minutes": 8872,
+      "lifetime_minutes": 8907,
       "last_played": "2026-12-26",
       "purchased_at": "2025-08-08",
       "purchase_price": 20.16
@@ -602,7 +602,7 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "lifetime_minutes": 1075,
+      "lifetime_minutes": 1111,
       "last_played": "2026-12-26",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31

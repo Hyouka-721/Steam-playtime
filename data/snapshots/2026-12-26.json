@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-26",
   "data_date": "2026-12-26",
-  "captured_at": "2026-12-26T13:00:56.886Z",
-  "captured_at_local": "26/12/2026 21:00:56",
+  "captured_at": "2026-12-26T16:00:55.532Z",
+  "captured_at_local": "27/12/2026 00:00:55",
   "source": "github-actions",
-  "run_id": "51951287315",
+  "run_id": "51972008019",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 40,
@@ -35,7 +35,7 @@
       "img_icon_url": "858961e95fbf869f136e1770d586e0caefd4cfac",
       "playtime_forever": 12108,
       "playtime_2weeks": 15,
-      "rtime_last_played": 1797255038,
+      "rtime_last_played": 1798293326,
       "origin": "owned"
     },
     "204450": {
@@ -51,9 +51,9 @@
       "appid": "227300",
       "name": "Euro Truck Simulator 2",
       "img_icon_url": "adc18a4fc9adc0330144b76d61cbda68bb2394a0",
-      "playtime_forever": 8872,
-      "playtime_2weeks": 32,
-      "rtime_last_played": 1798262041,
+      "playtime_forever": 8907,
+      "playtime_2weeks": 38,
+      "rtime_last_played": 1798292633,
       "origin": "owned"
     },
     "246420": {
@@ -492,9 +492,9 @@
       "appid": "2868840",
       "name": "Slay the Spire 2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "playtime_forever": 1075,
-      "playtime_2weeks": 96,
-      "rtime_last_played": 1798283142,
+      "playtime_forever": 1111,
+      "playtime_2weeks": 132,
+      "rtime_last_played": 1798295503,
       "origin": "owned"
     },
     "3009140": {

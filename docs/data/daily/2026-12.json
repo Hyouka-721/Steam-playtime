@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-26T13:01:20.675Z",
+  "generated_at": "2026-12-26T16:01:18.340Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -559,7 +559,7 @@
       ]
     },
     "2026-12-26": {
-      "total_minutes": 176,
+      "total_minutes": 247,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -568,7 +568,7 @@
         {
           "appid": "2868840",
           "name": "杀戮尖塔2",
-          "minutes": 97,
+          "minutes": 133,
           "is_new": false
         },
         {
@@ -580,7 +580,7 @@
         {
           "appid": "227300",
           "name": "欧洲卡车模拟2",
-          "minutes": 3,
+          "minutes": 38,
           "is_new": false
         }
       ]
