@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="tokens.css?v=1454ddc4">
 <link rel="stylesheet" href="font.css?v=5d93f21d">
 <link rel="stylesheet" href="watch.css?v=7657b690">
-<link rel="stylesheet" href="rain.css?v=228935fc">
+<link rel="stylesheet" href="rain.css?v=5aa48cf1">
 <!-- 第 135 轮：流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=1b6af8cc">
 <!-- WATCH_BOOT_START -->
@@ -307,12 +307,12 @@
   </div>
 </div>
 
-<script src="watch.js?v=4090871d"></script>
+<script src="watch.js?v=8712663e"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=2d3613ca" defer fetchpriority="low"></script>
 <script src="fx.js?v=5b3864e5" defer fetchpriority="low"></script>
 <script src="ambience.js?v=2a133b70" defer fetchpriority="low"></script>
-<script src="rain.js?v=15fa573b" async fetchpriority="low"></script>
+<script src="rain.js?v=ec1fc066" async fetchpriority="low"></script>
 <script>
 /* 第 75 轮：注册 Service Worker（docs/sw.js）。
    海报是内容哈希命名的不可变资源，Pages 只给 max-age=600，刷新超 10 分钟就要

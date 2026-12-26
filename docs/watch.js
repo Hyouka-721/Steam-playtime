@@ -2113,6 +2113,43 @@
     });
   }
 
+
+  /* 第 310 轮性能：时间轴（143 条）与年报首次显示时要做一次性文字排版，实测首切分别
+     约 170ms / 50ms 的长帧；空闲时在零高度隐藏容器里预排一次再清空，只把字形/行盒
+     缓存热起来，不改 DOM 状态、快照与几何契约，首次点史蒂夫切换即可瞬时完成。
+     预排时不加载图片（display:none），避免多打一组懒加载请求。 */
+  var warmedViews = {};
+  var prewarmScheduled = false;
+  function prewarmNext() {
+    if (warmedViews.timeline && warmedViews.stats) return;
+    if (statsOn || layout !== 'grid' || !ALL.length) return;
+    var which = !warmedViews.timeline ? 'timeline' : 'stats';
+    var box = which === 'stats' ? statsEl : tlEl;
+    if (!box || !box.hidden) { warmedViews[which] = true; schedulePrewarm(); return; }
+    warmedViews[which] = true;
+    try {
+      if (which === 'stats') renderStats();
+      else renderTimeline(visible().slice().sort(cmpTime));
+      var imgs = box.querySelectorAll('img');
+      for (var i = 0; i < imgs.length; i++) imgs[i].style.display = 'none';
+      var prev = box.getAttribute('style');
+      box.hidden = false;
+      box.style.cssText = 'visibility:hidden;height:0;overflow:hidden;pointer-events:none;width:' + gridEl.getBoundingClientRect().width + 'px;';
+      void box.offsetHeight;   // 强制预排一次，热字形/行盒缓存
+      box.hidden = true;
+      if (prev === null) box.removeAttribute('style'); else box.setAttribute('style', prev);
+      box.innerHTML = '';
+    } catch (e) { /* 预热失败不影响正常渲染 */ }
+    schedulePrewarm();
+  }
+  function schedulePrewarm() {
+    if (prewarmScheduled || (warmedViews.timeline && warmedViews.stats)) return;
+    prewarmScheduled = true;
+    var kick = function () { prewarmScheduled = false; prewarmNext(); };
+    if (window.requestIdleCallback) window.requestIdleCallback(kick, { timeout: 700 });
+    else setTimeout(kick, 900);
+  }
+
   /* ---------- 启动 ---------- */
   // 第 75 轮：视图/排序用固定默认值（网格 + 评分序），不再读 localStorage；
   // 只有筛选类别 kind 还持久化。遗留的 watch-layout / watch-sort 键不再读取。
@@ -2142,6 +2179,7 @@
     ALL = boot.items.slice().sort(cmpTime);
     if (boot.updated_at) updatedEl.textContent = '更新于 ' + String(boot.updated_at).slice(0, 10);
     paint();  // 秒渲染：DOM 解析到这里海报墙就出来了，不等任何网络请求
+    schedulePrewarm();
   }
 
   loadData()
@@ -2152,6 +2190,7 @@
       ALL = res.items.slice().sort(cmpTime);
       updatedEl.textContent = stamp ? '更新于 ' + String(stamp).slice(0, 10) : '';
       paint();
+      schedulePrewarm();
     })
     .catch(function (err) {
       emptyEl.hidden = false;

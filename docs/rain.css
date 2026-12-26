@@ -28,7 +28,8 @@
   pointer-events: none;
 }
 
-/* 单根雨丝：两端渐隐的细线 + 轻微模糊，深色底用冷白，浅色底用蓝灰。
+/* 单根雨丝：两端渐隐的细线（第 310 轮性能：去掉 filter: blur —— 0.2~0.65px 肉眼不可辨，
+   却让 160 个动画层每帧重算模糊；细线本身由渐变边缘自然柔化），深色底用冷白，浅色底用蓝灰。
    圆角 2px 在白名单内；宽度/长度/速度由 JS 按三档景深写入 CSS 变量。 */
 .rain-streak {
   position: absolute;
@@ -38,7 +39,6 @@
   height: var(--rain-len, 48px);
   border-radius: 2px;
   opacity: var(--rain-op, .3);
-  filter: blur(var(--rain-blur, .3px));
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
@@ -57,7 +57,6 @@
    v=9：改用中性暖灰褐（不偏蓝、贴合壁纸暖调），并减半模糊让线条利落，不再糊成一片灰雾。 */
 [data-theme="cream"] .rain-streak {
   --rain-stroke: rgba(152, 140, 126, .46);
-  filter: blur(calc(var(--rain-blur, .3px) * .55));
 }
 
 @keyframes rain-fall {
@@ -110,7 +109,6 @@
 @media (max-width: 860px) {
   .ambience-switch { margin-left: 0; width: 100%; justify-content: flex-end; }
   .ambience-seg button { padding: 3px 9px; }
-  .rain-streak { filter: blur(.2px); }
 }
 
 @media print {

@@ -1273,3 +1273,22 @@ tests/
 - `style.css`：`#tail-list, #idle-list` 收敛为 `#tail-list`；折叠栏视觉样式（`.idle-toggle`）不变。
 - 测试改判：`verify307` A3/B1/B3/B4（15 直挂 + 42 剩余单折叠 + 序号 16~57）、`verify142/143` B2（total=15）、`verify272/273` B1（playedRows=15）、`verify6` 占位图过滤改排 `#tail-list`。
 - 复验：`verify307` 17/0、`verify308` 10/0、`verify142/272/273/117/304/305/276` 通过；1440×900 实测 15 直挂 + 42 剩余（25 已游玩长尾 + 17 未游玩）、单折叠栏、展开后 16~57 连续。
+
+### 第 310 轮（2026-12-26）：性能专项——消除滚动掉帧、切换长帧与双淡入闪烁
+
+**实测问题（有头 Chromium 1440×900）**：
+- 首页 `html, body` 的 `background-attachment: fixed` 每次滚动重绘整屏噪点 + 5 层渐变：off 模式滚动 avg 10.8ms / 4 帧 >20ms，雨滴模式 avg 15.5ms / 13 帧 >20ms（掉帧明显）。
+- 雨丝 144 根每根带 `filter: blur()` + `will-change`：去掉模糊后 avg 8.4→5.7ms。
+- 观影页首次切时间轴一次性排 143 条（约 170ms 长任务）、首次切年报约 50ms；首页首次进汇总视图叠加 View Transition 整页快照产生 ~186ms 长帧 + 与 view-fade 双淡入。
+
+**改法**：
+- `style.css`：固定背景迁到 `html::before`（`position:fixed; inset:0; z-index:-1; pointer-events:none`）独立合成层，保留同一组噪点 + `--bg-layers`；`html` 铺底色、`body` 透明；删除 `html, body` 的 fixed 与 ≤899px 兜底块。
+- `rain.css` / `rain.js`：去掉 `.rain-streak` 与 cream 分支的 `filter: blur(...)` 及 `--rain-blur`（0.2~0.65px 肉眼不可辨，却让 160 层每帧重算模糊）。
+- `app.js`：`switchView` 进入 `replay` 直接切（仍有 `.view.active > .panel` 的 view-fade），返回 `lifetime` 保留 View Transition；`resize` 改为 rAF 合并（每帧最多一次 `fitRankRows()`）。
+- `watch.js`：`prewarmNext()` + `schedulePrewarm()` 在 `requestIdleCallback(timeout 700)` 里用零高度隐藏容器预排时间轴（143 条）与年报并清空，只热字形/行盒缓存，图片预排时 `display:none` 不额外发请求；DOM/快照/几何契约不变。
+
+**实测效果**：
+- 首页滚动：off / meteor / rain 三模式 avg 5.6~5.7ms、p95 5.7ms、0 帧 >20ms（原 off 10.8ms / rain 15.5ms）。
+- 观影页切时间轴/年报：首次长任务从 ~170ms / ~50ms 降为 0（`verify310` B4/B5）。
+- 进入汇总视图：无整页 VT 快照 186ms 长帧（B2）。
+- 相关回归：`verify310` 12/12、`verify307` 17/17、`verify308` 10/10、`verify304` 7/0、`verify305` 7/0、`verify142` 14/0、`verify276` 9/0、`verify272` 15/0、`verify273` 12/0、`verify120/121/122/123/124` 全通过、`watch verify306` 14/0、`verify120_watch` 18/0、`verify155/163/164/232/239` 通过；`npm test` 76/0，stamp:check 0 stale。

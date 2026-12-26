@@ -35,10 +35,11 @@
   }
 
   /* 三档景深：0 远 / 1 中 / 2 近 */
+  /* 第 310 轮性能：去掉逐根雨丝的 --rain-blur / filter（160 层每帧模糊很贵且肉眼几乎不可见） */
   var DEPTH = [
-    { w: [0.6, 0.9],  len: [16, 34],  op: [0.16, 0.26], blur: [0.2, 0.35], dur: [2.8, 4.6] },
-    { w: [0.9, 1.2],  len: [30, 64],  op: [0.24, 0.36], blur: [0.3, 0.5],  dur: [1.8, 3.0] },
-    { w: [1.2, 1.8],  len: [50, 110], op: [0.32, 0.48], blur: [0.4, 0.65], dur: [1.1, 2.0] }
+    { w: [0.6, 0.9],  len: [16, 34],  op: [0.16, 0.26], dur: [2.8, 4.6] },
+    { w: [0.9, 1.2],  len: [30, 64],  op: [0.24, 0.36], dur: [1.8, 3.0] },
+    { w: [1.2, 1.8],  len: [50, 110], op: [0.32, 0.48], dur: [1.1, 2.0] }
   ];
   /* 第 124 轮：倾角按景深给区间；横向位移必须由倾角算出来，
      否则「线斜着、路垂直」会像斜线笔直下坠。 */
@@ -64,7 +65,6 @@
       el.style.height = length.toFixed(1) + 'px';
       el.style.left = (rnd() * 100).toFixed(2) + '%';
       el.style.setProperty('--rain-op', pick(d.op).toFixed(2));
-      el.style.setProperty('--rain-blur', pick(d.blur).toFixed(2) + 'px');
       var tilt = pick(TILT[depth]);
       var travel = h * 1.1 + length;
       var drift = -Math.tan(tilt * Math.PI / 180) * travel;

@@ -153,9 +153,16 @@
   --fs-2xs: 12.5px; /* 角标、标签 */
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
+/* 第 310 轮性能：原 html, body 直接挂 background-attachment: fixed，每次滚动都会
+   强制整屏重绘带噪点 + 5 层渐变（1440×900 实测滚动掉帧）。改为独立的 fixed 合成层
+   html::before 承载同一组背景，视觉不变，滚动时只走合成器；内容默认叠在它上面。 */
+html { background-color: var(--bg); }
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: var(--bg);
   /* 第 97 轮：在最底层铺一层 140×140 的 SVG 噪点（5% 不透明度）。
      大半径径向渐变在 8bit 色深下会出色带，噪点能吃掉它，同时给一点纸张颗粒感，
@@ -164,19 +171,15 @@ html, body {
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
     var(--bg-layers);
-  background-attachment: fixed;
+}
+html, body {
+  margin: 0;
+  padding: 0;
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   transition: background-color var(--t-3) var(--ease), color var(--t-3) var(--ease);
-}
-/* 第 100 轮：窄屏关掉 background-attachment: fixed。
-   手机屏窄，渐变本来就看不出多少变化，但 fixed 会让**每次滚动都重绘整屏背景** ——
-   这是滚动性能里最贵的一项。这一条不增强视觉，是给上面几条光影买预算。
-   桌面端保持不变（视口大、`fixed` 的景深收益才看得出来）。 */
-@media (max-width: 899px) {
-  html, body { background-attachment: scroll; }
 }
 
 a { color: var(--accent); }

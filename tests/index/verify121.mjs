@@ -65,8 +65,8 @@ const st = await page.evaluate(() => {
 ok('B1 雨丝宽度 ≤2px、长度 16~120px（细长，不是圆片）',
   st.maxW <= 2 && st.minH >= 16 && st.maxH <= 120,
   { maxW: +st.maxW.toFixed(2), h: [+st.minH.toFixed(1), +st.maxH.toFixed(1)] });
-ok('B2 背景是 linear-gradient、带 blur、动画名为 rain-fall',
-  /linear-gradient/.test(st.bg) && /blur/.test(st.blur) && st.anim === 'rain-fall',
+ok('B2 背景是 linear-gradient、无 filter blur（第310轮性能）、动画名为 rain-fall',
+  /linear-gradient/.test(st.bg) && !/blur/.test(st.blur) && st.blur === 'none' && st.anim === 'rain-fall',
   { blur: st.blur, anim: st.anim });
 ok('B3 透明度 ≤0.5（雨丝要轻，不能压字）', st.maxOp <= 0.5, { maxOp: st.maxOp });
 ok('B4 数量 50~160（按面积生成，三档景深）', st.count >= 50 && st.count <= 160, { count: st.count });

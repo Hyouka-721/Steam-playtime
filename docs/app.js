@@ -1517,7 +1517,10 @@
     };
     // #11 视图过渡：支持的浏览器用 View Transitions，不支持的（或用户要求减少动效）直接切
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (opts.instant || !document.startViewTransition || reduce) { run(); return; }
+    /* 第 310 轮性能：进入汇总视图要首次渲染 365 格点阵 + 时间轴 + 报告，整页 VT 快照
+       会额外排一次旧/新画面，实测叠加出 ~186ms 长帧；这里直接切（面板仍有 view-fade
+       淡入），返回主界面保留原过渡，避免切换卡顿与双淡入闪烁。 */
+    if (opts.instant || v === 'replay' || !document.startViewTransition || reduce) { run(); return; }
     if (state.vt) {
       // 第 242 轮：液体主题动画已整体移除，state.vt 现在只服务视图切换自身；
       // 上一次视图过渡未结束时再次切视图，直接切、不叠加动画。
@@ -1534,7 +1537,12 @@
        氛围特效开关在页脚（fx.js 自己绑定 #fx-seg）。 */
 
     /* 第 307 轮：点阵交互、点阵专用 resize 与 Esc 收起已移入按需加载的 replay.js（bindHx） */
-    window.addEventListener('resize', () => fitRankRows());
+    /* 第 310 轮性能：resize 每事件都读布局会把拖拽/缩放变成同步布局风暴，合并到每帧一次 */
+    let rankResizeRaf = 0;
+    window.addEventListener('resize', () => {
+      if (rankResizeRaf) return;
+      rankResizeRaf = requestAnimationFrame(() => { rankResizeRaf = 0; fitRankRows(); });
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { lwTipHide(); gdTipHide(); }
     });

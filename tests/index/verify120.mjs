@@ -97,9 +97,9 @@ const st = await page.evaluate(() => {
 ok('B1 雨丝层就绪、默认开、已生成雨丝',
   st.ready === true && st.enabled === true && st.count > 0 && st.sample.pixels > 0,
   { count: st.count, pixels: st.sample.pixels });
-ok('B2 雨丝是细长渐隐线：宽 ≤2px、长 16~120px、linear-gradient、轻微模糊',
+ok('B2 雨丝是细长渐隐线：宽 ≤2px、长 16~120px、linear-gradient、无 filter blur（性能）',
   st.maxW <= 2 && st.minH >= 16 && st.maxH <= 120 &&
-  /linear-gradient/.test(st.first.bg) && /blur/.test(st.first.blur),
+  /linear-gradient/.test(st.first.bg) && !/blur/.test(st.first.blur) && st.first.blur === 'none',
   { maxW: +st.maxW.toFixed(2), h: [+st.minH.toFixed(1), +st.maxH.toFixed(1)], blur: st.first.blur });
 ok('B3 雨丝层是 fixed 装饰层：不拦点击、z=12',
   st.layer.hidden === false && st.layer.pos === 'fixed' && st.layer.pe === 'none' && st.layer.z === '12', st.layer);
