@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 249 轮验证：柱状图悬停详情 + 箭头翻月 + 史蒂夫双向切换
  * 用法：node tests/index/verify249.mjs（需本地服务 8895）
@@ -18,7 +19,7 @@ const app = rd('docs/app.js');
 const css = rd('docs/replay.css');
 ok('A1 返回按钮与月份按钮列表已移除', !/id="rp-back"/.test(html) && !/rp-back/.test(app) && !/rp-month\b/.test(app) && !/\.rp-month\b/.test(css));
 ok('A2 左右箭头与气泡样式存在', /id="rp-prev"/.test(app) && /id="rp-next"/.test(app) && /\.rp-tip\b/.test(css) && /\$\('rp-tip'\)/.test(app));
-ok('A3 版本串', /src="app\.js\?v=188"/.test(html) && /href="replay\.css\?v=12"/.test(html));
+ok('A3 版本串', new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A4 史蒂夫双向切换绑定', /state\.view === 'replay' \? 'lifetime' : 'replay'/.test(app) && /rpSyncSteve\(\)/.test(app));
 
 console.log('== B 运行时 ==');

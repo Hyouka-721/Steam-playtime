@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 258/259 轮：删除星期列；12 个月的点阵本身按 1~6 / 7~12 拆成两段独立 7 行网格
  * 静态：.hx-dow 移除、#hx-half 两段、月份刻度按 grid-column 对齐、app.js v184 / style.css v214 / replay.css v9
  * 运行时(1440/390)：两段各 6 标签、格子显著放大(1440 ≥14px / 390 ≥7px)、全年 365 格、零溢出零异常
@@ -30,8 +31,7 @@ ok('A2 hxFit 按半年列数放大格子、月份刻度对齐各自起点',
   /marks\.push\(`<span class="hx-ml" style="grid-column:\$\{col\}">\$\{m\}月<\/span>`\)/.test(app) &&
   /\.rp-root \.hx-ml \{ font-size: 12\.5px; \}/.test(css));
 ok('A3 版本串 app.js v184 / style.css v214 / replay.css v9',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html) &&
-  !/app\.js\?v=183/.test(html) && !/style\.css\?v=213/.test(html) && !/replay\.css\?v=8/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

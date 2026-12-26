@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 68 轮回归：全站「左轨」一致性
    契约：
    · 内容左轨 = .w-main 的 padding-left（桌面 28 / ≤860 18）；页眉图标、筛选条胶囊、页脚文字都在它上面
@@ -37,7 +38,7 @@ ok('A4 轴线与圆点改为负偏移，画进页面留白',
 ok('A5 ≤860px 轴线离轨收窄到 8px（页面留白只有 18px）',
   /\.w-tl \{ --tl-axis: 8px; \}/.test(cssNC));
 ok('A6 ≤480px 的 .tl-item 也不再左缩进', /\.tl-item \{ padding: 12px 8px 12px 0/.test(cssNC));
-ok('A7 版本号 bump：watch.css?v=100', /watch\.css\?v=100"/.test(html));
+ok(`A7 版本号 bump：watch.css\?v=${V('watch.css')}`, new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html));
 
 /* ================= B 运行时 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

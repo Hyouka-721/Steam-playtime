@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify113.mjs — 第 113 轮：死码清理 + 点阵行距收紧 + 点开当天不再整页跳动
    契约：
      ① 旧的「当日明细浮层」（#cal-overlay / openDayDetail / closeCal / stepCalDay）彻底删除；
@@ -27,7 +28,7 @@ const leftFns = deadFns.filter((f) => new RegExp('\\b' + f + '\\b').test(js));
 ok('A1 浮层相关函数已全部删除', leftFns.length === 0, leftFns);
 ok('A2 源码无 cal-overlay / cal-day / state.cal 残留',
   !/cal-overlay|cal-day|cal-panel|state\.cal\b/.test(js) && !/cal-overlay/.test(html) && !/\.cal-(overlay|panel|backdrop|games|step)\s*[\{,]/.test(css));
-ok('A3 版本参数 CSS 195 / APP 169', html.includes('style.css?v=195') && html.includes('app.js?v=172'),
+ok('A3 版本参数 CSS 195 / APP 169', html.includes(`style.css\?v=${V('style.css')}`) && html.includes(`app.js\?v=${V('app.js')}`),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 
 /* ---------- B 运行时 ---------- */

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 219 轮：设计纪律落地（结合 Stripe / Apple / Tesla DESIGN.md）
  *   Index 侧：
  *     ① .btn 补 Apple 式按压反馈 scale(.96) + focus-visible 焦点环
@@ -23,16 +24,16 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=199 / app.js?v=172（本轮只改 css）',
-  /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) &&
-  !/style\.css\?v=200"/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（本轮只改 css）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 .btn 按压反馈 + 焦点环',
   /\.btn:active \{ transform: scale\(\.96\); \}/.test(css) &&
   /\.btn:focus-visible \{ outline: 2px solid var\(--accent\); outline-offset: 3px; \}/.test(css));
-ok('A3 圆角五档 token 与 watch 同值（6/8/12/18/999）',
-  /--r-xs: 6px;/.test(css) && /--r-sm: 8px;/.test(css) &&
-  /--r-md: 12px;/.test(css) && /--r-lg: 18px;/.test(css) &&
-  /--r-pill: 999px;/.test(css));
+const tokens = rd('tokens.css');
+ok('A3 圆角五档 token 统一收敛在 tokens.css（6/8/12/18/999）',
+  /--r-xs: 6px;/.test(tokens) && /--r-sm: 8px;/.test(tokens) &&
+  /--r-md: 12px;/.test(tokens) && /--r-lg: 18px;/.test(tokens) &&
+  /--r-pill: 999px;/.test(tokens));
 ok('A4 .btn 圆角接入 token（等价值，视觉零变化）',
   /\.btn \{[^}]*border-radius: var\(--r-sm\)/.test(css));
 ok('A5 第200轮 .card 14px 保留（calc(var(--radius) + 4px)）',

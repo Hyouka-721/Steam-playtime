@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify128_watch.mjs — 第 128 轮：Watch 页六项视觉精修（不含视觉层级，用户要求）
    ① 布局结构：歌单年份分组之间极细金分隔（伪元素，不占布局，不改列数 10/5/2）
    ② 配色：海报评分 hover 辉光（只加 text-shadow，不动字色 #dcb978 / var(--accent)）
@@ -46,9 +47,8 @@ const html = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 
 // ---- A. 静态契约 ----
-ok('A1 版本：watch.css?v=100 / watch.js?v=73（第 171 轮清理 w-fade-in，两文件都改）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html) &&
-  !/watch\.css\?v=52/.test(html));
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（第 171 轮清理 w-fade-in，两文件都改）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html));
 ok('A2 六项规则齐备：年份分隔/评分辉光/衬线/字距/dialog高光/w-fade-in 已清理（第 171 轮）',
   /\.st-song-year \+ \.st-song-year::before/.test(code) &&
   /var\(--gold-soft\)/.test(code) &&

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 208 轮：单游戏档案抽屉「购买时间」→「购买信息」—— 大字价格 + 小字日期同行
  *
  * 用户要求：价格用大字、日期用小字，格式与「单日峰值」的时长+日期相同
@@ -36,9 +37,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css?v=199 / app.js?v=172（第 209 轮只 bump app.js）',
-  /style\.css\?v=203/.test(html) && /app\.js\?v=174/.test(html) &&
-  !/style\.css\?v=196/.test(html) && !/app\.js\?v=173/.test(html));
+ok(`A1 版本：style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（第 209 轮只 bump app.js）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A2 价格表 44 款，与日期表键集合完全一致',
   Object.keys(prices).length === 44 &&
   Object.keys(prices).sort().join() === Object.keys(dates).sort().join(),

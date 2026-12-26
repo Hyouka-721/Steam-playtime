@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 99 轮 watch 侧回归：三卡一行 · 年度影视 · 表单微调
  *
  * 用户原话（四条）：
@@ -62,8 +63,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=100 / watch.js?v=73（CSS 改跨度与年度影视样式、JS 改面板都 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（CSS 改跨度与年度影视样式、JS 改面板都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 101 轮：源码里 months / years 为对齐多写了空格，spanOf 正则放宽为 \\s* 容忍无害空白 */

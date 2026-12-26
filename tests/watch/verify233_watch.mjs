@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 233 轮：年度歌单歌手名移到歌名同一行右侧
  *   watch.js 把 st-song-title / st-song-artist 包进 .st-song-meta 横向容器；
  *   watch.css 加横向 flex（歌手靠右），两者 font-size/color 原样不变。
@@ -23,7 +24,7 @@ ok('A1 JS 已用 .st-song-meta 包住歌名+歌手', /<span class="st-song-meta"
 ok('A2 CSS 有 .st-song-meta 横向 flex', /\.st-song-meta \{[^}]*display: flex;[^}]*justify-content: space-between/.test(css));
 ok('A3 歌名字号颜色未变（12px / text-strong）', /\.st-song-title \{[^}]*font-size: 12px;[^}]*color: var\(--text-strong\)/.test(css));
 ok('A4 歌手段字号颜色未变（11px / text-faint）', /\.st-song-artist \{[^}]*font-size: 11px;[^}]*color: var\(--text-faint\)/.test(css));
-ok('A5 双侧 bump 到 js v72 / css v95', /watch\.js\?v=73"/.test(html) && /watch\.css\?v=100"/.test(html) && !/watch\.js\?v=71"/.test(html) && !/watch\.css\?v=94"/.test(html));
+ok('A5 双侧 bump 到 js v72 / css v95', new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html) && new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html));
 
 console.log('== B 运行时（本地 8895）==');
 async function ensureTimeline(page) {

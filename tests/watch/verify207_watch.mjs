@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 207 轮：① 评分一律保留一位小数（8→8.0、9→9.0），满分 10 例外保持「10」；
  *           ② 双击短评浮层里，标签与「再翻一部」位置固定，不随标题/短评行数漂移。
  *
@@ -36,9 +37,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html) &&
-  !/watch\.css\?v=81/.test(html) && !/watch\.js\?v=69/.test(html));
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html));
 ok('A2 fmtScore 存在且满分 10 短路、其余 toFixed(1)（verify66 A7 字面量保留）',
   /function fmtScore\(r\)/.test(js) && /n === 10 \? '10' : n\.toFixed\(1\)/.test(js));
 ok('A3 三处单部评分统一走 fmtScore（角标 / 浮层 meta / 重复提示）',

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify144.mjs — 第 144 轮：SW 导航必须绕过 index.html 的 HTTP 缓存
    用户反馈：第 143 轮已 push，但普通刷新后仍跑旧脚本、只显示 7 款。
    取证：线上 index.html/app.js/style.css 都已是新版本；GitHub Pages 给
@@ -29,8 +30,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const sw = fs.readFileSync(ROOT + 'docs/sw.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本未动：style.css?v=195 / app.js?v=172（本轮只改 sw.js）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html),
+ok(`A1 版本未动：style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（本轮只改 sw.js）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第144轮只改 sw.js 缓存策略，css/js 一字节未动，按红线2不 bump');
 
 ok('A2 SHELL 缓存名 bump 到 v2，旧 shell 会在 activate 清掉',
@@ -114,8 +115,8 @@ const m = await page.evaluate(() => {
   const r = (el) => el.getBoundingClientRect();
   return {
     sw: !!navigator.serviceWorker.controller,
-    css: [...document.styleSheets].some((s) => (s.href || '').includes('style.css?v=195')),
-    js: [...document.scripts].some((s) => (s.src || '').includes('app.js?v=172')),
+    css: [...document.styleSheets].some((s) => (s.href || '').includes(`style.css\?v=${V('style.css')}`)),
+    js: [...document.scripts].some((s) => (s.src || '').includes(`app.js\?v=${V('app.js')}`)),
     full: items.filter((el) => r(el).bottom <= vh + 0.5).length,
     partial: items.filter((el) => r(el).top < vh - 0.5 && r(el).bottom > vh + 0.5).length,
     varH: L.style.getPropertyValue('--rank-row-h'),

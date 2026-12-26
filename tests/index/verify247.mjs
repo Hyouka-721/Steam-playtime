@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 247 轮验证：切视图回顶 + 观影数据修补 + SW 孤儿清理 + 成就图标重压
  *  - 静态：app.js 有 scrollTo(0,0)、SW 有 prunePosters、英文片名三处同步、
@@ -23,7 +24,7 @@ const wjson = rd('docs/data/watch.json');
 const shard = rd('docs/data/watch/2026.json');
 const wat = rd('docs/watch.html');
 
-ok('A1 app.js 切视图回顶且版本 v176', /window\.scrollTo\(0, 0\);/.test(app) && /src="app\.js\?v=188"/.test(html));
+ok('A1 app.js 切视图回顶且版本 v176', /window\.scrollTo\(0, 0\);/.test(app) && new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 SW 按 watch.json 引用集合清孤儿海报', /function prunePosters\(\)/.test(sw) && /\.then\(prunePosters\)/.test(sw) && /var CACHE = 'watch-posters-v1'/.test(sw));
 ok('A3 英文片名三处同步为 The Two Towers',
   !/The Two Tower"/.test(wjson) && /The Two Towers"/.test(wjson) && /The Two Towers"/.test(shard) && /The Two Towers"/.test(wat));

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 255 轮：主界面超大艺术字总时长与游戏详情并入同一栏
  * 静态：无「累计游戏时长」字样、.lh-hero 在 #lt-main .panel-main 内、
  *       background: none、Black Rose 花体字、渐变字色 + drop-shadow、style.css v211
@@ -26,7 +27,7 @@ ok('A2 取消背景填充、左对齐、Black Rose 艺术字与渐变字色',
   /\.lh-value \{[\s\S]*?font-family: 'Black Rose'/.test(style) &&
   /\.lh-value \.lv-h \{[\s\S]*?background: linear-gradient\(150deg, var\(--accent-2\), var\(--accent\) 55%, #e9a24c\);/.test(style) &&
   /-webkit-background-clip: text;/.test(style) && /filter: drop-shadow\(/.test(style));
-ok('A3 版本串 style.css v224', /href="style\.css\?v=230"/.test(html) && !/style\.css\?v=210/.test(html));
+ok('A3 版本串 style.css v224', new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

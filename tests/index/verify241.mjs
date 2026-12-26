@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 241 轮：影院黑顶部栏与下方内容过渡去生硬（V2 —— 去冷灰硬线 + 页眉底部溶解）
  *   ① [data-theme=cinema] .site-header::after { display:none } —— 去掉 1px 冷灰硬线
  *   ② 影院黑 .site-header 背景末层由 var(--header-bg) 改为底部溶解渐变
@@ -25,7 +26,7 @@ const ok = (n, c, x) => {
 const cinemaHeader = (css.match(/\[data-theme="cinema"\] \.site-header \{[\s\S]*?\n\}/) || [])[0] || '';
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=214 / app.js?v=188', /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) && !/style\.css\?v=202"/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`, new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 cinema .site-header::after display:none 存在', /\[data-theme="cinema"\] \.site-header::after \{ display: none; \}/.test(css));
 ok('A3 影院黑 header 背景末层为底部溶解渐变', /linear-gradient\(180deg, rgba\(9, 10, 15, 0\.86\) 0%, rgba\(9, 10, 15, 0\.86\) 66%, rgba\(9, 10, 15, 0\) 100%\)/.test(cinemaHeader));
 ok('A4 全局 .site-header::after 线规则保留（cream 用）', /\.site-header::after \{\s*content: ''; position: absolute;[\s\S]*?var\(--border\)/.test(css));

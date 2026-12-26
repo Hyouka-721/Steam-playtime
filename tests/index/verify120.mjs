@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify120.mjs — 雨丝氛围层（index / Game Time）
    第 123 轮改判说明：DOM 水珠 + backdrop-filter 在均匀深色背景上没有可折射纹理，
    实测仍是灰片；改成不依赖背景的「雨丝」（细长渐隐线 + 轻微模糊）。
@@ -28,10 +29,10 @@ const ambienceJs = fs.readFileSync(ROOT + 'docs/ambience.js', 'utf8');
 
 /* 第 137 轮：雨丝提亮只改 rain.css（v=7→8），rain.js 未动仍是 v=7，判据随版本同步 */
 ok('A1 两页均以 v=8 引用 rain.css、v=7 引用 rain.js',
-  /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
-  /rain.css\?v=9["']/.test(watchHtml) && /rain\.js\?v=7["']/.test(watchHtml));
+  new RegExp(String.raw`rain.css\?v=${V('rain.css')}["']`).test(html) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}["']`).test(html) &&
+  new RegExp(String.raw`rain.css\?v=${V('rain.css')}["']`).test(watchHtml) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}["']`).test(watchHtml));
 ok('A2 不动已上线版本号（css144 / app129 / fx19 原样保留）',
-  /style\.css\?v=195["']/.test(html) && /app\.js\?v=174["']/.test(html) && /fx\.js\?v=19["']/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}["']`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}["']`).test(html) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}["']`).test(html));
 ok('A3 第 123 轮改判：DOM 雨丝，不再依赖 canvas / backdrop-filter',
   /<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /el\.className = 'rain-streak'/.test(rainJs) &&

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 107 轮：年度歌单两处「首数」文案删除 + 夕颜封面替换。
  *
  * 用户原话：「夕颜海报替换。删除年度歌单中的每年 10 首、10 首这样的文字。上线」。
@@ -55,8 +56,8 @@ ok('A3 空态提示保留「还没录入」但不再提要录 10 首',
   !/歌单还没录入[^'\n]*10 首/.test(js),
   `空态串=${(js.match(/歌单还没录入[^'\n]*/) || [''])[0]}`);
 
-ok('A4 版本号双 bump：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A4 版本号双 bump：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   `${(html.match(/watch\.css\?v=\d+/) || [''])[0]} / ${(html.match(/watch\.js\?v=\d+/) || [''])[0]}`);
 
 const xy = all.find((s) => s.title === '夕颜');

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 282 轮：「STEAM REPLAY」字体再换一次 —— 改用楷体加粗书法字 + 暖棕到橙的渐变填字；
    第 284 轮：「玩了什么」单独改行楷艺术字，眉标仍保留楷体加粗渐变，两者不再同族 */
 import { createRequire } from 'node:module';
@@ -16,7 +17,7 @@ console.log('== A 静态 ==');
 /* 第 284 轮改判：主标题换为行楷艺术字，不再与眉标同族（同族断言移至 A3） */
 ok('A1 眉标楷体加粗 + 暖色渐变（第 284 轮起与主标题分工）',
   /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-size: 24px;[^}]*font-weight: 700;[^}]*background: linear-gradient\(90deg, #7a3f18 0%, var\(--accent\) 100%\);[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;/.test(rcssNoCmt));
-ok('A2 版本串 replay 41', /replay\.css\?v=41/.test(html));
+ok('A2 版本串 replay 41', new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html));
 /* 第 284 轮改判：「玩了什么」字体按用户要求换为行楷艺术字，眉标仍为楷体加粗渐变 */
 ok('A3 玩了什么改行楷艺术字，眉标仍楷体加粗渐变',
   /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&

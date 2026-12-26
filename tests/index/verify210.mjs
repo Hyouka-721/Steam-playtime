@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 210 轮：亮色主题统计卡次级字体（cv-small / cv-mid，如 49 min、12-14）与暗色相同
  *
  * 用户要求：亮色主题下次级字体变细了，改成与暗色主题相同。
@@ -28,8 +29,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css?v=199（本轮只改 CSS，app.js 保持 172）',
-  /style\.css\?v=203/.test(html) && /app\.js\?v=174/.test(html) && !/style\.css\?v=197/.test(html));
+ok(`A1 版本：style.css\?v=${V('style.css')}（本轮只改 CSS，app.js 保持 172）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A2 cream 下 .cv-small/.cv-mid 的 400 弱化规则已移除',
   !/\[data-theme="cream"\][^{}]*\.cv-(small|mid)[^{}]*font-weight:\s*400/.test(css) &&
   !/font-weight:\s*400;\s*color:\s*var\(--text-dim\)/.test(css));

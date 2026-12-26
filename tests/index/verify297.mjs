@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 297 轮验证：明细与点阵间距改为 12px
  * 用法：node tests/index/verify297.mjs（需本地服务 8895）
@@ -13,18 +14,19 @@ const ok = (n, c, x) => {
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const app = fs.readFileSync('docs/app.js', 'utf8');
+const rp = fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 225 / replay 39',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 /* 第 298 轮改判：明细与点阵间距 12→16px */
 ok('A2 明细与点阵间距 16px（padding 0 + margin-top 16px）',
   /\.rp-root \.hx-day \{[^}]*padding: 0;[^}]*margin-top: 16px;/.test(rcssNoCmt));
 ok('A3 上轮功能保留（无日期头与 ×、hxDayFit 重算、点阵可点）',
   !/hx-day-head/.test(app) && !/hx-day-x/.test(app) &&
-  /function hxDayFit\(\)/.test(app) && /id="hx-day"/.test(html));
+  /function hxDayFit\(\)/.test(rp) && /id="hx-day"/.test(html));
 
 console.log('== B 运行时 1440×900 与 1080×600 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

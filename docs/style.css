@@ -41,13 +41,7 @@
   --tint-border: rgba(217, 118, 47, 0.45);
   --ring: rgba(217, 118, 47, 0.22);
   --radius: 10px;
-  /* 第 219 轮：圆角五档 token，与 watch.css 完全同名同值 —— 两页共用一套约定。
-     容器 = --r-md，内部控件 = --r-sm，对话框 = --r-lg，胶囊 = --r-pill。 */
-  --r-xs: 6px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 18px;
-  --r-pill: 999px;
+  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css（第 307 轮） */
   --card-bg: linear-gradient(170deg, #fdf3e4, #f8e8d2);
   --card-border: #eee5d9;
   --card-shadow: 0 1px 2px rgba(217, 118, 47, 0.07), 0 6px 18px rgba(180, 90, 40, 0.10);
@@ -133,9 +127,7 @@
      原 #e8964a 是高饱和琥珀橙，在浅米底上对比过强、像亮线划屏；
      现值更淡更灰，配合 fx.js 下调后的峰值透明度，只在余光里可感。 */
   --fx-meteor: #c9ad8e;
-  /* 第 127 轮：动效 token（对齐 watch.css，两主题同值，切主题不动效） */
-  --t-1: .16s; --t-2: .22s; --t-3: .32s;
-  --ease: cubic-bezier(.22, .68, .28, 1);
+  /* 动效 token 见 tokens.css */
 }
 
 /* ⑩ 背景层：暖阳米底 + 斜向暖光 + 底部反射（第 244 轮起首页单主题）。
@@ -1036,8 +1028,8 @@ select:hover { border-color: var(--border-hi); }
 
 /* ---- 未游玩游戏的折叠区 ---- */
 .idle-toggle {
-  display: flex; align-items: center; gap: 8px; cursor: pointer;
-  margin: 10px 0 2px; padding: 8px 12px; border-radius: 9px;
+  display: flex; align-items: center; gap: var(--sp-2); cursor: pointer;
+  margin: 10px 0 2px; padding: var(--sp-2) var(--sp-3); border-radius: 9px;
   border: 1px dashed var(--border); background: var(--sunken);
   color: var(--text-dim); font-size: 13px; user-select: none;
   transition: border-color var(--t-1), color var(--t-1), background var(--t-1);
@@ -1047,7 +1039,7 @@ select:hover { border-color: var(--border-hi); }
 }
 .idle-toggle.open { border-style: solid; border-color: var(--border); background: var(--panel-2); }
 .idle-caret { display: inline-block; width: 12px; text-align: center; transition: transform var(--t-1); }
-#idle-list { padding-top: 4px; }
+#tail-list, #idle-list { padding-top: var(--sp-1); }
 
 /* ---- 二级趋势界面（游戏累计下钻） ---- */
 #lt-detail[hidden] { display: none; }
@@ -1208,8 +1200,8 @@ select:hover { border-color: var(--border-hi); }
 /* 第 173 轮：导出按钮并进导出面板，靠右与周环比/占比图同一行 */
 .export-actions { margin-left: auto; }
 .btn {
-  background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: var(--r-sm); padding: 8px 14px; cursor: pointer; font-size: 14px;
+  background: var(--t-surface-2); color: var(--t-text); border: 1px solid var(--t-border);
+  border-radius: var(--r-sm); padding: var(--sp-2) 14px; cursor: pointer; font-size: 14px;
   font-family: inherit; text-decoration: none; display: inline-block;
   transition: border-color var(--t-1), color var(--t-1);
 }
@@ -1955,7 +1947,7 @@ body.gd-lock { overflow: hidden; }
    第 267 轮：由右下角固定悬浮层改为仅在页脚展示，与页脚文字同字号、同色、同悬停样式。
    ============================================================ */
 .corner-tools {
-  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 12px;
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px var(--sp-3);
   min-width: 0;
 }
 .corner-tools button,
@@ -2096,3 +2088,6 @@ body.gd-lock { overflow: hidden; }
 
 /* 第 273 轮：抽屉成就读取文字提示（加载中显示在骨架上方） */
 .gd-ach-loading { font-size: 12px; color: var(--text-faint); margin: 0 0 8px; }
+
+/* 第 307 轮：replay.css 按需加载前的窄屏保底，避免 #rp-fan 在首屏 DOM 中短暂露出 */
+@media (max-width: 860px) { #rp-fan { display: none; } }

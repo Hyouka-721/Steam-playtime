@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 97 轮 watch 侧回归：评分区间 + 国别构成改成饼图
  *
  * 用户原话：「评分区间与国别构成改成饼图」
@@ -120,8 +121,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=100 / watch.js?v=73（CSS 与 JS 都改了，两个都要 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（CSS 与 JS 都改了，两个都要 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 JS 有 stPie + 两套色板；评分区间与国别都走它（stPie(buckets) / stPie(countries)）',

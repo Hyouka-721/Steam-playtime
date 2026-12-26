@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify115.mjs — 第 115 轮：把「下钻单个游戏」整条线删干净
    契约：
      ① 累计榜整行不再可点（光标非 pointer、点击不切视图、不改 hash）；
@@ -22,7 +23,7 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本参数 CSS 195 / APP 169', html.includes('style.css?v=195') && html.includes('app.js?v=172'),
+ok('A1 版本参数 CSS 195 / APP 169', html.includes(`style.css\?v=${V('style.css')}`) && html.includes(`app.js\?v=${V('app.js')}`),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 const deadJs = ['openDrill', 'closeDrill', 'renderDrillMore', 'drill.appid', 'drill-more', "id === 'g'"].filter((k) => new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(js));
 ok('A2 app.js 里没有下钻相关标识符', deadJs.length === 0, deadJs);

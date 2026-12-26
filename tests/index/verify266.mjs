@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 266 轮：加入三个数据选项（下载每日时长 CSV / 下载游戏累计 CSV / 查看 meta.json）
  * 第 267 轮：选项改为仅在页脚展示、与页脚文字同款，不再固定在画面右下角
  * 静态：三项文案 / data/meta.json 链接 / app.js v189 / style.css v216 / CSV 导出绑定 / 非 fixed
@@ -19,7 +20,7 @@ console.log('== A 静态 ==');
 ok('A1 三个选项文案与 meta.json 链接齐全',
   /下载每日时长 CSV/.test(html) && /下载游戏累计 CSV/.test(html) &&
   /id="corner-meta"[^>]*href="data\/meta\.json"|href="data\/meta\.json"[^>]*id="corner-meta"/.test(html));
-ok('A2 版本资源已 bump', /style\.css\?v=230/.test(html) && /app\.js\?v=209/.test(html));
+ok('A2 版本资源已 bump', new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A3 CSV 导出绑定复用已有函数',
   /cornerDaily\.addEventListener\('click', \(\) => download\('daily-minutes\.csv', csvDaily\(\)\)\)/.test(js) &&
   /cornerLifetime\.addEventListener\('click', \(\) => download\('games-lifetime\.csv', csvLifetime\(\)\)\)/.test(js));

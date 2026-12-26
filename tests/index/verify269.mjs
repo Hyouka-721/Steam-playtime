@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 269 轮：
  *  1) 主界面柱状图悬停气泡由黑色改为与主题一致的暖阳米色；
  *  2) 「玩了什么」标题区右侧加入「最近玩过」封面扇形叠放（方案 D）。
@@ -30,7 +31,7 @@ ok('A3 渲染函数与样式齐全',
   /\.rp-fan \{[\s\S]*?display: flex/.test(rcss) && /\.rp-fan img:nth-child\(4\)/.test(rcss) &&
   /@media \(max-width: 860px\) \{\s*\.rp-fan \{ display: none; \}/.test(rcss));
 ok('A4 版本串 style 230 / replay 26 / app 198',
-  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 // 期望：按 last_played 倒序（同日按累计时长倒序）取前 4 款已玩游戏
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 268 轮：主界面总时长右侧加入近 12 周节奏柱状图（方案 B）
  * 静态：无「近 12 周」字样、#lh-weeks 在 #lh-hero 内、renderWeeks / lwTipShow 存在、样式齐全
  * 运行时(1440/390)：12 根柱子且与本地 daily 数据逐周一致、悬停/聚焦显示当周总时长气泡、移出隐藏、
@@ -24,7 +25,7 @@ ok('A2 #lh-weeks 位于 #lh-hero 内且不初始隐藏（占位防 CLS）',
 ok('A3 渲染与气泡函数存在', /function renderWeeks\(\)/.test(js) && /function lwTipShow\(/.test(js) &&
   /renderWeeks\(\);/.test(js.slice(js.indexOf('function renderCards'), js.indexOf('function renderWeeks'))));
 ok('A4 版本串与样式',
-  /style\.css\?v=230/.test(html) && /app\.js\?v=209/.test(html) &&
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html) &&
   /\.lh-weeks \{[\s\S]*?display: flex/.test(css) && /\.lw-bar\.is-cur \{/.test(css) && /\.lw-tip \{[\s\S]*?top: 4px/.test(css));
 
 // 用本地 daily 计算期望的近 12 周（周一为一周起点，与 app.js 的 weekStart 一致）

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 226 轮：年份卷首字体改成与月份标题相同的橙金色
  *   .tl-year-meta color: var(--text-strong) → var(--accent)（#e8b04b / rgb(232,176,75)），
  *   普通年份与首年共用一条样式（:first-child 已于第225轮删除），一起变色。
@@ -23,9 +24,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
-  !/watch\.css\?v=92"/.test(wh));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(wh) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(wh));
 const yearBlock = (wc.match(/\.tl-year-meta \{[\s\S]*?\}/) || [''])[0];
 ok('A2 .tl-year-meta 颜色为 var(--accent)（橙金）',
   /\.tl-year-meta \{[^}]*color: var\(--accent\);/.test(wc),

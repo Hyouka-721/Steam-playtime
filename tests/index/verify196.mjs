@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify196.mjs — 第 196 轮 B9 共享元素；第 197 轮按用户要求整轮回退
    现契约（回退后）：
      ① app.js 无 fromCard / vt-shared，switchView 恢复原 view-fade 路径；
@@ -20,7 +21,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195 / app.js?v=172', /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`, new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A2 B9 已回退：无 fromCard / vt-shared 残留',
   !/fromCard/.test(js) && !/vt-shared/.test(js) && !/vt-shared/.test(css),
   '理由：用户反馈第 196 轮共享元素效果不佳，第 197 轮整轮回退');

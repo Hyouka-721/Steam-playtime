@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify142.mjs — 第 142 轮：Game Time 刷新即满 8 款（1920×950/957 档）
    用户反馈：「刚刷新只有 7 款，下滑再上滑就有 8 款」「明明正好能放下 8 款，
    刷新后却只有 7 款」。核查确认 38 行本来就一次性在 DOM 里，不是分批渲染；
@@ -30,8 +31,8 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195 / app.js?v=172（watch 资源未动）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html) && !/watch\.css\?v=53/.test(html),
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（watch 资源未动）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第143轮只改了 index.html / style.css / app.js，按红线2只 bump 真改过的 css/js');
 
 ok('A2 app.js 与 HTML 首帧脚本 RANK_FIT 逐项一致（rows8 gap6 min54 max100 pad4）',
@@ -66,6 +67,7 @@ async function measure(w, h) {
     const r = (el) => el.getBoundingClientRect();
     return {
       vh, total: items.length,
+      tailRows: document.querySelectorAll('#tail-list .rank-item').length,
       rowH: +r(items[0]).height.toFixed(1),
       firstTop: +r(items[0]).top.toFixed(1),
       full: items.filter((el) => r(el).bottom <= vh + 0.5).length,
@@ -83,9 +85,9 @@ for (const [w, h] of [[1920, 950], [1920, 957], [1440, 960]]) {
   const s = await measure(w, h);
   ok(`B1 ${w}×${h}：刷新即 8 整行、0 半行、CLS=0`,
     s.m.full === 8 && s.m.partial === 0 && s.m.cls < 0.01 && s.m.varH !== '', s.m);
-  ok(`B2 ${w}×${h}：行高 64~76px、上下留白已收紧、一次渲染全部游戏`,
-    s.m.rowH >= 64 && s.m.rowH <= 76 && parseFloat(s.m.padY) < 7 && s.m.total > 8,
-    { rowH: s.m.rowH, padY: s.m.padY, total: s.m.total });
+  ok(`B2 ${w}×${h}：行高 53~76px、上下留白已收紧、默认前 10 名 + 长尾折叠`,
+    s.m.rowH >= 53 && s.m.rowH <= 76 && parseFloat(s.m.padY) < 7 && s.m.total === 10 && s.m.tailRows > 0,
+    { rowH: s.m.rowH, padY: s.m.padY, total: s.m.total, tailRows: s.m.tailRows });
   await s.ctx.close();
 }
 

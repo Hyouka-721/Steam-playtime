@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 90 轮 watch 侧回归：「★和金色评分数字移到影视剧名称旁边，保持一定空格」
  *
  * 这是**结构迁移**，不是样式微调：评分从 .poster-pic 内（absolute right/bottom 8px）
@@ -45,8 +46,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------- A 静态契约 ---------- */
 console.log('== A 静态契约 ==');
-ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=73（同时改了样式与渲染，两条都 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（同时改了样式与渲染，两条都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const gStart = js.indexOf('function renderGrid(');

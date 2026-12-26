@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 296 轮验证：删除当日明细的日期/周几/合计头与 × 收起键，游戏列表紧接点阵整体上移
  * 用法：node tests/index/verify296.mjs（需本地服务 8895）
@@ -12,13 +13,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 37',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 日期头与 × 渲染/交互/样式全部移除',
   !/hx-day-head/.test(app) && !/hx-day-x/.test(app) && !/hx-day-sum/.test(app) && !/hx-dow-tag/.test(app) &&
   !/\.rp-root \.hx-day-head/.test(rcssNoCmt) && !/\.rp-root \.hx-dow-tag/.test(rcssNoCmt) &&

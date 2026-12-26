@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 101 轮 watch 侧回归：删两面板 · 四卡同行 · 删国别脚注
  *
  * 用户原话（三条）：
@@ -43,8 +44,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=100 / watch.js?v=73（两个 docs 文件都改了，两条缓存键各 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（两个 docs 文件都改了，两条缓存键各 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const pos = ORDER.map((k) => js.indexOf('data-panel="' + k + '"'));

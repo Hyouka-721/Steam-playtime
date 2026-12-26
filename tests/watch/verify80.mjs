@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 80 轮回归：A2 胶片颗粒+放映机光晕 / A3 时间轴 hover 统一 / A4 次要文字提亮 /
    P6 网页端删除 / P7 SW 缓存 watch.json
    ⚠️ A1「评分 → 海报描边三档」已被用户回退，本套件不再覆盖它。
@@ -53,8 +54,8 @@ const P = 'img/minion-0ef9a202.webp';
 
 /* ================= A 静态指纹 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号 bump：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A1 版本号 bump：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 ok('A2 胶片颗粒：body::before 两层点阵 + pointer-events:none（不挡点击）',
   /body::before \{[\s\S]{0,420}pointer-events: none/.test(cssNC) &&

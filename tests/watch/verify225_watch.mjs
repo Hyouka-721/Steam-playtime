@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 225 轮：普通年份间距缩小到与首年一致
  *   .tl-year-head margin-top 46→6、padding-top 16→2，:first-child 冗余规则删除；
  *   所有年份卷首间距统一，白线（border-top）仍无，元信息与 2017 计数不变。
@@ -22,9 +23,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
-  !/watch\.css\?v=91"/.test(wh));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(wh) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(wh));
 const headBlock = (wc.match(/\.tl-year-head \{[\s\S]*?\}/) || [''])[0];
 ok('A2 .tl-year-head 间距统一到首年值（margin-top 6 / padding-top 2）',
   /\.tl-year-head \{[^}]*margin: 6px 0 4px; padding: 2px 0 12px;/.test(wc),

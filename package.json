@@ -14,7 +14,9 @@
     "build": "node scripts/pipeline/build.mjs",
     "pipeline": "node scripts/pipeline/diff.mjs && node scripts/pipeline/build.mjs",
     "shard": "node scripts/watch/watch-shard.mjs",
-    "shard:check": "node scripts/watch/watch-shard.mjs --check"
+    "shard:check": "node scripts/watch/watch-shard.mjs --check",
+    "stamp": "node scripts/build/version-stamp.mjs",
+    "stamp:check": "node scripts/build/version-stamp.mjs --check"
   },
   "license": "MIT",
   "dependencies": {

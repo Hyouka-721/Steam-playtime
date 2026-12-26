@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 219 轮：设计纪律落地（结合 Stripe / Apple / Tesla DESIGN.md）
  *   Watch 侧：
  *     ① 筛选/排序按钮补 Apple 式按压反馈 scale(.95)（瞬时，不进 transition）
@@ -25,9 +26,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
-  !/watch\.css\?v=89"/.test(wh));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(wh) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(wh));
 ok('A2 筛选/排序按钮按压反馈 scale(.95)',
   /\.w-seg-btn:active \{ transform: scale\(\.95\); \}/.test(wc) &&
   /\.w-sort-btn:active \{ transform: scale\(\.95\); \}/.test(wc));

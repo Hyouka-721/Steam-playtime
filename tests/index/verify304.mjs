@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 304 轮验证：总时长区与榜单间距 24→12px，且「1518h34min」不可选定
  * 用法：node tests/index/verify304.mjs（需本地服务 8895）
@@ -16,7 +17,7 @@ const scss = fs.readFileSync('docs/style.css', 'utf8').replace(/\/\*[\s\S]*?\*\/
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 230 / replay 41',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 总时长区与榜单间距 12px（.lh-hero 下内边距 0 + .rank-list 上内边距 12px）',
   /\.lh-hero \{[^}]*padding: 18px 12px 0;/.test(scss) &&
   /\.rank-list \{[^}]*gap: 6px; padding-top: 12px; \}/.test(scss));

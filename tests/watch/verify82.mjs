@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 82 轮回归：页脚「影视剧总数」说明文字
    用户要求（2026-10-31）：底部的文字区（更新于 … · ← 回到 My Game Time）加一句影视剧总数。
 
@@ -50,8 +51,8 @@ ok('A3 页脚三段顺序：更新于 → 总数 → 回到 Game Time（DOM 顺�
     return i > 0 && j > i && k > j;
   })());
 
-ok('A4 版本号：watch.js?v=73 / watch.css?v=100（js 加计数，css 加窄屏竖排）',
-  /watch\.js\?v=73"/.test(html) && /watch\.css\?v=100"/.test(html));
+ok(`A4 版本号：watch.js\?v=${V('watch.js')} / watch.css\?v=${V('watch.css')}（js 加计数，css 加窄屏竖排）`,
+  new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html) && new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html));
 
 /* ================= mock ================= */
 const MOCK = {

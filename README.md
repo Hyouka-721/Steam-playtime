@@ -30,9 +30,15 @@ Steam Web API **没有「某天玩了多久」这个接口**，只提供 `playti
 - `docs/data/songs.json`：年度歌单（`years[].songs[{title, artist, cover}]`），`cover` 指向 `docs/img/songs/t/` 下的 480×480 WebP 缩略图，留空则显示音符占位。
 - `assets/songs/`：歌单封面**原图**（不发布、页面不引用），只用于重新生成缩略图；`docs/img/songs/t/` 里每张缩略图都必须在它那儿能找到同名原图。
 
+## 前端工程约定（第 307 轮起）
+
+- **设计 token**：`docs/tokens.css` 是三页共享的唯一结构层（圆角 `--r-*`、动效 `--t-*` / `--ease`、间距 `--sp-*`、字族、层级、语义别名 `--t-*`）。色板仍由 `style.css` 的 `[data-theme="cream"]` 与 `watch.css` 的 `[data-theme="cinema"]` 各自定义，语义别名按当前主题自动落到对应值。
+- **版本串自动注入**：改完任意 `docs/*.css` / `docs/*.js` 后跑 `npm run stamp`，三页 HTML 中所有 `?v=` 自动改写为文件内容 SHA-256 前 8 位；`npm run stamp:check` 做幂等校验。回归测试通过 `tests/tools/versions.mjs` 的 `V(file)` 动态取值，不再手工 bump 版本号。`docs/sw.js` 的预热正则同步支持哈希版本串。
+- **按需加载**：首页 `index.html` 首屏不下载 `replay.css` / `replay.js`，清单写在 `window.__LAZY__`；首次进入「玩了什么」时由 `app.js` 的 `ensureReplayAssets()` 注入，并调用 `window.__REPLAY__.mount(api)` 挂载点阵、时间轴与交互。主榜单默认展开前 10 名，长尾与未游玩游戏分别折叠。
+
 ## 观影记录页
 
-`watch.html` 是完全独立的观影记录页，自带影院黑主题，不加载 index 的资源。页眉右上角可切换「网格 / 时间轴」；网格视图支持按评分（默认）或观看时间排序，排序固定默认值、不跨刷新持久化（第 75 轮起）。
+`watch.html` 是完全独立的观影记录页，自带影院黑主题，不加载 index 的资源。页眉右上角史蒂夫图标是三视图唯一入口，按「网格 → 时间轴 → 年度总结 → 网格」循环（第 306 轮）；网格视图支持按观看时间或评分排序，排序固定默认值、不跨刷新持久化（第 75 轮起）。
 
 添加记录有三种方式：网页右下角 **+** 表单（直接调 GitHub API 提交海报 + `watch.json`，需填 GitHub Token；第 171 轮起默认只在本次页面会话有效，勾选「记住本机」才存 `localStorage`）、`node scripts/watch/watch-add.mjs`（压成 WebP → 按内容哈希命名 → 去重合并 `watch.json` → 按观影时间倒序重排），或直接在 GitHub 网页编辑 `docs/data/watch.json`。`docs/` 下的改动必须推送才会生效，约 15~40 秒后随 Pages 更新。
 

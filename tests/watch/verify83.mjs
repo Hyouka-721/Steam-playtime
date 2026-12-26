@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 83 轮回归：watch 列表页移除全部 title 悬停气泡
    用户要求（2026-10-31）：「删除本界面包括小黄人和史蒂夫在内的所有悬停提示气泡」。
 
@@ -65,7 +66,7 @@ ok('A4 状态同步仍在：syncViewUi 给头像写下一视图 aria-label 与�
   /avatarEl\.setAttribute\('aria-label', nextLabel\)/.test(jsNC) &&
   !/viewBtnEl/.test(jsNC));
 
-ok('A5 版本号：watch.css?v=100 / watch.js?v=73', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A5 版本号：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`, new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 /* ================= mock ================= */
 const MOCK = {

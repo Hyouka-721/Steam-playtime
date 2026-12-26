@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 306 轮验证：史蒂夫头像成为三视图唯一按钮，按 网格 → 时间轴 → 年度总结 → 网格 循环；
  * 删除「视图」按钮（#w-view-btn），右排只剩两个排序按钮。
@@ -17,8 +18,8 @@ const js = fs.readFileSync('docs/watch.js', 'utf8');
 const css = fs.readFileSync('docs/watch.css', 'utf8');
 
 console.log('== A 静态 ==');
-ok('A1 版本串 watch.js?v=73 / watch.css?v=100',
-  /src="watch\.js\?v=73"/.test(html) && /href="watch\.css\?v=100"/.test(html));
+ok(`A1 版本串 watch.js\?v=${V('watch.js')} / watch.css\?v=${V('watch.css')}`,
+  new RegExp(String.raw`src="watch\.js\?v=${V('watch.js')}"`).test(html) && new RegExp(String.raw`href="watch\.css\?v=${V('watch.css')}"`).test(html));
 ok('A2 #w-view-btn 已删除，#w-avatar 是唯一三视图切换按钮且初值指向时间轴',
   !/w-view-btn/.test(html) && !/w-view-btn/.test(js.replace(/\/\*[\s\S]*?\*\//g, '')) && !/w-view-btn/.test(css) &&
   /<div class="w-avatar" id="w-avatar" role="button" tabindex="0"\s+aria-pressed="false" aria-label="切换到时间轴视图"><\/div>/.test(html) &&

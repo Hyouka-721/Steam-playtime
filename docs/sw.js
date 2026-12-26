@@ -64,7 +64,7 @@ function warmup() {
       .catch(function () { return ''; })
       .then(function (html) {
         var list = base.slice();
-        var re = /(?:src|href)="((?:font|style|replay|app|fx)\.(?:css|js)\?v=\d+)"/g;
+        var re = /(?:src|href)="((?:[a-z0-9_-]+\.(?:css|js))\?v=[a-z0-9]+)"/g;
         var m;
         while ((m = re.exec(html))) list.push(m[1]);
         return Promise.all(list.map(function (u) {

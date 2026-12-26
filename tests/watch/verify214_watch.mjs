@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 214/215/218 轮：英文下伸部修复保留，三处字号按第 218 轮调整（本套件已改判）
  *   ① 字号：214 轮 +2、215 轮回退；218 轮按用户指定改为
  *      .poster-note 13、.tl-note 19（未动）、.w-flip-note 20、.w-quote 18（窄屏 17）。
@@ -26,9 +27,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 const fs2 = (sel) => {
   // 选择器列表里也有 .w-quote（字体规则块），要跳过没有 font-size 的块
   const re = new RegExp('\\' + sel + '\\s*\\{([^}]*)\\}', 'g');

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 289 轮验证：hxFit 系数 0.80 + 收紧行距使下方格子上移 + 六栏数据卡恢复一行
  * 用法：node tests/index/verify289.mjs（需本地服务 8895）
@@ -12,13 +13,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 30',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 hxFit 系数 0.80、铺满与展开后重算保留',
   /const denom = cols \+ 0\.7 \* spaces \+ 0\.80 \* \(total - 1\);/.test(app) &&
   /function renderHxDay\(\)[\s\S]*?hxFit\(c, s\)/.test(app));

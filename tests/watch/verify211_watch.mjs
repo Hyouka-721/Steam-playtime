@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 211/212/213 轮：海报墙垂直间距收紧（本套件已按第 213 轮改判）
  *   ① 两排海报之间的间距（.w-grid 行间距）34 -> 28（211）-> 18（212）-> 16px（213），列间距 12 不动。
  *   ② 第一排海报距筛选栏底的总间距 24 -> 18（211）-> 12px（213）：.w-bar 底 padding 6 -> 0，
@@ -27,9 +28,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 桌面网格行间距 16、列间距 12（minmax 234 未动）',
   /\.w-grid \{[^}]*minmax\(234px, 1fr\)[^}]*gap: 16px 12px/s.test(css));
 ok('A3 .w-bar 顶 10 / 底 0、.w-main 顶 padding 12',

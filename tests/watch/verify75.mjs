@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 75 轮回归：图片加载性能 + 默认态
    ① 响应式变体：poster_320 / poster_480（只缩不放 / WebP q80），
       网格 srcset + sizes 按 DPR/栏宽选图；时间轴缩略图直接用 320 变体
@@ -68,8 +69,8 @@ function cmpRating(a, b) {
 
 /* ================= A 静态：代码与数据契约 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.js?v=73（静态资源版本已 bump）',
-  /<script src="watch\.js\?v=73"><\/script>/.test(html), (html.match(/watch\.js\?v=\d+/) || [''])[0]);
+ok(`A1 watch.html 引用 watch.js\?v=${V('watch.js')}（静态资源版本已 bump）`,
+  new RegExp(String.raw`<script src="watch\.js\?v=${V('watch.js')}"><\/script>`).test(html), (html.match(/watch\.js\?v=\d+/) || [''])[0]);
 
 ok('A2 默认态常量：var layout = "grid" / var sort = "rating"',
   /var layout = 'grid';/.test(js) && /var sort = 'rating';/.test(js),

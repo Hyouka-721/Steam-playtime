@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 292 轮验证：删除汇总界面两个滚动条外观 + 缩小明细与点阵间距
  * 用法：node tests/index/verify292.mjs（需本地服务 8895）
@@ -12,13 +13,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 33',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 两个滚动条外观隐藏但保留滚动',
   /#view-replay \.hx-day-list,\s*#view-replay #rp-sec-timeline \{\s*scrollbar-width: none;\s*-ms-overflow-style: none;\s*\}/.test(rcssNoCmt) &&
   /#view-replay \.hx-day-list::-webkit-scrollbar,\s*#view-replay #rp-sec-timeline::-webkit-scrollbar \{\s*display: none;\s*\}/.test(rcssNoCmt));

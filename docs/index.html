@@ -35,7 +35,7 @@
 <!-- 资源提示（第 246 轮）：
      · 字体与游戏/成就图均已全本地化，原先指向 Steam CDN 的两条 preconnect 已删
        （封面 57 款全在本地 img/covers/，preconnect 只会白建无用连接）。
-     · 花体字 base64 原为外链 font.css?v=1；第 271 轮把首页这份直接内联进 <head> 的 <style>，
+     · 花体字 base64 原为外链 font.css?v=9eb4a984；第 271 轮把首页这份直接内联进 <head> 的 <style>，
        省掉一次渲染阻塞请求（watch.html 仍引用外链 font.css）。
      · 第 271 轮：史蒂夫头像（页眉背景图）加 preload，首屏尽早可见。 -->
 <link rel="preload" as="image" href="img/steve-ceb15b8a.webp">
@@ -59,12 +59,15 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
   font-display: block;
 }
 </style>
-<link rel="stylesheet" href="style.css?v=230">
-<link rel="stylesheet" href="rain.css?v=9">
+<link rel="stylesheet" href="tokens.css?v=1454ddc4">
+<link rel="stylesheet" href="style.css?v=20853776">
+<link rel="stylesheet" href="rain.css?v=228935fc">
 <!-- 第 135 轮：流畅度增强（content-visibility / 错峰淡入 / 微反馈）独立成文件，
      不塞进 style.css —— 两页多套套件按「首个 @media / 首个块」取规则，插进去会假红。 -->
-<link rel="stylesheet" href="motion.css?v=1">
-<link rel="stylesheet" href="replay.css?v=41">
+<link rel="stylesheet" href="motion.css?v=1b6af8cc">
+<!-- 第 307 轮：汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
+     首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=bcd1abc1', replayJs: 'replay.js?v=eccec368' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -294,14 +297,14 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script src="app.js?v=209" onerror="__appFail()"></script>
+<script src="app.js?v=9702047b" onerror="__appFail()"></script>
 <!-- 第 271 轮：装饰脚本（错峰淡入 motion / 流星 fx / 雨滴 rain / 氛围控件 ambience）
      延后到首屏 load 之后的空闲时机再加载 —— 它们不参与首屏渲染，但之前用 defer/async
      在慢网下仍会占带宽并拖后 DOMContentLoaded / load（实测移动端 2~3.5s）。
      顺序沿用 motion → fx → rain → ambience；ambience.js 自带就绪轮询（先到先应用）。 -->
 <script>
 (function () {
-  var decor = ['motion.js?v=5', 'fx.js?v=20', 'rain.js?v=7', 'ambience.js?v=4'];
+  var decor = ['motion.js?v=b44a7b52', 'fx.js?v=f24f1270', 'rain.js?v=15fa573b', 'ambience.js?v=a0264904'];
   function loadDecor() {
     decor.forEach(function (src) {
       var s = document.createElement('script');

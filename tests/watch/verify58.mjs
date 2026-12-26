@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 import { createRequire } from 'module';
 import fs from 'fs';
 import crypto from 'crypto';
@@ -61,7 +62,7 @@ ok('A4 字体族与字重也与首页一致（Black Rose / normal）', (() => {
   const wt = (t) => (t.match(/font-weight:\s*([^;]+);/) || [])[1];
   return fam(w) === fam(s) && wt(w) === wt(s);
 })());
-ok('A5 版本号 bump：watch.css?v=100', /watch\.css\?v=100"/.test(html));
+ok(`A5 版本号 bump：watch.css\?v=${V('watch.css')}`, new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html));
 
 /* ================= B 浏览器：十一档实测 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

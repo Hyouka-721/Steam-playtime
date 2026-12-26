@@ -12,8 +12,9 @@
 <!-- 第 137 轮：独立样式 / 脚本；绝不引用 index/watch 的版本化资源，避免 bump 牵连两页。
      rain.css / rain.js 是两页共用的氛围层（只读引用；rain.css 现 v=9，rain.js v=7）；
      data-theme="cream" 让浅色壁纸上的雨丝走中性暖灰褐描边（rain.css 的 cream 分支）。 -->
-<link rel="stylesheet" href="rain.css?v=9">
-<link rel="stylesheet" href="home.css?v=6">
+<link rel="stylesheet" href="tokens.css?v=1454ddc4">
+<link rel="stylesheet" href="rain.css?v=228935fc">
+<link rel="stylesheet" href="home.css?v=4a8c4391">
 </head>
 <body>
 <!-- 雨丝层：fixed 全屏，z=12，内容 .stage 抬到 z=13 之上 -->
@@ -42,13 +43,13 @@
   </section>
 </main>
 
-<script src="poems.js?v=5"></script>
-<script src="home.js?v=7"></script>
+<script src="poems.js?v=43e35ad0"></script>
+<script src="home.js?v=33bcb69d"></script>
 
 <!-- 第 137 轮：复用两页共用雨效（rain.js v=7）。主页没有氛围开关，默认下雨；
      若用户在其它页把氛围设为「关」（ambience.mode === 'off'）则主页也不下，保持一致。
      rain.js 是 async 引入，可能晚到 → 轻量轮询等 window.__rain 就绪后再 set(true)。 -->
-<script src="rain.js?v=7" async fetchpriority="low"></script>
+<script src="rain.js?v=15fa573b" async fetchpriority="low"></script>
 <script>
 (function () {
   'use strict';

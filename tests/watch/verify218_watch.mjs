@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 218 轮：三处短评字号调整（用户指定）
  *   ① .poster-note 12 → 13px（行高 1.55 / 两行 clamp / 颜色不动）
  *   ② .w-flip-note 15 → 20px（高度 3.8em 随 em 等比 57 → 76px，标签/按钮不漂移）
@@ -33,9 +34,8 @@ const fs2 = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 三处字号：poster 13 / flip 20 / quote 18（tl 仍 19 未动）',
   fs2('.poster-note') === '13px' && fs2('.w-flip-note') === '20px' &&
   fs2('.w-quote') === '18px' && fs2('.tl-note') === '19px',

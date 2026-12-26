@@ -1224,3 +1224,28 @@ tests/
 **新增 `verify306_watch` 14/0**：静态 3（版本串、无 `#w-view-btn` 且头像为唯一入口、cycleView 顺序与键盘复用）+ 运行时 11（1440×900 与 390×844 各按序 4 态断言容器/高亮/排序按钮/加号/aria-label、键盘 Enter/Space 等价推进、零溢出、零异常）。
 
 **验收**：`verify306_watch` 14/0、51 个活跃 watch 套件全绿、44 个活跃 index 套件全绿、`npm test` 76/0；已推送上线。
+
+### 第 307 轮（2026-12-26）：统一设计 token / 榜单分层 / 版本串自动注入 / 汇总视图按需加载
+
+**用户需求**：统一设计 token、榜单分层、版本串自动注入、按需加载，提交上线。
+
+**改法**：
+1. **统一设计 token**：新增 `docs/tokens.css` 作为三页唯一结构层（圆角 `--r-xs/sm/md/lg/pill` + `--r-chip`、动效 `--t-1/2/3` + `--ease`、间距 `--sp-1..6`、字族 `--font-ui/--font-hand`、层级 `--z-*`、主题语义别名 `--t-surface(--2/hi) / --t-text(--strong/dim/faint) / --t-border(--hi) / --t-accent(--2/-line) / --t-radius`）。色板仍由 `style.css` 的 `[data-theme="cream"]` 与 `watch.css` 的 `[data-theme="cinema"]` 各自定义；`home.css` 的 `--r-chip` 与两页重复的 `--r-*` / `--t-*` / `--ease` 声明删除收敛。三页首份样式前引入 `tokens.css?v=…`；`.btn` / `.corner-tools` / `.idle-toggle` / `#tail-list,#idle-list` / `.w-foot` 等值改用 token。
+2. **榜单分层**：`renderLifetime()` 新增 `RANK_TOP = 10`，前 10 直挂 `#lt-list`，第 11 名起进 `#tail-list`（`hidden`），`#tail-toggle` 文案「展开其余 N 款已游玩游戏」；`bindIdleToggle` 泛化为 `bindFoldToggle(toggleId, listId, openText, closeText)`，长尾与未游玩两区共用；序号保持 1..40 连续，展开时才 `observeCapsules`。
+3. **版本串自动注入**：新增 `scripts/lib/version-hash.mjs`（SHA-256 前 8 位）与 `scripts/build/version-stamp.mjs`（`npm run stamp` / `npm run stamp:check`），把三页 HTML 中 17 个受管 css/js 的 `?v=` 自动写成内容哈希；`tests/tools/versions.mjs` 导出 `V(file)` / `versionRef` / `checkRefs` 供回归套件动态取值；`docs/sw.js` 预热正则支持 `[a-z0-9]+` 哈希版本串。
+4. **汇总视图按需加载**：`index.html` 删除首屏 `replay.css` 的 `<link>`，改 `window.__LAZY__ = { replayCss, replayJs }`；`app.js` 新增 `ensureReplayAssets()`，`switchView` 改 `async`，首次进入 `replay` 才注入 CSS/JS 并调用 `window.__REPLAY__.mount(api)`；点阵 / 当日明细 / 时间轴 / 点阵事件绑定约 545 行拆到 `docs/replay.js`；`style.css` 末尾补窄屏 `#rp-fan { display:none }` 保底。
+   - 修复：`weekStart` 首屏 `renderWeeks`/`csvDaily` 也在用，保留在 `app.js` 并通过 api 注入 `replay.js`。
+   - 修复：`countUp` 900ms 动画期间 `#lh-hero` 塌缩会让 `fitRankRows()` 反解过大；新增 `heroCountAnimating` 动画期跳过、动画结束重算，并补 `document.fonts.ready.then(fitRankRows)`。
+
+**测试迁移与改判**：
+- 写词法级迁移脚本把 163 个套件里硬编码 `?v=NNN`（普通字符串 / 正则字面量 / `String.raw`）改为 `V('file')` 动态取值；删除 19 处失效的「不是当前版本」否定子句 `!new RegExp(...${V()})`。
+- token：`verify219` A3、`verify127` A2、`verify86_watch` A2/A6、`verify235_watch` A3。
+- 榜单分层：`verify142` B2、`verify143` B2、`verify272` B1、`verify273` B1（默认 10 直挂 + 长尾折叠，总行数不丢）。
+- 模块拆分：`verify290/295/297` 改读 `docs/replay.js`；`verify116/220/283/285/287/288/289/292/293/296` 的 `app` 读取拼接 `replay.js`。
+- 按需加载：29 个套件的 `replay.css` 断言改为匹配 `__LAZY__.replayCss`（去掉 `href="` 前缀）。
+- 版本：`verify244`、`verify154_watch`、`verify91` 改动态比较。
+- 并发注意：本地 `python -m http.server` 单线程，3+ 并发跑套件会偶发 `ERR_CONNECTION_REFUSED` 假红，复验需串行。
+
+**新增 `verify307` 17/0**：静态 5（stamp:check 与三页 checkRefs、tokens 收敛与三页引入、榜单分层标记、按需清单与加载器、SW 预热正则）+ 运行时 12（1440×900 与 390×844 各：首屏零 replay 请求/10 直挂+30 长尾+17 未游玩、token 生效、长尾展开序号 11~40 连续并可收起、进入汇总视图后按需加载 CSS/JS 且点阵 365 格/时间轴/扇形 4 张、零页面错误 + 观影页语义别名）。
+
+**验收**：`verify307` 17/0；`npm test` 76/0；`npm run stamp:check` 17 文件 / 29 引用 / 0 stale；首屏 8 整行、0 半行、CLS=0；全量 195 套件中本轮改判相关套件串行复验通过，剩余红均为历史旧红（五卡/月度/主题切换等早已删除的功能断言）；已推送上线。

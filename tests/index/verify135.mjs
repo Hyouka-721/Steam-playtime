@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify135.mjs — 第 135 轮：不牺牲性能的流畅度增强
  * ① 独立 motion.css/motion.js 挂在两页，不碰 style/watch.css 的位置敏感块
  * ② content-visibility 只给 .st-panel（契约压到最小）
@@ -26,9 +27,9 @@ const code = motionCss.replace(/\/\*[\s\S]*?\*\//g, '');
 const jsCode = motionJs.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // A 静态
-ok('A1 两页都挂 motion.css?v=1 与 motion.js?v=5｜第147轮只 bump 改过的 js',
-  /motion\.css\?v=1/.test(idxHtml) && /motion\.js\?v=5/.test(idxHtml) &&
-  /motion\.css\?v=1/.test(watHtml) && /motion\.js\?v=5/.test(watHtml),
+ok(`A1 两页都挂 motion.css\?v=${V('motion.css')} 与 motion.js\?v=${V('motion.js')}｜第147轮只 bump 改过的 js`,
+  new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(idxHtml) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(idxHtml) &&
+  new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(watHtml) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(watHtml),
   '理由：第147轮只改 motion.js（卡片退出淡入，恢复刷新只更新数字），motion.css 一字节未动，按红线2单侧 bump');
 const cvOnSt = /\.st-panel\s*\{[^}]*content-visibility:\s*auto/.test(code);
 const cvOnRank = /\.rank-item\s*\{[^}]*content-visibility:\s*auto/.test(code);

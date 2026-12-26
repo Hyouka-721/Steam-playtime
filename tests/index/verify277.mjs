@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 277 轮：时间轴周间距统一
  *  · 常规相邻两周：15px
  *  · 跨月：只保留月份顶部 18px（不再叠加常规 12px）
@@ -30,7 +31,7 @@ ok('A3b 方案二：左列顶部内边距 0、周时长 margin-top 0 / line-heig
 ok('A3c 无月份标题的周隐藏占位并把周区间上移到圆点水平线',
   /\.rp-root \.tl-month-ph \{ display: none; \}/.test(rcss) &&
   /\.rp-root \.tl-month-ph \+ \.tl-week \{ margin-top: 6px; \}/.test(rcss));
-ok('A4 版本串 replay 41', /replay\.css\?v=41/.test(html));
+ok('A4 版本串 replay 41', new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

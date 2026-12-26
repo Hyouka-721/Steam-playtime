@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 86 轮 watch 侧：视觉评审第三批（P2-1 颜色令牌 / P2-2 表单文案 / P2-3 圆角 / P3 动效）
    对 http://127.0.0.1:8895 跑。⚠️ 与 index 线的 verify86 不同文件（那边是游戏站热力图），本文件带 _watch 后缀。
 
@@ -39,6 +40,8 @@ const js = fs.readFileSync(ROOT + 'watch.js', 'utf8');
 
 /* 变量块单独抠出来，剩下的才是「规则体」 */
 const themeBlock = (css.match(/\[data-theme="cinema"\]\s*\{[^}]*\}/) || [''])[0];
+const tokensCss = fs.readFileSync(ROOT + 'tokens.css', 'utf8');
+const tokSource = themeBlock + '\n' + tokensCss;
 const rulesOnly = css.replace(themeBlock, '');
 
 const has = (s) => themeBlock.includes(s);
@@ -57,15 +60,15 @@ const ok = (n, c, extra = '') => {
 console.log('== A 静态 ==');
 
 ok('A1 版本号 v24（css）/ v16（js，本轮未动）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const NEED_TOKENS = ['--text-soft', '--text-faint', '--well', '--img-bg', '--on-accent', '--danger',
   '--accent-wash', '--accent-edge', '--accent-line',
   '--r-xs', '--r-sm', '--r-md', '--r-lg', '--r-pill',
   '--t-1', '--t-2', '--t-3', '--ease'];
-const missTok = NEED_TOKENS.filter((t) => !new RegExp(t.replace(/-/g, '\\-') + '\\s*:').test(themeBlock));
-ok(`A2 新增 ${NEED_TOKENS.length} 个令牌全部定义在 [data-theme="cinema"] 里`, missTok.length === 0,
+const missTok = NEED_TOKENS.filter((t) => !new RegExp(t.replace(/-/g, '\\-') + '\\s*:').test(tokSource));
+ok(`A2 新增 ${NEED_TOKENS.length} 个令牌齐备（主题色在 cinema、结构 token 统一在 tokens.css）`, missTok.length === 0,
   missTok.length ? '缺 ' + missTok.join(' ') : `${NEED_TOKENS.length}/${NEED_TOKENS.length}`);
 
 /* 这些值只允许出现在令牌定义里，规则体必须走 var() */
@@ -102,7 +105,7 @@ ok('A5 过渡时长只用 --t-1 / --t-2 / --t-3 三档（改前 8 档：.16/.18/
   bareDur.length ? '裸时长 ' + bareDur.slice(0, 3).join(' | ') : `${trs.length} 条过渡，用到 ${[...durTokens].join('/')}`);
 
 ok('A6 缓动只有一条 --ease = cubic-bezier(0.22, 0.68, 0.28, 1)，无裸 ease',
-  /--ease:\s*cubic-bezier\(0\.22, 0\.68, 0\.28, 1\);/.test(themeBlock) && bareEase.length === 0,
+  /--ease:\s*cubic-bezier\(0\.22, 0\.68, 0\.28, 1\);/.test(tokSource) && bareEase.length === 0,
   bareEase.length ? '裸曲线 ' + bareEase.slice(0, 2).join(' | ') : 'ok');
 
 const btnRule = ruleOf('.w-btn');

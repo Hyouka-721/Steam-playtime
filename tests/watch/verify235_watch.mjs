@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 235 轮：页脚「更新于…共 N 部…」那行到上方内容间距缩小为 20px
  *   .w-main 底部 padding 96px -> 7px（宽屏），窄屏 84px 保持（加号避让）。
  *   单侧 bump：watch.css v96->97（watch.js 保持 v72）。
@@ -19,8 +20,8 @@ const css = rd('watch.css');
 console.log('== A 静态 ==');
 ok('A1 宽屏 .w-main 底部 padding 7px', /\.w-main \{ padding: 12px 28px 7px;/.test(css));
 ok('A2 窄屏 .w-main 底部 padding 仍 84px（加号避让）', /\.w-main \{ padding: 14px 18px 84px;/.test(css));
-ok('A3 .w-foot 顶 padding 仍 8px（未动）', /\.w-foot \{\s*padding: 8px 28px 44px;/.test(css));
-ok('A4 css bump 到 v97，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) && !/watch\.css\?v=96"/.test(html));
+ok('A3 .w-foot 顶 padding 仍 8px（第 307 轮 token 化为 var(--sp-2)）', /\.w-foot \{\s*padding: (?:8px|var\(--sp-2\)) 28px 44px;/.test(css));
+ok('A4 css bump 到 v97，js 仍 v72', new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 console.log('== B 运行时（本地 8895）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

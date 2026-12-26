@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 78 轮回归：手动「排序」字段（order 0~5，默认 3）
    需求要点（逐条对应断言）：
    ① 所有作品的编辑界面都有「排序」输入，只能填 0~5 的整数
@@ -54,8 +55,8 @@ ok('A1 编辑表单有「排序」输入，且是 number / min 0 / max 5 / step 
   (html.match(/<input[^>]*id="add-order"[^>]*>/) || [''])[0]);
 ok('A2 排序标签不再挂说明文字（第 99 轮按用户要求删除），label 只剩「排序」二字',
   /for="add-order">排序<\/label>/.test(html) && !/for="add-order">排序<span/.test(html));
-ok('A3 版本号 bump：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A3 版本号 bump：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 /* 第 102 轮改判（用户「排序的格子拉长到与年份一致，对齐」）：118px 定宽删除，输入铺满 .w-row-3 列宽。 */
 ok('A4 排序输入的 118px 定宽已删（与年份等宽），w-input-order 类名保留',
   !/\.w-input\.w-input-order \{/.test(cssNC) && /class="w-input w-input-order"/.test(html));

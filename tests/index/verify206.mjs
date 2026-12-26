@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 206 轮：单游戏档案抽屉「单日峰值」卡的时长与日期并到同一行、底部（基线）对齐
  *
  * 用户要求：峰值时长与日期在同一行底部对齐（7 h 29 min 2026-12-05），字体与大小不变。
@@ -28,8 +29,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css?v=199（本轮只改 CSS，app.js 保持 170）',
-  /style\.css\?v=203/.test(html) && /app\.js\?v=174/.test(html) && !/style\.css\?v=195/.test(html));
+ok(`A1 版本：style.css\?v=${V('style.css')}（本轮只改 CSS，app.js 保持 170）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A2 峰值卡用 :has(.gd-kpi-x) 精准命中，flex + baseline 同行对齐',
   /\.gd-kpi:has\(\.gd-kpi-x\)\s*\{[^}]*display:\s*flex[^}]*align-items:\s*baseline/s.test(css));
 ok('A3 标签 flex-basis:100% 独占首行，column-gap 控间距',

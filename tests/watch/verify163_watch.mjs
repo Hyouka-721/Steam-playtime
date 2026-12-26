@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 163 轮：消除刷新时的图片淡入闪烁
  *
  * 背景：第 162 轮做了首屏数据内联，容器秒出，但用户反馈刷新仍「闪一下」。
@@ -36,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=100 / watch.js?v=73（本轮改 css+js）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮改 css+js）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html),
   `${(html.match(/watch\.css\?v=\d+/g)||[])[0]} ${(html.match(/watch\.js\?v=\d+/g)||[])[0]}`);
 
 ok('A2 CSS 有 is-instant 规则（去 opacity 过渡、留 transform）',

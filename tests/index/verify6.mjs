@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify6.mjs — 首屏加载慢优化验证（第 24 轮）
  * A. 源码级：并行加载 / 去 no-store / ach_stats / ensureAchDetail / 骨架屏
  * B. 时序：首屏可读时刻、数据请求数量与串行关系、首屏是否还拉 achievements.json
@@ -49,8 +50,8 @@ check('内联：构建脚本串上 inline-boot', /inline-boot\.mjs/.test(build))
 check('样式：骨架屏样式与动画存在', /\.sk-block/.test(css) && /@keyframes sk-shimmer/.test(css));
 check('样式：尊重 reduced-motion（骨架不流动）', /prefers-reduced-motion: reduce[\s\S]{0,120}sk-block/.test(css));
 check('构建：build.mjs 输出 ach_stats 到 meta', /ach_stats:\s*achStats/.test(build));
-check('版本号：style\.css\?v=195 / app\.js\?v=174 / fx.js?v=20',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html) && /fx\.js\?v=19/.test(html));
+check(`版本号：style\.css\?v=${V('style.css')} / app\.js\?v=${V('app.js')} / fx.js\?v=${V('fx.js')}`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}`).test(html));
 
 /* ---------- B/C/D. 浏览器实测 ---------- */
 const browser = await chromium.launch();

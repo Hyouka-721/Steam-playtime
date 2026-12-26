@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 221 轮：单游戏抽屉的成就列表加对应图标
  *   ① app.js gd-ach-row 渲染 a.icon（Steam CDN），复用 onerror 降级为占位块
  *   ② style.css 新增 .gd-ach-icon/.gd-ach-icon-ph（24px），行改为 align-items:center
@@ -23,9 +24,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=214 / app.js?v=188',
-  /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) &&
-  !/style\.css\?v=200"/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 抽屉成就行渲染 a.icon',
   /class="gd-ach-icon" src="\$\{escapeHtml\(a\.icon\)\}"/.test(js));
 ok('A3 onerror 降级为同尺寸占位块',

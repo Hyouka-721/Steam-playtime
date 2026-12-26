@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 164 轮：首屏快照恢复——消除「点刷新按钮时海报墙整片消失再出现」
  *
  * 用户反馈：前两轮（内联数据 + 图片 is-instant）后，Chrome 点刷新按钮仍闪，
@@ -36,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=73（css 本轮未改，保持 v52）',
-  /watch\.js\?v=73"/.test(html) && /watch\.css\?v=100"/.test(html));
+ok(`A1 版本：watch.js\?v=${V('watch.js')}（css 本轮未改，保持 v52）`,
+  new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html) && new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html));
 
 ok('A2 watch.html 在 #w-grid 之后有 sessionStorage 恢复脚本（早于 watch.js）',
   /watch\.paint\.v1/.test(html) &&

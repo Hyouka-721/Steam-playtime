@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 237 轮：无间道确认（blob+内联修复）+ 罗小黑海报归位
  *   - 无间道 2024 分片 blob→真实、内联 142 条含新片
  *   - 罗小黑1（the-legend-of-hei）用回 b5f5e85f（第一部海报，原本错贴给2）
@@ -45,7 +46,7 @@ const need = ['infernal-affairs-3d50d926', 'the-legend-of-hei-b5f5e85f', 'the-le
 const allThree = need.every((h) => ['', '-320', '-480'].every((s) => fs.existsSync(dir + h + s + '.webp')));
 ok('A6 三组新海报三档文件齐全', allThree);
 // 版本未 bump（数据轮）
-ok('A7 数据轮未 bump 版本（css v97 / js v72）', /watch\.css\?v=100"/.test(rd('watch.html')) && /watch\.js\?v=73"/.test(rd('watch.html')));
+ok('A7 数据轮未 bump 版本（css v97 / js v72）', new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(rd('watch.html')) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(rd('watch.html')));
 ok('A8 全站零 blob（主文件）', d.items.every((x) => !String(x.poster || '').startsWith('blob:')));
 
 console.log('== B 运行时（本地 8895）==');

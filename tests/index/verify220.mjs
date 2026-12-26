@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 220 轮：精简代码 + 流畅度微优化
  *   ① 清除残留的 .seg 死规则（select 声明原样保留，视觉零变化）
  *   ② 热力图 tooltip 同格去重：同一 .hx-c 内 mouseover 不再反复写 innerHTML + 强制同步布局
@@ -14,7 +15,7 @@ const { chromium } = require('playwright');
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const rd = (p) => fs.readFileSync(ROOT + 'docs/' + p, 'utf8');
 const css = rd('style.css');
-const js = rd('app.js');
+const js = rd('app.js') + '\n' + rd('replay.js');
 const html = rd('index.html');
 let pass = 0, fail = 0;
 const ok = (n, c, x) => {
@@ -23,9 +24,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=200 / app.js?v=173',
-  /style\.css\?v=203"/.test(html) && /app\.js\?v=174"/.test(html) &&
-  !/style\.css\?v=200"/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 .seg 死规则已清除（无活跃 .seg 选择器，注释除外）',
   !/^\s*\.seg[\s{]/m.test(css) && !/,\s*\.seg\b/.test(css), {
     activeSel: (css.match(/^\s*\.seg[\s{]/gm) || []).length,

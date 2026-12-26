@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 283 轮验证：恢复「点阵图中的点可点开查看当天所玩的游戏」
  * 背景：第 253 轮三栏纯展示改造时摘掉了点阵点击与 #hx-day 容器；
@@ -14,13 +15,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / replay 27',
-  /src="app\.js\?v=209"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 /* 第 296 轮改判：日期头与 × 收起键已删除，收起走再点同一格或 Esc */
 ok('A2 当日明细容器与点击/键盘/收起绑定齐全',
   /id="hx-day"/.test(html) && /hxGrid\.addEventListener\('click'/.test(app) &&

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 275 轮：
  *  1) 抽屉柱状图悬停气泡的第二行由「2026-10-12 起那一周」改成与主界面相同的
  *     时间段格式「10-12 ~ 10-18」（MM-DD ~ MM-DD，不显示年份）；
@@ -26,7 +27,7 @@ ok('A2 时间轴月份间分隔横线已删除（仅保留 padding-top 间距）
   /\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{\s*\/\*[^*]*\*\/\s*padding-top: 18px;\s*\}/.test(rcss) &&
   !/\.rp-root \.tl-item:has\(\.tl-month:not\(\.tl-month-ph\)\) \{[\s\S]*?border-top/.test(rcss));
 ok('A3 版本串 style 230 / replay 26 / app 198',
-  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

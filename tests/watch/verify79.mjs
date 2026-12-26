@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 79 轮回归：锁定「网格卡片不可点击编辑，只有时间轴条目可点」这条交互契约
    背景：第 69 轮把条目点击编辑做成事件委托，只挂在 #w-tl 上（网格卡片点不开）。
    第 79 轮用户明确要求保持该逻辑，本套件就是防止未来把入口误绑到 .poster 上的守卫。
@@ -71,8 +72,8 @@ ok('A6 查找目标写死 .tl-item（closestItem 认不出网格卡片）',
     posterBlock.replace(/\s+/g, ' ').slice(0, 80));
 }
 
-ok('A8 版本号未被本轮改动（watch.css?v=100 / watch.js?v=73）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A8 版本号未被本轮改动（watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 /* ================= B 运行时 ================= */
 const MOCK = {

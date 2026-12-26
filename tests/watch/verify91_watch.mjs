@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 91 轮 watch 侧回归：A3 上映日期 / A4 年报 / A5 数据补齐 / A8 兼容双轨分片 / A9 防重复
  *
  * 本套件守五条新契约，并正面验证「30 个既有套件零改动」的关键前提：
@@ -62,8 +63,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号 bump：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 100 轮改判（用户删除「上映日期」功能，非调阈值）：A2 从「有该输入框」改成「入口已删」。

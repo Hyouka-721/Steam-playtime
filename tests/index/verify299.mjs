@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 299 轮验证：删除页脚「观影记录 →」，三个数据工具移到其原位
  * 用法：node tests/index/verify299.mjs（需本地服务 8895）
@@ -15,7 +16,7 @@ const html = fs.readFileSync('docs/index.html', 'utf8');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 225 / replay 39',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 页脚「观影记录 →」与 .footer-watch 已删除，header 小黄人入口仍在',
   !/class="footer-watch"/.test(html) && !/观影记录 →/.test(html) &&
   /id="logo-watch" href="watch\.html"/.test(html));

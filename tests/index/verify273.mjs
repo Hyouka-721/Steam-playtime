@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 273 轮（桌面端）：
  *  1) 回退第 272 轮的「桌面榜单两列 + 筛选 + 搜索」——恢复单列动态行高榜单、8 行骨架、无工具条/搜索
  *  2) 删除抽屉头部补全的排名信息行（#gd-rank）
@@ -43,7 +44,7 @@ ok('A4 玩了什么固定布局样式齐全（页高锁视口、仅时间轴可�
   /#view-replay #rp-sec-timeline \{[\s\S]*?overflow-y: auto;/.test(rcssNoCmt) &&
   !/\.rp-stack \{ position: sticky/.test(rcssNoCmt));
 ok('A5 版本串 style 230 / replay 40 / app 208',
-  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});
@@ -79,8 +80,8 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 主界面恢复单列榜单（57 行、无工具条/搜索、首行紧接总时长、字阶 17/15.5px）',
-    home.cols === 1 && home.playedRows === playedCount && home.allRows === playedCount + idleCount && !home.tools &&
+  ok('B1 主界面恢复单列榜单（默认前 10 名 + 长尾折叠、无工具条/搜索、首行紧接总时长、字阶 17/15.5px）',
+    home.cols === 1 && home.playedRows === 10 && home.allRows === playedCount + idleCount && !home.tools &&
     home.gapHero >= 0 && home.gapHero < 40 && home.nameSize === 17 && home.minSize === 15.5 && home.overflowX === 0,
     home);
 

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 274 轮：
  *  1) 抽屉柱状图改成与主界面 .lw-bar 同款：暖金半透明渐变 + 右侧本周实心强调、圆角；
  *     去掉柱下日期标注，所有柱子从同一底线生长（零时长周 = 3px 极矮基线）；
@@ -34,7 +35,7 @@ ok('A4 站名点击同时复位时间轴容器',
   /const tl = \$\('rp-sec-timeline'\);/.test(js) && /if \(tl && tl\.scrollTop\) tl\.scrollTo\(\{ top: 0, behavior: 'smooth' \}\);/.test(js) &&
   /const backTop = \(\) => \{/.test(js));
 ok('A5 版本串 style 223 / app 196',
-  /style\.css\?v=230/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const topId = Object.values(meta.games_lifetime ?? {}).filter((g) => g.lifetime_minutes > 0)

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 94 轮 watch 侧回归：年报维度扩容 + 头部精简 + 图表美观
  *
  * 本轮四件事：
@@ -54,8 +55,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号 bump：watch.html 引用 watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号 bump：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 第 153 轮改判：用户要求删除年份筛选，连 select 与 aria-label 一并删掉，头部只剩标题。 */

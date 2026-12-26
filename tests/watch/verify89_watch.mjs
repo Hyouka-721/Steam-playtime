@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 89 轮 watch 侧回归：评分角标「完全删除背景填充，只保留金色评分数字」
    用户先后三句：
      ①「如何淡化评分和灰色背景填充的存在感」→ 选 A 软边 + B 默认安静；
@@ -57,8 +58,8 @@ const rule = (sel, scope = css) => {
 
 /* ---------- A 静态契约 ---------- */
 console.log('== A 静态契约 ==');
-ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=73（第 90 轮改了渲染结构，两条缓存键都 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html));
+ok(`A1 watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（第 90 轮改了渲染结构，两条缓存键都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html));
 
 const sc = rule('.poster-score');
 ok('A2 本体彻底透明：无 background、无 backdrop-filter、无 isolation',

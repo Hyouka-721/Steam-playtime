@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 103 轮：年报头部 7 卡 → 6 卡 —— 删三部「最佳」，加「观影密度」「峰值月份」
  *
  * 用户原话（两条）：
@@ -36,8 +37,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态指纹 ==');
-ok('A1 版本号：watch.css?v=100（css 本轮未动不 bump）/ watch.js?v=73',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
+ok(`A1 版本号：watch.css\?v=${V('watch.css')}（css 本轮未动不 bump）/ watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 ok('A2 cards 数组 6 项整块匹配（…观影密度…峰值月份），密度/峰值计算代码就位、BEST_PICKS 删净',

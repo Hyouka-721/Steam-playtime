@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 252 轮验证：「玩了什么」改为汇总容器 + 迁移点阵图/时间轴/数据 + 删除成就栏目
  * 用法：node tests/index/verify252.mjs（需本地服务 8895）
@@ -31,7 +32,7 @@ ok('A3 玩了什么已清空月度内容、改为三块汇总',
   !/id="rp-back"/.test(html) && !/rp-month/.test(html) && !/rp-bar-slot/.test(html) &&
   !/function renderReplay/.test(app) && !/rpMonth/.test(app));
 ok('A4 版本串与数据文件',
-  /src="app\.js\?v=188"/.test(html) && /href="style\.css\?v=214"/.test(html) && /href="replay\.css\?v=12"/.test(html) &&
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   /\.rp-summary-head/.test(css) && /\.rp-block/.test(css));
 
 console.log('== B 运行时 ==');

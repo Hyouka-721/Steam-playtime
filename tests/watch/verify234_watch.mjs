@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 234 轮：年度歌单歌手紧跟歌名右侧（隔 gap 6px，不再顶到行尾）
  *   watch.css .st-song-meta justify-content: space-between → flex-start，gap 6px 不变。
  *   单侧 bump：watch.css v95→96（watch.js 保持 v72）。
@@ -20,7 +21,7 @@ console.log('== A 静态 ==');
 ok('A1 .st-song-meta 用 flex-start（歌手紧跟歌名）', /\.st-song-meta \{[^}]*display: flex;[^}]*justify-content: flex-start/.test(css) && !/\.st-song-meta \{[^}]*justify-content: space-between/.test(css));
 ok('A2 gap 仍为 6px', /\.st-song-meta \{[^}]*gap: 6px/.test(css));
 ok('A3 字号颜色未变（歌名 12px/strong、歌手 11px/faint）', /\.st-song-title \{[^}]*font-size: 12px;[^}]*color: var\(--text-strong\)/.test(css) && /\.st-song-artist \{[^}]*font-size: 11px;[^}]*color: var\(--text-faint\)/.test(css));
-ok('A4 css bump 到 v96，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) && !/watch\.css\?v=95"/.test(html));
+ok('A4 css bump 到 v96，js 仍 v72', new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 console.log('== B 运行时（本地 8895）==');
 async function ensureTimeline(page) {

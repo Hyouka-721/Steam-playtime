@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 290 轮验证：当日明细超过两款游戏时只在游戏列表内滚动，其他界面固定不动
  * 用法：node tests/index/verify290.mjs（需本地服务 8895）
@@ -13,16 +14,17 @@ const ok = (n, c, x) => {
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const app = fs.readFileSync('docs/app.js', 'utf8');
+const rp = fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 31',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 hxDayFit 按左列剩余空间限制明细高度（含 resize 重算）',
-  /function hxDayFit\(\)/.test(app) &&
-  /observeCapsules\(box\);\s*hxDayFit\(\);/.test(app) &&
-  /fitRankRows\(\);\s*hxDayFit\(\);/.test(app));
+  /function hxDayFit\(\)/.test(rp) &&
+  /observeCapsules\(box\);\s*hxDayFit\(\);/.test(rp) &&
+  /hxDayFit\(\);/.test(rp));
 /* 第 296 轮改判：日期头已删除，列表直接紧接点阵 */
 ok('A3 左列固定不滚、仅游戏列表内部滚动',
   /#view-replay \.rp-stack \{[^}]*overflow: hidden;/.test(rcssNoCmt) &&

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 98 轮 watch 侧回归：国别「中国大陆 + 中国台湾」并进「中国」 · 两块饼换位
  *
  * 用户原话：「1.中国大陆与中国台湾 合并成中国。
@@ -53,8 +54,8 @@ const ok = (n, c, extra = '') => {
 
 /* ---------------- A 静态契约 ---------------- */
 console.log('== A 静态契约 ==');
-ok('A1 版本号：watch.html 引用 watch.css?v=100 / watch.js?v=73（CSS 改跨度、JS 改顺序与别名表，都得 bump）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 版本号：watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（CSS 改跨度、JS 改顺序与别名表，都得 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 顺序：取每个面板标记在 JS 源码里第一次出现的位置，必须严格递增 */

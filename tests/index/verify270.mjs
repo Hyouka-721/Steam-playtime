@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 270 轮：单游戏详情柱状图悬停信息与点阵图悬停信息的背景填充改为暖阳米色
  * 静态：.hx-tip / .gd-tip 均使用 var(--panel-hi) 且不再黑底；详情柱列不再挂原生 title；版本串
  * 运行时(1440/390)：
@@ -28,7 +29,7 @@ ok('A3 详情柱列改用 data 属性 + 自定义气泡，不再原生 title',
   /function gdTipShow\(/.test(js) && /gdTipShow\(col\)/.test(js) &&
   /class="\$\{cls\}" data-start="\$\{w\.start\}" data-min="\$\{w\.minutes\}"/.test(js) &&
   !/class="[^"]*" title=/.test(js.slice(js.indexOf("$('gd-bars').innerHTML"), js.indexOf("$('gd-bars').innerHTML") + 900)) && /id="gd-tip"/.test(js));
-ok('A4 版本串 style 219 / app 192', /style\.css\?v=230/.test(html) && /app\.js\?v=209/.test(html));
+ok('A4 版本串 style 219 / app 192', new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

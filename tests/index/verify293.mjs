@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 293 轮验证：拓宽游戏列表（至少完整容纳一行游戏，展开时数据卡让位隐藏）
  * 用法：node tests/index/verify293.mjs（需本地服务 8895）
@@ -12,13 +13,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 34',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 /* 第 294/296 轮改判：六栏数据卡退役，日期头与 × 一并删除 */
 ok('A2 数据卡空壳自动隐藏、日期头样式清零（第 296 轮）',
   /#view-replay #rp-sec-data:has\(#health:empty\) \{ display: none; \}/.test(rcssNoCmt) &&

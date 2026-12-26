@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 295 轮验证：删除点阵下方「少 ▢▢▢▢▢ 多」图例，下方当日明细整体上移
  * 用法：node tests/index/verify295.mjs（需本地服务 8895）
@@ -13,18 +14,19 @@ const ok = (n, c, x) => {
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const app = fs.readFileSync('docs/app.js', 'utf8');
+const rp = fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 36',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 图例 DOM 与 replay.css 覆盖规则均已删除',
   !/class="hx-foot"/.test(html) && !/class="hx-legend"/.test(html) && !/少<\/span>/.test(html) &&
   !/\.rp-root \.hx-legend/.test(rcssNoCmt) && !/\.rp-root \.hx-foot/.test(rcssNoCmt) &&
   !/#view-replay \.rp-root \.hx-foot/.test(rcssNoCmt));
 ok('A3 点阵下钻与 hxDayFit 保留',
-  /id="hx-day"/.test(html) && /function hxDayFit\(\)/.test(app) && /hxDayFit\(\);/.test(app));
+  /id="hx-day"/.test(html) && /function hxDayFit\(\)/.test(rp) && /hxDayFit\(\);/.test(rp));
 
 console.log('== B 运行时 1440×900 与 1080×600 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

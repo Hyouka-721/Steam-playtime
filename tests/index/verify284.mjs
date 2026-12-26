@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 284 轮验证：「玩了什么」改行楷艺术字，渐变光影与下方曲线不变
  * 用法：node tests/index/verify284.mjs（需本地服务 8895）
@@ -17,7 +18,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 28',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 玩了什么改用行楷艺术字族、字重 400',
   /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;[^}]*font-weight: 400;/.test(rcssNoCmt));
 ok('A3 渐变光影原样保留',

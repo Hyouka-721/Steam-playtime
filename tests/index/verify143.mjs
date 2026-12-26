@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify143.mjs — 第 143 轮：更低视口也刷新即满 8 款
    用户第 142 轮上线后反馈：刷新瞬间能看到 8 款，随后又回到 7 款。
    取证：38 行仍是一次性渲染；第 142 轮的 min=65 在更矮的有效视口下
@@ -27,8 +28,8 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195 / app.js?v=172（watch 资源未动）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html) && !/watch\.css\?v=53/.test(html),
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（watch 资源未动）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第143轮只改了 index.html / style.css / app.js，按红线2只 bump 真改过的 css/js');
 
 ok('A2 RANK_FIT 两处逐项一致（rows8 gap6 min54 max100 pad4）',
@@ -74,6 +75,7 @@ async function measure(w, h, opts = {}) {
     const r = (el) => el.getBoundingClientRect();
     return {
       vh, total: items.length,
+      tailRows: document.querySelectorAll('#tail-list .rank-item').length,
       rowH: +r(items[0]).height.toFixed(1),
       varH: L.style.getPropertyValue('--rank-row-h') || '',
       full: items.filter((el) => r(el).bottom <= vh + 0.5).length,
@@ -92,9 +94,9 @@ for (const [w, h] of [[1920, 900], [1920, 958], [1440, 860]]) {
   const s = await measure(w, h);
   ok(`B1 ${w}×${h}：刷新即 8 整行、0 半行、CLS=0`,
     s.m.full === 8 && s.m.partial === 0 && s.m.cls < 0.01 && s.m.varH !== '', s.m);
-  ok(`B2 ${w}×${h}：行高 53~76px、低档封面同步收缩、一次渲染全部游戏`,
-    s.m.rowH >= 53 && s.m.rowH <= 76 && s.m.capH <= 60 && parseFloat(s.m.padY) <= 7 && s.m.total > 8,
-    { rowH: s.m.rowH, capH: s.m.capH, padY: s.m.padY, total: s.m.total });
+  ok(`B2 ${w}×${h}：行高 53~76px、低档封面同步收缩、默认前 10 名 + 长尾折叠`,
+    s.m.rowH >= 53 && s.m.rowH <= 76 && s.m.capH <= 60 && parseFloat(s.m.padY) <= 7 && s.m.total === 10 && s.m.tailRows > 0,
+    { rowH: s.m.rowH, capH: s.m.capH, padY: s.m.padY, total: s.m.total, tailRows: s.m.tailRows });
   await s.ctx.close();
 }
 
@@ -102,7 +104,7 @@ for (const [w, h] of [[1920, 900], [1920, 958], [1440, 860]]) {
 const sw = await measure(1920, 958, { sw: true });
 ok('B3 带 Service Worker 的首访+重载仍 8 整行，且资源只请求 v158/v135',
   sw.m.full === 8 && sw.m.partial === 0 && sw.m.sw &&
-  sw.assets.every((a) => a === 'style.css?v=195' || a === 'app.js?v=172'),
+  sw.assets.every((a) => a === `style.css\?v=${V('style.css')}` || a === `app.js\?v=${V('app.js')}`),
   { ...sw.m, assets: [...new Set(sw.assets)] });
 await sw.ctx.close();
 

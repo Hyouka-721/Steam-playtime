@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 69 轮：时间轴条目「点击编辑」回归
    · 点击 / Enter 打开 #w-add 的编辑模式，字段预填正确、海报只读展示
    · 取消：关闭且时间轴不变
@@ -58,8 +59,8 @@ ok('A6 条目可点光标 + hover 高亮片名 + 键盘焦点环',
   /\.tl-item:focus-visible \{[\s\S]*?outline: 2px solid var\(--accent\)/.test(cssNC));
 ok('A7 弹窗标题单行省略（长片名不挤走关闭按钮）',
   /\.w-add-title \{[\s\S]*?text-overflow: ellipsis/.test(cssNC));
-ok('A8 版本号 bump：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A8 版本号 bump：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 /* ================= B 运行时 ================= */
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

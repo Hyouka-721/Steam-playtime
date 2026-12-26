@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 224 轮：删除时间轴视图每年上方的白色横线
  *   watch.css .tl-year-head 去掉 border-top（及 first-child 冗余 border-top:0），
  *   只靠 margin/padding 分隔年份；年份元信息「YYYY 年 · N 部 · 均分 X」保持不变。
@@ -22,9 +23,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(wh) && /watch\.js\?v=73"/.test(wh) &&
-  !/watch\.css\?v=90"/.test(wh));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(wh) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(wh));
 const headBlock = (wc.match(/\.tl-year-head \{[\s\S]*?\}/) || [''])[0];
 ok('A2 .tl-year-head 无 border-top（年份上方白线已删）',
   !!headBlock && !/border-top/.test(headBlock), { headBlock: headBlock.replace(/\s+/g, ' ').trim() });

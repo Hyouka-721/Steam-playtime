@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify140.mjs — 第 140 轮契约：Game Time 液体主题切换（1.2× / 2040ms）
  * 新主题从史蒂夫按钮下方以液柱→飞溅→波浪液面覆盖全屏，用 SVG clipPath 裁剪揭示。
  * ⚠️ 第 141 轮架构变更为「双层真实 DOM」（揭示层 #liquid-reveal 取代 VT 快照），
@@ -23,7 +24,7 @@ const cssPlain = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // ── A 静态契约 ──
 ok('A1 版本 style.css v=169 / app.js v=141',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html),
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第142轮改了 css/js 两文件与 HTML 内联首帧脚本，按红线2各 bump 一次');
 
 ok('A2 SVG clipPath 定义就位（userSpaceOnUse + path id）',

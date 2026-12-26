@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 205 轮：短评艺术字（中文楷体族 / 英文 Palatino 衬线斜体 + 1.14 倍）
  *
  * 用户要求：① 短评换成不太牺牲阅读性的艺术字；② 英文可用不同字体；
@@ -28,8 +29,8 @@ const ok = (n, c, extra = '') => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html));
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html));
 ok('A2 中文短评走楷体族，Songti SC 作为兜底仍在',
   /'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'STSong'/.test(css) &&
   /\.poster-note, \.tl-note, \.w-flip-note, \.w-quote/.test(css));

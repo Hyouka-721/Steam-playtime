@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify191.mjs — 第 191 轮：全成就勋章墙「时长=全成就时刻 + 日期 + 按日期倒序」
    契约：
      ① 静态：PERFECT_AT  Eight 条 appid → {hours,date} 表；无 .badge-name 规则；
@@ -30,8 +31,8 @@ const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本：style.css?v=195 / app.js?v=172（193 轮再收间距、删提示语后缀）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html),
+ok(`A1 版本：style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（193 轮再收间距、删提示语后缀）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   (html.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 静态：PERFECT_AT 表含八款、无 .badge-name 规则、有 .badge-date',

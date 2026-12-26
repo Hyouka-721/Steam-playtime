@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify141.mjs — 第 141 轮：双层真实 DOM 主题切换（让雨丝/流星不冻结）
  * 底层真页面保持旧主题 live；揭示层 #liquid-reveal 克隆视觉内容套新主题，
  * 用同一个 #liquidClip 逐帧揭示；雨丝(z12)/流星(z20)浮在揭示层(z11)之上全程连续。
@@ -22,7 +23,7 @@ const cssPlain = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // ── A 静态契约 ──
 ok('A1 版本 style.css v=169 / app.js v=141',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html),
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第142轮改了 css/js 两文件与 HTML 内联首帧脚本，按红线2各 bump 一次');
 
 ok('A2 揭示层双层 DOM：克隆函数 + aria-hidden + inert + data-theme',

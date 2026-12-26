@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 153 轮：删除年度报告的年份筛选（用户要求「默认只展示全部年份的数据」）。
  *
  * 用户原话：「删除年度报告下筛选年份的功能，默认只展示全部年份的数据」
@@ -37,8 +38,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=100 / watch.js?v=73（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮 css+js 都改，两个都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 /* 注意：页面还有「类型」筛选的 <option>、文件导入的 change 监听，都不是年份下拉，

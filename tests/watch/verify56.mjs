@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 import { createRequire } from 'module';
 import fs from 'fs';
 const require = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/');
@@ -21,8 +22,8 @@ ok('A1 watch.html 用史蒂夫取代文字按钮（#w-avatar 存在、无 .w-lay
 ok('A2 头像具备与原图标一致的交互属性（role/tabindex/aria-pressed/aria-label；第 83 轮起无 title 气泡）',
   /class="w-avatar" id="w-avatar" role="button" tabindex="0"\s*\n?\s*aria-pressed="false" aria-label="切换到时间轴视图"/.test(html) &&
   !/id="w-avatar"[^>]*\btitle=/.test(html));
-ok('A3 版本号 bump：watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html));
+ok(`A3 版本号 bump：watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 const wav = (cssNC.match(/\.w-avatar \{[^}]*\}/) || [''])[0];
 ok('A4 .w-avatar 132×132 + 同一素材 + 同一投影',

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 230 轮：五张海报替换（罗小黑2/护戒使者/利刃出鞘/魔法石/贝克街亡灵）
  *   五条记录三字段换新 hash、旧文件删除、内联+年度分片同步。纯数据轮未 bump。
  * 判据：静态 7 + 运行时 4 = 11 条。
@@ -46,7 +47,7 @@ const oldLeft = fs.readdirSync(dir).filter((f) => oldHashes.some((h) => f.includ
 ok('A5 旧海报文件（15 个）已全部删除', oldLeft.length === 0, { left: oldLeft });
 const newCount = fs.readdirSync(dir).filter((f) => ITEMS.some((it) => f.includes(it.hash)));
 ok('A6 新海报文件（15 个）齐备', newCount.length === 15, { count: newCount.length });
-ok('A7 版本串未 bump（数据轮）', /watch\.css\?v=100"/.test(rd('watch.html')) && /watch\.js\?v=73"/.test(rd('watch.html')));
+ok('A7 版本串未 bump（数据轮）', new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(rd('watch.html')) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(rd('watch.html')));
 
 console.log('== B 运行时（本地 8895）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

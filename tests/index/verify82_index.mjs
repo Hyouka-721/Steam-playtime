@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify82_index.mjs — 第 82 轮（index 侧）：页眉/选项卡三项改动回归
    用户要求（2026-10-31）：
    ① 移除所有悬停提示气泡（title）—— 悬停「My Game Time」不再弹「点击返回顶部」
@@ -59,8 +60,8 @@ const titleRule = (cssNC.match(/\.site-title\s*\{[^}]*\}/) || [''])[0];
 ok('A7 .site-title 声明了 user-select:none（含 -webkit- 前缀）',
   /user-select:\s*none/.test(titleRule) && /-webkit-user-select:\s*none/.test(titleRule), titleRule.slice(0, 90));
 
-ok('A8 版本号已 bump：style.css?v=195 / app.js?v=172',
-  html.includes('style.css?v=195') && html.includes('app.js?v=172'),
+ok(`A8 版本号已 bump：style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`,
+  html.includes(`style.css\?v=${V('style.css')}`) && html.includes(`app.js\?v=${V('app.js')}`),
   (html.match(/(style\.css|app\.js)\?v=\d+/g) || []).join(' '));
 
 /* ================= B 运行时 ================= */

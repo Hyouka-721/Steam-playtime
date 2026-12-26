@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify127.mjs — 第 127 轮：Game Time 七项视觉精修
    ① 视觉层级：导航卡顶部强调短线（绝对定位，不占布局）
    ② 布局结构：数据页四面板宽屏 auto-fit 两列、报告独占整行
@@ -28,7 +29,7 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
 // ---- A. 静态契约 ----
 ok('A1 只 bump style.css→v147（第131轮修数据视图越界）；app129/fx19 未动',
-  /style\.css\?v=195/.test(idx) && /app\.js\?v=174/.test(idx) && /fx\.js\?v=19/.test(idx) &&
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(idx) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idx) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}`).test(idx) &&
   !/v=148/.test(code));
 // 第 129 轮：导航卡顶部短线按用户要求删除（数据视图保留）→ A2 去掉短线要求，改守其余六项
 // 第 131 轮：数据页 grid 必须限定在 .view.active#view-data（不能用裸 #view-data 的 ID 选择器，
@@ -41,7 +42,7 @@ ok('A2 六项规则齐备（数据grid/ lining/字距/勋章柔光/淡入/token�
   /\.card-label \{ letter-spacing: 1\.4px/.test(code) &&
   /\.badges \.badge:hover/.test(code) &&
   /@keyframes view-fade/.test(code) &&
-  /--t-1:/.test(code) && /--ease:/.test(code));
+  /--t-1:/.test(fs.readFileSync(ROOT + 'docs/tokens.css', 'utf8')) && /--ease:/.test(fs.readFileSync(ROOT + 'docs/tokens.css', 'utf8')));
 // 第175轮：卡片列权重由 1.2/1/1/0.85/1 改为 1.5/1/1/0.9/1 —— 统计区升级为 C 版，累计时长
 // 升为主卡（更宽）、游戏库收窄；其余四项冻结值不变，故只改这一条判据。
 ok('A3 冻结值未动：panel padding18 / head margin14 / 6.73em / 卡片列宽(第175轮 C 版 1.5/1/1/0.9/1) / 860断点=3',

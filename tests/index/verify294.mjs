@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 294 轮验证：六栏数据卡退役，仅留「最新快照日 + 数据更新时间」数字并入页脚
  * 用法：node tests/index/verify294.mjs（需本地服务 8895）
@@ -18,7 +19,7 @@ const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 35',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 页脚改为「数据更新于12-25 18:01」，旧固定文案移除',
   /<span id="footer-updated">数据更新于12-25 18:01<\/span>/.test(html) &&
   !html.includes('数据每日 23:30（北京时间）自动更新'));

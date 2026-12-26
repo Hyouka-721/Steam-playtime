@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify125.mjs — 第 125 轮：三态氛围（关 / 流星 / 雨滴）+ 两页同步
    用户要求：把「关/流星」与「雨滴」合并成一个控件；流星同步到 watch；
    切换页面时氛围保持不变；雨滴要盖过页眉（从最顶部开始）。
@@ -32,7 +33,7 @@ ok('A1 两页都有三态控件，旧 #fx-seg / #rain-toggle 已删除',
     /data-amb="off"/.test(h) && /data-amb="meteor"/.test(h) && /data-amb="rain"/.test(h)) &&
   !/id="fx-seg"/.test(idx + wat) && !/id="rain-toggle"/.test(idx + wat));
 ok('A2 两页都引入 ambience.js；状态键 ambience.mode，统一调度两个引擎',
-  /ambience\.js\?v=2/.test(idx) && /ambience\.js\?v=2/.test(wat) &&
+  new RegExp(String.raw`ambience\.js\?v=${V('ambience.js')}`).test(idx) && new RegExp(String.raw`ambience\.js\?v=${V('ambience.js')}`).test(wat) &&
   /ambience\.mode/.test(amb) && /window\.__fx\.toggle\(\)/.test(amb) && /window\.__rain\.set\(mode === 'rain'\)/.test(amb));
 ok('A3 雨丝 z=12（> 页眉 10）、流星 z=20；watch 也有 #fx-canvas',
   /#rain-layer \{[\s\S]*?z-index: 12;/.test(css) && /#fx-canvas \{[\s\S]*?z-index: 20;/.test(css) &&

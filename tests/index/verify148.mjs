@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify148.mjs — 第 148 轮：首屏快照恢复，刷新只更新数字
    用户要的不是“进度条式加载”，而是刷新时页面别先空白再重建。
    方案：app.js 渲染完成后把五张卡最终文本 + 榜单 HTML 存 sessionStorage；
@@ -24,8 +25,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
-ok('A1 app.js?v=172，且快照 key 在两处一致',
-  /app\.js\?v=174/.test(idx) && /index\.paint\.v1/.test(idx) && /index\.paint\.v1/.test(js),
+ok(`A1 app.js\?v=${V('app.js')}，且快照 key 在两处一致`,
+  new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idx) && /index\.paint\.v1/.test(idx) && /index\.paint\.v1/.test(js),
   '理由：第148轮改 app.js 存快照 + index.html 内联恢复，两处 key 必须一致');
 
 ok('A2 app.js 在渲染完成后写快照，且跳过骨架态',

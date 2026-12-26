@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 303 轮验证：主栏距上方与左右间距统一改为 16px（两视图内容左缘同步 37px）
  * 用法：node tests/index/verify303.mjs（需本地服务 8895）
@@ -17,7 +18,7 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 229 / replay 41',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 .view 桌面内边距 16px 16px 10px、窄屏 16px 16px 8px',
   /\.view \{ display: none; padding: 16px 16px 10px; \}/.test(scss) &&
   /@media \(max-width: 860px\) \{[\s\S]*?\.view \{ padding: 16px 16px 8px; \}/.test(scss));

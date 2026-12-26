@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 85 轮 watch 侧回归：视觉评审第二批 P1（字阶归一 / 片名单行省略 / 评分牌加边）
 
    三条改动各守什么：
@@ -42,8 +43,8 @@ const baseCss = css.slice(0, css.indexOf('@media'));           // 默认规则�
 const i480 = css.indexOf('@media (max-width: 480px)');
 const b480 = css.slice(i480, css.indexOf('@media', i480 + 10));
 
-ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=73（js 本轮未动）',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html),
+ok(`A1 watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（js 本轮未动）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const halfPx = css.match(/font-size:\s*(?:11|12|13|14)\.5px/g) || [];

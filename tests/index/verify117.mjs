@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify117.mjs — 第 117 轮：首页榜单「首屏整行显示、不切出下一款」
    用户：「第 9 个游戏的海报会露出边缘……适当增大各项之间的间距，使首页在首屏内恰好完整展示 8 款游戏，
         且不出现第 9 款的部分内容。请确保调整后在不同屏幕尺寸下该效果保持一致。」
@@ -23,7 +24,7 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
-ok('A1 版本参数 CSS 195 / APP 169', html.includes('style.css?v=195') && html.includes('app.js?v=172'),
+ok('A1 版本参数 CSS 195 / APP 169', html.includes(`style.css\?v=${V('style.css')}`) && html.includes(`app.js\?v=${V('app.js')}`),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 ok('A2 行距 4 → 6 且行高走变量',
   /\.rank-list\s*\{[^}]*gap:\s*6px/.test(css) && /\.rank-item\s*\{[\s\S]{0,2000}min-height:\s*var\(--rank-row-h/.test(css));

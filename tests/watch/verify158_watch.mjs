@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 158 轮：完善项合集
  *   ① 年度影视海报补 srcset + sizes（DPR2 清晰）
  *   ② 历史旧红清零：verify57 自造素材、太平年评分现算、爆裂鼓手 tags 数据已补齐
@@ -26,8 +27,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=73（本轮只改 js）',
-  /watch\.js\?v=73"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok(`A1 版本：watch.js\?v=${V('watch.js')}（本轮只改 js）`,
+  new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 年度影视海报用了 posterSrcset + SIZES_ATTR',
   /var topSrcset = it \? posterSrcset\(it\) : ''/.test(js) &&

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 212/213 轮：栏内按钮距栏顶 26 -> 13 -> 10px、两排海报之间 28 -> 18 -> 16px（本套件已按 213 轮改判）
  *   ① .w-bar 顶 padding 26 -> 13 -> 10（底 padding 仍 0）；
  *   ② .w-grid 桌面行间距 28 -> 18 -> 16（列间距 12、minmax 234 与窄屏两档均不动）；
@@ -24,9 +25,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 .w-bar 顶 padding 10 / 底 0',
   /\.w-bar \{[^}]*padding: 10px 28px 0;/s.test(css));
 ok('A3 桌面网格行间距 16、列间距 12（minmax 234 未动）',

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 84 轮（watch 侧 · 第一批 P0）移动端布局修复
    用户指令：「先做第一批」—— 即设计评审里的三条 P0：
 
@@ -77,8 +78,8 @@ ok('A5 .tl-item 顶对齐写在**既有的** 860 块里，且全文件只有 1 �
 ok('A6 ≤480 块 .tl-note 带 text-wrap:pretty',
   /text-wrap:\s*pretty/.test(rule(b480, '.tl-note')));
 
-ok('A7 版本号 watch.css?v=100 / watch.js?v=73',
-  /watch\.css\?v=100/.test(html) && /watch\.js\?v=73/.test(html));
+ok(`A7 版本号 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(html));
 
 console.log('\n== B 运行时 390px ==');
 

@@ -58,20 +58,7 @@
   /* 第 219 轮：hover 阴影收敛为单层强投影（Apple「唯一一处投影」），去掉叠加的 1px ring，
      让海报本身成为唯一视觉焦点。只换装饰值，不改任何几何/间距/断言属性。 */
   --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
-  /* ---- 第 86 轮 P2-3：圆角五档 ----
-     原来 5/6/8/9/10/11/12/14/18 九种写法，其中 8~12 五档挤在 4px 内肉眼难辨。
-     对外「容器 = --r-md 12、内部控件 = --r-sm 8」，对话框 --r-lg 18，胶囊 --r-pill。 */
-  --r-xs: 6px;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 18px;
-  --r-pill: 999px;
-  /* ---- 第 86 轮 P3：动效三档时长 + 一条曲线 ----
-     t-1 颜色 / 背景 / 边框 / 透明度，t-2 位移 / 缩放 / 阴影，t-3 大图放大与入场。 */
-  --t-1: 0.16s;
-  --t-2: 0.22s;
-  --t-3: 0.32s;
-  --ease: cubic-bezier(0.22, 0.68, 0.28, 1);
+  /* 圆角五档 / 动效三档 / 间距与语义别名已统一收敛到 tokens.css（第 307 轮） */
 }
 
 
@@ -638,10 +625,10 @@ code {
 }
 
 .w-foot {
-  padding: 8px 28px 44px;
+  padding: var(--sp-2) 28px 44px;
   text-align: center;
   font-size: 12px;
-  color: var(--text-dim);
+  color: var(--t-text-dim);
 }
 /* 第 86 轮 P3：页脚链接 hover 同时改文字色与下划线色，原先没有过渡是瞬变 */
 .w-foot a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid transparent;

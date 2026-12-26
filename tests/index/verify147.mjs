@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify147.mjs — 第 147 轮：统计卡退出淡入，恢复“刷新只更新数字”
    用户反馈：刷新后除顶部栏外都像消失再重新加载。逐帧截图确认 120ms 时
    五张卡只有前两张可见（其余 .rv opacity:0），420ms 才全部淡入；数字本身
@@ -25,9 +26,9 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const wat = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/motion.js', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 motion.js?v=5 两页同步，motion.css 仍是 v1',
-  /motion\.js\?v=5/.test(idx) && /motion\.js\?v=5/.test(wat) &&
-  /motion\.css\?v=1/.test(idx) && /motion\.css\?v=1/.test(wat),
+ok(`A1 motion.js\?v=${V('motion.js')} 两页同步，motion.css 仍是 v1`,
+  new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(idx) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(wat) &&
+  new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(idx) && new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(wat),
   '理由：第147轮只改 motion.js，按红线2单侧 bump，css 不动');
 
 ok('A2 选择器只剩滚动区元素，卡片与榜单行都不参与动画',

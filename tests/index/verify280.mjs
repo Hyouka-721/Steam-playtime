@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 280/281/282 轮：「STEAM REPLAY」「玩了什么」艺术字（第 282 轮眉标换楷体渐变）
  *  · 眉标与主标题同为楷体书法字族 + 暖色渐变，中文配笔刷下划线；
  *  · 主标题暖金渐变填字 + 手绘笔刷下划线，两行轻微手写倾斜；
@@ -25,7 +26,7 @@ ok('A2 眉标用楷体加粗 + 暖色渐变、块级两行排布并轻微倾斜'
 ok('A3 主标题改行楷艺术字 + 暖金渐变填字 + 手绘笔刷下划线（第 284 轮）',
   /\.rp-title \{[^}]*font-family: "STXingkai", "华文行楷", "Xingkai SC", "Kaiti SC", "STKaiti", "KaiTi", "楷体", serif;[^}]*background: linear-gradient\(105deg,[^}]*background-clip: text;[^}]*-webkit-text-fill-color: transparent;[^}]*transform: rotate\(-1deg\);/.test(rcssNoCmt) &&
   /\.rp-title::after \{[^}]*data:image\/svg\+xml[^}]*stroke='%23d9762f'/.test(rcssNoCmt));
-ok('A4 版本串 replay 41', /replay\.css\?v=41/.test(html));
+ok('A4 版本串 replay 41', new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

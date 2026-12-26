@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify123.mjs — 第 123 轮：雨滴 → 雨丝（回归守卫）
    背景：用户实测 DOM 水珠即使 contain:none、blur(8px) brightness(1.35)
    仍是灰片 —— 均匀深色背景下 backdrop-filter 没有可折射纹理。
@@ -30,8 +31,8 @@ const rainJsCode = rainJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/
 
 /* 第 137 轮：雨丝提亮只改 rain.css（v=7→8），rain.js 仍是 v=7，判据随版本同步 */
 ok('A1 两页都引用 v=8 的 rain.css / v=7 的 rain.js，且没有旧 canvas / rain-drop',
-  /rain.css\?v=9/.test(idx) && /rain\.js\?v=7/.test(idx) &&
-  /rain.css\?v=9/.test(wat) && /rain\.js\?v=7/.test(wat) &&
+  new RegExp(String.raw`rain.css\?v=${V('rain.css')}`).test(idx) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}`).test(idx) &&
+  new RegExp(String.raw`rain.css\?v=${V('rain.css')}`).test(wat) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}`).test(wat) &&
   !/rain-canvas/.test(idx + wat));
 ok('A2 rain.css / rain.js 已无 backdrop-filter 与 .rain-drop',
   !/backdrop-filter/.test(rainCssCode) && !/backdrop-filter/.test(rainJsCode) &&

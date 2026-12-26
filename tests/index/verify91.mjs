@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify91.mjs — 第 91 轮：里程碑改 500h 一档 + 两处字号 +2px
  *
  * 用户三项：
@@ -63,7 +64,9 @@ const daily = (() => {
 
 const appV = (html.match(/app\.js\?v=(\d+)/) || [])[1];
 const cssV = (html.match(/style\.css\?v=(\d+)/) || [])[1];
-ok('0.1 index.html 引用 app.js?v=172 / style.css?v=195', appV === '170' && cssV === '195', { app: appV, css: cssV });
+ok(`0.1 index.html 引用 app.js\?v=${V('app.js')} / style.css\?v=${V('style.css')}`,
+  html.includes(`app.js?v=${V('app.js')}`) && html.includes(`style.css?v=${V('style.css')}`),
+  { app: appV, css: cssV });
 
 ok('0.2 里程碑步长改成 500h（STEP = 30000 分钟）', /const STEP = 30000;/.test(app), (app.match(/const STEP = \d+;/) || [])[0]);
 ok('0.3 旧的 100h 步长（6000）已不存在', !/const STEP = 6000;/.test(app));

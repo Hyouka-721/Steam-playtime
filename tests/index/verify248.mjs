@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 248 轮验证：史蒂夫头像 → 「玩了什么」月度回顾（Steam Replay 版式）
  *  - 静态：史蒂夫入口语义、氛围开关已解绑、replay.css/view-replay 存在、版本串
@@ -24,8 +25,8 @@ const sw = rd('docs/sw.js');
 
 ok('A1 史蒂夫头像语义为月度回顾入口', /id="steve-replay" role="button" tabindex="0"\s+aria-label="打开玩了什么/.test(html));
 ok('A2 ambience.js 已解绑头像、回归页脚单控', !/ambience-avatar/.test(amb) && !/ORDER = \[/.test(amb) && /getElementById\('ambience-seg'\)/.test(amb));
-ok('A3 视图容器与独立样式存在', /id="view-replay"/.test(html) && /href="replay\.css\?v=12"/.test(html) && css.includes('.rp-toolbar') && css.includes('.rp-tops'));
-ok('A4 版本串与 SW 预热正确', /src="app\.js\?v=188"/.test(html) && /src="ambience\.js\?v=4"/.test(html) && /font\|style\|replay\|app\|fx/.test(sw));
+ok('A3 视图容器与独立样式存在', /id="view-replay"/.test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) && css.includes('.rp-toolbar') && css.includes('.rp-tops'));
+ok('A4 版本串与 SW 预热正确', new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`src="ambience\.js\?v=${V('ambience.js')}"`).test(html) && /font\|style\|replay\|app\|fx/.test(sw));
 ok('A5 applyHash 支持 #/replay 深链', /'data', 'replay'/.test(app) && /if \(v === 'replay'\)/.test(app));
 
 console.log('== B 运行时 ==');

@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify133.mjs — 第 133 轮：修两处视觉抖动
    ① 现象1：Watch 页「My Watch List」字体替换时水平跳动 → 给 .w-title 加固定宽度 6.64em。
    ② 现象2：Game Time 刷新时数字白块 + 柱子残影 → 骨架动画加 .25s 延迟降噪 + 去柱子 width 过渡。
@@ -26,9 +27,9 @@ const watHtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
 // ---- A 静态 ----
 ok('A1 双 bump：style?v=169 / watch?v=50；app135/fx19/watch.js35 未动',
-  /style\.css\?v=195/.test(idxHtml) && /app\.js\?v=174/.test(idxHtml) && /fx\.js\?v=19/.test(idxHtml) &&
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(idxHtml) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idxHtml) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}`).test(idxHtml) &&
   // watch 的两支在第174轮已 bump 到 54/45，旧钉 53/44 属遗留假红，同步为现值（判据意图不变：watch 资源当时被 bump 过）
-  /watch\.css\?v=80/.test(watHtml) && /watch\.js\?v=68/.test(watHtml));
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(watHtml) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(watHtml));
 ok('A2 .w-title 固定宽度 6.64em + nowrap（≥861px）｜第133轮',
   /@media \(min-width: 861px\) \{\s*\.w-title \{ width: 6\.64em; white-space: nowrap; \}/.test(watchCode));
 ok('A3 .rank-bar > span 已无 width 过渡｜第133轮去残影',

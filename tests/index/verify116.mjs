@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify116.mjs — 第 116 轮：统计口径统一 —— 自 tracking_since 起，缺数据的日期按 0 分钟补齐
    契约：
      ① 范围 = [meta.tracking_since, meta.last_snapshot_date]，范围内**每个日期都有确定的分钟数**：
@@ -25,9 +26,9 @@ const hm = (m) => {
 };
 
 /* ---------- A 静态 ---------- */
-const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
+const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8') + '\n' + fs.readFileSync(ROOT + 'docs/replay.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
-ok('A1 版本参数 CSS 195 / APP 169', html.includes('style.css?v=195') && html.includes('app.js?v=172'),
+ok('A1 版本参数 CSS 195 / APP 169', html.includes(`style.css\?v=${V('style.css')}`) && html.includes(`app.js\?v=${V('app.js')}`),
   { css: (html.match(/style\.css\?v=(\d+)/) || [])[1], app: (html.match(/app\.js\?v=(\d+)/) || [])[1] });
 ok('A2 口径助手 hxScope / hxMinutes 就位，年视图与气泡都走它',
   /function hxScope\(\)/.test(js) && /function hxMinutes\(date\)/.test(js) &&

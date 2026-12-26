@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify120_watch.mjs — 雨丝氛围层（watch / My Watch List）
    第 123 轮改判：DOM 水珠 + backdrop-filter 在均匀背景上仍是灰片 → 雨丝。
    watch 恒 cinema，浅色规则不生效；开关、持久化、视图切换、CLS、宽度契约不变。
@@ -25,8 +26,8 @@ const ambienceJs = fs.readFileSync(ROOT + 'docs/ambience.js', 'utf8');
 /* 第 137 轮：雨丝提亮只改 rain.css（v=7→8），rain.js 未动仍是 v=7，判据随版本同步
    第 207 轮：watch.css/js 因评分格式 + 浮层固定 bump 到 82/70，rain 两支未动 */
 ok('A1 watch 以 v=9 引用 rain.css、v=7 引用 rain.js，watch 82/70（第 207 轮 bump）',
-  /rain.css\?v=9["']/.test(html) && /rain\.js\?v=7["']/.test(html) &&
-  /watch\.css\?v=100["']/.test(html) && /watch\.js\?v=73["']/.test(html));
+  new RegExp(String.raw`rain.css\?v=${V('rain.css')}["']`).test(html) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}["']`).test(html) &&
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}["']`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}["']`).test(html));
 ok('A2 雨丝层在 body 首位、开关在 .w-foot（无 title 气泡）',
   /<body>\s*<div id="rain-layer" aria-hidden="true"><\/div>/.test(html) &&
   /id="ambience-seg"/.test(html) && /data-amb="rain"/.test(html));

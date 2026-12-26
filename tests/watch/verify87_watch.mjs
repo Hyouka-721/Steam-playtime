@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 87 轮 watch 侧：站点图标换成用户素材的「电影胶片」（六档一次生成）
    ⚠️ 素材换过三次：放映机 → 摄像机 → 电影胶片。前两次主体是深色，favicon 铺了暖白圆角盘；
    第 88 轮用户明确说「不想要铺暖白盘的 favicon」，换成亮蓝圆盘后 favicon 回到**纯透明**，
@@ -162,8 +163,8 @@ ok('A12 生成器 scripts/media/watch-icons.mjs 在，SET 里是这六个基名 
 
 /* A13 本次只动图标，样式与脚本版本不该被顺带改掉 */
 const cssRaw = fs.readFileSync(DOCS + 'watch.css', 'utf8');
-ok('A13 仍引用 watch.css?v=100（本轮没碰样式）',
-  /watch\.css\?v=100/.test(html) && cssRaw.length > 30000,
+ok(`A13 仍引用 watch.css\?v=${V('watch.css')}（本轮没碰样式）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(html) && cssRaw.length > 30000,
   (html.match(/watch\.css\?v=\d+/) || [])[0]);
 
 /* ================= B 运行时（1440） ================= */

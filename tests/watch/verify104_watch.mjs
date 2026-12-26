@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 104 轮：年报新增「年度歌单」——封面 / 歌曲名称 / 歌手，放在「年度影视」下方。
  *
  * 用户原话：「为年度报告的年度影视栏目下面添加一个年度歌单的功能，涵盖歌曲的封面、
@@ -39,8 +40,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 watch.html 引用 watch.css?v=100 / watch.js?v=73（本轮 css+js 都改，两个都 bump）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html),
+ok(`A1 watch.html 引用 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮 css+js 都改，两个都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html),
   (html.match(/watch\.(css|js)\?v=\d+/g) || []).join(' '));
 
 const yearShapeOk = songsJson.years.every((g) =>

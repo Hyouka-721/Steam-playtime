@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify173.mjs — 第 173 轮：数据页「游戏时长占比」饼图（前 5 名 + Others）
  *
  * 口径：Steam 终身累计（docs/data/meta.json 的 games_lifetime[].lifetime_minutes），
@@ -24,8 +25,8 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 
-ok('A1 版本：app.js?v=172 / style.css?v=195',
-  /app\.js\?v=174/.test(idx) && /style\.css\?v=195/.test(idx),
+ok(`A1 版本：app.js\?v=${V('app.js')} / style.css\?v=${V('style.css')}`,
+  new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idx) && new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 占比图嵌在周环比右侧，取终身累计且 Others 单独成项',

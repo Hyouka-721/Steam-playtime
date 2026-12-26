@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 217 轮：把禁框选范围收窄到「仅顶栏短评」
  *   背景：第 216 轮给 .poster 整卡加了 user-select:none，连带片名/短评也无法选中，
  *         且拖选会从卡片容器层面穿透，视觉上像整块被拖出浅色高亮。
@@ -36,9 +37,8 @@ const rule = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 .poster 未禁选（第 217 轮移除整卡 user-select）',
   !/user-select/.test(rule('.poster')));
 ok('A3 .poster-pic img 仍禁拖动 -webkit-user-drag:none',

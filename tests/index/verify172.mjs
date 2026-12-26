@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify172.mjs — 第 172 轮：「数据」卡显示数据最后更新时间（北京时间 月-日 时:分）
    用户反馈：卡片原先显示 2026-12-03（数据归属日），改成「最近数据更新的时间」，
    格式 12-03 21:01 这种「月-日 时:分」（时区按用户选择 = Asia/Shanghai / UTC+8）。
@@ -29,8 +30,8 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 
-ok('A1 版本：app.js?v=172（本轮只改 app.js）',
-  /app\.js\?v=174/.test(idx) && /style\.css\?v=195/.test(idx),
+ok(`A1 版本：app.js\?v=${V('app.js')}（本轮只改 app.js）`,
+  new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idx) && new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(idx),
   (idx.match(/(?:app\.js|style\.css)\?v=\d+/g) || []).join(' '));
 
 ok('A2 时间格式化：UTC ISO → +8h → 时:分 + 月-日，不依赖 locale（183 轮起时间在前）',

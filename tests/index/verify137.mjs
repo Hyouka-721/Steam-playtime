@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify137.mjs — 第 137 轮：门户主页 home.html（头像 / 昵称 / 随机诗句 / 两入口）
  * v5：诗句 1000+（无歌词、剔必背/思乡、留怀古、带 hash）；稳定 ID；月度配额 ≤2；
  *     点踩满 3 进待删名单；三击昵称导出；作者独占一行且无 '- ' 前缀。
@@ -23,7 +24,7 @@ const cssPlain = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // ── A 静态契约 ──
 ok('A1 主页版本化资源 home.css v=6 / home.js v=7 / poems.js v=5',
-  /home\.css\?v=6/.test(html) && /home\.js\?v=7/.test(html) && /poems\.js\?v=5/.test(html) &&
+  new RegExp(String.raw`home\.css\?v=${V('home.css')}`).test(html) && new RegExp(String.raw`home\.js\?v=${V('home.js')}`).test(html) && new RegExp(String.raw`poems\.js\?v=${V('poems.js')}`).test(html) &&
   !/style\.css\?v=|app\.js\?v=|watch\.css\?v=|watch\.js\?v=/.test(html),
   '理由：主页独立，不碰两页已上线版本；css v6/js v7 因第138轮视觉精修+雨天选句 bump，poems 未改不 bump');
 
@@ -104,7 +105,7 @@ ok('A9 思乡主题零命中（怀古允许）', homeHit.length === 0,
     reason: '用户明确：可以采用怀古，但不采用思乡' });
 
 ok('A10 雨效引用 rain.css v=9 / rain.js v=7 + cream 主题 + 雨丝层',
-  /rain\.css\?v=9/.test(html) && /rain\.js\?v=7/.test(html) &&
+  new RegExp(String.raw`rain\.css\?v=${V('rain.css')}`).test(html) && new RegExp(String.raw`rain\.js\?v=${V('rain.js')}`).test(html) &&
   /<div id="rain-layer"/.test(html) && /data-theme="cream"/.test(html),
   '理由：保持既有三页共用雨丝');
 

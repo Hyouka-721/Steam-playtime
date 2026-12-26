@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 253 轮验证：主界面超大总时长 hero + 玩了什么三栏并列纯展示
  * 用法：node tests/index/verify253.mjs（需本地服务 8895）
@@ -35,7 +36,7 @@ ok('A3 去除背景填充、放大字体',
   /font-size: 22px/.test(css) && /font-size: 30px/.test(css));
 /* 第 283 轮同步版本串（原钉 v188/v214/v12 与已移除的 data-view 导航卡，本轮已改判据故一并对齐） */
 ok('A4 版本串 app 209 / style 224 / replay 27 与史蒂夫入口',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html) &&
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   /id="steve-replay"/.test(html) && !/data-view="replay"/.test(html));
 
 console.log('== B 运行时 ==');

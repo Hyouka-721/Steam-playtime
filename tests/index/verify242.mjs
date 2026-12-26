@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 242 轮：Game Time 首页放弃影院黑、固定暖阳米单主题（彻底移除主题切换与液体动画）
  *   ① index.html 首屏脚本写死 data-theme=cream（不再读 localStorage/时钟/系统偏好）
  *   ② 移除主题按钮 #theme-light（改纯装饰 .header-avatar）
@@ -28,7 +29,7 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 style.css?v=214 / app.js?v=188', /style\.css\?v=214"/.test(html) && /app\.js\?v=188"/.test(html) && !/style\.css\?v=205"/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`, new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
 ok('A2 首屏脚本写死 cream（无 localStorage/时钟/系统偏好）', /document\.documentElement\.dataset\.theme = 'cream';/.test(html) && !/getItem\('theme'\)/.test(html) && !/bySky|prefers-color-scheme/.test(html));
 ok('A3 主题按钮 #theme-light 已移除（头像现为氛围开关，非主题）', !/id="theme-light"/.test(html) && !/aria-label="切换(浅色|深色|主题)/.test(html));
 ok('A4 液体揭示 SVG defs 已移除', !/id="liquidClip"/.test(html) && !/id="liquidPath"/.test(html));

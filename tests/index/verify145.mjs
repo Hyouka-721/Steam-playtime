@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify145.mjs — 榜单末行稳定性（第 145 轮修透明，第 146 轮改为彻底不参与淡入）
    第 145 轮：第 8 行几何上落在视口内，却被统一 rootMargin 的 -8% 排除出
    IntersectionObserver，拿不到 .in → .rv 保持 opacity:0，看起来只有 7 款。
@@ -26,9 +27,9 @@ const idx = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 const wat = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 const js = fs.readFileSync(ROOT + 'docs/motion.js', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 motion.js?v=5 两页同步，motion.css 仍是 v1',
-  /motion\.js\?v=5/.test(idx) && /motion\.js\?v=5/.test(wat) &&
-  /motion\.css\?v=1/.test(idx) && /motion\.css\?v=1/.test(wat),
+ok(`A1 motion.js\?v=${V('motion.js')} 两页同步，motion.css 仍是 v1`,
+  new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(idx) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(wat) &&
+  new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(idx) && new RegExp(String.raw`motion\.css\?v=${V('motion.css')}`).test(wat),
   '理由：第147轮只改 motion.js，按红线2单侧 bump，css 不动');
 
 ok('A2 卡片与榜单行都已退出错峰淡入，动画只留给滚动区',

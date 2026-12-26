@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 244 轮：彻底清理影院黑主题与主题切换动画的残留（第242轮已删主体，本轮收尾）
  *   ① fx.js 删主题变化 MutationObserver + refreshColors 死函数（底噪仍由 resize→buildDust 生成）
  *   ② style.css 删 .toast/@keyframes toast-in（首页无 toast 调用）、清理 cinema/liquid 历史注释
@@ -26,7 +27,7 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本：style.css v207 / fx.js v20 / app.js v176', /style\.css\?v=214"/.test(idx) && /fx\.js\?v=20"/.test(idx) && /fx\.js\?v=20"/.test(watch) && /app\.js\?v=188"/.test(idx));
+ok('A1 版本：style.css / fx.js / app.js 与内容哈希一致', new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(idx) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}`).test(idx) && new RegExp(String.raw`fx\.js\?v=${V('fx.js')}`).test(watch) && new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(idx));
 ok('A2 fx.js 主题监听与 refreshColors 已删', !/MutationObserver\(refreshColors\)/.test(fx) && !/function refreshColors\(\)/.test(fx) && /attributeFilter: \['data-theme'\]/.test(fx) === false);
 ok('A3 fx.js 底噪仍由 resize→buildDust 生成', /function buildDust\(\)/.test(fx) && /readColor\(\);\s*\n\s*resize\(\)/.test(fx));
 // 去掉注释再判（"已删"说明性注释里也会提到这些词）

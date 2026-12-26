@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 271 轮：删除移动端底部导航 + 第 3/4/5/6/7/8 项美观度与流畅度改进
  * 静态：无 .mtabs；font.css 内联；首屏图优先级；装饰脚本延后；封面淡入/抽屉骨架/占位/版本串
  * 运行时(1440/390)：
@@ -32,13 +33,13 @@ ok('A2 font.css 已内联进首页（不再外链）',
 ok('A3 首屏图优先级', /fetchpriority="high"/.test(html) && /rel="preload" as="image" href="img\/steve-ceb15b8a\.webp"/.test(html));
 ok('A4 装饰脚本改为首屏后动态加载',
   !/<script[^>]+src="(motion|fx|rain|ambience)\.js/.test(html) &&
-  /requestIdleCallback/.test(html) && /'motion\.js\?v=5'/.test(html) && /'ambience\.js\?v=4'/.test(html));
+  /requestIdleCallback/.test(html) && new RegExp(String.raw`'motion\.js\?v=${V('motion.js')}'`).test(html) && new RegExp(String.raw`'ambience\.js\?v=${V('ambience.js')}'`).test(html));
 ok('A5 封面淡入 / 抽屉骨架 / 占位 / CLS 预留样式与脚本齐全',
   /\.rank-capsule\.is-loaded/.test(css) && /\.gd-ach-sk \{/.test(css) && /\.gd-ach-row \{ content-visibility: auto/.test(css) &&
   /\.lh-value\.sk-value \{ min-height: calc\(clamp\(88px, 12vw, 176px\) \* 1\.1\); \}/.test(css) &&
   /function initCoverFade/.test(js) && /gd-ach-sk/.test(js) && /achHoverT/.test(js) && /ensureAchDetail\(\)/.test(js));
 ok('A6 版本串 style 230 / replay 26 / app 198',
-  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

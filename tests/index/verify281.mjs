@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 281/282 轮：眉标精简为「STEAM REPLAY」（删除「 · 年度汇总」）；字体先换 Georgia 斜体，第 282 轮再换楷体加粗渐变 */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ ok('A1 眉标仅 STEAM REPLAY，无「年度汇总」残留',
 ok('A2 眉标改用楷体加粗渐变、不再使用 Black Rose / Georgia',
   /\.rp-kicker \{[^}]*font-family: 'STKaiti', 'KaiTi', 'STFangsong', serif;[^}]*font-weight: 700;[^}]*background-clip: text;/.test(rcssNoCmt) &&
   !/\.rp-kicker \{[^}]*(Black Rose|Georgia)/.test(rcssNoCmt));
-ok('A3 版本串 replay 41', /replay\.css\?v=41/.test(html));
+ok('A3 版本串 replay 41', new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html));
 
 console.log('== B 运行时 1440×900 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

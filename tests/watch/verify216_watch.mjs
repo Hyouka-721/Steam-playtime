@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 216 轮：禁用海报拖动 + 禁止顶栏短评框选（第 217 轮已按新事实改判）
  *   ① .poster-pic img 加 -webkit-user-drag:none（禁浏览器默认图片拖动）—— 保留；
  *   ② 第 216 轮曾给 .poster 加 user-select:none，连带片名/短评无法选中；
@@ -35,9 +36,8 @@ const rule = (sel) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 .poster 未禁选（第 217 轮移除整卡 user-select，片名短评恢复可选）',
   !/user-select/.test(rule('.poster')));
 ok('A3 .poster-pic img 禁止拖动 -webkit-user-drag:none',

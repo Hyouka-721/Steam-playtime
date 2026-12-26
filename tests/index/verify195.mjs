@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify195.mjs — 第 195 轮：UI 与动效优化 A1~A5
    契约：
      A1 动效 token：style.css 交互 transition 不再有裸时长 / 裸 ease（豁免钉死的几处）；
@@ -23,7 +24,7 @@ const js = fs.readFileSync(ROOT + 'docs/app.js', 'utf8');
 const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195 / app.js?v=172', /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}`, new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A1 token 收敛：交互 transition 无裸时长（豁免 .header-avatar / .site-title / 大动画）',
   (() => {
     const lines = css.split('\n');

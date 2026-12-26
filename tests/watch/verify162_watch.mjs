@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 162 轮：观影页首屏数据内联（方案 B）—— 消除刷新时「空白→整墙海报啪出现」
  *
  * 实现：
@@ -30,8 +31,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=73',
-  /watch\.js\?v=73"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok(`A1 版本：watch.js\?v=${V('watch.js')}`,
+  new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 ok('A2 内联标记块存在且唯一（幂等包裹）',
   (html.match(/<!-- WATCH_BOOT_START -->/g)||[]).length === 1 &&

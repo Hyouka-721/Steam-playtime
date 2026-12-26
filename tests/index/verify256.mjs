@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 256 轮：GameTime 全面排版优化
  * 静态：style.css v212 / replay.css v6、冻结守卫未动、榜单字阶、紧凑时间轴、移动端页眉
  * 运行时(1440)：榜单 17/15.5px、时间轴卡片 104×48、中栏高度 < 7000（原 15682）、
@@ -18,9 +19,8 @@ const css = rd('docs/replay.css');
 
 console.log('== A 静态 ==');
 ok('A1 版本串与冻结守卫未动',
-  /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html) &&
-  /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style) &&
-  !/style\.css\?v=211/.test(html) && !/replay\.css\?v=5/.test(html));
+  new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
+  /padding: 18px 20px; margin-bottom: 20px;/.test(style) && /6\.73em/.test(style));
 ok('A2 榜单字阶与移动端页眉紧凑化',
   /#lt-list \.rank-no \{ font-size: 17px; \}/.test(style) &&
   /#lt-list \.rank-name-t \{ font-size: 17px; \}/.test(style) &&

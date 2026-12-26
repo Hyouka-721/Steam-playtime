@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify198.mjs — 第 198 轮：排序切换去 VT FLIP；第 199 轮：改「不压暗」的上浮入场
    背景：① 第 195 轮 VT FLIP 让 137 张海报各建图层 → 卡顿+白闪；
          ② 第 198 轮改容器 opacity 淡到 .35 → 用户不喜欢「画面变黑」。
@@ -25,8 +26,8 @@ const wjs = fs.readFileSync(ROOT + 'docs/watch.js', 'utf8');
 const wcss = fs.readFileSync(ROOT + 'docs/watch.css', 'utf8');
 const whtml = fs.readFileSync(ROOT + 'docs/watch.html', 'utf8');
 
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（第 205 轮短评字体改造）',
-  /watch\.css\?v=100/.test(whtml) && /watch\.js\?v=73/.test(whtml));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（第 205 轮短评字体改造）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(whtml) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(whtml));
 ok('A2 代码层无 View Transition FLIP',
   !/startViewTransition/.test(wjs) && !/view-transition-name/.test(wjs) && !/view-transition/.test(wcss),
   '理由：137 个命名图层 + 整页快照 cross-fade 是卡顿与白闪的根因');

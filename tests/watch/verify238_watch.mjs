@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 238 轮：删除 .w-add { position: relative } —— 它覆盖了 dialog 原生 fixed，
  *   使 showModal() 时浏览器 scroll-into-view 把背景滚到顶。删掉后 dialog 恢复原生
  *   fixed 居中，::before 高光条照常显示，点条目编辑不再跳顶。
@@ -21,7 +22,7 @@ console.log('== A 静态 ==');
 ok('A1 .w-add 无 position:relative', !/\.w-add \{ position: relative; \}/.test(css));
 ok('A2 .w-add 无 position:fixed 硬覆盖（用原生 dialog fixed）', !/\.w-add \{ position: fixed/.test(css));
 ok('A3 高光条 ::before 仍在（absolute 定位）', /\.w-add::before \{[\s\S]*?position: absolute; top: 0; left: 0; right: 0; height: 2px;/.test(css));
-ok('A4 css bump 到 v98，js 仍 v72', /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) && !/watch\.css\?v=97"/.test(html));
+ok('A4 css bump 到 v98，js 仍 v72', new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 
 console.log('== B 运行时（本地 8895，时间轴视图点条目编辑）==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

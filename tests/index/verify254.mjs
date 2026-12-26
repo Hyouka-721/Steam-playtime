@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 254 轮：主界面游戏时长数字严格继承 v2c-hero 字体与光照关系
  * 静态：原版两层渐变（左下 at 26% 100% 暖橙径向 + 150deg 斜光带）、
  *       无 text-shadow、500 字重、-0.02em、三层结构 .lv-h/.lv-m/.lv-u、style.css v210
@@ -27,7 +28,7 @@ ok('A2 v2c-hero 字体关系（500 / -0.02em / 三层结构 / 无逗号）',
   /\.lh-value \.lv-m \{[^}]*font-weight: 500;[^}]*letter-spacing: 0;[^}]*color: var\(--text-strong\);/.test(style) &&
   /\.lh-value \.lv-u \{[^}]*letter-spacing: \.14em;/.test(style) &&
   /function hmHero\(m\)[\s\S]{0,420}`<b class="lv-h">\$\{h\}<\/b><span class="lv-u">h<\/span>`/.test(app));
-ok('A3 版本串 style.css v210', /href="style\.css\?v=214"/.test(html) && !/style\.css\?v=209/.test(html));
+ok('A3 版本串 style.css v210', new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

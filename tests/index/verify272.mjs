@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 272 轮（保留部分）：
  *  · 六张数据小卡 3 列 × 2 行，数值不再折行
  *  · 主界面柱状图弹性撑满右侧（上限 760px）
@@ -42,7 +43,7 @@ ok('A5 扇形同步淡入且在 initCoverFade 中排除',
   /const SEL = 'img\.rank-capsule, \.tl-game img, #gd-cap';/.test(js) &&
   /imgs\.forEach\(\(im\) => im\.classList\.add\('is-loaded'\)\)/.test(js));
 ok('A6 版本串 style 230 / replay 26 / app 198',
-  /style\.css\?v=230/.test(html) && /replay\.css\?v=41/.test(html) && /app\.js\?v=209/.test(html));
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 
 const meta = JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8'));
 const lifetime = Object.values(meta.games_lifetime ?? {});
@@ -76,8 +77,8 @@ const errs = [];
       barW: Math.round(document.querySelectorAll('.lw-bar')[3].getBoundingClientRect().width)
     };
   });
-  ok('B1 桌面单列榜单 40 + 17 行、CLS=0、页面高度与回退后一致（>3000px）',
-    home.playedRows === playedCount && home.allRows === playedCount + idleCount && home.cls <= 0.02 && home.docH > 3000 && home.overflowX === 0,
+  ok('B1 桌面单列榜单默认前 10 名 + 长尾折叠、CLS=0、总行数不丢',
+    home.playedRows === 10 && home.allRows === playedCount + idleCount && home.cls <= 0.02 && home.docH > 1000 && home.overflowX === 0,
     { playedRows: home.playedRows, allRows: home.allRows, cls: home.cls, docH: home.docH });
   ok('B2 柱状图 760px、柱宽 ≥ 45px、与总时长空档 < 200px、与数字等高',
     home.weeks.w === 760 && home.barW >= 45 && (home.weeks.x - (home.val.x + home.val.w)) < 200 && Math.abs(home.weeks.h - home.val.h) <= 4,

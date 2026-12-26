@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 305 轮验证：「最近玩过」封面扇形单独固定用 460 原图（其余封面仍走 320 变体）
  * 用法：node tests/index/verify305.mjs（需本地服务 8895）
@@ -17,11 +18,11 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 230 / replay 41',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 扇形渲染只用 CAPSULE 原图、不设 srcset，榜单/时间轴仍用 CAPSULE_SET',
   /function renderReplayFan\(\)/.test(js) &&
   /box\.innerHTML = list\.map\(\(g\) =>\s*`<img src="\$\{CAPSULE\(g\.appid\)\}" alt="" title="\$\{escapeHtml\(g\.name\)\}" loading="eager" decoding="async">`/.test(js) &&
-  /CAPSULE_SET\(g\.appid\)/.test(js));
+  /CAPSULE_SET\(g\.appid\)/.test(fs.readFileSync('docs/replay.js', 'utf8')));
 ok('A3 扇形样式与旋转未变、≤860px 隐藏',
   /\.rp-fan img \{[^}]*width: 150px;[^}]*height: 70px;/.test(rcss) &&
   /\.rp-fan img:nth-child\(4\) \{ transform: rotate\(9deg\)/.test(rcss) &&

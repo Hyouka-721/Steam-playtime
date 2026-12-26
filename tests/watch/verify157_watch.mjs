@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 157 轮：年报下点史蒂夫（头像）直接回到网格视图
  *
  * 用户：「年度报告下点击史蒂夫切换回网格视图，当前界面依然是年度报告，
@@ -31,8 +32,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.js?v=73（本轮只改 js）',
-  /watch\.js\?v=73"/.test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
+ok(`A1 版本：watch.js\?v=${V('watch.js')}（本轮只改 js）`,
+  new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html), (html.match(/watch\.js\?v=\d+/g)||[]).join(' '));
 
 /* 第 306 轮：史蒂夫头像成为三视图唯一入口，cycleView 按 网格→时间轴→年度总结→网格 循环；
    键盘 Enter/Space 复用同一函数，视图按钮已删。 */

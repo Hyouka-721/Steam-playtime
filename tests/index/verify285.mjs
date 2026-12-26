@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /*
  * 第 285 轮验证：放大「玩了什么」字号 + 当日明细去背景去框 + 收紧点阵列间距消除横向滚动条
  * 用法：node tests/index/verify285.mjs（需本地服务 8895）
@@ -12,13 +13,13 @@ const ok = (n, c, x) => {
 };
 
 const html = fs.readFileSync('docs/index.html', 'utf8');
-const app = fs.readFileSync('docs/app.js', 'utf8');
+const app = fs.readFileSync('docs/app.js', 'utf8') + '\n' + fs.readFileSync('docs/replay.js', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8');
 const rcssNoCmt = rcss.replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
 ok('A1 版本串 app 209 / style 224 / replay 29',
-  /src="app\.js\?v=209"/.test(html) && /href="style\.css\?v=230"/.test(html) && /href="replay\.css\?v=41"/.test(html));
+  new RegExp(String.raw`src="app\.js\?v=${V('app.js')}"`).test(html) && new RegExp(String.raw`href="style\.css\?v=${V('style.css')}"`).test(html) && new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html));
 ok('A2 玩了什么字号放大、行楷与光影曲线仍保留',
   /\.rp-title \{[^}]*font-size: clamp\(48px, 5vw, 68px\);/.test(rcssNoCmt) &&
   /font-family: "STXingkai", "华文行楷"/.test(rcssNoCmt) &&

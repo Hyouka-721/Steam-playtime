@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 213 轮：海报墙三处垂直尺寸收紧
  *   ① 栏内按钮距栏顶 13 -> 10px（.w-bar 顶 padding，底仍 0）；
  *   ② 第一排海报距筛选栏底 18 -> 12px（.w-main 顶 padding 18 -> 12 + .w-bar 底 0）；
@@ -25,9 +26,8 @@ const ok = (n, c, x) => {
 };
 
 console.log('== A 静态 ==');
-ok('A1 版本 watch.css?v=100 / watch.js?v=73（本轮只改 css）',
-  /watch\.css\?v=100"/.test(html) && /watch\.js\?v=73"/.test(html) &&
-  !/watch\.css\?v=89"/.test(html));
+ok(`A1 版本 watch.css\?v=${V('watch.css')} / watch.js\?v=${V('watch.js')}（本轮只改 css）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`watch\.js\?v=${V('watch.js')}"`).test(html));
 ok('A2 .w-bar 顶 padding 10 / 底 0',
   /\.w-bar \{[^}]*padding: 10px 28px 0;/s.test(css));
 ok('A3 .w-main 顶 padding 12 / 底 96',

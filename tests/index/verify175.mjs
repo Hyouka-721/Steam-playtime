@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify175.mjs — 统计区「C 版」骨架（第 179 轮删走势 + 大数字排版后的最终形态）
    第 175 轮：用户从 A/B/C 实验里选了 C —— 累计时长升为主卡，四张小卡跟随。
    第 176 轮：用户要求「删除所有注释性文字」，卡片只留「标签 + 数字」。
@@ -33,8 +34,8 @@ const meta = JSON.parse(fs.readFileSync(ROOT + 'docs/data/meta.json', 'utf8'));
 const s = meta.stats || {};
 
 /* ---------- A 静态契约 ---------- */
-ok('A1 版本 style.css?v=195 / app.js?v=172（本轮只动这两支资源）',
-  /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html),
+ok(`A1 版本 style.css\?v=${V('style.css')} / app.js\?v=${V('app.js')}（本轮只动这两支资源）`,
+  new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html),
   '理由：第176轮删副行只改 index.html / style.css / app.js，按红线2只 bump 真改过的文件');
 
 const labels = [...html.matchAll(/<div class="card-label">([^<]+)<\/div>/g)].map((m) => m[1]);

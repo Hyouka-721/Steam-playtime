@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* 第 154 轮：修「年报切换类型时黑屏闪一下」
  *
  * 用户反馈：「年度报告在切换影视剧种类的时候会很快的黑屏闪一下」
@@ -38,8 +39,8 @@ const ok = (n, c, extra = '') => {
 
 /* ================= A 静态 ================= */
 console.log('== A 静态 ==');
-ok('A1 版本：watch.css?v=100 / motion.js?v=5（本轮改了 css 与 motion，两个都 bump）',
-  /watch\.css\?v=100"/.test(html) && /motion\.js\?v=5"/.test(html) && /motion\.js\?v=5"/.test(indexHtml),
+ok(`A1 版本：watch.css\?v=${V('watch.css')} / motion.js\?v=${V('motion.js')}（本轮改了 css 与 motion，两个都 bump）`,
+  new RegExp(String.raw`watch\.css\?v=${V('watch.css')}"`).test(html) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(html) && new RegExp(String.raw`motion\.js\?v=${V('motion.js')}`).test(indexHtml),
   `watch: ${(html.match(/(watch\.css|motion\.js)\?v=\d+/g)||[]).join(' ')} / index: ${(indexHtml.match(/motion\.js\?v=\d+/g)||[]).join(' ')}`);
 
 /* 第 155 轮摘除应用；第 171 轮连 @keyframes 一并删除，CSS 里应彻底无此符号。 */

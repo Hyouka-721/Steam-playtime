@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify138.mjs — 第 138 轮：门户主页视觉精修 + 雨天选句
  * v6：①诗句柔光衬底（.quote::before 径向薄雾）②窄屏 text-wrap:balance
  *     ③换句纯 opacity 淡入 ④作者署名提档 ⑤窄屏图标内收
@@ -24,7 +25,7 @@ const cssPlain = css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 // ── A 静态契约 ──
 ok('A1 版本 home.css v=6 / home.js v=7，poems 未 bump',
-  /home\.css\?v=6/.test(html) && /home\.js\?v=7/.test(html) && /poems\.js\?v=5/.test(html),
+  new RegExp(String.raw`home\.css\?v=${V('home.css')}`).test(html) && new RegExp(String.raw`home\.js\?v=${V('home.js')}`).test(html) && new RegExp(String.raw`poems\.js\?v=${V('poems.js')}`).test(html),
   '理由：第138轮只改 css/js，poems 三元组不动，按红线2只 bump 真改的文件');
 
 ok('A2 柔光衬底用 .quote::before 径向渐变，非实心背景框',

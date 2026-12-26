@@ -1,3 +1,4 @@
+import { V } from '../tools/versions.mjs';
 /* verify194.mjs — 第 194 轮：浅色主题统计卡数字层级（用户选 G）
    契约：
      ① cream：.cv-big 26~44px / 600 粗大；.cv-small+.cv-mid 400 细、--text-dim 淡；
@@ -18,7 +19,7 @@ const ok = (n, c, x) => { c ? (pass++, console.log('PASS ', n, x === undefined ?
 const css = fs.readFileSync(ROOT + 'docs/style.css', 'utf8');
 const html = fs.readFileSync(ROOT + 'docs/index.html', 'utf8');
 
-ok('A1 版本 style.css?v=195（app 仍 160）', /style\.css\?v=195/.test(html) && /app\.js\?v=174/.test(html));
+ok(`A1 版本 style.css\?v=${V('style.css')}（app 仍 160）`, new RegExp(String.raw`style\.css\?v=${V('style.css')}`).test(html) && new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(html));
 ok('A2 静态规则带 [data-theme="cream"] 前缀、cinema 零影响',
   /\[data-theme="cream"\] \.card-value \.cv-big/.test(css) &&
   /\[data-theme="cream"\] \.card-value \.cv-small/.test(css) &&
