@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-25T22:01:22.388Z",
+  "generated_at": "2026-12-26T01:01:17.226Z",
   "snapshot_date": "2026-12-25",
   "stats": {
     "unlocked": 925,
@@ -3163,7 +3163,7 @@
           "name": "重罪",
           "desc": null,
           "icon": "img/ach/121dd51617941aff1b25dfa5fcbe6163e412ca22.jpg",
-          "percent": 58.3,
+          "percent": 58.2,
           "ts": 1765451033,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/502500/121dd51617941aff1b25dfa5fcbe6163e412ca22.jpg"
         },
@@ -3181,7 +3181,7 @@
           "name": "无情的\"飞鸟\"",
           "desc": null,
           "icon": "img/ach/5f3370e39512a415febb5d892e3f01ff2b4ea763.jpg",
-          "percent": 70.5,
+          "percent": 70.4,
           "ts": 1765184312,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/502500/5f3370e39512a415febb5d892e3f01ff2b4ea763.jpg"
         },
