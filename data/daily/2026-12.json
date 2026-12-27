@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-27T13:01:19.617Z",
+  "generated_at": "2026-12-27T16:01:28.059Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -586,7 +586,7 @@
       ]
     },
     "2026-12-27": {
-      "total_minutes": 326,
+      "total_minutes": 365,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -595,7 +595,7 @@
         {
           "appid": "2868840",
           "name": "Slay the Spire 2",
-          "minutes": 247,
+          "minutes": 286,
           "is_new": false
         },
         {
