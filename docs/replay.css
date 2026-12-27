@@ -122,6 +122,30 @@
 
 /* ---- 左栏：点阵 ---- */
 
+/* 点阵年份切换箭头：无背景、无边框、仅 1.5px 细线，平时极淡；
+   挂在 .rp-cols 下绝对定位（位置由 replay.js 按点阵实际高度同步），
+   避开 .rp-stack 的 overflow:hidden 与窄屏 .hx 的横向滚动裁剪，零布局占用。 */
+.rp-cols { position: relative; }
+.rp-cols .hx-nav {
+  position: absolute; top: 0; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 18px; height: 30px; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--text-faint); opacity: .28;
+  cursor: pointer; transition: opacity var(--t-1) var(--ease);
+}
+.rp-cols .hx-nav::before {
+  content: ''; display: block; width: 6px; height: 6px;
+  border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+}
+.rp-cols .hx-nav-prev { left: -22px; }
+.rp-cols .hx-nav-prev::before { transform: rotate(-135deg); margin-left: 4px; }
+.rp-cols .hx-nav-next { right: -22px; }
+.rp-cols .hx-nav-next::before { transform: rotate(45deg); margin-left: -4px; }
+.rp-cols .hx-nav:hover:not(:disabled) { opacity: .72; }
+.rp-cols .hx-nav:focus-visible { opacity: .85; outline: 1px solid var(--accent); outline-offset: 2px; }
+.rp-cols .hx-nav:disabled { opacity: .10; cursor: default; }
+
 /* 缩小行与行间距、月份标签下边距与上下半年两段间距，让下方格子整体上移 */
 .rp-root .hx { --hx-rowgap: calc(var(--hx-gap) * 0.25); }
 .rp-root .hx-months { margin-bottom: 3px; }
@@ -233,6 +257,8 @@
 .rp-fan { padding: 4px 10px 4px 0; }
 
 @media (min-width: 1101px) {
+  /* 两列时右箭头贴左列（点阵）右缘，落在 32px 栏间距内，不跑到视口右缘 */
+  .rp-cols .hx-nav-next { right: auto; left: calc((100% - 32px) / 2 + 4px); }
   /* 视口高度 = 吸顶页眉 172 + 视图 + 页脚；此前页脚总高 60→40px */
   #view-replay.active {
     height: calc(100vh - 172px - 40px);

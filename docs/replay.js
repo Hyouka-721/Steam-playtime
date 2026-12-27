@@ -339,6 +339,22 @@ window.__REPLAY__ = {
     }
 
     renderHxDay();
+    syncYearNav();
+  }
+
+  /** 点阵两侧年份切换箭头：按点阵实际几何同步垂直位置与边界禁用态 */
+  function syncYearNav() {
+    const prev = $('hx-prev'), next = $('hx-next'), hx = $('hx-root'), cols = document.querySelector('.rp-cols');
+    if (!prev || !next || !hx || !cols) return;
+    const hr = hx.getBoundingClientRect(), cr = cols.getBoundingClientRect();
+    const y = Math.round(hr.top - cr.top + hr.height / 2);
+    prev.style.top = `${y}px`;
+    next.style.top = `${y}px`;
+    const cur = hxYear(), max = new Date().getFullYear();
+    prev.disabled = cur <= 1970;
+    next.disabled = cur >= max;
+    prev.setAttribute('aria-label', `上一年（${cur - 1}）`);
+    next.setAttribute('aria-label', `下一年（${cur + 1}）`);
   }
 
   // ---------- ①d 成就详情 ----------
@@ -452,6 +468,17 @@ window.__REPLAY__ = {
      不写 title 属性（verify82 守全站零 title）。SVG 用 viewBox 缩放。 */
 
     function bindHx() {
+    /* 年份切换：左右箭头逐年翻，上限今年、下限 1970，切年清掉当日明细选择 */
+    const stepYear = (dir) => {
+      const y = hxYear() + dir;
+      if (y < 1970 || y > new Date().getFullYear()) return;
+      state.drill.year = y;
+      state.drill.sel = null;
+      renderDrill();
+    };
+    $('hx-prev')?.addEventListener('click', () => stepYear(-1));
+    $('hx-next')?.addEventListener('click', () => stepYear(1));
+
     const hxGrid = $('hx-root');  // 事件委托到根，覆盖上下两段点阵
     if (hxGrid) {
       hxGrid.addEventListener('mouseover', (e) => {
@@ -508,6 +535,7 @@ window.__REPLAY__ = {
           if (!geo) return;
           const [c, s] = geo.split('|').map(Number);
           if (c > 0) hxFit(c, s);
+          syncYearNav();
         }, 160);
       });
       document.addEventListener('keydown', (e) => {

@@ -52,7 +52,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <link rel="stylesheet" href="motion.css?v=4a5d8952">
 <!-- 汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
      首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
-<script>window.__LAZY__ = { replayCss: 'replay.css?v=89e30917', replayJs: 'replay.js?v=b60366b8' };</script>
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=d1394772', replayJs: 'replay.js?v=96d1b530' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -202,6 +202,9 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
          去除背景填充，仅保留内容与排版。
          恢复点阵点击下钻（点某天在下方展开当天所玩的游戏），其余仍为纯展示 -->
     <div class="rp-cols">
+      <!-- 年份切换：极淡纯线条箭头，绝对定位在点阵两侧，不占布局、无背景无框 -->
+      <button type="button" class="hx-nav hx-nav-prev" id="hx-prev" aria-label="上一年"></button>
+      <button type="button" class="hx-nav hx-nav-next" id="hx-next" aria-label="下一年"></button>
       <div class="rp-stack">
       <!-- ① 一年点阵（原「最近游玩」） -->
       <section class="rp-block" id="rp-sec-heatmap" aria-label="游玩点阵">
