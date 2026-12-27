@@ -932,14 +932,17 @@
     if (!silent) flipPaint();
   }
 
-  // 排序切换（time|rating）——默认 rating 且不持久化
+  // 排序切换（time|rating）——默认 rating 且不持久化；单枚图标点击往返切换
   function setSort(next, silent) {
     sort = next === 'rating' ? 'rating' : 'time';
     if (sortEl) sortEl.classList.toggle('is-rating', sort === 'rating');
     sortBtns.forEach(function (b) {
-      var on = b.getAttribute('data-sort') === sort;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var isRating = sort === 'rating';
+      b.setAttribute('data-sort', sort);
+      b.classList.add('is-on');
+      b.setAttribute('aria-pressed', isRating ? 'true' : 'false');
+      b.setAttribute('aria-label', isRating ? '按评分排序，点击切换为观看时间' : '按观看时间排序，点击切换为评分');
+      b.setAttribute('title', isRating ? '评分（点击切换观看时间）' : '观看时间（点击切换评分）');
     });
     if (!silent) flipPaint();
   }
@@ -964,9 +967,9 @@
   kindBtns.forEach(function (b) {
     b.addEventListener('click', function () { setKind(b.getAttribute('data-kind')); });
   });
-  // 排序按钮（网格视图专用）
+  // 排序按钮（网格视图专用）：单枚图标点击在 rating ↔ time 间往返
   sortBtns.forEach(function (b) {
-    b.addEventListener('click', function () { setSort(b.getAttribute('data-sort')); });
+    b.addEventListener('click', function () { setSort(sort === 'rating' ? 'time' : 'rating'); });
   });
 
   // 时间轴条目可点击编辑（事件委托，避免每次重绘都重新绑定）。

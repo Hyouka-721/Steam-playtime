@@ -1,7 +1,7 @@
 import { V } from '../tools/versions.mjs';
 /*
  * 第 306 轮验证：史蒂夫头像成为三视图唯一按钮，按 网格 → 时间轴 → 年度总结 → 网格 循环；
- * 删除「视图」按钮（#w-view-btn），右排只剩两个排序按钮。
+ * 删除「视图」按钮（#w-view-btn），右排只剩一枚排序切换图标。
  * 用法：node tests/watch/verify306_watch.mjs（需本地服务 8895）
  */
 import fs from 'node:fs';
@@ -24,7 +24,7 @@ ok('A2 #w-view-btn 已删除，#w-avatar 是唯一三视图切换按钮且初值
   !/w-view-btn/.test(html) && !/w-view-btn/.test(js.replace(/\/\*[\s\S]*?\*\//g, '')) && !/w-view-btn/.test(css) &&
   /<div class="w-avatar" id="w-avatar" role="button" tabindex="0"\s+aria-pressed="false" aria-label="切换到时间轴视图"><\/div>/.test(html) &&
   /<div class="w-sort[^"]*" id="w-sort" role="group" aria-label="视图与排序">[\s\S]*?<\/div>/.test(html) &&
-  (html.match(/data-sort="/g) || []).length === 2);
+  (html.match(/data-sort="/g) || []).length === 1);
 ok('A3 cycleView 按 网格→时间轴→年度总结→网格 循环，键盘复用同一函数',
   /var cycleView = function \(\) \{/.test(js) &&
   /if \(statsOn\) \{ statsOn = false; layout = 'grid'; \}/.test(js) &&
@@ -38,10 +38,10 @@ console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const errs = [];
 const want = [
-  { name: '网格视图', grid: false, tl: true, stats: true, pressed: 'false', label: '切换到时间轴视图', sorts: 2, fab: true },
+  { name: '网格视图', grid: false, tl: true, stats: true, pressed: 'false', label: '切换到时间轴视图', sorts: 1, fab: true },
   { name: '时间轴视图', grid: true, tl: false, stats: true, pressed: 'false', label: '切换到年度总结', sorts: 0, fab: false },
   { name: '年度总结', grid: true, tl: true, stats: false, pressed: 'true', label: '切换到网格视图', sorts: 0, fab: true },
-  { name: '回到网格视图', grid: false, tl: true, stats: true, pressed: 'false', label: '切换到时间轴视图', sorts: 2, fab: true }
+  { name: '回到网格视图', grid: false, tl: true, stats: true, pressed: 'false', label: '切换到时间轴视图', sorts: 1, fab: true }
 ];
 for (const [w, h] of [[1440, 900], [390, 844]]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });

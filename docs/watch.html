@@ -19,7 +19,7 @@
      两页各存一份 14.7KB；共享后浏览器缓存命中，第二页零下载）。 -->
 <link rel="stylesheet" href="tokens.css?v=20cde3ad">
 <link rel="stylesheet" href="font.css?v=a177d404">
-<link rel="stylesheet" href="watch.css?v=da36161c">
+<link rel="stylesheet" href="watch.css?v=1c41faca">
 <link rel="stylesheet" href="rain.css?v=9384981d">
 <!-- 流畅度增强（错峰淡入 / 微反馈）独立文件，避免碰 watch.css 的位置敏感块。 -->
 <link rel="stylesheet" href="motion.css?v=4a5d8952">
@@ -92,7 +92,7 @@
        flex:1 1 100% 撑满两行，多包一层会让首屏多出一行、海报起点从 330 推到 360。 -->
   <div class="w-sort is-rating" id="w-sort" role="group" aria-label="视图与排序">
     <!-- 莫比乌斯三角唯一定义（用户原图逐像素矢量化，仅 3 条黑带，中间与缝隙全透明）；
-         放在 .w-sort 内以继承 --ico-ink，两按钮通过 <use> 共用同一图标，只按选中态换黑 / 金并旋转 120°。 -->
+         放在 .w-sort 内以继承 --ico-ink，唯一排序按钮通过 <use> 引用它，点击在银灰 / 柔金间切换并旋转 120°。 -->
     <svg class="w-sort-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="w-ico-mb" viewBox="0 0 24 24">
         <path fill="var(--ico-ink)" d="M8.54 8.87L10.13 10.72L7.84 19.25L22.00 15.38L22.27 15.47L21.47 18.29L4.76 22.69Z"/>
@@ -100,8 +100,8 @@
         <path fill="var(--ico-ink)" d="M10.04 1.51L22.36 14.09L8.90 17.61L9.69 15.23L18.22 13.03L7.49 2.30Z"/>
       </symbol>
     </svg>
-    <button type="button" class="w-sort-btn" data-sort="time" aria-pressed="false" aria-label="按观看时间排序" title="观看时间"><span class="w-sort-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#w-ico-mb"/></svg></span></button>
-    <button type="button" class="w-sort-btn is-on" data-sort="rating" aria-pressed="true" aria-label="按评分排序" title="评分"><span class="w-sort-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#w-ico-mb"/></svg></span></button>
+    <!-- 单枚切换图标：点击在「评分（金）」与「观看时间（银灰）」间往返，旋转 120° + 渐变上色 -->
+    <button type="button" class="w-sort-btn is-on" data-sort="rating" aria-pressed="true" aria-label="按评分排序，点击切换为观看时间" title="评分（点击切换观看时间）"><span class="w-sort-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#w-ico-mb"/></svg></span></button>
   </div>
 </div>
 
@@ -302,7 +302,7 @@
   </div>
 </div>
 
-<script src="watch.js?v=91ee97b9"></script>
+<script src="watch.js?v=3d93c1df"></script>
 <!-- 雨滴是装饰层：async 而不是 defer，避免拖住 DOMContentLoaded 让首屏海报墙晚渲染 -->
 <script src="motion.js?v=3e13f251" defer fetchpriority="low"></script>
 <script src="fx.js?v=35cefa31" defer fetchpriority="low"></script>

@@ -1498,11 +1498,11 @@ body.w-flip-lock { overflow: hidden; }
    保持低存在感但可辨），选中评分 = 柔金 var(--accent)；
    切换时整组旋转 120°（三角旋转对称角，落位严丝合缝），带色灰↔金渐变。 */
 .w-sort-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.w-sort { --ico-ink: var(--text-dim); }
+.w-sort { --ico-ink: var(--text-dim); padding: 2px; justify-content: flex-end; }
 .w-sort.is-rating { --ico-ink: var(--accent); }
-.w-sort-btn { display: inline-flex; align-items: center; justify-content: center; }
+.w-sort-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0 6px; }
 .w-sort-ico {
-  display: block; width: 18px; height: 18px;
+  display: block; width: 36px; height: 36px;
   transform: rotate(0deg);
   transition: transform .75s cubic-bezier(.22, .75, .2, 1);
 }
