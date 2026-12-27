@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-27T10:01:29.506Z",
+  "generated_at": "2026-12-27T13:01:19.780Z",
   "snapshot_date": "2026-12-27",
   "stats": {
     "unlocked": 929,
@@ -6547,7 +6547,7 @@
           "name": "厨师 - 深渊",
           "desc": "使用厨师在深渊赢一场比赛",
           "icon": "img/ach/382f3971424f19d7de1b413be057c6de1847fc55.jpg",
-          "percent": 13.1,
+          "percent": 13.2,
           "ts": 1776685255,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/382f3971424f19d7de1b413be057c6de1847fc55.jpg"
         },
@@ -6655,7 +6655,7 @@
           "name": "企业家 - 深渊",
           "desc": "使用企业家在深渊赢一场比赛",
           "icon": "img/ach/d98b138abbd426af01ec97ce6212817a55bcd724.jpg",
-          "percent": 14.4,
+          "percent": 14.5,
           "ts": 1776255849,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/d98b138abbd426af01ec97ce6212817a55bcd724.jpg"
         },
@@ -6673,7 +6673,7 @@
           "name": "独臂 - 深渊",
           "desc": "使用独臂在深渊赢一场比赛",
           "icon": "img/ach/23d9fb12eeaef1f9179dd6fe0783255126d47755.jpg",
-          "percent": 15.3,
+          "percent": 15.4,
           "ts": 1776140607,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/23d9fb12eeaef1f9179dd6fe0783255126d47755.jpg"
         },
@@ -6988,7 +6988,7 @@
           "name": "大嗓门 - 深渊",
           "desc": "使用大嗓门在深渊赢一场比赛",
           "icon": "img/ach/f9f990cabfe046b7ccd3639d6e058b4b615c653e.jpg",
-          "percent": 18.3,
+          "percent": 18.4,
           "ts": 1774324279,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f9f990cabfe046b7ccd3639d6e058b4b615c653e.jpg"
         },
@@ -6997,7 +6997,7 @@
           "name": "医生 - 深渊",
           "desc": "使用医生在深渊赢一场比赛",
           "icon": "img/ach/4c6e870221b8cbef58d16ea19692dc8e4481f129.jpg",
-          "percent": 16.4,
+          "percent": 16.5,
           "ts": 1774259837,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/4c6e870221b8cbef58d16ea19692dc8e4481f129.jpg"
         },
@@ -7060,7 +7060,7 @@
           "name": "徒步旅行者 - 深渊",
           "desc": "使用徒步旅行者在深渊赢一场比赛",
           "icon": "img/ach/ce7e3d2daa040430c77ec85794af0a7c63f4b2b4.jpg",
-          "percent": 14.6,
+          "percent": 14.7,
           "ts": 1773900713,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/ce7e3d2daa040430c77ec85794af0a7c63f4b2b4.jpg"
         },
@@ -7087,7 +7087,7 @@
           "name": "全能者 - 深渊",
           "desc": "使用全能者在深渊赢一场比赛",
           "icon": "img/ach/348e7713e009ec5163736ee28119fcea502350e8.jpg",
-          "percent": 19.5,
+          "percent": 19.6,
           "ts": 1773721113,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/348e7713e009ec5163736ee28119fcea502350e8.jpg"
         },
@@ -7195,7 +7195,7 @@
           "name": "船长 - 碰撞区域",
           "desc": "使用船长在碰撞区域赢一场比赛",
           "icon": "img/ach/c4b20ba81b8c45b869af57f2d7c4c64f089c89f9.jpg",
-          "percent": 16.9,
+          "percent": 17,
           "ts": 1769676413,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c4b20ba81b8c45b869af57f2d7c4c64f089c89f9.jpg"
         },
@@ -7411,7 +7411,7 @@
           "name": "工程师 - 碰撞区域",
           "desc": "使用工程师在碰撞区域赢一场比赛",
           "icon": "img/ach/f3ab4a3062e904f288dccdcc989724f42f9b3883.jpg",
-          "percent": 32.2,
+          "percent": 32.3,
           "ts": 1768209795,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f3ab4a3062e904f288dccdcc989724f42f9b3883.jpg"
         },
@@ -7546,7 +7546,7 @@
           "name": "囤积者",
           "desc": "持有3000材料",
           "icon": "img/ach/88df9ce2be65c04bd4fb8b0df103f921e03e7429.jpg",
-          "percent": 36.4,
+          "percent": 36.5,
           "ts": 1767156273,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/88df9ce2be65c04bd4fb8b0df103f921e03e7429.jpg"
         },
@@ -7681,7 +7681,7 @@
           "name": "烧烤活动",
           "desc": "同时让至少25个敌人处于燃烧状态",
           "icon": "img/ach/90b1f525f31f59aefca6d7adfa36781fd9d82099.jpg",
-          "percent": 66,
+          "percent": 65.9,
           "ts": 1766371336,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/90b1f525f31f59aefca6d7adfa36781fd9d82099.jpg"
         },
@@ -7726,7 +7726,7 @@
           "name": "魔法与机械",
           "desc": "达到10元素伤害的同时获得3个构筑物",
           "icon": "img/ach/885d493e3ce09f35b0c647f5ab66f0eda2ad1b11.jpg",
-          "percent": 40.5,
+          "percent": 40.4,
           "ts": 1766154665,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/885d493e3ce09f35b0c647f5ab66f0eda2ad1b11.jpg"
         },
@@ -7744,7 +7744,7 @@
           "name": "多面手 - 碰撞区域",
           "desc": "使用多面手在碰撞区域赢一场比赛",
           "icon": "img/ach/826703a137b6b7713b26d4cb6b08c3c814040b33.jpg",
-          "percent": 27.3,
+          "percent": 27.4,
           "ts": 1766144372,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/826703a137b6b7713b26d4cb6b08c3c814040b33.jpg"
         },
@@ -8023,7 +8023,7 @@
           "name": "伐木工",
           "desc": "消灭50棵树木",
           "icon": "img/ach/8b4ee07972f4c5c550efde55536dd2c489ec533b.jpg",
-          "percent": 85.1,
+          "percent": 85.2,
           "ts": 1758947664,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/8b4ee07972f4c5c550efde55536dd2c489ec533b.jpg"
         },
@@ -8113,7 +8113,7 @@
           "name": "采集者1",
           "desc": "搜集300材料",
           "icon": "img/ach/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg",
-          "percent": 94.8,
+          "percent": 94.9,
           "ts": 1758946136,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5a6009548d75340b0276b75a2c4faf76d757a58b.jpg"
         },
