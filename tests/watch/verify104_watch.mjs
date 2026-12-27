@@ -274,6 +274,33 @@ ok(`D1 真实 songs.json 与页面一致（${realYears.length ? '已录入，验
   `count=${d.count} songs=${d.songs} groups=${d.groups} text=${d.text.slice(0, 30)}`);
 ok('D2 真实数据态零 JS 异常、无横向溢出', errs.length === 0 && d.ov === 0, `err=${errs.length} ov=${d.ov}`);
 
+if (realYears.length) {
+  const wall = await p2.evaluate(() => [...document.querySelectorAll('.st-song-year')].map((g) => {
+    const k = g.querySelector('.st-song-year-k');
+    const cover = g.querySelector('.st-song-cover');
+    const gb = g.getBoundingClientRect();
+    const cs = getComputedStyle(g, '::after');
+    return {
+      year: g.dataset.year,
+      text: k.textContent,
+      color: getComputedStyle(k).color,
+      lineColor: cs.backgroundColor,
+      fontSize: parseFloat(getComputedStyle(k).fontSize),
+      lineY: +(gb.bottom - parseFloat(cs.bottom)).toFixed(1),
+      coverBottom: +cover.getBoundingClientRect().bottom.toFixed(1),
+      yearTextBottom: +(k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom)).toFixed(1)
+    };
+  }));
+  const bigYear = wall.every((g) => g.text === g.year && g.fontSize >= 24);
+  const sameColor = wall.every((g) => g.color === g.lineColor);
+  const distinct = wall.every((g, i) => i === 0 || g.color !== wall[i - 1].color);
+  const onLine = wall.every((g) => Math.abs(g.lineY - g.coverBottom) <= 1.5 && Math.abs(g.lineY - g.yearTextBottom) <= 1.5);
+  ok('D3 唱片墙视觉：大号纯年份、横线与年份同色、相邻年份不同色、横线压在封面底边',
+    bigYear && sameColor && distinct && onLine,
+    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} onLine=${onLine} ` +
+    wall.slice(0, 2).map((g) => `${g.year}:lineY=${g.lineY}/coverB=${g.coverBottom}/yearB=${g.yearTextBottom}`).join(' '));
+}
+
 await browser.close();
 console.log(`\n第 104 轮（年度歌单）：${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

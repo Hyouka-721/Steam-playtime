@@ -688,7 +688,7 @@
       (songGroups.length
         ? songGroups.map(function (g) {
             return '<div class="st-song-year" data-year="' + esc(g.year) + '">' +
-              '<h4 class="st-song-year-k">' + esc(g.year) + ' 年</h4>' +
+              '<h4 class="st-song-year-k">' + esc(g.year) + '</h4>' +
               '<ol class="st-song-list">' + g.songs.map(function (s, i) {
                 return '<li class="st-song" data-index="' + (i + 1) + '">' +
                   '<span class="st-song-cover">' +
