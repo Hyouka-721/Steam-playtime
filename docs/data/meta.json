@@ -2,10 +2,10 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-27T01:46:54.626Z",
+  "generated_at": "2026-12-27T04:01:24.226Z",
   "generated_at_local": "2026-12-27",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2026-12-26",
+  "last_snapshot_date": "2026-12-27",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 91455,
-    "lifetime_hours": 1524.3,
+    "lifetime_minutes": 91507,
+    "lifetime_hours": 1525.1,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 9731,
-    "total_hours": 162.2,
-    "tracked_days": 74,
-    "active_days": 73,
-    "current_streak": 66,
-    "longest_streak": 66,
-    "week_minutes": 763,
+    "total_minutes": 9783,
+    "total_hours": 163.1,
+    "tracked_days": 75,
+    "active_days": 74,
+    "current_streak": 67,
+    "longest_streak": 67,
+    "week_minutes": 815,
     "played_games": 9,
     "best_day": {
       "date": "2026-12-05",
@@ -91,9 +91,9 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 732,
+      "total_minutes": 784,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-26"
+      "last_day": "2026-12-27"
     },
     "646570": {
       "appid": "646570",
@@ -323,8 +323,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 732,
-      "last_played": "2026-12-26",
+      "lifetime_minutes": 784,
+      "last_played": "2026-12-27",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
     },
@@ -603,7 +603,7 @@
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
       "lifetime_minutes": 1111,
-      "last_played": "2026-12-26",
+      "last_played": "2026-12-27",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
     },
