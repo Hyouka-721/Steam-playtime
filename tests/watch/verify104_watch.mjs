@@ -280,25 +280,35 @@ if (realYears.length) {
     const cover = g.querySelector('.st-song-cover');
     const gb = g.getBoundingClientRect();
     const cs = getComputedStyle(g, '::after');
+    const cb = getComputedStyle(g, '::before');
+    const coverStyle = getComputedStyle(cover);
+    const yearColor = getComputedStyle(k).color;
     return {
       year: g.dataset.year,
       text: k.textContent,
-      color: getComputedStyle(k).color,
-      lineColor: cs.backgroundColor,
+      color: yearColor,
+      bgImage: cs.backgroundImage,
       fontSize: parseFloat(getComputedStyle(k).fontSize),
       lineY: +(gb.bottom - parseFloat(cs.bottom)).toFixed(1),
       coverBottom: +cover.getBoundingClientRect().bottom.toFixed(1),
-      yearTextBottom: +(k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom)).toFixed(1)
+      yearTextBottom: +(k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom)).toFixed(1),
+      lineRight: cs.right,
+      beforeContent: cb.content,
+      coverRadius: coverStyle.borderBottomRightRadius
     };
   }));
   const bigYear = wall.every((g) => g.text === g.year && g.fontSize >= 24);
-  const sameColor = wall.every((g) => g.color === g.lineColor);
+  const sameColor = wall.every((g) => g.bgImage.includes(g.color));
   const distinct = wall.every((g, i) => i === 0 || g.color !== wall[i - 1].color);
   const onLine = wall.every((g) => Math.abs(g.lineY - g.coverBottom) <= 1.5 && Math.abs(g.lineY - g.yearTextBottom) <= 1.5);
-  ok('D3 唱片墙视觉：大号纯年份、横线与年份同色、相邻年份不同色、横线压在封面底边',
-    bigYear && sameColor && distinct && onLine,
-    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} onLine=${onLine} ` +
-    wall.slice(0, 2).map((g) => `${g.year}:lineY=${g.lineY}/coverB=${g.coverBottom}/yearB=${g.yearTextBottom}`).join(' '));
+  /* 横线停在海报圆角弯折前的直线末端，末尾渐淡收笔，不画圆弧、不穿进圆角 */
+  const fadeTail = wall.every((g) => g.beforeContent === 'none' &&
+    g.lineRight === g.coverRadius && /linear-gradient\(/.test(g.bgImage) &&
+    /rgba\(0,\s*0,\s*0,\s*0\)/.test(g.bgImage));
+  ok('D3 唱片墙视觉：大号纯年份、横线与年份同色、相邻年份不同色、横线压在封面底边、停在圆角前且末尾渐淡',
+    bigYear && sameColor && distinct && onLine && fadeTail,
+    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} onLine=${onLine} fadeTail=${fadeTail} ` +
+    wall.slice(0, 2).map((g) => `${g.year}:lineY=${g.lineY}/coverB=${g.coverBottom}/yearB=${g.yearTextBottom}/right=${g.lineRight}`).join(' '));
 }
 
 await browser.close();

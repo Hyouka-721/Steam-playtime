@@ -879,7 +879,8 @@ select.w-input { cursor: pointer; }
   /* 年度歌单 ≤860：年份独占一行，下方同色横线，歌单排在横线后面（5 列） */
   .w-stats .st-song-year { display: block; }
   .w-stats .st-song-year-k { display: block; padding-bottom: 8px; font-size: 30px; letter-spacing: -.8px; }
-  .w-stats .st-song-year::after { bottom: auto; top: 38px; }
+  /* 窄屏横线是年份分隔线，不贴海报底，故恢复满宽实色、不做渐淡收笔 */
+  .w-stats .st-song-year::after { bottom: auto; top: 38px; right: 0; background: var(--year-color); filter: none; }
   .w-stats .st-song-list { margin-top: 12px; }
   .poster-note { display: none; }       /* 窄屏优先保证海报与标题，短评移入详情不显示 */
   .w-foot {
@@ -1129,11 +1130,13 @@ select.w-input { cursor: pointer; }
   align-items: start;
 }
 .st-song-year + .st-song-year { margin-top: 26px; }
-/* 横线位置 = 容器底 - 歌名/歌手行高（gap 6px + meta 固定 16px = 22px），压在封面底边 */
+/* 横线位置 = 容器底 - 歌名/歌手行高（gap 6px + meta 固定 16px = 22px），压在封面底边。
+   右端停在最后一张海报圆角弯折前的直线末端（--r-md），末尾 100px 渐淡收笔，
+   不画圆弧、不穿进圆角；drop-shadow 随 alpha 淡出，末端不残留光晕。 */
 .st-song-year::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 22px; height: 2px;
-  background: var(--year-color);
-  box-shadow: 0 0 8px var(--year-color);
+  content: ''; position: absolute; left: 0; right: var(--r-md); bottom: 22px; height: 2px;
+  background: linear-gradient(90deg, var(--year-color) 0%, var(--year-color) calc(100% - 100px), transparent 100%);
+  filter: drop-shadow(0 0 6px var(--year-color));
   pointer-events: none;
 }
 .st-song-year-k {
