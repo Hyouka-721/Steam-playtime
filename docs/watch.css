@@ -1509,3 +1509,10 @@ body.w-flip-lock { overflow: hidden; }
 .w-sort-ico svg { display: block; width: 100%; height: 100%; }
 .w-sort-defs symbol path { transition: fill .75s var(--ease); }
 .w-sort.is-rating .w-sort-ico { transform: rotate(120deg); }
+/* 默认压到极低存在感，鼠标悬停（或键盘聚焦）才显现当前排序状态色；点击仍照常往返切换。 */
+.w-sort-ico {
+  opacity: .16;
+  transition: opacity .28s var(--ease), transform .75s cubic-bezier(.22, .75, .2, 1);
+}
+.w-sort:hover .w-sort-ico, .w-sort-btn:focus-visible .w-sort-ico { opacity: 1; }
+@media (hover: none) { .w-sort-ico { opacity: .72; } }
