@@ -409,7 +409,7 @@
     }).join('') + '<div class="lw-tip" id="lw-tip" role="tooltip" hidden></div>';
   }
 
-  /** 柱状图气泡：当月游玩总时长 + 年月；固定出现在柱图上方、水平跟随柱子 */
+  /** 柱状图气泡：当月游玩总时长 + 年月；固定出现在柱图上方、水平居中对齐柱子 */
   function lwTipShow(bar) {
     const box = $('lh-weeks');
     const tip = $('lw-tip');
@@ -423,7 +423,11 @@
     tip.hidden = false;
     const r = bar.getBoundingClientRect();
     const rr = box.getBoundingClientRect();
-    const x = Math.min(Math.max(r.left - rr.left + r.width / 2, 72), Math.max(72, rr.width - 72));
+    /* 以气泡真实半宽做视口边界保护，不再按容器留 72px 硬钳制，
+       否则首尾柱子气泡会被推出柱心（窄屏下前/后数根都会偏）。 */
+    const half = tip.offsetWidth / 2;
+    const center = r.left - rr.left + r.width / 2;
+    const x = Math.min(Math.max(center, half - rr.left), window.innerWidth - half - rr.left);
     tip.style.left = `${x.toFixed(1)}px`;
   }
   function lwTipHide() {
@@ -1075,7 +1079,14 @@
     tip.hidden = false;
     const r = col.getBoundingClientRect();
     const rr = box.getBoundingClientRect();
-    const x = Math.min(Math.max(r.left - rr.left + r.width / 2, 72), Math.max(72, rr.width - 72));
+    /* 按气泡真实半宽 + 抽屉滚动区边界保护，不再硬钳制 72px：
+       首尾柱尽量正对柱心，同时不被 .gd-scroll 的 overflow-x 裁掉。 */
+    const half = tip.offsetWidth / 2;
+    const center = r.left - rr.left + r.width / 2;
+    const sc = tip.closest('.gd-scroll')?.getBoundingClientRect();
+    const minX = sc ? sc.left - rr.left + half : half;
+    const maxX = sc ? sc.right - rr.left - half : rr.width - half;
+    const x = Math.min(Math.max(center, minX), Math.max(minX, maxX));
     tip.style.left = `${x.toFixed(1)}px`;
   }
   function gdTipHide() {

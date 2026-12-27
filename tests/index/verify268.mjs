@@ -129,6 +129,23 @@ for (const w of [1440, 390]) {
     !tip.hidden && tip.b === hmFmt(target[1]) && tip.s === target[0].replace('-', '.') &&
     tip.text.includes(hmFmt(target[1])) && tip.insideTop && tip.inViewport, { tip, expect: [target[0], target[1], hmFmt(target[1])] });
 
+  // 首尾柱子气泡同样必须正对柱心（不能按容器固定 72px 钳制）
+  for (const endIdx of [0, 11]) {
+    await p.hover(`#lh-weeks .lw-bar:nth-of-type(${endIdx + 1})`);
+    await p.waitForTimeout(150);
+    const edge = await p.evaluate((i) => {
+      const b = document.querySelectorAll('#lh-weeks .lw-bar')[i].getBoundingClientRect();
+      const t = document.getElementById('lw-tip').getBoundingClientRect();
+      return {
+        diff: +((t.left + t.width / 2) - (b.left + b.width / 2)).toFixed(2),
+        inViewport: t.left >= 0 && t.right <= innerWidth,
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    }, endIdx);
+    ok(`B ${w}px 第 ${endIdx + 1} 根柱子气泡正对柱心`,
+      Math.abs(edge.diff) < 0.5 && edge.inViewport && edge.overflowX === 0, edge);
+  }
+
   await p.mouse.move(5, 5);
   await p.waitForTimeout(200);
   const hiddenAfter = await p.evaluate(() => document.getElementById('lw-tip').hidden);
