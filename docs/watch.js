@@ -935,6 +935,7 @@
   // 排序切换（time|rating）——默认 rating 且不持久化
   function setSort(next, silent) {
     sort = next === 'rating' ? 'rating' : 'time';
+    if (sortEl) sortEl.classList.toggle('is-rating', sort === 'rating');
     sortBtns.forEach(function (b) {
       var on = b.getAttribute('data-sort') === sort;
       b.classList.toggle('is-on', on);

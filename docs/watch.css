@@ -1477,10 +1477,9 @@ body.w-flip-lock { overflow: hidden; }
   background: none;
   font-weight: 400;
 }
-/* ⚠️ 右排 .w-sort-btn 的 ::after 已被 motion.css:45 的点击涟漪占用，
-   若共用 ::after 会互相覆盖、底线时隐时现；故右排底线改走 ::before，
-   参数与左侧逐项相同，涟漪动画也完整保留。 */
-.w-seg-btn.is-on::after, .w-sort-btn.is-on::before {
+/* 底线只保留给左侧类型档；右排排序已改为莫比乌斯三角图标，选中态由图标颜色承担，
+   不再叠加底线（其 ::after 仍归 motion.css:45 点击涟漪使用）。 */
+.w-seg-btn.is-on::after {
   content: '';
   position: absolute;
   left: 12px; right: 12px; bottom: 0;
@@ -1489,6 +1488,24 @@ body.w-flip-lock { overflow: hidden; }
   pointer-events: none;
   transition: background .2s var(--ease);
 }
-.w-seg-btn:hover.is-on::after, .w-sort-btn:hover.is-on::before { background: var(--gold-soft); }
+.w-seg-btn:hover.is-on::after { background: var(--gold-soft); }
 /* 文字式按钮不再用 scale(.95) 弹跳，改为瞬时轻微降透明度（不进 transition、不创建持久变换） */
 .w-seg-btn:active, .w-sort-btn:active { transform: none; opacity: .72; }
+
+/* 排序图标：莫比乌斯三角（用户原图逐像素矢量化，仅 3 条 120° 对称带）
+   两按钮共用 #w-ico-mb 同一定义，中间三角与带间缝隙全透明（不垫白底）。
+   选中观看时间 = 银灰 var(--text-dim)（影院黑底上纯黑不可见，故取既有字色阶，
+   保持低存在感但可辨），选中评分 = 柔金 var(--accent)；
+   切换时整组旋转 120°（三角旋转对称角，落位严丝合缝），带色灰↔金渐变。 */
+.w-sort-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.w-sort { --ico-ink: var(--text-dim); }
+.w-sort.is-rating { --ico-ink: var(--accent); }
+.w-sort-btn { display: inline-flex; align-items: center; justify-content: center; }
+.w-sort-ico {
+  display: block; width: 18px; height: 18px;
+  transform: rotate(0deg);
+  transition: transform .75s cubic-bezier(.22, .75, .2, 1);
+}
+.w-sort-ico svg { display: block; width: 100%; height: 100%; }
+.w-sort-defs symbol path { transition: fill .75s var(--ease); }
+.w-sort.is-rating .w-sort-ico { transform: rotate(120deg); }

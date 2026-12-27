@@ -23,7 +23,7 @@ ok(`A1 版本串 watch.js\?v=${V('watch.js')} / watch.css\?v=${V('watch.css')}`,
 ok('A2 #w-view-btn 已删除，#w-avatar 是唯一三视图切换按钮且初值指向时间轴',
   !/w-view-btn/.test(html) && !/w-view-btn/.test(js.replace(/\/\*[\s\S]*?\*\//g, '')) && !/w-view-btn/.test(css) &&
   /<div class="w-avatar" id="w-avatar" role="button" tabindex="0"\s+aria-pressed="false" aria-label="切换到时间轴视图"><\/div>/.test(html) &&
-  /<div class="w-sort" id="w-sort" role="group" aria-label="视图与排序">[\s\S]*?<\/div>/.test(html) &&
+  /<div class="w-sort[^"]*" id="w-sort" role="group" aria-label="视图与排序">[\s\S]*?<\/div>/.test(html) &&
   (html.match(/data-sort="/g) || []).length === 2);
 ok('A3 cycleView 按 网格→时间轴→年度总结→网格 循环，键盘复用同一函数',
   /var cycleView = function \(\) \{/.test(js) &&
