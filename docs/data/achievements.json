@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-27T04:01:24.217Z",
+  "generated_at": "2026-12-27T04:58:57.710Z",
   "snapshot_date": "2026-12-27",
   "stats": {
     "unlocked": 927,
@@ -12,7 +12,7 @@
   "games": {
     "730": {
       "appid": "730",
-      "name": "反恐精英2",
+      "name": "CS2",
       "total": 1,
       "unlocked": 0,
       "achievements": []

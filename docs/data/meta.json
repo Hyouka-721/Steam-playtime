@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-27T04:01:24.226Z",
+  "generated_at": "2026-12-27T04:58:57.815Z",
   "generated_at_local": "2026-12-27",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-27",
@@ -123,12 +123,12 @@
   "games_lifetime": {
     "730": {
       "appid": "730",
-      "name": "反恐精英2",
+      "name": "CS2",
       "img_icon_url": "8dbc71957312bbd3baea65848b545be9eae2a355",
       "lifetime_minutes": 786,
       "last_played": "2022-07-17",
-      "purchased_at": null,
-      "purchase_price": null
+      "purchased_at": "2021-09-21",
+      "purchase_price": 0
     },
     "49520": {
       "appid": "49520",
