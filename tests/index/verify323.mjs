@@ -66,7 +66,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
         leftGap: +(hxr.left - pr.right).toFixed(1), rightGap: +(nr.left - hxr.right).toFixed(1),
         midOffset: +((pr.top + pr.height / 2) - (hxr.top + hxr.height / 2)).toFixed(1),
         opacity: +pcs.opacity, bg: pcs.backgroundColor, border: pcs.borderTopWidth,
-        shadow: pcs.boxShadow, nextDisabled: next.disabled,
+        shadow: pcs.boxShadow, nextDisabled: next.disabled, prevDisabled: prev.disabled,
         firstDate: document.querySelector('#hx-root .hx-c[data-date]')?.dataset.date
       }
     };
@@ -88,24 +88,21 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     Math.abs(n.midOffset) <= 1 && n.opacity <= .35 &&
     n.bg === 'rgba(0, 0, 0, 0)' && n.border === '0px' && n.shadow === 'none' &&
     n.nextDisabled && r.overflowX === 0, n);
-  await p.click('#hx-prev');
+  /* 点阵数据从 2026 年起：起始年左箭头禁用，即便强行触发也不切到更早年份 */
+  await p.evaluate(() => document.querySelector('#hx-prev').click());
   await p.waitForTimeout(150);
   const prevYear = await p.evaluate(() => ({
     first: document.querySelector('#hx-root .hx-c[data-date]')?.dataset.date,
+    prevDisabled: document.querySelector('#hx-prev').disabled,
     nextDisabled: document.querySelector('#hx-next').disabled,
     ov: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
-  await p.click('#hx-next');
-  await p.waitForTimeout(150);
-  const backYear = await p.evaluate(() => ({
-    first: document.querySelector('#hx-root .hx-c[data-date]')?.dataset.date,
-    nextDisabled: document.querySelector('#hx-next').disabled
-  }));
-  const baseYear = n.firstDate?.slice(0, 4);
-  ok(`D2 ${w}px 左箭头切上一年、右箭头切回下一年，边界禁用正确`,
-    prevYear.first?.startsWith(String(Number(baseYear) - 1)) && !prevYear.nextDisabled &&
-    backYear.first === n.firstDate && backYear.nextDisabled && prevYear.ov === 0,
-    { base: n.firstDate, prev: prevYear, back: backYear });
+  const baseYear = Number(n.firstDate?.slice(0, 4));
+  ok(`D2 ${w}px 点阵只记 2026 年起，起始年左箭头禁用且不可往前切换`,
+    baseYear === 2026 && n.prevDisabled && n.nextDisabled &&
+    prevYear.first === n.firstDate && prevYear.prevDisabled &&
+    prevYear.nextDisabled && prevYear.ov === 0,
+    { base: n.firstDate, prev: prevYear });
   await ctx.close();
 }
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));

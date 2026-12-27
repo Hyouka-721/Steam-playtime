@@ -10,6 +10,9 @@ window.__REPLAY__ = {
     const { $, state, hm, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
             addDaysStr, capsuleHtml, observeCapsules, todayStr, weekStart } = api;
 
+  /** 点阵记录起始年：2026 年及之后才有点阵数据，更早年份不记录、不可切换 */
+  const HX_MIN_YEAR = 2026;
+
   function minutesOn(date) {
     const day = state.days.get(date);
     return day ? day.total_minutes ?? 0 : null;
@@ -34,23 +37,23 @@ window.__REPLAY__ = {
     return sc && date >= sc.since && date <= sc.last ? 0 : null;
   }
 
-  /** 可选年份：首份数据年 ~ 最新数据年，外加今年 */
+  /** 可选年份：记录起始年 ~ 最新数据年，外加今年（更早年份一律不纳入） */
   function hxYears() {
     const ys = new Set();
     for (const d of state.allDates) {
       const y = Number(d.slice(0, 4));
-      if (Number.isFinite(y)) ys.add(y);
+      if (Number.isFinite(y) && y >= HX_MIN_YEAR) ys.add(y);
     }
-    ys.add(new Date().getFullYear());
+    ys.add(Math.max(HX_MIN_YEAR, new Date().getFullYear()));
     return [...ys].sort((a, b) => a - b);
   }
 
-  /** 当前年份：state.drill.year 优先，否则落到最新数据所在年 */
+  /** 当前年份：state.drill.year 优先，否则落到最新数据所在年（不低于 HX_MIN_YEAR） */
   function hxYear() {
     const y = Number(state.drill.year);
-    if (Number.isFinite(y) && y > 1970) return y;
+    if (Number.isFinite(y) && y >= HX_MIN_YEAR) return y;
     const last = state.allDates[state.allDates.length - 1];
-    return last ? Number(last.slice(0, 4)) : new Date().getFullYear();
+    return Math.max(HX_MIN_YEAR, last ? Number(last.slice(0, 4)) : new Date().getFullYear());
   }
 
   /** 周一 = 0 … 周日 = 6（原生 getUTCDay 里周日是 0） */
@@ -351,9 +354,9 @@ window.__REPLAY__ = {
     prev.style.top = `${y}px`;
     next.style.top = `${y}px`;
     const cur = hxYear(), max = new Date().getFullYear();
-    prev.disabled = cur <= 1970;
+    prev.disabled = cur <= HX_MIN_YEAR;
     next.disabled = cur >= max;
-    prev.setAttribute('aria-label', `上一年（${cur - 1}）`);
+    prev.setAttribute('aria-label', cur > HX_MIN_YEAR ? `上一年（${cur - 1}）` : '上一年（无更早记录）');
     next.setAttribute('aria-label', `下一年（${cur + 1}）`);
   }
 
@@ -468,10 +471,10 @@ window.__REPLAY__ = {
      不写 title 属性（verify82 守全站零 title）。SVG 用 viewBox 缩放。 */
 
     function bindHx() {
-    /* 年份切换：左右箭头逐年翻，上限今年、下限 1970，切年清掉当日明细选择 */
+    /* 年份切换：左右箭头逐年翻，上限今年、下限 HX_MIN_YEAR（2026），切年清掉当日明细选择 */
     const stepYear = (dir) => {
       const y = hxYear() + dir;
-      if (y < 1970 || y > new Date().getFullYear()) return;
+      if (y < HX_MIN_YEAR || y > new Date().getFullYear()) return;
       state.drill.year = y;
       state.drill.sel = null;
       renderDrill();
