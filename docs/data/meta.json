@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-27T04:58:57.815Z",
+  "generated_at": "2026-12-27T07:01:24.055Z",
   "generated_at_local": "2026-12-27",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-27",
@@ -13,7 +13,7 @@
     "2026-12"
   ],
   "ach_stats": {
-    "unlocked": 927,
+    "unlocked": 929,
     "total": 3134,
     "pct": 29.6,
     "games": 34
@@ -29,17 +29,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 91507,
-    "lifetime_hours": 1525.1,
+    "lifetime_minutes": 91612,
+    "lifetime_hours": 1526.9,
     "owned_games": 57,
     "lifetime_played_games": 40,
-    "total_minutes": 9783,
-    "total_hours": 163.1,
+    "total_minutes": 9888,
+    "total_hours": 164.8,
     "tracked_days": 75,
     "active_days": 74,
     "current_streak": 67,
     "longest_streak": 67,
-    "week_minutes": 815,
+    "week_minutes": 920,
     "played_games": 9,
     "best_day": {
       "date": "2026-12-05",
@@ -91,7 +91,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 784,
+      "total_minutes": 811,
       "first_day": "2026-11-29",
       "last_day": "2026-12-27"
     },
@@ -107,9 +107,9 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "total_minutes": 133,
+      "total_minutes": 211,
       "first_day": "2026-12-26",
-      "last_day": "2026-12-26"
+      "last_day": "2026-12-27"
     },
     "3009140": {
       "appid": "3009140",
@@ -323,7 +323,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 784,
+      "lifetime_minutes": 811,
       "last_played": "2026-12-27",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
@@ -602,7 +602,7 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "lifetime_minutes": 1111,
+      "lifetime_minutes": 1189,
       "last_played": "2026-12-27",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
