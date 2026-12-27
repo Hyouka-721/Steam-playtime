@@ -1449,3 +1449,42 @@ body.w-flip-lock { overflow: hidden; }
 @media (max-width: 720px) {
   .w-quote { flex: 1 1 100%; margin-right: 0; font-size: 17px; padding-left: 2px; }   /* 第 214/215/218 轮：13 ->15（214）->13（215 回退）->17（218，沿用窄屏比桌面小 1px 的惯例） */
 }
+
+/* ==========================================================================
+   筛选 / 排序两排「去盒化」（方案 A，2026-12-27）
+   用户反馈：全部/剧集/电影/番剧、观看时间/评分两组描边胶囊存在感偏高、与中间
+   18px 楷体短评抢戏。改为无框无底、靠字色与 1px 柔金细线表达状态——与
+   .w-quote::before 那道 2px 竖线同一套克制语言。
+   ⚠️ 只追加覆盖，不动 211–265 行冻结声明；容器 padding:4px 与 border:1px
+      保留占位（仅透明化 border-color / background），上下 padding 与字号均不变，
+      故 .w-bar 高 52.8px、第一排海报顶 236.8px 逐像素不变；≤480 等分与
+      .w-sort [hidden] / aria-pressed 契约也原样保留。
+   ========================================================================== */
+.w-seg, .w-sort {
+  background: none;
+  border-color: transparent;
+}
+.w-seg-btn, .w-sort-btn {
+  padding: 6px 12px;
+  letter-spacing: .04em;
+  font-weight: 400;
+  color: var(--text-faint);
+  position: relative;
+}
+.w-seg-btn:hover, .w-sort-btn:hover { color: var(--text-dim); }
+.w-seg-btn.is-on, .w-sort-btn.is-on {
+  color: var(--text-soft);
+  background: none;
+  font-weight: 400;
+}
+.w-seg-btn.is-on::after, .w-sort-btn.is-on::after {
+  content: '';
+  position: absolute;
+  left: 12px; right: 12px; bottom: 0;
+  height: 1px;
+  background: var(--gold-hair);
+  transition: background .2s var(--ease);
+}
+.w-seg-btn:hover.is-on::after, .w-sort-btn:hover.is-on::after { background: var(--gold-soft); }
+/* 文字式按钮不再用 scale(.95) 弹跳，改为瞬时轻微降透明度（不进 transition、不创建持久变换） */
+.w-seg-btn:active, .w-sort-btn:active { transform: none; opacity: .72; }
