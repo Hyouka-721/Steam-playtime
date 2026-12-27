@@ -1477,14 +1477,18 @@ body.w-flip-lock { overflow: hidden; }
   background: none;
   font-weight: 400;
 }
-.w-seg-btn.is-on::after, .w-sort-btn.is-on::after {
+/* ⚠️ 右排 .w-sort-btn 的 ::after 已被 motion.css:45 的点击涟漪占用，
+   若共用 ::after 会互相覆盖、底线时隐时现；故右排底线改走 ::before，
+   参数与左侧逐项相同，涟漪动画也完整保留。 */
+.w-seg-btn.is-on::after, .w-sort-btn.is-on::before {
   content: '';
   position: absolute;
   left: 12px; right: 12px; bottom: 0;
   height: 1px;
   background: var(--gold-hair);
+  pointer-events: none;
   transition: background .2s var(--ease);
 }
-.w-seg-btn:hover.is-on::after, .w-sort-btn:hover.is-on::after { background: var(--gold-soft); }
+.w-seg-btn:hover.is-on::after, .w-sort-btn:hover.is-on::before { background: var(--gold-soft); }
 /* 文字式按钮不再用 scale(.95) 弹跳，改为瞬时轻微降透明度（不进 transition、不创建持久变换） */
 .w-seg-btn:active, .w-sort-btn:active { transform: none; opacity: .72; }
