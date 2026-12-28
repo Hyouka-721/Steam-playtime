@@ -580,7 +580,7 @@
           ${capsuleHtml(g.appid, { perfect: isPerfect, eager, icon })}
           <span class="rank-name"><span class="rank-name-t">${escapeHtml(g.name)}</span>${playing ? '<span class="tag playing">在玩</span>' : ''}</span>
           <span class="rank-bar"><span data-t="${t.toFixed(3)}" title="${daysAgo == null ? '无游玩记录' : `上次 ${g.last_played} · ${daysAgo} 天前`}" style="${barStyle(pct)}"></span></span>
-          <span class="rank-min">${hm(g.lifetime_minutes)}</span>
+          <span class="rank-min">${hmHero(g.lifetime_minutes)}</span>
           ${lastHtml}
         </div>`;
     };
@@ -1131,9 +1131,9 @@
       `<div class="gd-kpi-v">${v}</div>` +
       (x ? `<div class="gd-kpi-x">${x}</div>` : '') + `</div>`;
     $('gd-kpis').innerHTML =
-      kpi('累计时长', hm(meta.lifetime_minutes)) +
+      kpi('累计时长', hmHero(meta.lifetime_minutes)) +
       kpi('时长占比', sharePct + '%') +
-      kpi('单日峰值', peak ? hm(peak[1]) : '—', peak ? peak[0] : '') +
+      kpi('单日峰值', peak ? hmHero(peak[1]) : '—', peak ? peak[0] : '') +
       /* 购买日期来自 data/overrides/purchase-dates.json；
          改为「购买信息」—— 价格来自 purchase-prices.json（build 下发 purchase_price），
          大字价格（¥ 与数字间一个空格）与小字日期并到同一行（复用此前单日峰值的 .gd-kpi-x 同行样式）。
