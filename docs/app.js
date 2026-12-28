@@ -1132,14 +1132,14 @@
       (x ? `<div class="gd-kpi-x">${x}</div>` : '') + `</div>`;
     $('gd-kpis').innerHTML =
       kpi('累计时长', hmHero(meta.lifetime_minutes)) +
-      kpi('时长占比', sharePct + '%') +
+      kpi('时长占比', `<b class="kv-n">${sharePct}</b><span class="kv-u">%</span>`) +
       kpi('单日峰值', peak ? hmHero(peak[1]) : '—', peak ? peak[0] : '') +
       /* 购买日期来自 data/overrides/purchase-dates.json；
          改为「购买信息」—— 价格来自 purchase-prices.json（build 下发 purchase_price），
-         大字价格（¥ 与数字间一个空格）与小字日期并到同一行（复用此前单日峰值的 .gd-kpi-x 同行样式）。
+         数字比 ¥ 大两号（.kv-n / .kv-u）与小字日期并到同一行（复用此前单日峰值的 .gd-kpi-x 同行样式）。
          日期改为横线格式 2025-04-14（与单日峰值日期一致）；价格 0（免费）也照样显示 ¥ 0。 */
       kpi('购买信息',
-        meta.purchase_price == null ? '—' : '¥ ' + meta.purchase_price,
+        meta.purchase_price == null ? '—' : `<span class="kv-u">¥</span><b class="kv-n">${meta.purchase_price}</b>`,
         meta.purchased_at ? String(meta.purchased_at) : '');
 
     const weeks = gdWeeks(appid, 12);
@@ -1253,7 +1253,7 @@
         s.onload = () => {
           try {
             replayMod = window.__REPLAY__.mount({
-              $, state, hm, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
+              $, state, hm, hmHero, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
               addDaysStr, capsuleHtml, observeCapsules, todayStr, weekStart
             });
             replayMod.bindHx();

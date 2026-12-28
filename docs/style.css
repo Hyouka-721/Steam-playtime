@@ -1844,3 +1844,14 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .rank-min .lv-h { font-size: 18px; font-weight: 600; }
 .rank-min .lv-m { font-size: 14px; font-weight: 600; margin-left: 4px; }
 .rank-min .lv-u { font-size: 11px; font-weight: 500; color: var(--text-dim); margin-left: 2px; }
+
+/* 抽屉占比 / 购买信息：数字比 % 或 ¥ 大两号（16px → 20px），字体照常 */
+.gd-kpi-v .kv-n { font-size: 20px; font-weight: 700; }
+.gd-kpi-v .kv-u { font-size: 16px; font-weight: 500; color: var(--text-dim); }
+.gd-kpi-v .kv-u + .kv-n { margin-left: 3px; }
+.gd-kpi-v .kv-n + .kv-u { margin-left: 1px; }
+
+/* 点阵当日明细列表的时长也用「小时大、分钟小」，与榜单行同档 */
+.hx-tt .lv-h { font-size: 18px; font-weight: 600; }
+.hx-tt .lv-m { font-size: 14px; font-weight: 600; margin-left: 4px; }
+.hx-tt .lv-u { font-size: 11px; font-weight: 500; color: var(--text-dim); margin-left: 2px; }

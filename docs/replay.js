@@ -7,7 +7,7 @@
    ============================================================ */
 window.__REPLAY__ = {
   mount(api) {
-    const { $, state, hm, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
+    const { $, state, hm, hmHero, escapeHtml, CAPSULE, CAPSULE_SET, ICON,
             addDaysStr, capsuleHtml, observeCapsules, todayStr, weekStart } = api;
 
   /** 点阵记录起始年：2026 年及之后才有点阵数据，更早年份不记录、不可切换 */
@@ -144,7 +144,7 @@ window.__REPLAY__ = {
             capsuleHtml(x.appid, { icon: g?.img_icon_url }) +
             `<span class="hx-nm">${escapeHtml(x.name ?? '')}${x.is_new ? '<i class="tag new">新</i>' : ''}</span>` +
             `<span class="hx-bar"><span style="width:${w.toFixed(1)}%"></span></span>` +
-            `<span class="hx-tt">${hm(x.minutes ?? 0)}</span>` +
+            `<span class="hx-tt">${hmHero(x.minutes ?? 0)}</span>` +
             `</div>`
           );
         }).join('')
