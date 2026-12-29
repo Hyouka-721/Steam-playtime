@@ -85,8 +85,8 @@ const errs = [];
   await p.click('.w-home');
   await p.waitForSelector('#lt-list .rank-item', { state: 'visible', timeout: 30000 });
   const back = await p.evaluate(() => ({ path: location.pathname, title: document.title }));
-  ok('B3 Watchlist 正常（143 张海报）；点返回直接进入 Game Time',
-    w.posters === 143 && w.backHref === 'index.html' && w.overflowX === 0 &&
+  ok('B3 Watchlist 正常（144 张海报）；点返回直接进入 Game Time',
+    w.posters === 144 && w.backHref === 'index.html' && w.overflowX === 0 &&
     /index\.html$/.test(back.path) && back.title === 'Game Time', { w, back });
   await ctx.close();
 }
