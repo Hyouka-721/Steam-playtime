@@ -19,8 +19,11 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 const rain = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 桌面汇总页标题区下留白 20px（第 323 轮再上移 2px）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 20px;/.test(rcss));
+ok('A1 桌面汇总页已删标题、扇形靠左且时间轴上移与扇形顶端对齐',
+  !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss) &&
+  /#view-replay \.rp-stack \{ padding-top: 100px; \}/.test(rcss));
 ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光环 2px / hover .75',
   /\.ambience-dot::before \{[^}]*width: 6px;[^}]*height: 6px;[^}]*opacity: \.22;/.test(rain) &&
   /\.ambience-switch\[data-mode="meteor"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
@@ -81,22 +84,21 @@ const errs = [];
     const heat = rect('#rp-sec-heatmap');
     const tl = rect('#rp-sec-timeline');
     const fanImgs = [...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect());
+    const fanTop = Math.min(...fanImgs.map((b) => b.top));
     const fanBottom = Math.max(...fanImgs.map((b) => b.bottom));
-    const fanRight = Math.max(...fanImgs.map((b) => b.right));
+    const fanLeft = Math.min(...fanImgs.map((b) => b.left));
     return {
-      marginBottom: getComputedStyle(document.querySelector('.rp-summary-head')).marginBottom,
       headBottom: +head.bottom.toFixed(1),
       heatTop: +heat.top.toFixed(1), tlTop: +tl.top.toFixed(1),
-      fanBottom: +fanBottom.toFixed(1),
-      gapHeadCols: +(heat.top - head.bottom).toFixed(1),
+      fanTop: +fanTop.toFixed(1), fanBottom: +fanBottom.toFixed(1), fanLeft: +fanLeft.toFixed(1),
+      tlToFanTop: +(tl.top - fanTop).toFixed(1),
       gapFanCols: +(heat.top - fanBottom).toFixed(1),
-      fanOverRight: +(fanRight - innerWidth).toFixed(1),
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 点阵与时间轴顶部位于标题区下方 30px，与扇形封面底缘留出 >=6px 空隙（第 321 轮）',
-    geo.marginBottom === '20px' && Math.abs(geo.gapHeadCols - 20) <= 0.6 &&
-    Math.abs(geo.heatTop - geo.tlTop) <= 0.5 && geo.gapFanCols >= -1.5 &&
+  ok('B1 扇形靠左、时间轴顶端与扇形顶端对齐，点阵在扇形下方且不重叠',
+    Math.abs(geo.fanLeft - 37) <= 2 && Math.abs(geo.tlToFanTop) <= 1 &&
+    geo.tlTop < geo.heatTop && geo.gapFanCols >= 0 &&
     geo.overflowX === 0, geo);
   await ctx.close();
 }

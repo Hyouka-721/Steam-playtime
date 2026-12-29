@@ -14,8 +14,10 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题区下留白 20px（上一轮 22 − 2），常规周底距仍 13px',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 20px;/.test(rcss) &&
+ok('A1 已删标题、扇形靠左且时间轴上移，常规周底距仍 13px',
+  !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss) &&
   /\.rp-root \.tl-body \{ padding: 0 0 13px 2px; \}/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
@@ -43,7 +45,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const rc = (s) => document.querySelector(s).getBoundingClientRect();
     const head = rc('.rp-summary-head'), heat = rc('#rp-sec-heatmap'), tl = rc('#rp-sec-timeline');
     const firstCard = rc('#rp-sec-timeline .tl-item');
-    const fanBottom = Math.max(...[...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect().bottom));
+    const fboxes = [...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect());
+    const fanTop = Math.min(...fboxes.map((b) => b.top));
+    const fanBottom = Math.max(...fboxes.map((b) => b.bottom));
+    const fanLeft = Math.min(...fboxes.map((b) => b.left));
     const items = [...document.querySelectorAll('#rp-sec-timeline .tl-item')];
     const gaps = { regular: new Set(), month: new Set() };
     for (let i = 0; i < items.length - 1; i++) {
@@ -60,6 +65,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       heatTop: +heat.top.toFixed(1), tlTop: +tl.top.toFixed(1), firstCardTop: +firstCard.top.toFixed(1),
       gap: +(heat.top - head.bottom).toFixed(1), fanToBox: +(heat.top - fanBottom).toFixed(1),
       fanToCard: +(firstCard.top - fanBottom).toFixed(1),
+      tlToFanTop: +(tl.top - fanTop).toFixed(1), fanLeft: +fanLeft.toFixed(1),
       regular: [...gaps.regular], month: [...gaps.month],
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       nav: {
@@ -72,9 +78,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   if (w === 1440) {
-    ok('B1 1440px 两列顶部上移到 287.2（标题区下 20px），首行内容 289.2 仍低于扇形底缘 288.6',
-      r.heatTop === 287.2 && r.tlTop === 287.2 && Math.abs(r.gap - 20) <= 0.6 &&
-      r.firstCardTop === 289.2 && r.fanToCard > 0 && r.overflowX === 0, r);
+    ok('B1 1440px 扇形靠左、时间轴顶端与扇形顶端对齐，点阵仍在扇形下方',
+      Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
+      r.heatTop === 287 && r.tlTop < r.heatTop && r.fanToBox >= 0 &&
+      r.overflowX === 0, r);
   } else {
     ok('B1 390px 两列位置正常、零横向溢出', r.overflowX === 0 && r.heatTop > 0, r);
   }

@@ -52,7 +52,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <link rel="stylesheet" href="motion.css?v=4a5d8952">
 <!-- 汇总视图资源按需加载 —— 首屏不下载 replay.css / replay.js，
      首次进入「玩了什么」时由 app.js 按此清单注入；版本串由 npm run stamp 自动维护。 -->
-<script>window.__LAZY__ = { replayCss: 'replay.css?v=d1394772', replayJs: 'replay.js?v=7bb440ab' };</script>
+<script>window.__LAZY__ = { replayCss: 'replay.css?v=cc862614', replayJs: 'replay.js?v=7bb440ab' };</script>
 <script>
   /* 主脚本加载失败（网络波动 / 部署窗口期 404 / 缓存问题）时的可见兜底 */
   window.__appFail = function () {
@@ -191,10 +191,7 @@ url(data:font/woff2;base64,d09GMgABAAAAACsYAAoAAAAATNgAACrJAAEAAAAAAAAAAAAAAAAAA
 <section class="view" id="view-replay" aria-label="玩了什么 · 汇总展示">
   <div id="rp-root" class="rp-root">
     <div class="rp-summary-head">
-      <div class="rp-summary-titles">
-        <h2 class="rp-title">玩了什么</h2>
-      </div>
-      <!-- 标题区右侧「最近玩过」封面扇形叠放（方案 D），由 app.js 按最近游玩时间填充，纯装饰 -->
+      <!-- 左上「最近玩过」封面扇形叠放（方案 D），由 app.js 按最近游玩时间填充，纯装饰 -->
       <div class="rp-fan" id="rp-fan" aria-hidden="true" hidden></div>
     </div>
 

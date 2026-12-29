@@ -16,10 +16,10 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题容器不再 translateY(-12px)，扇形封面容器 translateY(12px)',
-  !/#view-replay \.rp-summary-titles \{ transform: translateY\(-12px\); \}/.test(rcss) &&
-  /#view-replay \.rp-fan \{ transform: translateY\(12px\); \}/.test(rcss) &&
-  /#view-replay \.rp-summary-head \{[^}]*padding: 2px 0 5px;[^}]*margin-bottom: 20px;/.test(rcss));
+ok('A1 已删「玩了什么」标题，扇形靠左、时间轴上移与扇形顶端对齐',
+  !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
+  /#view-replay \.rp-fan \{ padding: 4px 0 4px 14px; transform: translateY\(11px\); \}/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -36,24 +36,13 @@ await p.click('#steve-replay');
 await p.waitForFunction(() => document.querySelector('.view.active')?.id === 'view-replay', { timeout: 15000 });
 await p.waitForTimeout(700);
 const r = await p.evaluate(() => {
-  const titles = document.querySelector('.rp-summary-titles');
   const fan = document.querySelector('.rp-fan');
-  const fanBottom = () => Math.max(...[...fan.querySelectorAll('img')].map((i) => i.getBoundingClientRect().bottom));
+  const fboxes = [...fan.querySelectorAll('img')].map((i) => i.getBoundingClientRect());
   const box = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { top: +b.top.toFixed(1), bottom: +b.bottom.toFixed(1) }; };
-  const titleNow = box('.rp-title');
-  const fanNow = +fanBottom().toFixed(1);
-  // 模拟上一轮：标题容器 -12、扇形无位移
-  titles.style.transform = 'translateY(-12px)';
-  fan.style.transform = 'none';
-  const titleOld = box('.rp-title');
-  const fanOld = +fanBottom().toFixed(1);
-  titles.style.transform = '';
-  fan.style.transform = '';
   return {
-    titleNow, titleOld, fanNow, fanOld,
-    titleDelta: +(titleNow.top - titleOld.top).toFixed(1),
-    fanDelta: +(fanNow - fanOld).toFixed(1),
-    titlesTf: getComputedStyle(titles).transform,
+    fanTop: +Math.min(...fboxes.map((b) => b.top)).toFixed(1),
+    fanBottom: +Math.max(...fboxes.map((b) => b.bottom)).toFixed(1),
+    fanLeft: +Math.min(...fboxes.map((b) => b.left)).toFixed(1),
     fanTf: getComputedStyle(fan).transform,
     headerBottom: +document.querySelector('.site-header').getBoundingClientRect().bottom.toFixed(1),
     head: box('.rp-summary-head'),
@@ -62,12 +51,11 @@ const r = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 「玩了什么」与扇形封面底缘均正好较上一轮下移 12px，且标题落在页眉下方',
-  r.titleDelta === 12 && r.fanDelta === 12 &&
-  r.titlesTf === 'none' && r.fanTf === 'matrix(1, 0, 0, 1, 0, 12)' &&
-  r.titleNow.top > r.headerBottom, r);
-ok('B2 点阵与时间轴位置不受标题/扇形下移影响（顶部 287.2、间距 20px、零溢出）',
-  r.heatTop === 287.2 && r.tlTop === 287.2 && Math.abs(r.heatTop - r.head.bottom - 20) <= 0.6 &&
+ok('B1 扇形封面靠左且落在页眉下方，时间轴顶端与扇形顶端对齐',
+  Math.abs(r.fanLeft - 37) <= 2 && r.fanTop > r.headerBottom &&
+  Math.abs(r.tlTop - r.fanTop) <= 1 && r.fanTf === 'matrix(1, 0, 0, 1, 0, 11)', r);
+ok('B2 点阵仍在扇形下方、零溢出',
+  r.heatTop === 287 && r.heatTop - r.fanBottom >= 0 && r.tlTop < r.heatTop &&
   r.overflowX === 0, { head: r.head, heatTop: r.heatTop, tlTop: r.tlTop, overflowX: r.overflowX });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();

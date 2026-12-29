@@ -14,8 +14,10 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 标题区下留白 20px（第 323 轮）',
-  /#view-replay \.rp-summary-head \{[^}]*margin-bottom: 20px;/.test(rcss));
+ok('A1 已删「玩了什么」标题，扇形靠左且时间轴上移与扇形顶端对齐',
+  !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`app\.js\?v=${V('app.js')}"`).test(html));
@@ -34,18 +36,23 @@ const r = await p.evaluate(() => {
   const rc = (s) => document.querySelector(s).getBoundingClientRect();
   const head = rc('.rp-summary-head'), heat = rc('#rp-sec-heatmap'), tl = rc('#rp-sec-timeline');
   const tlEl = document.getElementById('rp-sec-timeline');
-  const fanBottom = Math.max(...[...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect().bottom));
+  const fboxes = [...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect());
+  const fanTop = Math.min(...fboxes.map((b) => b.top));
+  const fanBottom = Math.max(...fboxes.map((b) => b.bottom));
+  const fanLeft = Math.min(...fboxes.map((b) => b.left));
   return {
     gapHeadCols: +(heat.top - head.bottom).toFixed(1),
     gapFan: +(heat.top - fanBottom).toFixed(1),
+    tlToFanTop: +(tl.top - fanTop).toFixed(1), fanLeft: +fanLeft.toFixed(1),
     heatTop: +heat.top.toFixed(1), tlTop: +tl.top.toFixed(1),
     tlH: Math.round(tl.height), tlScrollable: tlEl.scrollHeight > tlEl.clientHeight + 100,
     docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 两列顶部位于标题区下 20px，点阵与时间轴顶部一致（第 323 轮）',
-  Math.abs(r.gapHeadCols - 20) <= 0.6 && Math.abs(r.tlTop - r.heatTop) <= 0.5 &&
-  r.gapFan >= -1.5 && r.tlScrollable && r.docH === 900 && r.overflowX === 0, r);
+ok('B1 扇形靠左、时间轴顶端与扇形顶端对齐，点阵在扇形下方且仍可滚',
+  Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
+  r.tlTop < r.heatTop && r.gapFan >= 0 && r.tlScrollable &&
+  r.docH === 900 && r.overflowX === 0, r);
 
 await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
 await p.waitForTimeout(450);

@@ -17,7 +17,7 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 ok('A1 标题区横向分割线已删除；底内边距补 1px 保持高度，两列竖分隔线保留',
   /\.rp-summary-head \{[^}]*border-bottom: 0;/.test(rcss) &&
   !/\.rp-summary-head \{[^}]*border-bottom: 1px/.test(rcss) &&
-  /#view-replay \.rp-summary-head \{[^}]*padding: 2px 0 5px;[^}]*margin-bottom: 20px;/.test(rcss) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
   /\.rp-cols > \.rp-block \{\s*border-left: 1px solid var\(--border\);/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
@@ -43,21 +43,27 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     const heat = document.querySelector('#rp-sec-heatmap').getBoundingClientRect();
     const tl = document.querySelector('#rp-sec-timeline').getBoundingClientRect();
     const block = document.querySelector('.rp-cols > .rp-block');
+    const fboxes = [...document.querySelectorAll('#rp-fan img')].map((i) => i.getBoundingClientRect());
+    const fanTop = Math.min(...fboxes.map((b) => b.top));
+    const fanBottom = Math.max(...fboxes.map((b) => b.bottom));
+    const fanLeft = Math.min(...fboxes.map((b) => b.left));
     return {
       borderW: cs.borderBottomWidth, borderStyle: cs.borderBottomStyle, borderColor: cs.borderBottomColor,
       paddingBottom: cs.paddingBottom, marginBottom: cs.marginBottom,
       headH: +hb.height.toFixed(1), headBottom: +hb.bottom.toFixed(1),
       heatTop: +heat.top.toFixed(1), tlTop: +tl.top.toFixed(1),
+      fanTop: +fanTop.toFixed(1), fanBottom: +fanBottom.toFixed(1), fanLeft: +fanLeft.toFixed(1),
       gap: +(heat.top - hb.bottom).toFixed(1),
       vertLine: block ? getComputedStyle(block).borderLeftWidth : null,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
   const okW = w === 1440
-    ? Math.abs(r.heatTop - r.tlTop) <= 0.5 && Math.abs(r.gap - 20) <= 0.6 &&
-      r.headH === 87.2 && r.paddingBottom === '5px' && r.heatTop === 287.2 && r.vertLine === '1px'
+    ? Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlTop - r.fanTop) <= 1 &&
+      r.tlTop < r.heatTop && r.heatTop - r.fanBottom >= 0 &&
+      r.heatTop === 287 && r.vertLine === '1px'
     : r.paddingBottom === '17px' && r.marginBottom === '22px';
-  ok(`B ${w}px 标题区无下边框（0px/none），布局位置保持不变，无横向溢出`,
+  ok(`B ${w}px 标题区无下边框（0px/none），新布局对齐正确，无横向溢出`,
     r.borderW === '0px' && r.borderStyle === 'none' && r.overflowX === 0 && okW, r);
   await ctx.close();
 }

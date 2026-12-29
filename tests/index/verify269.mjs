@@ -87,11 +87,9 @@ for (const w of [1440, 390]) {
   const r = await p.evaluate(() => {
     const fan = document.getElementById('rp-fan');
     const head = document.querySelector('.rp-summary-head');
-    const titles = head.querySelector('.rp-summary-titles');
     const root = document.getElementById('rp-root');
     const imgs = [...fan.querySelectorAll('img')];
     const fr = fan.getBoundingClientRect();
-    const tr = titles.getBoundingClientRect();
     const rr = root.getBoundingClientRect();
     const cs = getComputedStyle(fan);
     return {
@@ -102,19 +100,18 @@ for (const w of [1440, 390]) {
       loaded: imgs.map((i) => i.complete && i.naturalWidth > 0),
       rotated: imgs.map((i) => getComputedStyle(i).transform !== 'none'),
       display: cs.display,
-      rightOfTitle: fr.left >= tr.right - 1,
-      rightAligned: Math.abs(fr.right - (rr.right - 21)) <= 16,
+      leftAligned: Math.abs(fr.left - (rr.left + 21)) <= 1,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
   if (w === 1440) {
-    ok('B 1440px 扇形 4 张封面位于标题右侧、按最近游玩填充、已加载并旋转',
+    ok('B 1440px 扇形 4 张封面靠左对齐内容左缘、按最近游玩填充、已加载并旋转',
       r.inHead && r.n === 4 && r.titles.join('|') === expectGames.map((g) => g[0]).join('|') &&
       r.srcs.join('|') === expectGames.map((g) => g[1]).join('|') &&
       r.loaded.every(Boolean) && r.rotated.every(Boolean) && r.display !== 'none' &&
-      r.rightOfTitle && r.rightAligned && r.overflowX === 0, r);
+      r.leftAligned && r.overflowX === 0, r);
   } else {
-    ok('B 390px 扇形隐藏、标题正常、零溢出',
+    ok('B 390px 扇形隐藏、零溢出',
       r.inHead && r.display === 'none' && r.overflowX === 0, r);
   }
   await ctx.close();

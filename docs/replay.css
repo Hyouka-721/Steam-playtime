@@ -266,33 +266,36 @@
     overflow: hidden;
   }
   #view-replay .rp-root {
+    position: relative;
     height: 100%;
     display: flex;
     flex-direction: column;
     padding: 0 21px;
   }
-  /* 「玩了什么」标题放大 14px，收紧标题区与左列留白补偿高度，
-     保持默认态数据卡完整可见、无需滚动 */
-  /* 标题区下方留白 4→24px，让点阵与时间轴整体下移，
-     避开「玩了什么」与右侧扇形封面（扇形旋转后底缘约落在标题区下 9px 处）；
-     再下移 24px（→48px）；上移 12px（→36px）；再上移 6px（→30px）；
-     按用户要求再上移 8px（→22px）；再上移 2px（→20px） */
+  /* 删除「玩了什么」手写标题后，标题区退化为纯装饰的扇形容器并脱离文档流：
+     扇形靠左对齐内容左缘（padding-left 14px 补偿首张旋转左扩），
+     右列时间轴随两列整体上移，与扇形旋转后的视觉顶端齐平；
+     左列点阵用 padding-top 让位给扇形，保持原 287.2px 起点不与扇形重叠。 */
   #view-replay .rp-summary-head {
-    flex: none;
-    padding: 2px 0 5px;
-    margin-bottom: 20px;
+    position: absolute;
+    top: 0;
+    left: 21px;
+    right: 21px;
+    padding: 0;
+    margin: 0;
+    justify-content: flex-start;
+    pointer-events: none;
+    z-index: 1;
   }
-  /* 「玩了什么」与下方曲线整体上移 12px（与右侧封面扇形齐平），
-     用 transform 不改布局高度，点阵/数据卡/时间轴均保持原位；
-     按用户要求「玩了什么」与扇形封面一起下移 12px ——
-     标题撤掉 -12px 上移（→ 0），扇形容器 +12px，两者同幅下移且不动下方布局 */
-  #view-replay .rp-fan { transform: translateY(12px); }
+  #view-replay .rp-fan { padding: 4px 0 4px 14px; transform: translateY(11px); }
   #view-replay .rp-cols {
     flex: 1 1 auto;
     min-height: 0;
+    padding-top: 7px;
     grid-template-rows: minmax(0, 1fr);
     align-items: stretch;
   }
+  #view-replay .rp-stack { padding-top: 100px; }
   /* 左列自然高度收敛在 1440×900 的可用高度内（约 529px）；更矮的笔记本屏退回自身滚动，不致裁切 */
   /* 左列彻底固定不滚，超过 2 款游戏时只在 #hx-day .hx-day-list 内滚动 */
   #view-replay .rp-stack {

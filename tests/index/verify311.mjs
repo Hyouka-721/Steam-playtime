@@ -45,9 +45,9 @@ ok('A3 观影页页脚只剩氛围圆点（更新于/总数/返回链接已删�
   !/id="w-updated"/.test(wat) && !/id="w-total"/.test(wat) && !/回到 Game Time/.test(wat) &&
   !/updatedEl\.|countEl\.|function syncCount/.test(wjs) &&
   /<footer class="w-foot">[\s\S]*?class="ambience-switch"[\s\S]*?<\/footer>/.test(wat));
-ok('A4 汇总视图只留手写体「玩了什么」，STEAM REPLAY 与 .rp-kicker 已删',
+ok('A4 汇总视图已删手写体「玩了什么」，STEAM REPLAY 与 .rp-kicker 已删',
   !/STEAM REPLAY|rp-kicker/.test(idx) && !/rp-kicker/.test(rpcss) &&
-  /<h2 class="rp-title">玩了什么<\/h2>/.test(idx) && /\.rp-title \{/.test(rpcss));
+  !/<h2 class="rp-title">玩了什么<\/h2>/.test(idx));
 ok('A5 年报两栏只留图例：stPie / 饼图 SVG 已删，stLegend 输出图例行',
   !/function stPie|stPie\(|st-pie-chart|st-pie-slice/.test(wjs) &&
   /function stLegend\(pairs\)/.test(wjs) &&
@@ -168,10 +168,10 @@ const errs = [];
   const rp = await p.evaluate(() => ({
     kicker: !!document.querySelector('.rp-kicker'),
     hasText: /STEAM REPLAY/.test(document.getElementById('view-replay').innerText),
-    title: document.querySelector('.rp-title')?.textContent.trim()
+    title: document.querySelector('.rp-title')?.textContent.trim() || null
   }));
-  ok('B8 汇总视图无 STEAM REPLAY，只保留手写体「玩了什么」',
-    !rp.kicker && !rp.hasText && rp.title === '玩了什么', rp);
+  ok('B8 汇总视图无 STEAM REPLAY、无「玩了什么」标题',
+    !rp.kicker && !rp.hasText && rp.title === null, rp);
   await ctx.close();
 }
 
