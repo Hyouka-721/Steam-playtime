@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T16:46:42+08:00",
+  "updated_at": "2026-12-29T19:20:05+08:00",
   "items": [
     {
       "id": "2026-12-20-the-lord-of-the-rings-the-return-of-the-king",
@@ -2242,6 +2242,29 @@
       "countries": [
         "日本"
       ]
+    },
+    {
+      "id": "2020-09-16-the-rule-of-burning-sun",
+      "title": "烈阳天道",
+      "kind": "movie",
+      "watched_at": "2020-09-16",
+      "added_at": "2026-12-29T19:20:05+08:00",
+      "poster": "img/watch/the-rule-of-burning-sun-2715f128.webp",
+      "poster_w": 640,
+      "poster_h": 1138,
+      "poster_320": "img/watch/the-rule-of-burning-sun-2715f128-320.webp",
+      "poster_480": "img/watch/the-rule-of-burning-sun-2715f128-480.webp",
+      "title_en": "The Rule Of Burning Sun",
+      "year": 2020,
+      "rating": 6,
+      "order": 3,
+      "countries": [
+        "中国"
+      ],
+      "tags": [
+        "动画"
+      ],
+      "note": "斗战胜佛"
     },
     {
       "id": "2020-09-12-item",
