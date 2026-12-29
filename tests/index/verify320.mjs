@@ -14,10 +14,10 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 已删标题、扇形靠左且时间轴上移与扇形顶端对齐',
+ok('A1 已删标题、扇形在点阵区域内居中且时间轴上移与扇形顶端对齐',
   !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
-  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
-  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss));
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: center;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 1px;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -49,11 +49,11 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight
   };
 });
-ok('B1 扇形靠左、时间轴顶端与扇形顶端对齐，点阵在扇形下方',
-  !r.titleExists && Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-  r.heatTop === 287 && r.fanGap >= 0 && r.overflowX === 0, r);
-ok('B2 页面仍锁定一屏',
-  r.docH === 900 && r.overflowX === 0, { docH: r.docH });
+ok('B1 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方',
+  !r.titleExists && Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
+  r.heatTop === 331 && r.fanGap >= 0 && r.overflowX === 0, r);
+ok('B2 页面自然滚动（第 325 轮起解锁一屏）',
+  r.docH > 9000 && r.overflowX === 0, { docH: r.docH });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();
 await browser.close();

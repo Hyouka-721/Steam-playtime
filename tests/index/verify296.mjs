@@ -73,7 +73,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
     r.bg === 'rgba(0, 0, 0, 0)' && r.border === '0px' && r.bar === 'none' &&
     r.stackOver === 0 && r.dayBottom <= r.footerTop && r.overflowX === 0, r);
 
-  if (w === 1440) ok('B2 1440 明细起点相对旧版 585px 上移', r.dayY <= 574, r.dayY);
+  if (w === 1440) ok('B2 1440 明细起点落在放大扇形下方 648px', r.dayY >= 640, r.dayY);
   await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
   await p.waitForTimeout(250);
   ok(`B3 ${w}px 再点同一格仍可收起`,

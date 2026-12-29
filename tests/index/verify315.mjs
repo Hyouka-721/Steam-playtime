@@ -19,11 +19,11 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 const rain = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 console.log('== A 静态 ==');
-ok('A1 桌面汇总页已删标题、扇形靠左且时间轴上移与扇形顶端对齐',
+ok('A1 桌面汇总页已删标题、扇形在点阵区域内居中且时间轴上移与扇形顶端对齐',
   !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
-  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
-  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss) &&
-  /#view-replay \.rp-stack \{ padding-top: 100px; \}/.test(rcss));
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: center;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 1px;/.test(rcss) &&
+  /#view-replay \.rp-stack \{[^}]*padding-top: 150px;/.test(rcss));
 ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光环 2px / hover .75',
   /\.ambience-dot::before \{[^}]*width: 6px;[^}]*height: 6px;[^}]*opacity: \.22;/.test(rain) &&
   /\.ambience-switch\[data-mode="meteor"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
@@ -96,8 +96,8 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 扇形靠左、时间轴顶端与扇形顶端对齐，点阵在扇形下方且不重叠',
-    Math.abs(geo.fanLeft - 37) <= 2 && Math.abs(geo.tlToFanTop) <= 1 &&
+  ok('B1 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方且不重叠',
+    Math.abs(geo.fanLeft - 54.5) <= 2 && Math.abs(geo.tlToFanTop) <= 1 &&
     geo.tlTop < geo.heatTop && geo.gapFanCols >= 0 &&
     geo.overflowX === 0, geo);
   await ctx.close();

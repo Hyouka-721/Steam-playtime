@@ -26,8 +26,8 @@ ok('A2 hxDayFit 按左列剩余空间限制明细高度（含 resize 重算）',
   /observeCapsules\(box\);\s*hxDayFit\(\);/.test(rp) &&
   /hxDayFit\(\);/.test(rp));
 /* 第 296 轮改判：日期头已删除，列表直接紧接点阵 */
-ok('A3 左列固定不滚、仅游戏列表内部滚动',
-  /#view-replay \.rp-stack \{[^}]*overflow: hidden;/.test(rcssNoCmt) &&
+ok('A3 页面自然滚动、仅游戏列表内部滚动',
+  /#view-replay \.rp-stack \{[^}]*overflow: visible;/.test(rcssNoCmt) &&
   /\.rp-root \.hx-day \{[^}]*display: flex;[^}]*flex-direction: column;/.test(rcssNoCmt) &&
   !/\.rp-root \.hx-day-head/.test(rcssNoCmt) &&
   /\.rp-root \.hx-day-list \{[^}]*overflow-y: auto;/.test(rcssNoCmt));
@@ -73,8 +73,8 @@ const r = await p.evaluate(() => {
     docOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 3 款游戏展开：仅游戏列表内部出现滚动',
-  r.rows === 3 && r.stackOverflowY === 'hidden' && r.stackOverflow === 0 &&
+ok('B1 3 款游戏展开：仅游戏列表内部出现滚动（页面自然滚动）',
+  r.rows === 3 && r.stackOverflowY === 'visible' && r.stackOverflow === 0 &&
   r.listOverflowY === 'auto' && r.listScroll > 0 && r.rootOverflowX === 0 &&
   r.docOverflowX === 0, r);
 /* 第 290 轮判据：标题/点阵/时间轴位置完全不变；第 293 轮改为明细展开时数据卡让位隐藏

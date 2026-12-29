@@ -14,10 +14,10 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/index.html', 'utf8');
 const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-ok('A1 已删标题、扇形靠左且时间轴上移，常规周底距仍 13px',
+ok('A1 已删标题、扇形在点阵区域内居中且时间轴上移，常规周底距仍 13px',
   !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
-  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
-  /#view-replay \.rp-cols \{[^}]*padding-top: 7px;/.test(rcss) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: center;/.test(rcss) &&
+  /#view-replay \.rp-cols \{[^}]*padding-top: 1px;/.test(rcss) &&
   /\.rp-root \.tl-body \{ padding: 0 0 13px 2px; \}/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}`).test(html) &&
@@ -78,9 +78,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   if (w === 1440) {
-    ok('B1 1440px 扇形靠左、时间轴顶端与扇形顶端对齐，点阵仍在扇形下方',
-      Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-      r.heatTop === 287 && r.tlTop < r.heatTop && r.fanToBox >= 0 &&
+    ok('B1 1440px 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵仍在扇形下方',
+      Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
+      r.heatTop === 331 && r.tlTop < r.heatTop && r.fanToBox >= 0 &&
       r.overflowX === 0, r);
   } else {
     ok('B1 390px 两列位置正常、零横向溢出', r.overflowX === 0 && r.heatTop > 0, r);

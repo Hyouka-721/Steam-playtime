@@ -73,11 +73,10 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  /* 1440 为固定视口，可断言标题/时间轴位置不变且明细起点相对旧版 585px 上移；
-     1080 为整页滚动布局，点击后页面会滚动，故按相对间距判据（滚动无关）。
-     第 298 轮间距 16px 后起点 570px，仍高于 585px。 */
+  /* 第 325 轮起扇形 1.5 倍重排，1440 也变为整页滚动，明细起点 648px；
+     点阵下钻后标题/时间轴位置仍不变，按相对间距判据。 */
   const fixedOk = w !== 1440 || (
-    open.dayY <= 574 && open.headY === closed.headY && open.timelineY === closed.timelineY
+    open.dayY >= 640 && open.headY === closed.headY && open.timelineY === closed.timelineY
   );
   /* 第 297/298 轮改判：明细与点阵间距 4→12→16px，起点 558→566→570px */
   ok(`B2 ${w}px 明细距点阵 16px、其余界面固定、列表仍可容纳游戏`,

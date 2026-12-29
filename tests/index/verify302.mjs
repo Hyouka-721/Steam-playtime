@@ -23,8 +23,8 @@ ok('A1 版本串 app 209 / style 228 / replay 40',
 ok('A2 页脚 6px 顶距 + 顶部对齐 + min-height 40px（第 314 轮）',
   /\.site-footer \{[^}]*min-height: 40px; padding: 6px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
-ok('A3 主视图高度预算同步 40px 页脚（第 314 轮）',
-  /#view-replay\.active \{\s*height: calc\(100vh - 172px - 40px\);/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')));
+ok('A3 主视图最小高度预算同步 40px 页脚（第 314 轮；第 325 轮起解锁自然滚动）',
+  /#view-replay\.active \{\s*--rp-left-w: 820px;\s*height: auto;\s*min-height: calc\(100vh - 172px - 40px\);/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -65,7 +65,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   ok(`B1 ${w}px 距顶 6px、页脚总高 40px 且零溢出（第 314 轮）`,
     r.padTop === '6px' && r.align === 'flex-start' && alignOk && r.overflowX === 0 &&
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json' &&
-    (w !== 1440 || (r.footerH === 40 && r.footerTop === 860 && r.footerBottom === 900 && r.viewBottomToFooter === 0)), r);
+    (w !== 1440 || (r.footerH === 40 && r.footerTop > 900 && r.footerBottom === r.footerTop + 40 && r.viewBottomToFooter === 0)), r);
 
   if (w === 1440) {
     await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();

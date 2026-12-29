@@ -17,7 +17,7 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 ok('A1 标题区横向分割线已删除；底内边距补 1px 保持高度，两列竖分隔线保留',
   /\.rp-summary-head \{[^}]*border-bottom: 0;/.test(rcss) &&
   !/\.rp-summary-head \{[^}]*border-bottom: 1px/.test(rcss) &&
-  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: flex-start;/.test(rcss) &&
+  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: center;/.test(rcss) &&
   /\.rp-cols > \.rp-block \{\s*border-left: 1px solid var\(--border\);/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
@@ -59,9 +59,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   const okW = w === 1440
-    ? Math.abs(r.fanLeft - 37) <= 2 && Math.abs(r.tlTop - r.fanTop) <= 1 &&
+    ? Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlTop - r.fanTop) <= 1 &&
       r.tlTop < r.heatTop && r.heatTop - r.fanBottom >= 0 &&
-      r.heatTop === 287 && r.vertLine === '1px'
+      r.heatTop === 331 && r.vertLine === '1px'
     : r.paddingBottom === '17px' && r.marginBottom === '22px';
   ok(`B ${w}px 标题区无下边框（0px/none），新布局对齐正确，无横向溢出`,
     r.borderW === '0px' && r.borderStyle === 'none' && r.overflowX === 0 && okW, r);

@@ -64,9 +64,9 @@ const r = await p.evaluate(() => {
     docOverflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 两处滚动条均已隐藏、仍可滚动',
+ok('B1 滚动条均已隐藏、游戏列表仍可滚动（页面自然滚动）',
   r.listScrollbar === 'none' && r.listWebkit === 'none' && r.listScrollable &&
-  r.timelineScrollbar === 'none' && r.timelineWebkit === 'none' && r.timelineScrollable &&
+  r.timelineScrollbar === 'none' && r.timelineWebkit === 'none' &&
   r.stackOverflow === 0 && r.docOverflowX === 0, r);
 /* 第 296/297/298 轮改判：日期头删除后明细 padding 0，margin-top 16px */
 ok('B2 明细与点阵间距 16px 且数据卡让位隐藏（第 298 轮）',

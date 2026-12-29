@@ -32,9 +32,9 @@ ok('A3 ≤1100 海报同步 ×1.2（148/104/76 → 177.6/124.8/91.2）',
   /\.rp-root \.tl-game\.lg \{ width: 177\.6px; height: 82\.8px; \}/.test(rcss) &&
   /\.rp-root \.tl-game\.md \{ width: 124\.8px; height: 57\.6px; \}/.test(rcss) &&
   /\.rp-root \.tl-game\.sm \{ width: 91\.2px; height: 43\.2px; \}/.test(rcss));
-ok('A4 页脚总高 40px、顶内边距 6px；主视图高度预算同步 40px',
+ok('A4 页脚总高 40px、顶内边距 6px；主视图最小高度预算同步 40px',
   /\.site-footer \{[^}]*min-height: 40px; padding: 6px 28px 0;[^}]*align-items: flex-start;/.test(scss) &&
-  /#view-replay\.active \{\s*height: calc\(100vh - 172px - 40px\);/.test(rcss));
+  /#view-replay\.active \{\s*--rp-left-w: 820px;\s*height: auto;\s*min-height: calc\(100vh - 172px - 40px\);/.test(rcss));
 ok('A5 版本串已同步（style.css / replay.css / app.js）',
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
@@ -111,8 +111,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     r.footer.h === 40 && r.overflowX === 0 && r.timelineOverflowX <= 1,
     { h: r.footer.h, overflowX: r.overflowX, tlOverflow: r.timelineOverflowX });
   if (w === 1440) {
-    ok('B5 1440px 页脚贴住视口底部（top 860 / bottom 900）',
-      r.footer.top === 860 && r.footer.bottom === 900, { top: r.footer.top, bottom: r.footer.bottom });
+    ok('B5 1440px 页脚贴住整页末尾（第 325 轮起自然滚动）',
+      r.footer.top > 900 && r.footer.bottom === r.footer.top + 40, { top: r.footer.top, bottom: r.footer.bottom });
   }
   await ctx.close();
 }

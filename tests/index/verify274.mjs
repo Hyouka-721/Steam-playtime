@@ -100,8 +100,8 @@ const errs = [];
   await p.click('#site-title');
   await p.waitForTimeout(900);
   const reset1 = await p.evaluate(() => ({ tl: Math.round(document.getElementById('rp-sec-timeline').scrollTop), y: window.scrollY, headTop: Math.round(document.querySelector('.rp-summary-head').getBoundingClientRect().top) }));
-  ok('B3 时间轴滚动后点击 My Game Time → 平滑回到最顶端（scrollTop 0、页面仍在顶）',
-    scrolled.tl > 500 && scrolled.y === 0 && reset1.tl === 0 && reset1.y === 0 && reset1.headTop === 180,
+  ok('B3 页面滚动后点击 My Game Time → 平滑回到最顶端（scrollTop 0、页面仍在顶）',
+    scrolled.y > 500 && reset1.tl === 0 && reset1.y === 0 && reset1.headTop === 180,
     { scrolled, reset1 });
 
   // 键盘 Enter 同样生效

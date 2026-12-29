@@ -91,6 +91,9 @@ for (const w of [1440, 390]) {
     const imgs = [...fan.querySelectorAll('img')];
     const fr = fan.getBoundingClientRect();
     const rr = root.getBoundingClientRect();
+    const hx = document.querySelector('#rp-sec-heatmap').getBoundingClientRect();
+    const boxes = imgs.map((i) => i.getBoundingClientRect());
+    const fanCenter = boxes.length ? (Math.min(...boxes.map((b) => b.left)) + Math.max(...boxes.map((b) => b.right))) / 2 : 0;
     const cs = getComputedStyle(fan);
     return {
       inHead: fan.closest('.rp-summary-head') === head,
@@ -100,16 +103,18 @@ for (const w of [1440, 390]) {
       loaded: imgs.map((i) => i.complete && i.naturalWidth > 0),
       rotated: imgs.map((i) => getComputedStyle(i).transform !== 'none'),
       display: cs.display,
-      leftAligned: Math.abs(fr.left - (rr.left + 21)) <= 1,
+      centered: Math.abs(fanCenter - (hx.left + hx.right) / 2) <= 1,
+      inHeatmapX: boxes.length > 0 && Math.min(...boxes.map((b) => b.left)) >= hx.left &&
+        Math.max(...boxes.map((b) => b.right)) <= hx.right,
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
   if (w === 1440) {
-    ok('B 1440px 扇形 4 张封面靠左对齐内容左缘、按最近游玩填充、已加载并旋转',
+    ok('B 1440px 扇形 4 张封面在点阵区域内居中、按最近游玩填充、已加载并旋转',
       r.inHead && r.n === 4 && r.titles.join('|') === expectGames.map((g) => g[0]).join('|') &&
       r.srcs.join('|') === expectGames.map((g) => g[1]).join('|') &&
       r.loaded.every(Boolean) && r.rotated.every(Boolean) && r.display !== 'none' &&
-      r.leftAligned && r.overflowX === 0, r);
+      r.centered && r.inHeatmapX && r.overflowX === 0, r);
   } else {
     ok('B 390px 扇形隐藏、零溢出',
       r.inHead && r.display === 'none' && r.overflowX === 0, r);

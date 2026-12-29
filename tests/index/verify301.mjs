@@ -22,7 +22,7 @@ ok('A1 版本串 app 209 / style 228 / replay 40',
 /* 第 302 轮改判：页脚总高 74→60px（min-height 60px + 底内边距归零），顶距 8px 不变 */
 ok('A2 页脚顶内边距 6px + 顶部对齐 + min-height 40px 总高（第 314 轮）',
   /\.site-footer \{[^}]*min-height: 40px; padding: 6px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
-  /#view-replay\.active \{\s*height: calc\(100vh - 172px - 40px\);/.test(fs.readFileSync('docs/replay.css', 'utf8')) &&
+  /#view-replay\.active \{\s*--rp-left-w: 820px;\s*height: auto;\s*min-height: calc\(100vh - 172px - 40px\);/.test(fs.readFileSync('docs/replay.css', 'utf8')) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
 ok('A3 页脚结构与数据工具顺序保留',
   /<footer class="site-footer">[\s\S]*?id="footer-updated"[\s\S]*?id="corner-tools"[\s\S]*?class="ambience-switch"[\s\S]*?<\/footer>/.test(html) &&
@@ -69,8 +69,8 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     r.padTop === '6px' && r.align === 'flex-start' && alignOk && r.overflowX === 0 &&
     r.texts.join('|') === '下载每日时长 CSV|下载游戏累计 CSV|查看 meta.json', r);
   if (w === 1440) {
-    ok('B2 1440 页脚紧接上方视图、总高 40px（第 314 轮）',
-      r.viewBottomToFooter === 0 && r.footerH === 40 && r.footerTop === 860, r);
+    ok('B2 1440 页脚紧接上方视图、总高 40px（第 314 轮；第 325 轮起整页滚动）',
+      r.viewBottomToFooter === 0 && r.footerH === 40 && r.footerTop > 900, r);
   }
   await ctx.close();
 }

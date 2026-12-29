@@ -71,14 +71,14 @@
 .rp-fan[hidden] { display: none; }
 .rp-fan img {
   flex: none;
-  width: 150px;
-  height: 70px;
+  width: 225px;
+  height: 105px;
   object-fit: cover;
-  margin-left: -34px;
-  border-radius: 9px;
-  border: 3px solid #fffdf8;
+  margin-left: -51px;
+  border-radius: 13.5px;
+  border: 4.5px solid #fffdf8;
   background: var(--panel-hi);
-  box-shadow: 0 6px 16px rgba(120, 80, 40, .18);
+  box-shadow: 0 9px 24px rgba(120, 80, 40, .18);
   transform-origin: 50% 120%;
 }
 .rp-fan img:first-child { margin-left: 0; }
@@ -231,7 +231,7 @@
 /* ---- 右栏：数据 ---- */
 
 
-@media (max-width: 1100px) {
+@media (max-width: 1399px) {
   .rp-cols { grid-template-columns: 1fr; gap: 30px; }
   .rp-cols > .rp-block { border-left: 0; padding-left: 0; }
   .rp-stack { gap: 30px; }
@@ -256,61 +256,67 @@
 }
 .rp-fan { padding: 4px 10px 4px 0; }
 
-@media (min-width: 1101px) {
-  /* 两列时右箭头贴左列（点阵）右缘，落在 32px 栏间距内，不跑到视口右缘 */
-  .rp-cols .hx-nav-next { right: auto; left: calc((100% - 32px) / 2 + 4px); }
-  /* 视口高度 = 吸顶页眉 172 + 视图 + 页脚；此前页脚总高 60→40px */
+/* 861~1399px 单列：扇形放大 1.5 倍后居中排在顶部，点阵与时间轴上下排列 */
+@media (min-width: 861px) and (max-width: 1399px) {
+  #view-replay .rp-summary-head { justify-content: center; }
+  #view-replay .rp-fan { transform: translateX(7px); }
+}
+
+@media (min-width: 1400px) {
+  /* 扇形整体放大 1.5 倍后视觉宽约 785px，左列加宽到 820px 容纳并居中扇形，
+     右列时间轴相应右移避让；解除一屏锁定，页面自然滚动，不遮挡任何内容。 */
   #view-replay.active {
-    height: calc(100vh - 172px - 40px);
+    --rp-left-w: 820px;
+    height: auto;
+    min-height: calc(100vh - 172px - 40px);
     padding: 8px 16px 0;
-    overflow: hidden;
+    overflow: visible;
   }
+  /* 两列时右箭头贴左列（点阵）右缘，落在 32px 栏间距内 */
+  .rp-cols .hx-nav-next { right: auto; left: calc(var(--rp-left-w) + 4px); }
   #view-replay .rp-root {
     position: relative;
-    height: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     padding: 0 21px;
   }
-  /* 删除「玩了什么」手写标题后，标题区退化为纯装饰的扇形容器并脱离文档流：
-     扇形靠左对齐内容左缘（padding-left 14px 补偿首张旋转左扩），
-     右列时间轴随两列整体上移，与扇形旋转后的视觉顶端齐平；
-     左列点阵用 padding-top 让位给扇形，保持原 287.2px 起点不与扇形重叠。 */
+  /* 标题区退化为纯装饰的扇形容器并脱离文档流：
+     宽度与左列（点阵）等宽并居中扇形，使扇形视觉中心落在点阵区域中心；
+     padding-left 14px 补偿首张旋转左扩，translateX(-5px) 抵消旋转右扩带来的视觉偏心；
+     右列时间轴顶端与扇形顶端齐平；左列点阵用 padding-top 让位，不与扇形重叠。 */
   #view-replay .rp-summary-head {
     position: absolute;
     top: 0;
     left: 21px;
-    right: 21px;
+    right: auto;
+    width: var(--rp-left-w);
     padding: 0;
     margin: 0;
-    justify-content: flex-start;
+    justify-content: center;
     pointer-events: none;
     z-index: 1;
   }
-  #view-replay .rp-fan { padding: 4px 0 4px 14px; transform: translateY(11px); }
+  #view-replay .rp-fan { padding: 4px 0 4px 14px; transform: translate(-5px, 11px); }
   #view-replay .rp-cols {
     flex: 1 1 auto;
     min-height: 0;
-    padding-top: 7px;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: stretch;
+    padding-top: 1px;
+    grid-template-columns: var(--rp-left-w) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
   }
-  #view-replay .rp-stack { padding-top: 100px; }
-  /* 左列自然高度收敛在 1440×900 的可用高度内（约 529px）；更矮的笔记本屏退回自身滚动，不致裁切 */
-  /* 左列彻底固定不滚，超过 2 款游戏时只在 #hx-day .hx-day-list 内滚动 */
   #view-replay .rp-stack {
     position: static;
     min-height: 0;
+    padding-top: 150px;
     gap: 12px;
-    overflow: hidden;
+    overflow: visible;
   }
-
-
   #view-replay #rp-sec-timeline {
     min-height: 0;
-    height: 100%;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    height: auto;
+    overflow: visible;
     padding-right: 8px;
   }
   #view-replay #rp-sec-timeline .timeline { padding-bottom: 18px; }
