@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2026-12-30",
   "data_date": "2026-12-30",
-  "captured_at": "2026-12-30T10:01:13.713Z",
-  "captured_at_local": "30/12/2026 18:01:13",
+  "captured_at": "2026-12-30T13:00:58.768Z",
+  "captured_at_local": "30/12/2026 21:00:58",
   "source": "github-actions",
-  "run_id": "52726447805",
+  "run_id": "52755204202",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 40,
@@ -213,9 +213,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 811,
-      "playtime_2weeks": 580,
-      "rtime_last_played": 1798349067,
+      "playtime_forever": 815,
+      "playtime_2weeks": 584,
+      "rtime_last_played": 1798631720,
       "origin": "owned"
     },
     "489830": {
@@ -286,7 +286,7 @@
       "name": "Slay the Spire",
       "img_icon_url": "33ea124ea8c03a9ce7012d34c3b348a351612fca",
       "playtime_forever": 32940,
-      "playtime_2weeks": 444,
+      "playtime_2weeks": 377,
       "rtime_last_played": 1798249732,
       "origin": "owned"
     },
@@ -492,9 +492,9 @@
       "appid": "2868840",
       "name": "Slay the Spire 2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "playtime_forever": 1661,
-      "playtime_2weeks": 682,
-      "rtime_last_played": 1798552328,
+      "playtime_forever": 1715,
+      "playtime_2weeks": 736,
+      "rtime_last_played": 1798631269,
       "origin": "owned"
     },
     "3009140": {
