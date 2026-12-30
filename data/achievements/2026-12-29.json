@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-29",
-  "captured_at": "2026-12-30T01:01:20.427Z",
-  "captured_at_local": "30/12/2026 09:01:20",
+  "captured_at": "2026-12-30T02:54:43.674Z",
+  "captured_at_local": "30/12/2026 10:54:43",
   "game_count": 34,
   "games": {
     "730": {
@@ -2406,7 +2406,7 @@
           "name": "我全都要",
           "desc": "使用50张不同的创意工坊壁纸",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/431960/09f51531c6243518225293fcdc81c8894ba7def6.jpg",
-          "percent": 54.8,
+          "percent": 54.7,
           "ts": 1642597954
         },
         {
