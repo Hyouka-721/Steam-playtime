@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2026-12-30T07:01:20.851Z",
+  "generated_at": "2026-12-30T10:01:34.267Z",
   "snapshot_date": "2026-12-30",
   "stats": {
     "unlocked": 929,
@@ -3386,7 +3386,7 @@
           "name": "自作自受",
           "desc": "在崩坏神庙利用环境困住一名敌人！",
           "icon": "img/ach/1aec079643aa1358a797645b946607ca73bbbea1.jpg",
-          "percent": 24.8,
+          "percent": 24.9,
           "ts": 1743915988,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/1aec079643aa1358a797645b946607ca73bbbea1.jpg"
         },
@@ -3395,7 +3395,7 @@
           "name": "天空陨落",
           "desc": "第一次到达崩坏神庙。",
           "icon": "img/ach/2854dd01996ca29935449c93b2cee578559fd5bb.jpg",
-          "percent": 33.2,
+          "percent": 33.3,
           "ts": 1743915971,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/2854dd01996ca29935449c93b2cee578559fd5bb.jpg"
         },
@@ -3458,7 +3458,7 @@
           "name": "无畏无惧",
           "desc": null,
           "icon": "img/ach/cdaaf22a606b42ea755271fa7af553e46bc3896e.jpg",
-          "percent": 13.9,
+          "percent": 14,
           "ts": 1743253462,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/cdaaf22a606b42ea755271fa7af553e46bc3896e.jpg"
         },
@@ -3503,7 +3503,7 @@
           "name": "干杯！",
           "desc": "第一次到达废弃酿酒厂！",
           "icon": "img/ach/40ceac56f4d531259009be5d96a1e66a2ffdb25d.jpg",
-          "percent": 26.6,
+          "percent": 26.5,
           "ts": 1743249344,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/40ceac56f4d531259009be5d96a1e66a2ffdb25d.jpg"
         },
@@ -3728,7 +3728,7 @@
           "name": "横冲直撞",
           "desc": "吸收牧羊符文。",
           "icon": "img/ach/91108f070ec4da405ad07b2c89320b284bbdd7d3.jpg",
-          "percent": 45.4,
+          "percent": 45.3,
           "ts": 1742826781,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/91108f070ec4da405ad07b2c89320b284bbdd7d3.jpg"
         },
@@ -3755,7 +3755,7 @@
           "name": "王国的末路",
           "desc": "打败国王之手！",
           "icon": "img/ach/1c9a2666a9da0fbf94f2a58359f89d427a185dc9.jpg",
-          "percent": 40.4,
+          "percent": 40.3,
           "ts": 1742614762,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/1c9a2666a9da0fbf94f2a58359f89d427a185dc9.jpg"
         },
@@ -3827,7 +3827,7 @@
           "name": "挫骨扬灰",
           "desc": "初次到达藏骨堂。",
           "icon": "img/ach/467a17f28c8b630c619c8d4047104966e4d9bc63.jpg",
-          "percent": 52.3,
+          "percent": 52.2,
           "ts": 1742554704,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/467a17f28c8b630c619c8d4047104966e4d9bc63.jpg"
         },
@@ -3854,7 +3854,7 @@
           "name": "摩擦摩擦",
           "desc": "吸收传送符文。",
           "icon": "img/ach/d83a5abc11563ffdf1c637ba17db372720d4a497.jpg",
-          "percent": 64.3,
+          "percent": 64.2,
           "ts": 1742530462,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d83a5abc11563ffdf1c637ba17db372720d4a497.jpg"
         },
@@ -3899,7 +3899,7 @@
           "name": "唯快不破！",
           "desc": "初次打开限时门。",
           "icon": "img/ach/e3d4dad3a4ca36e10c610676158519e3fa65b7b0.jpg",
-          "percent": 72.9,
+          "percent": 72.8,
           "ts": 1742462875,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/e3d4dad3a4ca36e10c610676158519e3fa65b7b0.jpg"
         },
@@ -6592,7 +6592,7 @@
           "name": "工程师 - 深渊",
           "desc": "使用工程师在深渊赢一场比赛",
           "icon": "img/ach/54c2281c619f3e1c4c31301184e91ed26351c45a.jpg",
-          "percent": 18.6,
+          "percent": 18.7,
           "ts": 1776576541,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/54c2281c619f3e1c4c31301184e91ed26351c45a.jpg"
         },
@@ -6601,7 +6601,7 @@
           "name": "学徒 - 深渊",
           "desc": "使用学徒在深渊赢一场比赛",
           "icon": "img/ach/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg",
-          "percent": 13.2,
+          "percent": 13.3,
           "ts": 1776511058,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg"
         },
@@ -6619,7 +6619,7 @@
           "name": "渔夫 - 深渊",
           "desc": "使用渔夫在深渊赢一场比赛",
           "icon": "img/ach/3139e7aed08fbac222c2e5384d4aa5187b7e9e6c.jpg",
-          "percent": 12.7,
+          "percent": 12.8,
           "ts": 1776428663,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/3139e7aed08fbac222c2e5384d4aa5187b7e9e6c.jpg"
         },
@@ -6664,7 +6664,7 @@
           "name": "魔像 - 深渊",
           "desc": "使用魔像在深渊赢一场比赛",
           "icon": "img/ach/12d08dc89bdb7ae3f4166eb1c62086658a5352c9.jpg",
-          "percent": 14.1,
+          "percent": 14.2,
           "ts": 1776168130,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/12d08dc89bdb7ae3f4166eb1c62086658a5352c9.jpg"
         },
@@ -6691,7 +6691,7 @@
           "name": "恶魔 - 深渊",
           "desc": "使用恶魔在深渊赢一场比赛",
           "icon": "img/ach/9afae46a8ad3fe2f2edce059a7bf6e21a6a21051.jpg",
-          "percent": 16.9,
+          "percent": 17,
           "ts": 1776052614,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/9afae46a8ad3fe2f2edce059a7bf6e21a6a21051.jpg"
         },
@@ -6772,7 +6772,7 @@
           "name": "网络主播 - 深渊",
           "desc": "使用网络主播在深渊赢一场比赛",
           "icon": "img/ach/20832d9ad3449378f071c2666f4e3898c1484b39.jpg",
-          "percent": 14.1,
+          "percent": 14.2,
           "ts": 1775449240,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/20832d9ad3449378f071c2666f4e3898c1484b39.jpg"
         },
@@ -6889,7 +6889,7 @@
           "name": "野人 - 深渊",
           "desc": "使用野人在深渊赢一场比赛",
           "icon": "img/ach/c5685b8f5f174b590bcb021d5dce3ac50a87c82f.jpg",
-          "percent": 13.2,
+          "percent": 13.3,
           "ts": 1774954154,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c5685b8f5f174b590bcb021d5dce3ac50a87c82f.jpg"
         },
@@ -6925,7 +6925,7 @@
           "name": "病人 - 深渊",
           "desc": "使用病人在深渊赢一场比赛",
           "icon": "img/ach/c151c6dfea42b7c49c11555c4d0e9a8d170124e0.jpg",
-          "percent": 13.1,
+          "percent": 13.2,
           "ts": 1774758267,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c151c6dfea42b7c49c11555c4d0e9a8d170124e0.jpg"
         },
@@ -6979,7 +6979,7 @@
           "name": "骑士 - 深渊",
           "desc": "使用骑士在深渊赢一场比赛",
           "icon": "img/ach/912d247d5454177b8325f9ab7728026616be8e1a.jpg",
-          "percent": 15.7,
+          "percent": 15.8,
           "ts": 1774436671,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/912d247d5454177b8325f9ab7728026616be8e1a.jpg"
         },
@@ -7015,7 +7015,7 @@
           "name": "法师 - 深渊",
           "desc": "使用法师在深渊赢一场比赛",
           "icon": "img/ach/7c137f698df724b83640368cd9b073782f1ba2ac.jpg",
-          "percent": 19.8,
+          "percent": 19.9,
           "ts": 1774175385,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7c137f698df724b83640368cd9b073782f1ba2ac.jpg"
         },
@@ -7024,7 +7024,7 @@
           "name": "游侠 - 深渊",
           "desc": "使用游侠在深渊赢一场比赛",
           "icon": "img/ach/7868803e77b2aa456ff4ca07029fd2e071e81077.jpg",
-          "percent": 19.5,
+          "percent": 19.6,
           "ts": 1774153398,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7868803e77b2aa456ff4ca07029fd2e071e81077.jpg"
         },
@@ -7078,7 +7078,7 @@
           "name": "狂人 - 深渊",
           "desc": "使用狂人在深渊赢一场比赛",
           "icon": "img/ach/bdb94853fe1cd68554fbfa593e385b72504b6d56.jpg",
-          "percent": 17,
+          "percent": 17.1,
           "ts": 1773738237,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/bdb94853fe1cd68554fbfa593e385b72504b6d56.jpg"
         },
@@ -7132,7 +7132,7 @@
           "name": "匪徒 - 碰撞区域",
           "desc": "使用匪徒在碰撞区域赢一场比赛",
           "icon": "img/ach/20c399c9377fa1cc1126821a9a113f25a9ca30c7.jpg",
-          "percent": 16.7,
+          "percent": 16.8,
           "ts": 1773466031,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/20c399c9377fa1cc1126821a9a113f25a9ca30c7.jpg"
         },
@@ -7627,7 +7627,7 @@
           "name": "大嗓门 - 碰撞区域",
           "desc": "使用大嗓门在碰撞区域赢一场比赛",
           "icon": "img/ach/3d7776136898b8087e30d804b6dbb51c332e6db5.jpg",
-          "percent": 25.8,
+          "percent": 25.9,
           "ts": 1766557029,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/3d7776136898b8087e30d804b6dbb51c332e6db5.jpg"
         },
@@ -7708,7 +7708,7 @@
           "name": "老叟 - 碰撞区域",
           "desc": "使用老叟在碰撞区域赢一场比赛",
           "icon": "img/ach/85c83c60e36e333514e4ab30002f2fec06c6eba0.jpg",
-          "percent": 22.4,
+          "percent": 22.5,
           "ts": 1766155720,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/85c83c60e36e333514e4ab30002f2fec06c6eba0.jpg"
         },
@@ -7807,7 +7807,7 @@
           "name": "盲目贪婪",
           "desc": "达到100%拾取范围",
           "icon": "img/ach/60705eb8f220f2da61c175779bbcde92d2000579.jpg",
-          "percent": 72.7,
+          "percent": 72.6,
           "ts": 1765968857,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/60705eb8f220f2da61c175779bbcde92d2000579.jpg"
         },
