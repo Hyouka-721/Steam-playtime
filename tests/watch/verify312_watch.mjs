@@ -89,15 +89,22 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
         .filter((s) => document.querySelector('#w-stats .st-panels').textContent.includes(s)),
       sectionHeads: document.querySelectorAll('#w-stats .st-songs h3, #w-stats [data-panel="top"]').length,
       sectionTitles: ['年度影视', '年度歌单'].filter((s) => document.body.innerText.includes(s)),
+      pairLayout: [...document.querySelectorAll('#w-stats .st-song-pair')]
+        .map((p) => p.querySelectorAll('.st-song-year').length),
       annual: [...document.querySelectorAll('#w-stats .st-song-year')].map((y) => {
         const img = y.querySelector('.st-top-img');
         const list = y.querySelector('.st-song-list');
         const pr = img.getBoundingClientRect(), lr = list.getBoundingClientRect();
+        const cvs = [...y.querySelectorAll('.st-song-cover')];
         return {
           year: y.dataset.year, songs: y.querySelectorAll('.st-song').length,
+          inSingle: y.parentElement.classList.contains('is-single'),
           leftOfSongs: pr.left < lr.left, aboveSongs: pr.bottom <= lr.top + 1,
           pickW: +pr.width.toFixed(1), pickH: +pr.height.toFixed(1),
-          listH: +lr.height.toFixed(1), hasImg: !!img
+          listH: +lr.height.toFixed(1), hasImg: !!img,
+          firstGap: +(cvs[0].getBoundingClientRect().left - pr.right).toFixed(1),
+          coverGaps: cvs.slice(1, 5).map((c, i) =>
+            +(c.getBoundingClientRect().left - cvs[i].getBoundingClientRect().right).toFixed(1))
         };
       }),
       songArtists: document.querySelectorAll('#w-stats .st-song-artist').length,
@@ -123,14 +130,19 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     d.rows.length === 5 && d.kpiLabels === 0 &&
     d.rows.every((r) => r.tip.includes('：') && r.tip.includes('（')) &&
     !d.hasPeak && d.overflow === 0, d);
-  ok(`${tag} B8 年度融合：海报在歌单之前、9 年×10 首齐全、桌面等高 / 窄屏上下堆叠`,
-    d.annual.length === 9 && d.annual.every((a) =>
+  ok(`${tag} B8 两年同行（奇数末年维持现状）：9 年×10 首齐全、等高、电影→歌单 32px / 歌单之间 10px`,
+    d.annual.length === 9 && d.pairLayout.length === 5 &&
+    d.pairLayout.every((n, i) => n === (i < 4 ? 2 : 1)) &&
+    d.annual.every((a) =>
       a.songs === 10 && a.hasImg &&
       (tag === '1440'
-        ? a.leftOfSongs && Math.abs(a.pickW - 150) <= 1 && Math.abs(a.pickH - 225) <= 1 &&
-          Math.abs(a.pickH - a.listH) <= 1
+        ? a.leftOfSongs && Math.abs(a.pickH - a.listH) <= 1 &&
+          (a.inSingle
+            ? Math.abs(a.pickW - 150) <= 1 && Math.abs(a.pickH - 225) <= 1
+            : Math.abs(a.pickH / a.pickW - 1.5) <= 0.02 &&
+              Math.abs(a.firstGap - 32) <= 1 && a.coverGaps.every((g) => Math.abs(g - 10) <= 1))
         : a.aboveSongs && Math.abs(a.pickW - 120) <= 1 && Math.abs(a.pickH - 180) <= 1)),
-    d.annual);
+    { pairs: d.pairLayout, sample: d.annual[0], single: d.annual[8] });
   ok(`${tag} B7 年度影视与年度歌单零背景填充、零盒壳`,
     d.boxes.every((b) => b.bg === 'rgba(0, 0, 0, 0)' && b.bgImg === 'none' &&
       b.border === '0px' && b.shadow === 'none' && b.pad === '0px'), d.boxes);

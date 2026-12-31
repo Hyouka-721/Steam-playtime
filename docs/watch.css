@@ -1666,3 +1666,36 @@ body.w-flip-lock { overflow: hidden; }
   #w-stats .st-song-cover { flex: none; width: 88px; height: 88px; }
   #w-stats .st-song-meta { display: block; line-height: 15px; }
 }
+
+/* ================= 两年共用一行（>1080） =================
+   解决一年独占整行时「电影海报→歌单 20px 太近、歌单封面之间 157~253px 太散」：
+   每年单元内海报列取 24%（2:3 竖版），与 5×2 歌单两行高度自然同步齐平；
+   电影海报→歌单固定 32px，歌单封面铺满各自列宽、列间仅 10px。
+   奇数剩下的最后一年 .is-single 不套这些规则，维持一年一行的原布局。 */
+@media (min-width: 1081px) {
+  #w-stats .st-song-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 12px;
+  }
+  #w-stats .st-song-pair.is-single { grid-template-columns: minmax(0, 1fr); }
+  #w-stats .st-song-pair:not(.is-single) .st-song-year { padding: 12px 0 16px; }
+  #w-stats .st-song-pair:not(.is-single) .st-song-year-head { margin-bottom: 10px; }
+  #w-stats .st-song-pair:not(.is-single) .st-song-year-k { font-size: 28px; }
+  #w-stats .st-song-pair:not(.is-single) .st-year-row {
+    grid-template-columns: 24% minmax(0, 1fr);
+    gap: 32px;
+  }
+  #w-stats .st-song-pair:not(.is-single) .st-top-item .st-top-img {
+    width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
+  }
+  #w-stats .st-song-pair:not(.is-single) .st-song-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px 10px;
+    align-content: space-between;
+  }
+  #w-stats .st-song-pair:not(.is-single) .st-song-cover {
+    flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1;
+  }
+}

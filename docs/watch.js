@@ -678,34 +678,44 @@
     var songTotal = songGroups.reduce(function (n, g) { return n + g.songs.length; }, 0);
     var pickByYear = {};
     picks.forEach(function (p) { pickByYear[p.year] = p; });
+    /* 两年共用一行（按倒序两两配对）；总年数为奇数时，最后一年 .is-single 独占一行、
+       维持一年一行的原布局，不压缩、不拆散。 */
+    var pairRows = [];
+    for (var gi = 0; gi < songGroups.length; gi += 2) {
+      pairRows.push(songGroups.slice(gi, gi + 2));
+    }
     var songsHtml = '<section class="st-songs" data-songs="annual" data-count="' + songTotal + '">' +
       (songGroups.length
-        ? songGroups.map(function (g) {
-            var pick = pickByYear[String(g.year)];
-            var it = pick && pick.it;
-            /* 年度影视海报补 srcset + sizes，复用 .w-grid 的 SIZES_ATTR 与 posterSrcset */
-            var topSrcset = it ? posterSrcset(it) : '';
-            var pickHtml = '<div class="st-top-item">' +
-              (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
-                    (topSrcset ? ' srcset="' + esc(topSrcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
-                    ' alt="" loading="lazy" decoding="async">'
-                  : '<span class="st-top-img"></span>') +
-              '</div>';
-            return '<div class="st-song-year" data-year="' + esc(g.year) + '">' +
-              '<div class="st-song-year-head"><h4 class="st-song-year-k">' + esc(g.year) + '</h4>' +
-                '<span class="st-year-line"></span></div>' +
-              '<div class="st-year-row">' + pickHtml +
-                '<ol class="st-song-list">' + g.songs.map(function (s, i) {
-                  return '<li class="st-song" data-index="' + (i + 1) + '">' +
-                    '<span class="st-song-cover">' +
-                      (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
-                    '</span>' +
-                    '<span class="st-song-meta">' +
-                      '<span class="st-song-title">' + esc(s.title) + '</span>' +
-                    '</span>' +
-                  '</li>';
-                }).join('') + '</ol>' +
-              '</div>' +
+        ? pairRows.map(function (rowGroups) {
+            return '<div class="st-song-pair' + (rowGroups.length === 1 ? ' is-single' : '') + '">' +
+              rowGroups.map(function (g) {
+                var pick = pickByYear[String(g.year)];
+                var it = pick && pick.it;
+                /* 年度影视海报补 srcset + sizes，复用 .w-grid 的 SIZES_ATTR 与 posterSrcset */
+                var topSrcset = it ? posterSrcset(it) : '';
+                var pickHtml = '<div class="st-top-item">' +
+                  (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
+                        (topSrcset ? ' srcset="' + esc(topSrcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
+                        ' alt="" loading="lazy" decoding="async">'
+                      : '<span class="st-top-img"></span>') +
+                  '</div>';
+                return '<div class="st-song-year" data-year="' + esc(g.year) + '">' +
+                  '<div class="st-song-year-head"><h4 class="st-song-year-k">' + esc(g.year) + '</h4>' +
+                    '<span class="st-year-line"></span></div>' +
+                  '<div class="st-year-row">' + pickHtml +
+                    '<ol class="st-song-list">' + g.songs.map(function (s, i) {
+                      return '<li class="st-song" data-index="' + (i + 1) + '">' +
+                        '<span class="st-song-cover">' +
+                          (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
+                        '</span>' +
+                        '<span class="st-song-meta">' +
+                          '<span class="st-song-title">' + esc(s.title) + '</span>' +
+                        '</span>' +
+                      '</li>';
+                    }).join('') + '</ol>' +
+                  '</div>' +
+                '</div>';
+              }).join('') +
             '</div>';
           }).join('')
         : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称，稍后补上</p>') +

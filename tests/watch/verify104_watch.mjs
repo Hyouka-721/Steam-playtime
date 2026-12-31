@@ -285,32 +285,46 @@ ok(`D1 真实 songs.json 与页面一致（${realYears.length ? '已录入，验
 ok('D2 真实数据态零 JS 异常、无横向溢出', errs.length === 0 && d.ov === 0, `err=${errs.length} ov=${d.ov}`);
 
 if (realYears.length) {
-  const wall = await p2.evaluate(() => [...document.querySelectorAll('.st-song-year')].map((g) => {
+  const { wall, pairLayout } = await p2.evaluate(() => ({
+    pairLayout: [...document.querySelectorAll('.st-song-pair')]
+      .map((p) => p.querySelectorAll('.st-song-year').length),
+    wall: [...document.querySelectorAll('.st-song-year')].map((g) => {
     const k = g.querySelector('.st-song-year-k');
     const line = g.querySelector('.st-year-line');
     const pick = g.querySelector('.st-top-item').getBoundingClientRect();
     const list = g.querySelector('.st-song-list').getBoundingClientRect();
+    const cvs = [...g.querySelectorAll('.st-song-cover')];
     return {
       year: g.dataset.year,
+      inSingle: g.parentElement.classList.contains('is-single'),
       text: k.textContent,
       color: getComputedStyle(k).color,
       bgImage: getComputedStyle(line).backgroundImage,
       fontSize: parseFloat(getComputedStyle(k).fontSize),
       pickLeft: +pick.left.toFixed(1), pickW: +pick.width.toFixed(1), pickH: +pick.height.toFixed(1),
       listLeft: +list.left.toFixed(1), listH: +list.height.toFixed(1),
+      firstGap: +(cvs[0].getBoundingClientRect().left - pick.right).toFixed(1),
+      coverGaps: cvs.slice(1, 5).map((c, i) =>
+        +(c.getBoundingClientRect().left - cvs[i].getBoundingClientRect().right).toFixed(1)),
       cols: getComputedStyle(g.querySelector('.st-song-list')).gridTemplateColumns.split(' ').length
     };
+    })
   }));
   const bigYear = wall.every((g) => g.text === g.year && g.fontSize >= 24);
   const sameColor = wall.every((g) => g.bgImage.includes(g.color));
   const distinct = wall.every((g, i) => i === 0 || g.color !== wall[i - 1].color);
-  const merged = wall.every((g) => g.pickLeft < g.listLeft && g.cols === 5 &&
-    Math.abs(g.pickW - 150) <= 1 && Math.abs(g.pickH - 225) <= 1 &&
-    Math.abs(g.pickH - g.listH) <= 1.5);
-  ok('D3 融合视觉：大号纯年份、横线与年份同色、相邻年份不同色、左竖海报完整不裁且与 5×2 两行等高',
+  const merged = pairLayout.length === Math.ceil(wall.length / 2) &&
+    pairLayout.every((n, i) => n === (i < pairLayout.length - 1 || wall.length % 2 === 0 ? 2 : 1)) &&
+    wall.every((g) => g.pickLeft < g.listLeft && g.cols === 5 &&
+      Math.abs(g.pickH - g.listH) <= 1.5 &&
+      (g.inSingle
+        ? Math.abs(g.pickW - 150) <= 1 && Math.abs(g.pickH - 225) <= 1
+        : Math.abs(g.pickH / g.pickW - 1.5) <= 0.02 &&
+          Math.abs(g.firstGap - 32) <= 1 && g.coverGaps.every((gap) => Math.abs(gap - 10) <= 1)));
+  ok('D3 融合视觉：两年一行（奇数末年维持现状）、年份同色横线、竖海报不裁且与两行等高、电影→歌单 32px / 歌单间 10px',
     bigYear && sameColor && distinct && merged,
-    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} ` +
-    wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/listH=${g.listH}/cols=${g.cols}`).join(' '));
+    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} pairs=${pairLayout} ` +
+    wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/gap=${g.firstGap}/${g.coverGaps}/listH=${g.listH}`).join(' '));
 }
 
 await browser.close();
