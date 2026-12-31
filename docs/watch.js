@@ -644,20 +644,12 @@
       { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
       { k: '峰值月份', v: topMonthN ? topMonthK.replace('月', ' 月') : '—', u: '' }
     ];
-    /* 编辑式画布（方案 B）：第一张卡升为主指标 + 一句摘要，其余 5 张降为无框细指标带。
+    /* 编辑式画布（方案 B）：第一张卡升为主指标，其余 5 张降为无框细指标带。
        DOM 仍保留 6 张 .st-card 与 .st-k/.st-v/.st-u，旧判据不受影响。 */
-    var spanText = dayList.length
-      ? dayList[0].slice(0, 4) + ' – ' + dayList[dayList.length - 1].slice(0, 4)
-      : '全部年份';
-    var summaryHtml = '<div class="st-summary">跨越 <b>' + esc(spanText) + '</b> · <b>' +
-      Object.keys(daySet).length + '</b> 个观影日<br>平均评分 <b>' + (rated.length ? avg.toFixed(2) : '—') +
-      '</b> · 观影密度 <b>' + (dayList.length ? density.toFixed(1) : '—') + '%</b> · 最高月份 <b>' +
-      (topMonthN ? esc(topMonthK.replace('月', ' 月')) + '（' + topMonthN + ' 部）' : '—') + '</b></div>';
     var cardHtml = '<div class="st-cards">' + cards.map(function (c, idx) {
       if (idx === 0) {
         return '<div class="st-card is-hero"><div class="st-hero-main"><span class="st-k">' + esc(c.k) + '</span>' +
-          '<div class="st-hero-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div>' +
-          summaryHtml + '</div>';
+          '<div class="st-hero-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div></div>';
       }
       return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
         '<div class="st-card-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div>';

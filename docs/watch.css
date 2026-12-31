@@ -900,10 +900,9 @@ select.w-input { cursor: pointer; }
   /* A4：年报面板在 ≤860 收成两列卡片 / 单列图表。
      ⚠️ 年报基础样式写在文件末尾（晚于本块），必须加 .w-stats 前缀提高特异性，
         否则同特异性的基础规则会反过来把断点覆盖掉（实测 390 下卡片退回 4 列）。 */
-  /* 方案 B 编辑式画布：主指标摘要竖排、细指标 2 列、四面板单列；
+  /* 方案 B 编辑式画布：主指标竖排、细指标 2 列、四面板单列；
      用 #w-stats 提特异性，压过文件末尾同属性的桌面覆盖规则 */
   #w-stats .st-card.is-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
-  #w-stats .st-summary { padding-bottom: 0; }
   #w-stats .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
   #w-stats .st-panels { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   #w-stats .st-panels .st-panel[data-panel] { grid-area: auto; }
@@ -1555,8 +1554,6 @@ body.w-flip-lock { overflow: hidden; }
 .w-stats .st-hero-num { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
 .w-stats .st-hero-num .st-v { margin-left: 0; font-size: 62px; font-weight: 600; line-height: 1; color: var(--accent); }
 .w-stats .st-hero-num .st-u { font-size: 15px; color: var(--text-dim); }
-.w-stats .st-summary { flex: 1; padding-bottom: 8px; font-size: 13px; line-height: 1.8; color: var(--text-dim); }
-.w-stats .st-summary b { color: var(--text-strong); font-weight: 500; }
 .w-stats .st-card:not(.is-hero) .st-k { font-size: 11px; color: var(--text-faint); letter-spacing: .5px; }
 .w-stats .st-card:not(.is-hero) .st-card-num { display: flex; align-items: baseline; gap: 2px; margin-top: 2px; }
 .w-stats .st-card:not(.is-hero) .st-v { margin-left: 0; font-size: 24px; font-weight: 500; color: var(--text); }
