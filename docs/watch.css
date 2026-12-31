@@ -902,7 +902,7 @@ select.w-input { cursor: pointer; }
         否则同特异性的基础规则会反过来把断点覆盖掉（实测 390 下卡片退回 4 列）。 */
   /* 方案 B 编辑式画布：主指标独占一行、细指标 2 列、四面板单列；
      用 #w-stats 提特异性，压过文件末尾同属性的桌面覆盖规则 */
-  #w-stats .st-card.is-hero { flex-direction: column; align-items: flex-start; gap: 12px; grid-column: 1 / -1; margin-right: 0; }
+  #w-stats .st-card.is-hero { flex-direction: column; align-items: flex-start; gap: 12px; grid-column: 1 / -1; }
   #w-stats .st-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
   #w-stats .st-panels { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   #w-stats .st-panels .st-panel[data-panel] { grid-area: auto; }
@@ -1527,7 +1527,8 @@ body.w-flip-lock { overflow: hidden; }
 .w-stats .st-cards {
   display: flex;
   align-items: flex-end;
-  gap: 0 32px;
+  justify-content: space-between;
+  gap: 0 24px;
   margin-bottom: 0;
 }
 .w-stats .st-card {
@@ -1540,10 +1541,10 @@ body.w-flip-lock { overflow: hidden; }
   border-radius: 0;
   box-shadow: none;
 }
-/* 主指标与细指标带分组：先留 56px 专属空白（叠加 .st-cards 的 32px gap 共 88px），
-   4 项细指标在右侧等宽排布，避免「144 部」与「平均评分」视觉贴靠 */
-.w-stats .st-card.is-hero { flex: 0 0 auto; margin-right: 56px; }
-.w-stats .st-card:not(.is-hero) { flex: 1 1 0; }
+/* 5 项按内容宽度排布、由 space-between 均分间隙：主指标与 4 细指标之间、
+   以及 4 细指标彼此之间视觉间距完全相等，且全部底边齐平 */
+.w-stats .st-card.is-hero,
+.w-stats .st-card:not(.is-hero) { flex: 0 0 auto; }
 .w-stats .st-hero-main { flex: none; }
 .w-stats .st-hero-main .st-k { font-size: 12px; letter-spacing: .8px; }
 .w-stats .st-hero-num { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }

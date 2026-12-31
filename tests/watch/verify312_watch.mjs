@@ -11,18 +11,24 @@ const ok = (n, c, x) => {
 const html = fs.readFileSync('docs/watch.html', 'utf8');
 const js = fs.readFileSync('docs/watch.js', 'utf8');
 const css = fs.readFileSync('docs/watch.css', 'utf8');
+const motionJs = fs.readFileSync('docs/motion.js', 'utf8');
+const indexHtml = fs.readFileSync('docs/index.html', 'utf8');
 
 console.log('== A 静态 ==');
-ok(`A1 版本串 watch.js\?v=${V('watch.js')} / watch.css\?v=${V('watch.css')}`,
+ok(`A1 版本串 watch.js\?v=${V('watch.js')} / watch.css\?v=${V('watch.css')} / motion.js\?v=${V('motion.js')}`,
   new RegExp(String.raw`src="watch\.js\?v=${V('watch.js')}"`).test(html) &&
-  new RegExp(String.raw`href="watch\.css\?v=${V('watch.css')}"`).test(html));
+  new RegExp(String.raw`href="watch\.css\?v=${V('watch.css')}"`).test(html) &&
+  new RegExp(String.raw`src="motion\.js\?v=${V('motion.js')}"`).test(html) &&
+  new RegExp(String.raw`'motion\.js\?v=${V('motion.js')}'`).test(indexHtml));
 const jsCode = js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const cssCode = css.replace(/\/\*[\s\S]*?\*\//g, '');
 ok('A2 峰值月份与摘要已移除（去注释判据）',
   !/峰值月份|topMonthK|topMonthN|st-summary/.test(jsCode) && !/st-summary/.test(cssCode));
-ok('A3 桌面统计行改为 flex 底边对齐、≤860 退回两列栅格',
-  /\.w-stats \.st-cards \{[^}]*display: flex;[^}]*align-items: flex-end;/.test(css) &&
+ok('A3 桌面统计行 flex 等距底边对齐、≤860 退回两列栅格',
+  /\.w-stats \.st-cards \{[^}]*display: flex;[^}]*align-items: flex-end;[^}]*justify-content: space-between;/.test(css) &&
   /#w-stats \.st-cards \{ display: grid; grid-template-columns: repeat\(2,/.test(css));
+ok('A4 motion.js 已将 .tl-item 排除出入场选择器',
+  /var SEL = '\.st-panel';/.test(motionJs) && !/var SEL = [^;]*\.tl-item/.test(motionJs));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -34,11 +40,20 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
   p.on('pageerror', (e) => errs.push(tag + ':' + String(e)));
   await p.goto('http://127.0.0.1:8895/watch.html?t=' + Date.now(), { waitUntil: 'load', timeout: 45000 });
   await p.waitForSelector('#w-grid .poster', { timeout: 45000 });
+  if (tag === '1440') {
+    await p.evaluate(() => {
+      window.__opSamples = [];
+      window.__opTimer = setInterval(() => {
+        const el = document.querySelector('#w-tl .tl-item');
+        if (el) window.__opSamples.push({ op: +getComputedStyle(el).opacity, rv: el.classList.contains('rv') });
+      }, 25);
+    });
+  }
   await p.click('#w-avatar');
   await p.waitForSelector('#w-tl .tl-item', { timeout: 45000 });
   await p.click('#w-avatar');
   await p.waitForSelector('#w-stats .st-card', { timeout: 25000 });
-  await p.waitForTimeout(300);
+  await p.waitForTimeout(tag === '1440' ? 1300 : 300);
   const d = await p.evaluate(() => {
     const cards = [...document.querySelectorAll('#w-stats .st-card')];
     return {
@@ -64,10 +79,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       d.layout === 'flex' && nums.every((n) => Math.abs(n - nums[0]) <= 0.6) &&
       d.rows.every((r) => Math.abs(r.bottom - d.rows[0].bottom) <= 0.6) &&
       d.rows.slice(1).every((r) => r.left > d.rows[0].left), nums);
-    const gapMain = +(d.rows[1].left - d.rows[0].right).toFixed(1);
-    const gapSub = +(d.rows[2].left - d.rows[1].right).toFixed(1);
-    ok('1440 B2b 主指标与细指标带留白明显大于细指标间距',
-      gapMain >= 80 && gapMain > gapSub * 2, { gapMain, gapSub });
+    const gaps = d.rows.slice(1).map((r, i) => +(r.left - d.rows[i].right).toFixed(1));
+    ok('1440 B2b 5 项之间间距完全等分（space-between）',
+      gaps.every((g) => g > 100 && Math.abs(g - gaps[0]) <= 1), gaps);
+    const flash = await p.evaluate(() => { clearInterval(window.__opTimer); return window.__opSamples; });
+    ok('1440 B2c 首次进时间轴无 opacity 闪烁、条目不挂 .rv',
+      flash.length > 10 && flash.every((x) => x.op === 1 && !x.rv),
+      { samples: flash.length, dips: flash.filter((x) => x.op < 0.99 || x.rv).length });
   } else {
     ok('390 B3 主指标独占首行、4 细指标两列不挤压',
       d.layout === 'grid' && d.rows[0].bottom < d.rows[1].top &&

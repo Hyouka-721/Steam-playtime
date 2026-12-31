@@ -1,5 +1,5 @@
 /* motion.js — 滚动错峰淡入（卡片/榜单行退出动画）
- * 只给 .tl-item / .st-panel 这类滚动区元素加 .rv，临近视口时加 .in。
+ * 只给 .st-panel 这类滚动区元素加 .rv，临近视口时加 .in。
  * ⚠️ 不碰 .poster（摘除入场动画，此前连 w-fade-in 一并删除），
  *    不碰标题/页眉（verify56/58/133）。
  * reduced-motion 直接跳过绑定，元素保持可见。
@@ -21,7 +21,11 @@
      若重新挂 .rv(opacity:0) 再等 IO 加 .in，就是用户看到的「黑屏闪一下」。
      index 站首页的 .st-panel 不在此容器内，滚动淡入照旧。 */
   var SKIP = '#w-stats .st-panel';
-  var SEL = '.tl-item, .st-panel';
+  /* .tl-item 不加入场：时间轴是首次点史蒂夫切换后才 renderTimeline 生成 144 条，
+     500ms 轮询 bind() 给**已经显示**的条目补挂 .rv(opacity:0)、再由 IO 逐条淡入，
+     肉眼就是「先出现 → 突然变透明 → 再淡入」的闪烁，且只有第一次会触发
+     （轮询 6 秒后停止）。与 watch.js flipPaint「时间轴切换保持瞬切」的契约一致。 */
+  var SEL = '.st-panel';
 
   function observe(nodes, margin) {
     if (!nodes.length) return;
@@ -49,7 +53,7 @@
       }
       if (el.classList.contains('rv')) return;
       el.classList.add('rv');
-      // 选择器内元素（时间轴条目、年报面板）一律用 flat（纯 opacity），不做位移。
+      // 选择器内元素（首页年报面板）一律用 flat（纯 opacity），不做位移。
       el.classList.add('flat');
       nodes.push(el);
     });
