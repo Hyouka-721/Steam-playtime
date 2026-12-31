@@ -39,9 +39,11 @@ ok('A8 年度影视与年度歌单按年融合（方案 A 紧凑版）：无独�
   /#w-stats \.st-year-row \{[^}]*grid-template-columns: 150px minmax\(0, 1fr\)/.test(css) &&
   /#w-stats \.st-top-item \.st-top-img \{[^}]*width: 150px; height: 225px/.test(css) &&
   /#w-stats \.st-song-list \{[^}]*repeat\(5, minmax\(0, 1fr\)\)/.test(css));
-ok('A9 歌名金色居中覆盖封面、年度下方灰线已删、末年也占半行',
+ok('A9 歌名金色（首行在封面下方、次行在封面上方）、年度下方灰线已删、末年也占半行',
   /\.st-song-title \{[^}]*color: var\(--accent\);/.test(css) &&
   /\.st-song-meta \{[^}]*position: absolute;[^}]*align-items: center;/.test(css) &&
+  /#w-stats \.st-song:nth-child\(-n\+5\) \.st-song-meta \{ top: calc\(100% \+ 3px\); \}/.test(css) &&
+  /#w-stats \.st-song:nth-child\(n\+6\) \.st-song-meta \{ bottom: calc\(100% \+ 3px\); \}/.test(css) &&
   /#w-stats \.st-song-year \{[^}]*border-top: 0;/.test(css) &&
   /#w-stats \.st-song-pair \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/.test(css) &&
   !/#w-stats \.st-song-pair\.is-single \{ grid-template-columns: minmax/.test(css));
@@ -118,12 +120,26 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       songArtists: document.querySelectorAll('#w-stats .st-song-artist').length,
       songMetaOpacity: +getComputedStyle(document.querySelector('#w-stats .st-song-meta')).opacity,
       songTitleColor: getComputedStyle(document.querySelector('#w-stats .st-song-title')).color,
-      songTitleOverCover: (() => {
-        const li = document.querySelector('#w-stats .st-song');
-        const c = li.querySelector('.st-song-cover').getBoundingClientRect();
-        const m = li.querySelector('.st-song-meta').getBoundingClientRect();
-        return Math.abs((m.top + m.height / 2) - (c.top + c.height / 2)) <= 1 &&
-          Math.abs((m.left + m.width / 2) - (c.left + c.width / 2)) <= 1;
+      songTitleSides: [...document.querySelector('#w-stats .st-song-year').querySelectorAll('.st-song')]
+        .map((li) => {
+          const c = li.querySelector('.st-song-cover').getBoundingClientRect();
+          const m = li.querySelector('.st-song-meta').getBoundingClientRect();
+          const centered = Math.abs((m.left + m.width / 2) - (c.left + c.width / 2)) <= 1;
+          if (!centered) return 'off-center';
+          if (m.top >= c.bottom - 1 && m.top - c.bottom <= 6) return 'below';
+          if (m.bottom <= c.top + 1 && c.top - m.bottom <= 6) return 'above';
+          if (Math.abs((m.top + m.height / 2) - (c.top + c.height / 2)) <= 1) return 'over';
+          return 'other';
+        }),
+      coverAlign: (() => {
+        const y = document.querySelector('#w-stats .st-song-year');
+        const p = y.querySelector('.st-top-img').getBoundingClientRect();
+        const cvs = [...y.querySelectorAll('.st-song-cover')].map((c) => c.getBoundingClientRect());
+        return {
+          row1TopDiff: +(cvs[0].top - p.top).toFixed(1),
+          row2BottomDiff: +(cvs[9].bottom - p.bottom).toFixed(1),
+          titleGap: +(cvs[5].top - 3 - 15 - (cvs[0].bottom + 3 + 15)).toFixed(1)
+        };
       })(),
       grayBorders: [...document.querySelectorAll('#w-stats .st-song-year')]
         .filter((y) => getComputedStyle(y).borderTopWidth !== '0px').length,
@@ -165,10 +181,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     d.bars > 0 && d.pieRows > 0,
     { heads: d.panelHeads, titles: d.panelTitles, sectionHeads: d.sectionHeads,
       sectionTitles: d.sectionTitles, bars: d.bars, pieRows: d.pieRows });
-  ok(`${tag} B9 歌单已删歌手、歌名金色居中覆盖封面且默认隐藏`,
-    d.songArtists === 0 && d.songTitleOverCover &&
+  ok(`${tag} B9 歌单已删歌手、歌名金色且默认隐藏；${tag === '1440' ? '首行在封面下方、次行在封面上方，两行封面与电影海报顶/底齐平' : '窄屏仍居中覆于封面'}`,
+    d.songArtists === 0 && d.songTitleSides.length === 10 &&
+    d.songTitleSides.every((s, i) => s === (tag === '1440' ? (i < 5 ? 'below' : 'above') : 'over')) &&
+    (tag !== '1440' || (Math.abs(d.coverAlign.row1TopDiff) <= 1 &&
+      Math.abs(d.coverAlign.row2BottomDiff) <= 1 && d.coverAlign.titleGap > 6)) &&
     d.songTitleColor === 'rgb(232, 176, 75)' && d.songMetaOpacity === 0,
-    { artists: d.songArtists, overCover: d.songTitleOverCover,
+    { artists: d.songArtists, sides: d.songTitleSides.join('/'), align: d.coverAlign,
       color: d.songTitleColor, opacity: d.songMetaOpacity });
   if (tag === '1440') {
     const nums = d.rows.map((r) => r.numBottom);

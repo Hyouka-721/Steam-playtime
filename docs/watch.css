@@ -1655,7 +1655,8 @@ body.w-flip-lock { overflow: hidden; }
 
 /* ================= 年度影视 + 年度歌单融合（方案 A 紧凑版，>480） =================
    每年一行：年份大数字 + 彩色渐淡横线作行头；左 150×225 竖海报（2:3 完整不裁），
-   右 10 首歌 5×2 两行（88px 封面 + 悬停居中显现的金色歌名），两行总高与海报严格齐平。
+   右 10 首歌 5×2 两行（88px 封面，第一行歌名在封面下方、第二行在封面上方，悬停显金色），
+   两行封面顶/底与海报严格齐平。
    DOM 仍是单个 .st-songs section，不挂 data-panel、不借 .st-panel 类。 */
 @media (min-width: 481px) {
   #w-stats .st-songs { padding-top: 0; }
@@ -1671,7 +1672,15 @@ body.w-flip-lock { overflow: hidden; }
   #w-stats .st-song-list { grid-column: auto; grid-row: auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 12px; align-content: space-between; }
   #w-stats .st-song { flex-direction: column; align-items: stretch; gap: 4px; }
   #w-stats .st-song-cover { flex: none; width: 88px; height: 88px; }
-  #w-stats .st-song-meta { display: flex; }
+  /* 歌名移到封面外侧、落进两行之间的空隙：第一行在封面下方、第二行在封面上方，
+     两行封面顶/底与电影海报严格齐平；默认隐藏，悬停/聚焦金色显现。 */
+  #w-stats .st-song-meta {
+    top: auto; bottom: auto; aspect-ratio: auto;
+    height: 15px; padding: 0 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #w-stats .st-song:nth-child(-n+5) .st-song-meta { top: calc(100% + 3px); }
+  #w-stats .st-song:nth-child(n+6) .st-song-meta { bottom: calc(100% + 3px); }
 }
 
 /* ================= 两年共用一行（>1080） =================

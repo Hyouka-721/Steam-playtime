@@ -91,6 +91,8 @@ ok('A6 CSS：封面 1:1 + 音符占位 + 歌名省略号、默认隐藏悬停显
   /\.st-song-title \{[^}]*color: var\(--accent\);[^}]*text-overflow: ellipsis/.test(css) &&
   /\.st-song-meta \{[^}]*position: absolute;[^}]*align-items: center;[^}]*opacity: 0;/.test(css) &&
   /\.st-song:hover \.st-song-meta[^{]*\{[^}]*opacity: 1;/.test(css) &&
+  /#w-stats \.st-song:nth-child\(-n\+5\) \.st-song-meta \{ top: calc\(100% \+ 3px\); \}/.test(css) &&
+  /#w-stats \.st-song:nth-child\(n\+6\) \.st-song-meta \{ bottom: calc\(100% \+ 3px\); \}/.test(css) &&
   /#w-stats \.st-song-year \{[^}]*border-top: 0;/.test(css) &&
   !/\.st-song-artist\s*\{/.test(css) &&
   !/\.st-song[^{]*\{[^}]*border-radius: \d+px/.test(css) &&
@@ -165,12 +167,14 @@ const r = await page.evaluate(() => {
       idx: li.getAttribute('data-index'),
       title: (li.querySelector('.st-song-title') || {}).textContent || '',
       hasArtist: !!li.querySelector('.st-song-artist'),
-      titleOverCover: (() => {
+      titleSide: (() => {
         const c = li.querySelector('.st-song-cover'), m = li.querySelector('.st-song-meta');
-        if (!c || !m) return false;
+        if (!c || !m) return '';
         const cr = c.getBoundingClientRect(), mr = m.getBoundingClientRect();
-        return Math.abs((mr.top + mr.height / 2) - (cr.top + cr.height / 2)) <= 1 &&
-          Math.abs((mr.left + mr.width / 2) - (cr.left + cr.width / 2)) <= 1;
+        if (Math.abs((mr.left + mr.width / 2) - (cr.left + cr.width / 2)) > 1) return 'off-center';
+        if (mr.top >= cr.bottom - 1 && mr.top - cr.bottom <= 6) return 'below';
+        if (mr.bottom <= cr.top + 1 && cr.top - mr.bottom <= 6) return 'above';
+        return 'over';
       })(),
       hasImg: !!li.querySelector('img.st-song-img'),
       src: (li.querySelector('img.st-song-img') || {}).getAttribute
@@ -202,12 +206,13 @@ ok('B2 造数两个年份按倒序渲染，每组 10 首、标题只有「年份
   r.groups.every((g) => g.items.length === 10 && g.label.includes(g.year) && !/首/.test(g.label)),
   r.groups.map((g) => `${g.year}:${g.items.length}:${g.label}`).join(' '));
 
-ok('B3 每首只留封面节点与歌名（歌手已删、歌名在封面正中），序号 1~10 递增',
+ok('B3 每首只留封面节点与歌名（歌手已删、首行歌名在封面下方、次行在封面上方），序号 1~10 递增',
   r.groups.flatMap((g) => g.items).every((it, i) =>
-    it.idx === String((i % 10) + 1) && it.title && !it.hasArtist && it.titleOverCover) &&
+    it.idx === String((i % 10) + 1) && it.title && !it.hasArtist &&
+    it.titleSide === (i % 10 < 5 ? 'below' : 'above')) &&
   r.groups[0].items[0].title === '封面正常' &&
   r.groups[0].items[9].title === '曲十' && r.groups[1].items[0].title === '旧年曲1',
-  r.groups[0].items.slice(0, 3).map((x) => x.title + '/' + x.titleOverCover).join(' '));
+  r.groups[0].items.map((x) => x.titleSide).join('/'));
 
 ok('B4 封面四种分支：正常图/data URI 保留、留空与伪协议不生成 img、外链与本地路径都渲染',
   r.groups[0].items[0].hasImg && /^data:image\/png/.test(r.groups[0].items[0].src) &&
