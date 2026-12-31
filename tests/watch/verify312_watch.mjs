@@ -34,6 +34,9 @@ ok('A5 四块统计图面板的标题文字已删除',
 ok('A6 年度影视与年度歌单已去除背景填充与盒壳',
   /\.w-stats \.st-panel\.st-top,\s*\.w-stats \.st-songs \{[^}]*background: none;[^}]*border: 0;/.test(css) &&
   /\.st-songs \{[^}]*margin-top: 14px;[^}]*background: none/.test(css));
+ok('A7 方案 C：5 个 KPI 可见标签已删、口径入 title；年度影视与年度歌单标题已删',
+  !/<span class="st-k">/.test(js) && /var tip = esc\(c\.k \+ '：'/.test(js) &&
+  !/<h3>年度影视<\/h3>/.test(js) && !/<h3>年度歌单<\/h3>/.test(js));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -66,17 +69,21 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
         const r = c.getBoundingClientRect();
         const vr = c.querySelector('.st-v').getBoundingClientRect();
         return {
-          k: c.querySelector('.st-k').textContent,
+          k: c.getAttribute('aria-label') || '',
+          tip: c.getAttribute('title') || '',
           top: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1),
           numBottom: +vr.bottom.toFixed(1), left: +r.left.toFixed(1), right: +r.right.toFixed(1)
         };
       }),
+      kpiLabels: document.querySelectorAll('#w-stats .st-k').length,
       layout: getComputedStyle(document.querySelector('#w-stats .st-cards')).display,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       hasPeak: document.body.innerText.includes('峰值月份'),
       panelHeads: document.querySelectorAll('#w-stats .st-panels .st-panel h3').length,
       panelTitles: ['月度分布', '评分区间', '国别构成', '逐年趋势']
         .filter((s) => document.querySelector('#w-stats .st-panels').textContent.includes(s)),
+      sectionHeads: document.querySelectorAll('#w-stats .st-panel.st-top h3, #w-stats .st-songs h3').length,
+      sectionTitles: ['年度影视', '年度歌单'].filter((s) => document.body.innerText.includes(s)),
       bars: document.querySelectorAll('#w-stats .st-panels .st-bar').length,
       pieRows: document.querySelectorAll('#w-stats .st-panels .st-row--pie').length,
       boxes: ['.st-panel.st-top', '.st-songs'].map((s) => {
@@ -89,14 +96,19 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       })
     };
   });
-  ok(`${tag} B1 5 张卡、无峰值月份、零横向溢出`,
-    d.rows.length === 5 && !d.hasPeak && d.overflow === 0, d);
+  ok(`${tag} B1 5 张卡、方案 C 无可见标签且口径入 title、无峰值月份、零横向溢出`,
+    d.rows.length === 5 && d.kpiLabels === 0 &&
+    d.rows.every((r) => r.tip.includes('：') && r.tip.includes('（')) &&
+    !d.hasPeak && d.overflow === 0, d);
   ok(`${tag} B7 年度影视与年度歌单零背景填充、零盒壳`,
     d.boxes.every((b) => b.bg === 'rgba(0, 0, 0, 0)' && b.bgImg === 'none' &&
       b.border === '0px' && b.shadow === 'none' && b.pad === '0px'), d.boxes);
-  ok(`${tag} B6 四面板标题全删、柱状图与图例仍完整`,
-    d.panelHeads === 0 && d.panelTitles.length === 0 && d.bars > 0 && d.pieRows > 0,
-    { heads: d.panelHeads, titles: d.panelTitles, bars: d.bars, pieRows: d.pieRows });
+  ok(`${tag} B6 四面板与年度影视/歌单标题全删、柱状图与图例仍完整`,
+    d.panelHeads === 0 && d.panelTitles.length === 0 &&
+    d.sectionHeads === 0 && d.sectionTitles.length === 0 &&
+    d.bars > 0 && d.pieRows > 0,
+    { heads: d.panelHeads, titles: d.panelTitles, sectionHeads: d.sectionHeads,
+      sectionTitles: d.sectionTitles, bars: d.bars, pieRows: d.pieRows });
   if (tag === '1440') {
     const nums = d.rows.map((r) => r.numBottom);
     ok('1440 B2 主指标与 4 细指标同排且数字下端严格平齐',

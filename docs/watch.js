@@ -630,20 +630,24 @@
       ? Math.round((new Date(dayList[dayList.length - 1]) - new Date(dayList[0])) / 86400000) + 1 : 0;
     var density = dayList.length && spanDays ? dayList.length / spanDays * 100 : 0;
     var cards = [
-      { k: '记录总数', v: String(items.length), u: '部' },
-      { k: '平均评分', v: rated.length ? avg.toFixed(2) : '—', u: '分' },
-      { k: '≥8 分占比', v: rated.length ? highPct.toFixed(1) : '—', u: '%' },
-      { k: '观影天数', v: String(Object.keys(daySet).length), u: '天' },
-      { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' }
+      { k: '记录总数', v: String(items.length), u: '部', tip: '已记录的观影条目总数' },
+      { k: '平均评分', v: rated.length ? avg.toFixed(2) : '—', u: '分', tip: '所有已评分条目的平均分，10 分制' },
+      { k: '≥8 分占比', v: rated.length ? highPct.toFixed(1) : '—', u: '%', tip: '8 分及以上条目占已评分条目的比例' },
+      { k: '观影天数', v: String(Object.keys(daySet).length), u: '天', tip: '有观影记录的自然日天数' },
+      { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%', tip: '观影天数 ÷ 首末条记录跨度天数，含首尾' }
     ];
     /* 编辑式画布（方案 B）：第一张卡升为主指标，其余 4 张为无框细指标，同排下端齐平。
-       DOM 保留 5 张 .st-card 与 .st-k/.st-v/.st-u，旧判据不受影响。 */
+       按用户要求采用「方案 C」：删掉 5 个 .st-k 可见标签，只留数字与单位；
+       名称与口径移入 title / aria-label，悬停或读屏仍可查。DOM 保留 5 张 .st-card。 */
     var cardHtml = '<div class="st-cards">' + cards.map(function (c, idx) {
+      var tip = esc(c.k + '：' + c.v + ' ' + c.u + '（' + c.tip + '）');
+      var label = esc(c.k + ' ' + c.v + ' ' + c.u);
       if (idx === 0) {
-        return '<div class="st-card is-hero"><div class="st-hero-main"><span class="st-k">' + esc(c.k) + '</span>' +
-          '<div class="st-hero-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div></div>';
+        return '<div class="st-card is-hero" title="' + tip + '" aria-label="' + label + '">' +
+          '<div class="st-hero-main"><div class="st-hero-num"><b class="st-v">' + esc(c.v) + '</b>' +
+          '<span class="st-u">' + esc(c.u) + '</span></div></div></div>';
       }
-      return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
+      return '<div class="st-card" title="' + tip + '" aria-label="' + label + '">' +
         '<div class="st-card-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div>';
     }).join('') + '</div>';
     /* 每个面板都挂 data-panel：套件按面板取数（[data-panel="months"] .st-bar），
@@ -666,7 +670,7 @@
         (yearPairs.length ? stBars(yearPairs, yearMax) : '<p class="st-empty">还没有可统计的年份</p>') +
       '</section>' +
     '</div>';
-    var topHtml = '<section class="st-panel st-top" data-panel="top"><h3>年度影视</h3>' +
+    var topHtml = '<section class="st-panel st-top" data-panel="top">' +
       '<ol class="st-top-list">' + picks.map(function (p) {
         var it = p.it;
         /* 年度影视海报补 srcset + sizes（只给网格海报做了，
@@ -688,7 +692,6 @@
     var songGroups = SONGS;
     var songTotal = songGroups.reduce(function (n, g) { return n + g.songs.length; }, 0);
     var songsHtml = '<section class="st-songs" data-songs="annual" data-count="' + songTotal + '">' +
-      '<h3>年度歌单</h3>' +
       (songGroups.length
         ? songGroups.map(function (g) {
             return '<div class="st-song-year" data-year="' + esc(g.year) + '">' +

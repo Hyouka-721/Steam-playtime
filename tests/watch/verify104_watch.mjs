@@ -91,7 +91,7 @@ ok('A6 CSS：封面 1:1 + 音符占位 + 歌名/歌手省略号；圆角只用�
   /\.st-song-artist \{[^}]*text-overflow: ellipsis/.test(css) &&
   !/\.st-song[^{]*\{[^}]*border-radius: \d+px/.test(css) &&
   /\.st-songs \{[^}]*margin-top: 14px;[^}]*background: none/.test(css) &&
-  /\.st-songs h3 \{[^}]*font-size: 14px/.test(css));
+  !/<h3>年度歌单<\/h3>/.test(js));
 
 /* ================= 造数 ================= */
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
@@ -177,8 +177,8 @@ const r = await page.evaluate(() => {
   };
 });
 
-ok('B1 歌单 section 在「年度影视」下方（DOM 之后且几何 top 更大），标题为「年度歌单」',
-  r.songsBox.t > r.topBox.t && /年度歌单/.test(r.heading) && !r.empty,
+ok('B1 歌单 section 在「年度影视」下方（DOM 之后且几何 top 更大），两栏目标题文字已删',
+  r.songsBox.t > r.topBox.t && r.heading === '' && !r.empty,
   `年度影视 top=${r.topBox.t} 年度歌单 top=${r.songsBox.t}`);
 
 ok('B2 造数两个年份按倒序渲染，每组 10 首、标题只有「年份 + 年」不再带首数，data-count=20',

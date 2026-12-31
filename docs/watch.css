@@ -1110,7 +1110,6 @@ select.w-input { cursor: pointer; }
   margin-top: 14px; min-width: 0;
   background: none;
 }
-.st-songs h3 { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--text-strong); }
 
 /* 年份调色板：按年份固定，不随分组顺序变化，相邻年份绝不撞色 */
 .st-song-year { --year-color: #e8565a; }
@@ -1205,10 +1204,6 @@ select.w-input { cursor: pointer; }
   font-style: italic;
   letter-spacing: .012em;
 }
-
-/* ④ 留白：年报各面板标题字距微增（短标题，不改高度/换行），层次更清楚。
-   .st-panel h3 / .st-songs h3 的 font-size14 与 margin 都不动，只加字距。 */
-.st-panel h3, .st-songs h3 { letter-spacing: .6px; }
 
 /* ⑤ 组件风格：录入弹窗顶部一条金色高光条（伪元素，不占布局），
    与放映机光晕语言呼应；dialog 的 border/shadow/radius 原样不动。
@@ -1542,11 +1537,9 @@ body.w-flip-lock { overflow: hidden; }
 .w-stats .st-card.is-hero,
 .w-stats .st-card:not(.is-hero) { flex: 0 0 auto; }
 .w-stats .st-hero-main { flex: none; }
-.w-stats .st-hero-main .st-k { font-size: 12px; letter-spacing: .8px; }
 .w-stats .st-hero-num { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
 .w-stats .st-hero-num .st-v { margin-left: 0; font-size: 62px; font-weight: 600; line-height: 1; color: var(--accent); }
 .w-stats .st-hero-num .st-u { font-size: 15px; color: var(--text-dim); }
-.w-stats .st-card:not(.is-hero) .st-k { font-size: 11px; color: var(--text-faint); letter-spacing: .5px; }
 .w-stats .st-card:not(.is-hero) .st-card-num { display: flex; align-items: baseline; gap: 2px; margin-top: 2px; }
 .w-stats .st-card:not(.is-hero) .st-v { margin-left: 0; font-size: 24px; font-weight: 500; color: var(--text); }
 .w-stats .st-card:nth-child(2) .st-v { color: var(--accent); }
