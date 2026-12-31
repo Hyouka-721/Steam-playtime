@@ -47,6 +47,10 @@ ok('A9 歌名金色（首行在封面下方、次行在封面上方）、年度�
   /#w-stats \.st-song-year \{[^}]*border-top: 0;/.test(css) &&
   /#w-stats \.st-song-pair \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/.test(css) &&
   !/#w-stats \.st-song-pair\.is-single \{ grid-template-columns: minmax/.test(css));
+ok('A10 中缝装饰方案 B2 端点收束：双细线 + 两端柔金小点 + 中央断线托放大 ♪（≥1081）',
+  /@media \(min-width: 1081px\)[\s\S]*?\.st-song-list::before \{[^}]*radial-gradient\(circle, var\(--accent\) 1\.8px[\s\S]*?mask-image: linear-gradient\(90deg/.test(css) &&
+  /\.st-song-list::after \{[^}]*content: '♪';[^}]*font-size: 18px;[^}]*color: var\(--accent\)/.test(css) &&
+  /@media \(min-width: 1601px\)[\s\S]*?font-size: 20px/.test(css));
 ok('A7 方案 C：5 个 KPI 可见标签已删、口径入 title；年度影视与年度歌单标题已删',
   !/<span class="st-k">/.test(js) && /var tip = esc\(c\.k \+ '：'/.test(js) &&
   !/<h3>年度影视<\/h3>/.test(js) && !/<h3>年度歌单<\/h3>/.test(js));
@@ -152,7 +156,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
           s, bg: st.backgroundColor, bgImg: st.backgroundImage,
           border: st.borderTopWidth, shadow: st.boxShadow, pad: st.paddingTop
         };
-      })
+      }),
+      decor: (() => {
+        const el = document.querySelector('#w-stats .st-song-year .st-song-list');
+        const b = getComputedStyle(el, '::before'), a = getComputedStyle(el, '::after');
+        return { lineBg: b.backgroundImage, lineH: b.height, note: a.content,
+          noteSize: a.fontSize, noteColor: a.color, pe: b.pointerEvents };
+      })()
     };
   });
   ok(`${tag} B1 5 张卡、方案 C 无可见标签且口径入 title、无峰值月份、零横向溢出`,
@@ -189,6 +199,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     d.songTitleColor === 'rgb(232, 176, 75)' && d.songMetaOpacity === 0,
     { artists: d.songArtists, sides: d.songTitleSides.join('/'), align: d.coverAlign,
       color: d.songTitleColor, opacity: d.songMetaOpacity });
+  ok(`${tag} B10 中缝装饰${tag === '1440' ? '双细线 + 两端柔金小点 + 18px ♪、不拦截指针' : '窄屏不显示'}`,
+    tag === '1440'
+      ? d.decor.lineBg.includes('radial-gradient') && d.decor.lineBg.includes('linear-gradient') &&
+        d.decor.lineH === '24px' && d.decor.note === '"♪"' && d.decor.noteSize === '18px' &&
+        d.decor.noteColor === 'rgb(232, 176, 75)' && d.decor.pe === 'none'
+      : d.decor.note === 'none' && d.decor.lineBg === 'none',
+    d.decor);
   if (tag === '1440') {
     const nums = d.rows.map((r) => r.numBottom);
     ok('1440 B2 主指标与 4 细指标同排且数字下端严格平齐',

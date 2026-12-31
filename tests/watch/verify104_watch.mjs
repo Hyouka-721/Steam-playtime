@@ -100,6 +100,11 @@ ok('A6 CSS：封面 1:1 + 音符占位 + 歌名省略号、默认隐藏悬停显
   !/<h3>年度歌单<\/h3>/.test(js) &&
   !/st-song-artist/.test(jsNC));
 
+ok('A10 中缝装饰方案 B2 端点收束：双细线 + 两端柔金小点 + 中央断线托放大 ♪（≥1081）',
+  /@media \(min-width: 1081px\)[\s\S]*?\.st-song-list::before \{[^}]*radial-gradient\(circle, var\(--accent\) 1\.8px[\s\S]*?mask-image: linear-gradient\(90deg/.test(css) &&
+  /\.st-song-list::after \{[^}]*content: '♪';[^}]*font-size: 18px;[^}]*color: var\(--accent\)/.test(css) &&
+  /@media \(min-width: 1601px\)[\s\S]*?font-size: 20px/.test(css));
+
 /* ================= 造数 ================= */
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
 function song(i, extra = {}) {
@@ -340,6 +345,18 @@ if (realYears.length) {
     bigYear && sameColor && distinct && merged,
     `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} pairs=${pairLayout} ` +
     wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/gap=${g.firstGap}/${g.coverGaps}/listH=${g.listH}/unitW=${g.unitW}`).join(' '));
+
+  const decor = await p2.evaluate(() => {
+    const el = document.querySelector('#w-stats .st-song-year .st-song-list');
+    const b = getComputedStyle(el, '::before'), a = getComputedStyle(el, '::after');
+    return { lineBg: b.backgroundImage, lineH: b.height, note: a.content, noteSize: a.fontSize,
+      noteColor: a.color, pe: b.pointerEvents };
+  });
+  ok('D4 中缝装饰仅桌面显示：双线含两端柔金小点、♪ 20px 柔金且不拦截指针',
+    decor.lineBg.includes('radial-gradient') && decor.lineBg.includes('linear-gradient') &&
+    decor.lineH === '28px' && decor.note === '"♪"' && decor.noteSize === '20px' &&
+    decor.noteColor === 'rgb(232, 176, 75)' && decor.pe === 'none',
+    decor);
 }
 
 await browser.close();
