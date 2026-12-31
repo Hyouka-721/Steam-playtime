@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-31T10:01:12.819Z",
+  "generated_at": "2026-12-31T13:01:37.711Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -658,12 +658,31 @@
       ]
     },
     "2026-12-31": {
-      "total_minutes": 0,
+      "total_minutes": 52,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
       "flags": [],
-      "games": []
+      "games": [
+        {
+          "appid": "2868840",
+          "name": "杀戮尖塔2",
+          "minutes": 44,
+          "is_new": false
+        },
+        {
+          "appid": "458710",
+          "name": "王国保卫战：前线",
+          "minutes": 7,
+          "is_new": false
+        },
+        {
+          "appid": "204450",
+          "name": "狂野西部：枪手",
+          "minutes": 1,
+          "is_new": false
+        }
+      ]
     }
   }
 }

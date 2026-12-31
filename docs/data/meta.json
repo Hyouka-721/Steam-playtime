@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-31T10:01:12.843Z",
+  "generated_at": "2026-12-31T13:01:37.725Z",
   "generated_at_local": "2026-12-31",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-31",
@@ -14,9 +14,9 @@
   ],
   "ach_stats": {
     "unlocked": 929,
-    "total": 3134,
-    "pct": 29.6,
-    "games": 34
+    "total": 3160,
+    "pct": 29.4,
+    "games": 35
   },
   "ach_perfect": [
     "105600",
@@ -29,18 +29,18 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 92142,
-    "lifetime_hours": 1535.7,
+    "lifetime_minutes": 92194,
+    "lifetime_hours": 1536.6,
     "owned_games": 57,
-    "lifetime_played_games": 40,
-    "total_minutes": 10418,
-    "total_hours": 173.6,
+    "lifetime_played_games": 41,
+    "total_minutes": 10470,
+    "total_hours": 174.5,
     "tracked_days": 79,
-    "active_days": 77,
-    "current_streak": 0,
-    "longest_streak": 70,
-    "week_minutes": 322,
-    "played_games": 9,
+    "active_days": 78,
+    "current_streak": 71,
+    "longest_streak": 71,
+    "week_minutes": 374,
+    "played_games": 10,
     "best_day": {
       "date": "2026-12-05",
       "minutes": 496
@@ -54,6 +54,14 @@
       "total_minutes": 2386,
       "first_day": "2026-10-17",
       "last_day": "2026-12-14"
+    },
+    "204450": {
+      "appid": "204450",
+      "name": "狂野西部：枪手",
+      "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
+      "total_minutes": 1,
+      "first_day": "2026-12-31",
+      "last_day": "2026-12-31"
     },
     "227300": {
       "appid": "227300",
@@ -91,9 +99,9 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 815,
+      "total_minutes": 822,
       "first_day": "2026-11-29",
-      "last_day": "2026-12-30"
+      "last_day": "2026-12-31"
     },
     "646570": {
       "appid": "646570",
@@ -107,9 +115,9 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "total_minutes": 737,
+      "total_minutes": 781,
       "first_day": "2026-12-26",
-      "last_day": "2026-12-30"
+      "last_day": "2026-12-31"
     },
     "3009140": {
       "appid": "3009140",
@@ -152,8 +160,8 @@
       "appid": "204450",
       "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "lifetime_minutes": 0,
-      "last_played": null,
+      "lifetime_minutes": 1,
+      "last_played": "2026-12-31",
       "purchased_at": null,
       "purchase_price": null
     },
@@ -323,8 +331,8 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 815,
-      "last_played": "2026-12-30",
+      "lifetime_minutes": 822,
+      "last_played": "2026-12-31",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
     },
@@ -602,8 +610,8 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "lifetime_minutes": 1715,
-      "last_played": "2026-12-30",
+      "lifetime_minutes": 1759,
+      "last_played": "2026-12-31",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
     },
