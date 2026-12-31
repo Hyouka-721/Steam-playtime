@@ -990,7 +990,7 @@ select.w-input { cursor: pointer; }
 .w-stats[hidden] { display: none; }
 /* 去掉 max-width: 1180px —— 海报网格是满宽的，年报缩在中间一列看着像另一套版式。
    现在跟 .w-main 同宽铺满；12 栅格与 6 卡的 auto-fit 自己会分配宽度，不需要外层限宽。 */
-.w-stats { width: 100%; }
+.w-stats { width: 100%; position: relative; }
 /* 年份筛选删除；「观影统计 · 全部年份」标题删除，.st-head/.st-title 一并移除。 */
 
 .st-cards {
@@ -1596,20 +1596,31 @@ body.w-flip-lock { overflow: hidden; }
   max-width: 28px;
   border-radius: var(--r-xs) var(--r-xs) 0 0;
   background: rgba(232, 176, 75, .28);
+  transition: background .24s var(--ease);
 }
 .w-stats .st-bar.is-peak i { background: var(--accent); }
-.w-stats .st-bar-num { font-size: 12px; color: transparent; }
+.w-stats .st-bar-num {
+  font-size: 12px;
+  color: transparent;
+  transition: color .24s var(--ease);
+}
 .w-stats .st-bar.is-peak .st-bar-num { color: var(--accent); }
 .w-stats .st-bar-lab { font-size: 10px; color: var(--text-faint); }
 .w-stats .st-stack {
   display: flex;
-  gap: 2px;
+  gap: 0;   /* 段间不留黑色缝隙，色块首尾相接 */
   height: 8px;
   border-radius: var(--r-pill);
   overflow: hidden;
-  background: var(--well);
+  background: none;
 }
 .w-stats .st-stack i { display: block; min-width: 2px; }
+/* 悬停 / 键盘聚焦：原位点亮柱体与柱顶数字为醒目柔金（与峰值柱一致），无气泡 */
+.w-stats .st-bar:hover i:not(.is-empty),
+.w-stats .st-bar:focus-visible i:not(.is-empty) { background: var(--accent); }
+.w-stats .st-bar:hover .st-bar-num,
+.w-stats .st-bar:focus-visible .st-bar-num { color: var(--accent); }
+.w-stats .st-bar:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .w-stats .st-rows--pie { flex-direction: row; flex-wrap: wrap; gap: 7px 14px; margin-top: 9px; }
 .w-stats .st-row--pie {
   display: inline-flex;

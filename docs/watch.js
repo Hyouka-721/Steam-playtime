@@ -459,8 +459,9 @@
     var top = max > 0 ? max : 1;
     return '<div class="st-bars">' +
       '<div class="st-plot">' + pairs.map(function (p) {
-        /* 编辑式画布：只给峰值柱加 .is-peak（柔金高亮 + 顶部数字），其余降为暗金 */
-        return '<div class="st-bar' + (p.v && p.v === top ? ' is-peak' : '') + '">' +
+        /* 编辑式画布：默认只给峰值柱加 .is-peak（醒目柔金 + 顶部数字），其余柱数字隐藏；
+           悬停 / 键盘聚焦时由 CSS 原位点亮该柱与顶部数字，不使用气泡 */
+        return '<div class="st-bar' + (p.v && p.v === top ? ' is-peak' : '') + '" tabindex="0">' +
           '<span class="st-bar-num">' + (p.v || '') + '</span>' +
           '<i' + (p.v ? '' : ' class="is-empty"') +
             ' style="height:' + (p.v ? Math.round(p.v / top * 100) : 0) + '%"></i>' +
@@ -868,6 +869,7 @@
         t.style.display = 'none';
       }
     }, true);
+
   }
 
   /* ---------- 视图 / 筛选切换（状态持久化） ---------- */
