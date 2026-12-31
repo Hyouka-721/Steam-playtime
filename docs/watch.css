@@ -1683,11 +1683,9 @@ body.w-flip-lock { overflow: hidden; }
   #w-stats .st-song:nth-child(n+6) .st-song-meta { bottom: calc(100% + 3px); }
 }
 
-/* ================= 两年共用一行（>1080） =================
-   解决一年独占整行时「电影海报→歌单 20px 太近、歌单封面之间 157~253px 太散」：
+/* ================= 两年共用一行（1081~1280 中屏过渡） =================
    每年单元内海报列取 24%（2:3 竖版），与 5×2 歌单两行高度自然同步齐平；
-   电影海报→歌单固定 32px，歌单封面铺满各自列宽、列间仅 10px。
-   奇数剩下的最后一年 .is-single 同样只占左半行，样式与成对年份一致。 */
+   电影海报→歌单固定 32px，歌单封面铺满各自列宽、列间仅 10px。 */
 @media (min-width: 1081px) {
   #w-stats .st-song-pair {
     display: grid;
@@ -1712,5 +1710,45 @@ body.w-flip-lock { overflow: hidden; }
   }
   #w-stats .st-song-pair .st-song-cover {
     flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1;
+  }
+}
+
+/* ================= 大画廊（方案 H，>1280 宽屏） =================
+   放弃两年同行：每年独占整行整体放大 —— 年份 40px、左 260×390 竖海报（2:3），
+   右 5×2 大封面 173×173、行距 44px；两行封面顶/底与海报严格齐平，
+   歌名仍首行下 / 次行上悬停显金色，两行歌名净距 8px。 */
+@media (min-width: 1281px) {
+  #w-stats .st-song-pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 26px;
+  }
+  #w-stats .st-song-pair .st-song-year { padding: 16px 0 22px; }
+  #w-stats .st-song-pair .st-song-year-head { margin-bottom: 16px; }
+  #w-stats .st-song-pair .st-song-year-k { font-size: 40px; }
+  #w-stats .st-song-pair .st-year-row {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+  }
+  #w-stats .st-song-pair .st-song-list {
+    grid-template-columns: repeat(5, 173px);
+    justify-content: space-between;
+    gap: 44px 0;
+    align-content: space-between;
+  }
+  #w-stats .st-song-pair .st-song-cover {
+    flex: none; width: 100%; height: auto; aspect-ratio: 1 / 1;
+  }
+}
+
+/* 超宽屏（>1680）：海报与封面随行宽联动放大，列距收为 24px，
+   解 P=(2W-68)/9.5、S=(W-P-144)/5，使 1.5P = 2S + 44 始终严格齐平。 */
+@media (min-width: 1681px) {
+  #w-stats .st-song-pair .st-year-row {
+    grid-template-columns: calc(21.0526% - 7.16px) minmax(0, 1fr);
+    gap: 48px;
+  }
+  #w-stats .st-song-pair .st-song-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 44px 24px;
   }
 }

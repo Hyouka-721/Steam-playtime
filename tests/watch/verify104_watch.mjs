@@ -330,13 +330,12 @@ if (realYears.length) {
     wall.every((g) => g.pickLeft < g.listLeft && g.cols === 5 &&
       Math.abs(g.pickH - g.listH) <= 1.5 &&
       Math.abs(g.pickH / g.pickW - 1.5) <= 0.02 &&
-      Math.abs(g.firstGap - 32) <= 1 &&
-      g.coverGaps.every((gap) => Math.abs(gap - 10) <= 1) &&
+      Math.abs(g.firstGap - 48) <= 1 &&
+      g.coverGaps.every((gap) => Math.abs(gap - 24) <= 1) &&
       g.borderTop === '0px') &&
-    /* 奇数末年也只占一半行宽，与成对年份单元等宽 */
-    wall.every((g) => Math.abs(g.unitW - wall[0].unitW) <= 1) &&
-    (wall.length % 2 === 0 || wall[wall.length - 1].inSingle);
-  ok('D3 融合视觉：两年一行且末年也占半行、无年度灰线、竖海报不裁与两行等高、电影→歌单 32px / 歌单间 10px',
+    /* 大画廊：每年独占整行，单元等宽 */
+    wall.every((g) => Math.abs(g.unitW - wall[0].unitW) <= 1);
+  ok('D3 大画廊融合视觉：一年独占整行、无年度灰线、竖海报不裁与两行等高、电影→歌单 48px / 歌单间 24px',
     bigYear && sameColor && distinct && merged,
     `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} pairs=${pairLayout} ` +
     wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/gap=${g.firstGap}/${g.coverGaps}/listH=${g.listH}/unitW=${g.unitW}`).join(' '));
