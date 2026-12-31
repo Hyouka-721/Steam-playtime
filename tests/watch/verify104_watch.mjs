@@ -88,9 +88,10 @@ ok('A5 CSS：桌面 5 列（5×2 两行）/ 860 块 5 列 / 480 块 2 列，三�
 ok('A6 CSS：封面 1:1 + 音符占位 + 歌名省略号、默认隐藏悬停显现，歌手样式已删；圆角只用令牌',
   /\.st-song-cover \{[^}]*aspect-ratio: 1 \/ 1;[^}]*border-radius: var\(--r-md\)/.test(css) &&
   /\.st-song-cover::before \{ content: "♪"/.test(css) &&
-  /\.st-song-title \{[^}]*text-overflow: ellipsis/.test(css) &&
-  /\.st-song-meta \{[^}]*opacity: 0;/.test(css) &&
+  /\.st-song-title \{[^}]*color: var\(--accent\);[^}]*text-overflow: ellipsis/.test(css) &&
+  /\.st-song-meta \{[^}]*position: absolute;[^}]*align-items: center;[^}]*opacity: 0;/.test(css) &&
   /\.st-song:hover \.st-song-meta[^{]*\{[^}]*opacity: 1;/.test(css) &&
+  /#w-stats \.st-song-year \{[^}]*border-top: 0;/.test(css) &&
   !/\.st-song-artist\s*\{/.test(css) &&
   !/\.st-song[^{]*\{[^}]*border-radius: \d+px/.test(css) &&
   /\.st-songs \{[^}]*margin-top: 14px;[^}]*background: none/.test(css) &&
@@ -164,9 +165,13 @@ const r = await page.evaluate(() => {
       idx: li.getAttribute('data-index'),
       title: (li.querySelector('.st-song-title') || {}).textContent || '',
       hasArtist: !!li.querySelector('.st-song-artist'),
-      titleBelowCover: !!li.querySelector('.st-song-cover') && !!li.querySelector('.st-song-meta') &&
-        li.querySelector('.st-song-cover').getBoundingClientRect().bottom <=
-          li.querySelector('.st-song-meta').getBoundingClientRect().top + 1,
+      titleOverCover: (() => {
+        const c = li.querySelector('.st-song-cover'), m = li.querySelector('.st-song-meta');
+        if (!c || !m) return false;
+        const cr = c.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        return Math.abs((mr.top + mr.height / 2) - (cr.top + cr.height / 2)) <= 1 &&
+          Math.abs((mr.left + mr.width / 2) - (cr.left + cr.width / 2)) <= 1;
+      })(),
       hasImg: !!li.querySelector('img.st-song-img'),
       src: (li.querySelector('img.st-song-img') || {}).getAttribute
         ? li.querySelector('img.st-song-img').getAttribute('src') : '',
@@ -197,12 +202,12 @@ ok('B2 造数两个年份按倒序渲染，每组 10 首、标题只有「年份
   r.groups.every((g) => g.items.length === 10 && g.label.includes(g.year) && !/首/.test(g.label)),
   r.groups.map((g) => `${g.year}:${g.items.length}:${g.label}`).join(' '));
 
-ok('B3 每首只留封面节点与歌名（歌手已删、歌名在封面下方），序号 1~10 递增',
+ok('B3 每首只留封面节点与歌名（歌手已删、歌名在封面正中），序号 1~10 递增',
   r.groups.flatMap((g) => g.items).every((it, i) =>
-    it.idx === String((i % 10) + 1) && it.title && !it.hasArtist && it.titleBelowCover) &&
+    it.idx === String((i % 10) + 1) && it.title && !it.hasArtist && it.titleOverCover) &&
   r.groups[0].items[0].title === '封面正常' &&
   r.groups[0].items[9].title === '曲十' && r.groups[1].items[0].title === '旧年曲1',
-  r.groups[0].items.slice(0, 3).map((x) => x.title + '/' + x.titleBelowCover).join(' '));
+  r.groups[0].items.slice(0, 3).map((x) => x.title + '/' + x.titleOverCover).join(' '));
 
 ok('B4 封面四种分支：正常图/data URI 保留、留空与伪协议不生成 img、外链与本地路径都渲染',
   r.groups[0].items[0].hasImg && /^data:image\/png/.test(r.groups[0].items[0].src) &&
@@ -301,6 +306,8 @@ if (realYears.length) {
       color: getComputedStyle(k).color,
       bgImage: getComputedStyle(line).backgroundImage,
       fontSize: parseFloat(getComputedStyle(k).fontSize),
+      unitW: +g.getBoundingClientRect().width.toFixed(1),
+      borderTop: getComputedStyle(g).borderTopWidth,
       pickLeft: +pick.left.toFixed(1), pickW: +pick.width.toFixed(1), pickH: +pick.height.toFixed(1),
       listLeft: +list.left.toFixed(1), listH: +list.height.toFixed(1),
       firstGap: +(cvs[0].getBoundingClientRect().left - pick.right).toFixed(1),
@@ -317,14 +324,17 @@ if (realYears.length) {
     pairLayout.every((n, i) => n === (i < pairLayout.length - 1 || wall.length % 2 === 0 ? 2 : 1)) &&
     wall.every((g) => g.pickLeft < g.listLeft && g.cols === 5 &&
       Math.abs(g.pickH - g.listH) <= 1.5 &&
-      (g.inSingle
-        ? Math.abs(g.pickW - 150) <= 1 && Math.abs(g.pickH - 225) <= 1
-        : Math.abs(g.pickH / g.pickW - 1.5) <= 0.02 &&
-          Math.abs(g.firstGap - 32) <= 1 && g.coverGaps.every((gap) => Math.abs(gap - 10) <= 1)));
-  ok('D3 融合视觉：两年一行（奇数末年维持现状）、年份同色横线、竖海报不裁且与两行等高、电影→歌单 32px / 歌单间 10px',
+      Math.abs(g.pickH / g.pickW - 1.5) <= 0.02 &&
+      Math.abs(g.firstGap - 32) <= 1 &&
+      g.coverGaps.every((gap) => Math.abs(gap - 10) <= 1) &&
+      g.borderTop === '0px') &&
+    /* 奇数末年也只占一半行宽，与成对年份单元等宽 */
+    wall.every((g) => Math.abs(g.unitW - wall[0].unitW) <= 1) &&
+    (wall.length % 2 === 0 || wall[wall.length - 1].inSingle);
+  ok('D3 融合视觉：两年一行且末年也占半行、无年度灰线、竖海报不裁与两行等高、电影→歌单 32px / 歌单间 10px',
     bigYear && sameColor && distinct && merged,
     `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} pairs=${pairLayout} ` +
-    wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/gap=${g.firstGap}/${g.coverGaps}/listH=${g.listH}`).join(' '));
+    wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/gap=${g.firstGap}/${g.coverGaps}/listH=${g.listH}/unitW=${g.unitW}`).join(' '));
 }
 
 await browser.close();
