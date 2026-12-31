@@ -3,7 +3,7 @@
   "month": "2026-12",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2026-12-31T13:01:37.711Z",
+  "generated_at": "2026-12-31T16:01:16.943Z",
   "days": {
     "2026-12-01": {
       "total_minutes": 71,
@@ -658,7 +658,7 @@
       ]
     },
     "2026-12-31": {
-      "total_minutes": 52,
+      "total_minutes": 60,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -673,7 +673,7 @@
         {
           "appid": "458710",
           "name": "王国保卫战：前线",
-          "minutes": 7,
+          "minutes": 15,
           "is_new": false
         },
         {
