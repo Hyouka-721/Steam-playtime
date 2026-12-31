@@ -900,11 +900,14 @@ select.w-input { cursor: pointer; }
   /* A4：年报面板在 ≤860 收成两列卡片 / 单列图表。
      ⚠️ 年报基础样式写在文件末尾（晚于本块），必须加 .w-stats 前缀提高特异性，
         否则同特异性的基础规则会反过来把断点覆盖掉（实测 390 下卡片退回 4 列）。 */
-  .w-stats .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .w-stats .st-panels { grid-template-columns: minmax(0, 1fr); }
-  /* 🔴 此前面板改 12 栅格后，断点里必须把跨度复位：基础规则写在文件末尾、
-     同特异性会反向覆盖，所以这里要带 [data-panel] 提一级特异性 */
-  .w-stats .st-panel[data-panel] { grid-column: auto; }
+  /* 方案 B 编辑式画布：主指标摘要竖排、细指标 2 列、四面板单列；
+     用 #w-stats 提特异性，压过文件末尾同属性的桌面覆盖规则 */
+  #w-stats .st-card.is-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  #w-stats .st-summary { padding-bottom: 0; }
+  #w-stats .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+  #w-stats .st-panels { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #w-stats .st-panels .st-panel[data-panel] { grid-area: auto; }
+  #w-stats .st-card:not(.is-hero) { padding-left: 0; }
 }
 
 @media (max-width: 480px) {
@@ -964,12 +967,12 @@ select.w-input { cursor: pointer; }
   /* A4：年报按钮与筛选按钮等分同一行（不新增行，海报起点不变）；
      它搬到右排胶囊里，跟着 .w-sort 那一行走（3 等分），左排回到 4 档；
      年报面板在 390 下再收一档，Top5 隐藏日期列 */
-  .w-stats .st-cards { gap: 8px; }
-  .w-stats .st-card { padding: 12px; flex-wrap: wrap; }
-  .w-stats .st-v { font-size: 22px; }
-  .w-stats .st-plot { gap: 3px; height: 110px; }   /* .st-bars 拆成图区与轴区后，尺寸落在两区上 */
-  .w-stats .st-axis { gap: 3px; }
-  .w-stats .st-bar-lab { font-size: 9px; }
+  #w-stats .st-cards { gap: 14px 16px; }
+  #w-stats .st-hero-num .st-v { font-size: 50px; }
+  #w-stats .st-card:not(.is-hero) .st-v { font-size: 20px; }
+  #w-stats .st-plot { gap: 3px; height: 110px; }   /* .st-bars 拆成图区与轴区后，尺寸落在两区上 */
+  #w-stats .st-axis { gap: 3px; }
+  #w-stats .st-bar-lab { font-size: 9px; }
   .w-stats .st-top-list { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px 10px; }
   .w-stats .st-song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
   .w-stats .st-song-year-k { font-size: 26px; padding-bottom: 6px; }
@@ -1516,3 +1519,106 @@ body.w-flip-lock { overflow: hidden; }
 }
 .w-sort:hover .w-sort-ico, .w-sort-btn:focus-visible .w-sort-ico { opacity: 1; }
 @media (hover: none) { .w-sort-ico { opacity: .72; } }
+
+/* ================= 观影统计：方案 B 编辑式画布（去卡片化） =================
+   删除 KPI 卡与四面板的盒壳/底色/描边，只靠字号落差、峰值高亮、细横线与留白
+   建立层级。DOM 骨架与类名全部保留（6 张 .st-card、4 块 .st-panel[data-panel]、
+   每组 .st-row--pie × 5），年度影视 / 年度歌单不受影响（选择器限定 .st-panels 内）。
+   响应式覆盖合进既有 860 / 480 块（带 #w-stats 提特异性）。 */
+.w-stats .st-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 22px;
+  margin-bottom: 0;
+}
+.w-stats .st-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.w-stats .st-card.is-hero {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.w-stats .st-hero-main { flex: none; }
+.w-stats .st-hero-main .st-k { font-size: 12px; letter-spacing: .8px; }
+.w-stats .st-hero-num { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+.w-stats .st-hero-num .st-v { margin-left: 0; font-size: 62px; font-weight: 600; line-height: 1; color: var(--accent); }
+.w-stats .st-hero-num .st-u { font-size: 15px; color: var(--text-dim); }
+.w-stats .st-summary { flex: 1; padding-bottom: 8px; font-size: 13px; line-height: 1.8; color: var(--text-dim); }
+.w-stats .st-summary b { color: var(--text-strong); font-weight: 500; }
+.w-stats .st-card:not(.is-hero) .st-k { font-size: 11px; color: var(--text-faint); letter-spacing: .5px; }
+.w-stats .st-card:not(.is-hero) .st-card-num { display: flex; align-items: baseline; gap: 2px; margin-top: 2px; }
+.w-stats .st-card:not(.is-hero) .st-v { margin-left: 0; font-size: 24px; font-weight: 500; color: var(--text); }
+.w-stats .st-card:nth-child(2) .st-v { color: var(--accent); }
+.w-stats .st-card:not(.is-hero) .st-u { font-size: 12px; color: var(--text-faint); }
+.w-stats .st-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 32px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+/* 视觉按「上：两张时间柱图 / 下：两条构成比例」排列，DOM 顺序保留 months/buckets/country/years */
+.w-stats .st-panels .st-panel[data-panel="months"] { grid-area: 1 / 1; }
+.w-stats .st-panels .st-panel[data-panel="years"] { grid-area: 1 / 2; }
+.w-stats .st-panels .st-panel[data-panel="buckets"] { grid-area: 2 / 1; }
+.w-stats .st-panels .st-panel[data-panel="country"] { grid-area: 2 / 2; }
+.w-stats .st-panels .st-panel {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.w-stats .st-panels .st-panel:hover { border-color: transparent; }
+.w-stats .st-panels .st-panel h3 {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: var(--text-dim);
+}
+.w-stats .st-panel h3 .st-hint { font-size: 11px; letter-spacing: 0; }
+.w-stats .st-plot { gap: 5px; height: 136px; border-bottom-color: #3a3a48; }
+.w-stats .st-bar i {
+  max-width: 28px;
+  border-radius: var(--r-xs) var(--r-xs) 0 0;
+  background: rgba(232, 176, 75, .28);
+}
+.w-stats .st-bar.is-peak i { background: var(--accent); }
+.w-stats .st-bar-num { font-size: 12px; color: transparent; }
+.w-stats .st-bar.is-peak .st-bar-num { color: var(--accent); }
+.w-stats .st-bar-lab { font-size: 10px; color: var(--text-faint); }
+.w-stats .st-stack {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--well);
+}
+.w-stats .st-stack i { display: block; min-width: 2px; }
+.w-stats .st-rows--pie { flex-direction: row; flex-wrap: wrap; gap: 7px 14px; margin-top: 9px; }
+.w-stats .st-row--pie {
+  display: inline-flex;
+  grid-template-columns: none;
+  gap: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.w-stats .st-row-dot { width: 7px; height: 7px; flex: none; }
+.w-stats .st-row-k { color: var(--text-dim); }
+.w-stats .st-row-v { color: var(--text-strong); }
+.w-stats .st-row-pct { color: var(--text-faint); }

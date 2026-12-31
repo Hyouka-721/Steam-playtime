@@ -459,7 +459,8 @@
     var top = max > 0 ? max : 1;
     return '<div class="st-bars">' +
       '<div class="st-plot">' + pairs.map(function (p) {
-        return '<div class="st-bar">' +
+        /* 编辑式画布：只给峰值柱加 .is-peak（柔金高亮 + 顶部数字），其余降为暗金 */
+        return '<div class="st-bar' + (p.v && p.v === top ? ' is-peak' : '') + '">' +
           '<span class="st-bar-num">' + (p.v || '') + '</span>' +
           '<i' + (p.v ? '' : ' class="is-empty"') +
             ' style="height:' + (p.v ? Math.round(p.v / top * 100) : 0) + '%"></i>' +
@@ -527,7 +528,12 @@
         '<span class="st-row-pct">' + pct.toFixed(1) + '%</span>' +
       '</div>';
     }).join('');
-    return '<div class="st-rows st-rows--pie">' + legend + '</div>';
+    /* 编辑式画布：图例前加一条 100% 堆叠条，占比可直接扫读；
+       原 .st-row--pie 图例行完整保留，口径与旧判据不变。 */
+    var stack = '<div class="st-stack">' + pairs.filter(function (p) { return p.v > 0; }).map(function (p) {
+      return '<i style="flex:' + p.v + ';background:' + p.c + '"></i>';
+    }).join('') + '</div>';
+    return stack + '<div class="st-rows st-rows--pie">' + legend + '</div>';
   }
   function renderStats() {
     if (!statsEl) return;
@@ -635,13 +641,25 @@
       { k: '≥8 分占比', v: rated.length ? highPct.toFixed(1) : '—', u: '%' },
       { k: '观影天数', v: String(Object.keys(daySet).length), u: '天' },
       { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
-      { k: '峰值月份', v: topMonthN ? topMonthK : '—', u: topMonthN ? topMonthN + ' 部' : '' }
+      { k: '峰值月份', v: topMonthN ? topMonthK.replace('月', ' 月') : '—', u: '' }
     ];
-    /* 此前删副标题/「统计年份」字样；此前整块年份下拉删除；
-       此前按用户要求删掉「观影统计 · 全部年份」标题，年报直接以卡片开头。 */
-    var cardHtml = '<div class="st-cards">' + cards.map(function (c) {
+    /* 编辑式画布（方案 B）：第一张卡升为主指标 + 一句摘要，其余 5 张降为无框细指标带。
+       DOM 仍保留 6 张 .st-card 与 .st-k/.st-v/.st-u，旧判据不受影响。 */
+    var spanText = dayList.length
+      ? dayList[0].slice(0, 4) + ' – ' + dayList[dayList.length - 1].slice(0, 4)
+      : '全部年份';
+    var summaryHtml = '<div class="st-summary">跨越 <b>' + esc(spanText) + '</b> · <b>' +
+      Object.keys(daySet).length + '</b> 个观影日<br>平均评分 <b>' + (rated.length ? avg.toFixed(2) : '—') +
+      '</b> · 观影密度 <b>' + (dayList.length ? density.toFixed(1) : '—') + '%</b> · 最高月份 <b>' +
+      (topMonthN ? esc(topMonthK.replace('月', ' 月')) + '（' + topMonthN + ' 部）' : '—') + '</b></div>';
+    var cardHtml = '<div class="st-cards">' + cards.map(function (c, idx) {
+      if (idx === 0) {
+        return '<div class="st-card is-hero"><div class="st-hero-main"><span class="st-k">' + esc(c.k) + '</span>' +
+          '<div class="st-hero-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div>' +
+          summaryHtml + '</div>';
+      }
       return '<div class="st-card"><span class="st-k">' + esc(c.k) + '</span>' +
-        '<b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div>';
+        '<div class="st-card-num"><b class="st-v">' + esc(c.v) + '</b><span class="st-u">' + esc(c.u) + '</span></div></div>';
     }).join('') + '</div>';
     /* 每个面板都挂 data-panel：套件按面板取数（[data-panel="months"] .st-bar），
        以后再加面板就不用改旧判据了。⚠️ DOM 顺序决定栅格自动排布：
