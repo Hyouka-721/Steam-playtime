@@ -670,50 +670,49 @@
         (yearPairs.length ? stBars(yearPairs, yearMax) : '<p class="st-empty">还没有可统计的年份</p>') +
       '</section>' +
     '</div>';
-    var topHtml = '<section class="st-panel st-top" data-panel="top">' +
-      '<ol class="st-top-list">' + picks.map(function (p) {
-        var it = p.it;
-        /* 年度影视海报补 srcset + sizes（只给网格海报做了，
-           年报这 9 张一直单档 poster_320，DPR2 下模糊）。
-           栅格列宽与 .w-grid 完全一致（234/200/156），直接复用 SIZES_ATTR 与 posterSrcset。
-           按用户要求删掉海报下方的年份数字（2026/2025…），只留纯海报。 */
-        var topSrcset = it ? posterSrcset(it) : '';
-        return '<li class="st-top-item">' +
-          (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
-                (topSrcset ? ' srcset="' + esc(topSrcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
-                ' alt="" loading="lazy" decoding="async">'
-              : '<span class="st-top-img"></span>') +
-        '</li>';
-      }).join('') + '</ol>' +
-    '</section>';
-    /* 年度歌单 —— 放在「年度影视」下方，与 .st-panels 的四块统计无关
-       （旧套件数的是 .st-panels .st-panel，这里单独成 section，不挂 data-panel）。
-       年份下拉删除后，固定按年份倒序展示所有分组。 */
+    /* 年度影视 + 年度歌单融二为一（方案 A 紧凑版）：
+       按年份倒序逐年成行，每年 = 年份锚点 + 左侧 1 张年度影视竖海报 + 右侧 10 首歌单 5×2 两行。
+       海报与两行歌单等高对齐，不裁切、不丢歌；仍是独立 section，不挂 data-panel，
+       不借 .st-panel 类，不进 .st-panels 的四块栅格。 */
     var songGroups = SONGS;
     var songTotal = songGroups.reduce(function (n, g) { return n + g.songs.length; }, 0);
+    var pickByYear = {};
+    picks.forEach(function (p) { pickByYear[p.year] = p; });
     var songsHtml = '<section class="st-songs" data-songs="annual" data-count="' + songTotal + '">' +
       (songGroups.length
         ? songGroups.map(function (g) {
+            var pick = pickByYear[String(g.year)];
+            var it = pick && pick.it;
+            /* 年度影视海报补 srcset + sizes，复用 .w-grid 的 SIZES_ATTR 与 posterSrcset */
+            var topSrcset = it ? posterSrcset(it) : '';
+            var pickHtml = '<div class="st-top-item">' +
+              (it ? '<img class="st-top-img" src="' + esc(it.poster_320 || it.poster || '') + '"' +
+                    (topSrcset ? ' srcset="' + esc(topSrcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
+                    ' alt="" loading="lazy" decoding="async">'
+                  : '<span class="st-top-img"></span>') +
+              '</div>';
             return '<div class="st-song-year" data-year="' + esc(g.year) + '">' +
-              '<h4 class="st-song-year-k">' + esc(g.year) + '</h4>' +
-              '<ol class="st-song-list">' + g.songs.map(function (s, i) {
-                return '<li class="st-song" data-index="' + (i + 1) + '">' +
-                  '<span class="st-song-cover">' +
-                    (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
-                  '</span>' +
-                  /* 歌名与歌手同处一行（歌手靠右），两者的字号/颜色沿用原样式不变 */
-                  '<span class="st-song-meta">' +
-                    '<span class="st-song-title">' + esc(s.title) + '</span>' +
-                    '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
-                  '</span>' +
-                '</li>';
-              }).join('') + '</ol>' +
+              '<div class="st-song-year-head"><h4 class="st-song-year-k">' + esc(g.year) + '</h4>' +
+                '<span class="st-year-line"></span></div>' +
+              '<div class="st-year-row">' + pickHtml +
+                '<ol class="st-song-list">' + g.songs.map(function (s, i) {
+                  return '<li class="st-song" data-index="' + (i + 1) + '">' +
+                    '<span class="st-song-cover">' +
+                      (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
+                    '</span>' +
+                    '<span class="st-song-meta">' +
+                      '<span class="st-song-title">' + esc(s.title) + '</span>' +
+                      '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
+                    '</span>' +
+                  '</li>';
+                }).join('') + '</ol>' +
+              '</div>' +
             '</div>';
           }).join('')
         : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称 / 歌手，稍后补上</p>') +
       '</section>';
     statsEl.innerHTML = items.length
-      ? cardHtml + panels + topHtml + songsHtml
+      ? cardHtml + panels + songsHtml
       : '<p class="st-empty st-empty-main">这个范围内还没有观影记录</p>' + songsHtml;
   }
 

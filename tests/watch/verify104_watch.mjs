@@ -67,17 +67,18 @@ ok('A3 JS：独立加载（no-store）、归一化、固定全部年份、封面
   !/statsYear/.test(jsNC) &&
   /function songCoverUrl\(u\)/.test(jsNC));
 
-ok('A4 歌单是「年度影视」下方的独立 section：不挂 data-panel、不借 .st-panel 类（旧套件按它遍历统计面板）、不进 .st-panels 的四块栅格',
+ok('A4 年度影视与歌单融为独立 section：不挂 data-panel、不借 .st-panel 类、不进四块栅格，海报按年并入',
   /data-songs="annual"/.test(jsNC) &&
-  !/data-panel="songs"/.test(jsNC) &&
+  !/data-panel="(songs|top)"/.test(jsNC) &&
   /class="st-songs" data-songs="annual"/.test(jsNC) &&
   !/class="st-panel st-songs"/.test(jsNC) &&
-  jsNC.indexOf('var songsHtml') > jsNC.indexOf('var topHtml') &&
-  /\? cardHtml \+ panels \+ topHtml \+ songsHtml/.test(jsNC) &&
+  /var pickByYear = \{\}/.test(jsNC) &&
+  /st-year-row">' \+ pickHtml/.test(jsNC) &&
+  /\? cardHtml \+ panels \+ songsHtml/.test(jsNC) &&
   /'<p class="st-empty st-empty-main">这个范围内还没有观影记录<\/p>' \+ songsHtml;/.test(jsNC));
 
-ok('A5 CSS：桌面 10 列 / 860 块 5 列 / 480 块 2 列，三档都带 .w-stats 前缀（压过文件末尾基础规则）',
-  /\.st-song-list \{[^}]*grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(css) &&
+ok('A5 CSS：桌面 5 列（5×2 两行）/ 860 块 5 列 / 480 块 2 列，三档都带 .w-stats 前缀（压过文件末尾基础规则）',
+  /#w-stats \.st-song-list \{[^}]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/.test(css) &&
   /\.w-stats \.st-song-list \{ grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/.test(css) &&
   /\.w-stats \.st-song-list \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/.test(css) &&
   (css.match(/@media \(max-width: ?860px\)/g) || []).length === 1 &&
@@ -150,7 +151,9 @@ await page.waitForFunction(() => {
 const r = await page.evaluate(() => {
   const box = (e) => { const x = e.getBoundingClientRect(); return { t: Math.round(x.top), l: Math.round(x.left), w: Math.round(x.width) }; };
   const songs = document.querySelector('[data-songs="annual"]');
-  const top = document.querySelector('[data-panel="top"]');
+  const firstYear = songs.querySelector('.st-song-year');
+  const pick = firstYear && firstYear.querySelector('.st-top-item');
+  const list = firstYear && firstYear.querySelector('.st-song-list');
   const groups = [...songs.querySelectorAll('.st-song-year')].map((g) => ({
     year: g.getAttribute('data-year'),
     label: (g.querySelector('.st-song-year-k') || {}).textContent || '',
@@ -171,15 +174,15 @@ const r = await page.evaluate(() => {
     heading: (songs.querySelector('h3') || {}).textContent || '',
     groups,
     panels: [...document.querySelectorAll('.st-panels .st-panel')].map((e) => e.getAttribute('data-panel')),
-    songsBox: box(songs), topBox: box(top),
+    songsBox: box(songs), pickBox: pick ? box(pick) : null, listBox: list ? box(list) : null,
     empty: !!songs.querySelector('.st-songs-empty'),
     ov: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
 
-ok('B1 歌单 section 在「年度影视」下方（DOM 之后且几何 top 更大），两栏目标题文字已删',
-  r.songsBox.t > r.topBox.t && r.heading === '' && !r.empty,
-  `年度影视 top=${r.topBox.t} 年度歌单 top=${r.songsBox.t}`);
+ok('B1 融合后每年组内年度影视海报在歌单之前（DOM 与几何左缘），两栏目标题文字已删',
+  r.pickBox && r.listBox && r.pickBox.l < r.listBox.l && r.heading === '' && !r.empty,
+  `海报 left=${r.pickBox && r.pickBox.l} 歌单 left=${r.listBox && r.listBox.l}`);
 
 ok('B2 造数两个年份按倒序渲染，每组 10 首、标题只有「年份 + 年」不再带首数，data-count=20',
   r.count === '20' && r.groups.length === 2 &&
@@ -219,8 +222,8 @@ ok("B6' 年度歌单固定展示全部年份（第 153 轮年份筛选删除）�
   })).then(x => x.count === '20' && x.groups.length === 2 && x.yearSelect === 0 &&
     x.panels.join('/') === 'months/buckets/country/years'));
 
-ok('B7 1920 桌面 10 列铺满、无横向溢出、零 JS 异常',
-  r.groups.every((g) => g.cols === 10) && r.ov === 0 && errs.length === 0,
+ok('B7 1920 桌面 5 列 5×2 两行、无横向溢出、零 JS 异常',
+  r.groups.every((g) => g.cols === 5) && r.ov === 0 && errs.length === 0,
   `列=${r.groups[0].cols} ov=${r.ov} err=${errs.length}`);
 
 /* ================= C 390 ================= */
@@ -277,38 +280,30 @@ ok('D2 真实数据态零 JS 异常、无横向溢出', errs.length === 0 && d.o
 if (realYears.length) {
   const wall = await p2.evaluate(() => [...document.querySelectorAll('.st-song-year')].map((g) => {
     const k = g.querySelector('.st-song-year-k');
-    const cover = g.querySelector('.st-song-cover');
-    const gb = g.getBoundingClientRect();
-    const cs = getComputedStyle(g, '::after');
-    const cb = getComputedStyle(g, '::before');
-    const coverStyle = getComputedStyle(cover);
-    const yearColor = getComputedStyle(k).color;
+    const line = g.querySelector('.st-year-line');
+    const pick = g.querySelector('.st-top-item').getBoundingClientRect();
+    const list = g.querySelector('.st-song-list').getBoundingClientRect();
     return {
       year: g.dataset.year,
       text: k.textContent,
-      color: yearColor,
-      bgImage: cs.backgroundImage,
+      color: getComputedStyle(k).color,
+      bgImage: getComputedStyle(line).backgroundImage,
       fontSize: parseFloat(getComputedStyle(k).fontSize),
-      lineY: +(gb.bottom - parseFloat(cs.bottom)).toFixed(1),
-      coverBottom: +cover.getBoundingClientRect().bottom.toFixed(1),
-      yearTextBottom: +(k.getBoundingClientRect().bottom - parseFloat(getComputedStyle(k).paddingBottom)).toFixed(1),
-      lineRight: cs.right,
-      beforeContent: cb.content,
-      coverRadius: coverStyle.borderBottomRightRadius
+      pickLeft: +pick.left.toFixed(1), pickW: +pick.width.toFixed(1), pickH: +pick.height.toFixed(1),
+      listLeft: +list.left.toFixed(1), listH: +list.height.toFixed(1),
+      cols: getComputedStyle(g.querySelector('.st-song-list')).gridTemplateColumns.split(' ').length
     };
   }));
   const bigYear = wall.every((g) => g.text === g.year && g.fontSize >= 24);
   const sameColor = wall.every((g) => g.bgImage.includes(g.color));
   const distinct = wall.every((g, i) => i === 0 || g.color !== wall[i - 1].color);
-  const onLine = wall.every((g) => Math.abs(g.lineY - g.coverBottom) <= 1.5 && Math.abs(g.lineY - g.yearTextBottom) <= 1.5);
-  /* 横线停在海报圆角弯折前的直线末端，末尾渐淡收笔，不画圆弧、不穿进圆角 */
-  const fadeTail = wall.every((g) => g.beforeContent === 'none' &&
-    g.lineRight === g.coverRadius && /linear-gradient\(/.test(g.bgImage) &&
-    /rgba\(0,\s*0,\s*0,\s*0\)/.test(g.bgImage));
-  ok('D3 唱片墙视觉：大号纯年份、横线与年份同色、相邻年份不同色、横线压在封面底边、停在圆角前且末尾渐淡',
-    bigYear && sameColor && distinct && onLine && fadeTail,
-    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} onLine=${onLine} fadeTail=${fadeTail} ` +
-    wall.slice(0, 2).map((g) => `${g.year}:lineY=${g.lineY}/coverB=${g.coverBottom}/yearB=${g.yearTextBottom}/right=${g.lineRight}`).join(' '));
+  const merged = wall.every((g) => g.pickLeft < g.listLeft && g.cols === 5 &&
+    Math.abs(g.pickW - 150) <= 1 && Math.abs(g.pickH - 225) <= 1 &&
+    Math.abs(g.pickH - g.listH) <= 1.5);
+  ok('D3 融合视觉：大号纯年份、横线与年份同色、相邻年份不同色、左竖海报完整不裁且与 5×2 两行等高',
+    bigYear && sameColor && distinct && merged,
+    `bigYear=${bigYear} sameColor=${sameColor} distinct=${distinct} merged=${merged} ` +
+    wall.slice(0, 2).map((g) => `${g.year}:pick=${g.pickW}x${g.pickH}/listH=${g.listH}/cols=${g.cols}`).join(' '));
 }
 
 await browser.close();

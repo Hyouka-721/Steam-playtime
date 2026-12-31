@@ -977,6 +977,21 @@ select.w-input { cursor: pointer; }
   .w-stats .st-song-year-k { font-size: 26px; padding-bottom: 6px; }
   .w-stats .st-song-year::after { top: 32px; }
   .w-stats .st-song-year + .st-song-year { margin-top: 24px; }
+  /* 年度融合（方案 A 紧凑版）≤480：年份行头 + 竖海报在上、歌单 2 列在下；
+     用 #w-stats 提特异性，压过文件末尾同属性的基础规则 */
+  #w-stats .st-songs { padding-top: 0; border-top: 0; }
+  #w-stats .st-song-year { display: block; position: static; margin-top: 0; padding: 12px 0 18px; border-top: 1px solid var(--border); }
+  #w-stats .st-song-year:first-child { border-top: 1px solid var(--border); padding-top: 16px; }
+  #w-stats .st-song-year::after { display: none; }
+  #w-stats .st-song-year-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  #w-stats .st-song-year-k { display: block; grid-column: auto; grid-row: auto; align-self: auto; font-size: 26px; padding: 0; text-shadow: none; }
+  #w-stats .st-year-line { flex: 1; height: 1px; background: var(--year-color); }
+  #w-stats .st-year-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #w-stats .st-top-item { display: block; grid-column: auto; grid-row: auto; }
+  #w-stats .st-top-item .st-top-img { width: 120px; height: 180px; aspect-ratio: auto; }
+  #w-stats .st-song-list { grid-column: auto; grid-row: auto; gap: 12px 8px; align-content: start; }
+  #w-stats .st-song { flex-direction: column; align-items: stretch; gap: 4px; }
+  #w-stats .st-song-cover { flex: none; width: 100%; height: auto; }
 }
 
 /* ================= A4：观影统计 / 年报 =================
@@ -1628,3 +1643,24 @@ body.w-flip-lock { overflow: hidden; }
 }
 .w-stats .st-panel.st-top:hover,
 .w-stats .st-songs:hover { border-color: transparent; box-shadow: none; }
+
+/* ================= 年度影视 + 年度歌单融合（方案 A 紧凑版，>480） =================
+   每年一行：年份大数字 + 彩色渐淡横线作行头；左 150×225 竖海报（2:3 完整不裁），
+   右 10 首歌 5×2 两行（100px 封面 + 歌名/歌手），两行总高与海报严格齐平。
+   DOM 仍是单个 .st-songs section，不挂 data-panel、不借 .st-panel 类。 */
+@media (min-width: 481px) {
+  #w-stats .st-songs { padding-top: 0; }
+  #w-stats .st-song-year { display: block; position: static; margin-top: 0; padding: 16px 0 20px; border-top: 1px solid var(--border); }
+  #w-stats .st-song-year:first-child { border-top: 1px solid var(--border); padding-top: 18px; }
+  #w-stats .st-song-year::after { display: none; }
+  #w-stats .st-song-year-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  #w-stats .st-song-year-k { display: block; font-size: 32px; padding: 0; text-shadow: none; }
+  #w-stats .st-year-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--year-color), transparent 88%); }
+  #w-stats .st-year-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+  #w-stats .st-top-item { display: block; grid-column: auto; grid-row: auto; }
+  #w-stats .st-top-item .st-top-img { width: 150px; height: 225px; aspect-ratio: auto; object-fit: cover; }
+  #w-stats .st-song-list { grid-column: auto; grid-row: auto; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 12px; align-content: space-between; }
+  #w-stats .st-song { flex-direction: row; align-items: center; gap: 8px; }
+  #w-stats .st-song-cover { flex: 0 0 100px; width: 100px; height: 100px; }
+  #w-stats .st-song-meta { flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.35; }
+}
