@@ -29,6 +29,8 @@ ok('A3 桌面统计行 flex 等距底边对齐、≤860 退回两列栅格',
   /#w-stats \.st-cards \{ display: grid; grid-template-columns: repeat\(2,/.test(css));
 ok('A4 motion.js 已将 .tl-item 排除出入场选择器',
   /var SEL = '\.st-panel';/.test(motionJs) && !/var SEL = [^;]*\.tl-item/.test(motionJs));
+ok('A5 四块统计图面板的标题文字已删除',
+  ['months', 'buckets', 'country', 'years'].every((k) => !new RegExp(`data-panel="${k}"><h3>`).test(js)));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -68,11 +70,19 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       }),
       layout: getComputedStyle(document.querySelector('#w-stats .st-cards')).display,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
-      hasPeak: document.body.innerText.includes('峰值月份')
+      hasPeak: document.body.innerText.includes('峰值月份'),
+      panelHeads: document.querySelectorAll('#w-stats .st-panels .st-panel h3').length,
+      panelTitles: ['月度分布', '评分区间', '国别构成', '逐年趋势']
+        .filter((s) => document.querySelector('#w-stats .st-panels').textContent.includes(s)),
+      bars: document.querySelectorAll('#w-stats .st-panels .st-bar').length,
+      pieRows: document.querySelectorAll('#w-stats .st-panels .st-row--pie').length
     };
   });
   ok(`${tag} B1 5 张卡、无峰值月份、零横向溢出`,
     d.rows.length === 5 && !d.hasPeak && d.overflow === 0, d);
+  ok(`${tag} B6 四面板标题全删、柱状图与图例仍完整`,
+    d.panelHeads === 0 && d.panelTitles.length === 0 && d.bars > 0 && d.pieRows > 0,
+    { heads: d.panelHeads, titles: d.panelTitles, bars: d.bars, pieRows: d.pieRows });
   if (tag === '1440') {
     const nums = d.rows.map((r) => r.numBottom);
     ok('1440 B2 主指标与 4 细指标同排且数字下端严格平齐',

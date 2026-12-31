@@ -594,9 +594,6 @@
     countries.forEach(function (p) {
       p.c = p.other ? OTHER_COLOR : COUNTRY_COLORS[ci++ % COUNTRY_COLORS.length];
     });
-    var noCountry = items.filter(function (it) {
-      return !(Array.isArray(it.countries) && it.countries.length);
-    }).length;
     /* 高分 Top 5 → 年度影视。用户每年钦点一部（2018~2026 共 9 条），
        按 YEAR_PICKS 的声明顺序排；在 ALL 里按片名找海报补全。
        按用户要求只展示「海报 + 年份」，片名与评分不再渲染，
@@ -654,17 +651,18 @@
        此前按用户要求删掉「类型构成 / 高频标签」，改成一行四卡 ——
        月度分布 / 评分区间 / 国别构成 / 逐年趋势，各占 3 栏共 12 栏。
        国别构成的说明脚注也按用户要求删掉（合并规则本身不变）。 */
+    /* 四块面板标题（月度分布 / 评分区间 / 国别构成 / 逐年趋势）按用户要求删除，
+       只留图形本身；data-panel 与 DOM 顺序不变，旧套件按面板取数不受影响。 */
     var panels = '<div class="st-panels">' +
-      '<section class="st-panel" data-panel="months"><h3>月度分布</h3>' + stBars(months, monthMax) + '</section>' +
-      '<section class="st-panel" data-panel="buckets"><h3>评分区间</h3>' +
+      '<section class="st-panel" data-panel="months">' + stBars(months, monthMax) + '</section>' +
+      '<section class="st-panel" data-panel="buckets">' +
         (stLegend(buckets) || '<p class="st-empty">这个范围内还没有评分记录</p>') + '</section>' +
-      '<section class="st-panel" data-panel="country"><h3>国别构成' +
-        (noCountry ? '<span class="st-hint">' + noCountry + ' 部待补</span>' : '') + '</h3>' +
+      '<section class="st-panel" data-panel="country">' +
         (countries.length
           ? stLegend(countries)
           : '<p class="st-empty">还没有国别数据 —— 点右下角 + 或编辑任意条目即可填写</p>') +
       '</section>' +
-      '<section class="st-panel" data-panel="years"><h3>逐年趋势</h3>' +
+      '<section class="st-panel" data-panel="years">' +
         (yearPairs.length ? stBars(yearPairs, yearMax) : '<p class="st-empty">还没有可统计的年份</p>') +
       '</section>' +
     '</div>';

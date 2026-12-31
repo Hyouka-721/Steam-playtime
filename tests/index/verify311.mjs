@@ -240,10 +240,10 @@ console.log('== C 观影页运行时 ==');
   ok('C4 评分区间只留 5 行图例（名称/数量/占比/色点），无饼图',
     st.pieSvg === 0 && st.bRows.length === 5 &&
     st.bRows[0].k === '<6' && st.bRows[0].v === '5' && st.bRows[0].pct === '3.5%' &&
-    st.bRows.every((r) => r.dot) && st.bText.startsWith('评分区间'), st.bRows);
+    st.bRows.every((r) => r.dot) && !st.bText.includes('评分区间'), st.bRows);
   ok('C5 国别构成只留 5 行图例，无饼图',
     st.cRows.length === 5 && st.cRows[0].k === '日本' && st.cRows[0].v === '61' &&
-    st.cRows[0].pct === '38.4%' && st.cText.startsWith('国别构成'), st.cRows);
+    st.cRows[0].pct === '38.4%' && !st.cText.includes('国别构成'), st.cRows);
 
   // 添加弹窗：无隐私长说明
   await p.evaluate(() => document.getElementById('w-fab').click());
