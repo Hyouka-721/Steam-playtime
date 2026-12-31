@@ -100,6 +100,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
           listH: +lr.height.toFixed(1), hasImg: !!img
         };
       }),
+      songArtists: document.querySelectorAll('#w-stats .st-song-artist').length,
+      songMetaOpacity: +getComputedStyle(document.querySelector('#w-stats .st-song-meta')).opacity,
+      songTitleBelowCover: (() => {
+        const li = document.querySelector('#w-stats .st-song');
+        return li.querySelector('.st-song-cover').getBoundingClientRect().bottom <=
+          li.querySelector('.st-song-meta').getBoundingClientRect().top + 1;
+      })(),
       bars: document.querySelectorAll('#w-stats .st-panels .st-bar').length,
       pieRows: document.querySelectorAll('#w-stats .st-panels .st-row--pie').length,
       boxes: ['.st-songs'].map((s) => {
@@ -133,6 +140,9 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     d.bars > 0 && d.pieRows > 0,
     { heads: d.panelHeads, titles: d.panelTitles, sectionHeads: d.sectionHeads,
       sectionTitles: d.sectionTitles, bars: d.bars, pieRows: d.pieRows });
+  ok(`${tag} B9 歌单已删歌手、歌名在封面下方且默认隐藏`,
+    d.songArtists === 0 && d.songTitleBelowCover && d.songMetaOpacity === 0,
+    { artists: d.songArtists, below: d.songTitleBelowCover, opacity: d.songMetaOpacity });
   if (tag === '1440') {
     const nums = d.rows.map((r) => r.numBottom);
     ok('1440 B2 主指标与 4 细指标同排且数字下端严格平齐',
@@ -146,6 +156,13 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     ok('1440 B2c 首次进时间轴无 opacity 闪烁、条目不挂 .rv',
       flash.length > 10 && flash.every((x) => x.op === 1 && !x.rv),
       { samples: flash.length, dips: flash.filter((x) => x.op < 0.99 || x.rv).length });
+    await p.hover('#w-stats .st-song');
+    await p.waitForTimeout(300);
+    const hoverOp = await p.evaluate(() => +getComputedStyle(document.querySelector('#w-stats .st-song-meta')).opacity);
+    await p.mouse.move(0, 0);
+    await p.waitForTimeout(300);
+    const leaveOp = await p.evaluate(() => +getComputedStyle(document.querySelector('#w-stats .st-song-meta')).opacity);
+    ok('1440 B9b 歌名悬停显现、移开后复隐', hoverOp === 1 && leaveOp === 0, { hoverOp, leaveOp });
   } else {
     ok('390 B3 主指标独占首行、4 细指标两列不挤压',
       d.layout === 'grid' && d.rows[0].bottom < d.rows[1].top &&

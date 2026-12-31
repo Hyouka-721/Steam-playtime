@@ -702,14 +702,13 @@
                     '</span>' +
                     '<span class="st-song-meta">' +
                       '<span class="st-song-title">' + esc(s.title) + '</span>' +
-                      '<span class="st-song-artist">' + esc(s.artist) + '</span>' +
                     '</span>' +
                   '</li>';
                 }).join('') + '</ol>' +
               '</div>' +
             '</div>';
           }).join('')
-        : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称 / 歌手，稍后补上</p>') +
+        : '<p class="st-empty st-songs-empty">歌单还没录入 —— 封面 / 歌曲名称，稍后补上</p>') +
       '</section>';
     statsEl.innerHTML = items.length
       ? cardHtml + panels + songsHtml
