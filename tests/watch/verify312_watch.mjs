@@ -39,16 +39,14 @@ ok('A8 年度影视与年度歌单按年融合（方案 A 紧凑版）：无独�
   /#w-stats \.st-year-row \{[^}]*grid-template-columns: 150px minmax\(0, 1fr\)/.test(css) &&
   /#w-stats \.st-top-item \.st-top-img \{[^}]*width: 150px; height: 225px/.test(css) &&
   /#w-stats \.st-song-list \{[^}]*repeat\(5, minmax\(0, 1fr\)\)/.test(css));
-ok('A9 歌名金色（首行在封面下方、次行在封面上方）、年度下方灰线已删、宽屏大画廊一年独占整行',
+ok('A9 歌名金色（首行在封面下方、次行在封面上方）、年度下方灰线已删、末年也占半行',
   /\.st-song-title \{[^}]*color: var\(--accent\);/.test(css) &&
   /\.st-song-meta \{[^}]*position: absolute;[^}]*align-items: center;/.test(css) &&
   /#w-stats \.st-song:nth-child\(-n\+5\) \.st-song-meta \{ top: calc\(100% \+ 3px\); \}/.test(css) &&
   /#w-stats \.st-song:nth-child\(n\+6\) \.st-song-meta \{ bottom: calc\(100% \+ 3px\); \}/.test(css) &&
   /#w-stats \.st-song-year \{[^}]*border-top: 0;/.test(css) &&
   /#w-stats \.st-song-pair \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/.test(css) &&
-  /@media \(min-width: 1281px\)/.test(css) &&
-  /#w-stats \.st-song-pair \{[^}]*grid-template-columns: minmax\(0, 1fr\)/.test(css) &&
-  /#w-stats \.st-song-pair \.st-song-list \{[^}]*repeat\(5, 173px\)/.test(css));
+  !/#w-stats \.st-song-pair\.is-single \{ grid-template-columns: minmax/.test(css));
 ok('A7 方案 C：5 个 KPI 可见标签已删、口径入 title；年度影视与年度歌单标题已删',
   !/<span class="st-k">/.test(js) && /var tip = esc\(c\.k \+ '：'/.test(js) &&
   !/<h3>年度影视<\/h3>/.test(js) && !/<h3>年度歌单<\/h3>/.test(js));
@@ -161,7 +159,7 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
     d.rows.length === 5 && d.kpiLabels === 0 &&
     d.rows.every((r) => r.tip.includes('：') && r.tip.includes('（')) &&
     !d.hasPeak && d.overflow === 0, d);
-  ok(`${tag} B8 ${tag === '1440' ? '大画廊一年独占整行：9 年×10 首、260×390 海报 + 173px 大封面、行距 44 且上下齐平' : '两年同行且奇数末年也占半行'}、无灰线`,
+  ok(`${tag} B8 两年同行且奇数末年也占半行：9 年×10 首齐全、无灰线、等高、电影→歌单 32px / 歌单之间 10px`,
     d.annual.length === 9 && d.pairLayout.length === 5 &&
     d.pairLayout.every((n, i) => n === (i < 4 ? 2 : 1)) &&
     d.grayBorders === 0 &&
@@ -169,10 +167,8 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       a.songs === 10 && a.hasImg && a.borderTop === '0px' &&
       (tag === '1440'
         ? a.leftOfSongs && Math.abs(a.pickH - a.listH) <= 1 &&
-          Math.abs(a.pickW - 260) <= 1 && Math.abs(a.pickH - 390) <= 1 &&
           Math.abs(a.pickH / a.pickW - 1.5) <= 0.02 &&
-          Math.abs(a.firstGap - 48) <= 1 &&
-          a.coverGaps.every((g) => Math.abs(g - a.coverGaps[0]) <= 1 && g > 40) &&
+          Math.abs(a.firstGap - 32) <= 1 && a.coverGaps.every((g) => Math.abs(g - 10) <= 1) &&
           Math.abs(a.unitW - d.annual[0].unitW) <= 1
         : a.aboveSongs && Math.abs(a.pickW - 120) <= 1 && Math.abs(a.pickH - 180) <= 1)),
     { pairs: d.pairLayout, grayBorders: d.grayBorders, sample: d.annual[0], single: d.annual[8] });
