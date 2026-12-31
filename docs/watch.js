@@ -626,26 +626,21 @@
     var highCount = rated.filter(function (it) { return Number(it.rating) >= 8; }).length;
     var highPct = rated.length ? highCount / rated.length * 100 : 0;
 
-    /* 删三部「最佳」（用户要求），加「观影密度」「峰值月份」，7 卡 → 6 卡。
-       密度 = 有记录天数 ÷ 首末条跨度天数（含首尾）；峰值月份与月度分布面板同口径
-       （跨年合并的「几月」），并列时取排在前面的月份。auto-fit 栅格自己会排。 */
+    /* 删三部「最佳」（用户要求），加「观影密度」，7 卡 → 6 卡 → 删「峰值月份」后 5 卡。
+       密度 = 有记录天数 ÷ 首末条跨度天数（含首尾）；主指标与其余 4 项细指标同一行、下端平齐。 */
     var dayList = Object.keys(daySet).sort();
     var spanDays = dayList.length
       ? Math.round((new Date(dayList[dayList.length - 1]) - new Date(dayList[0])) / 86400000) + 1 : 0;
     var density = dayList.length && spanDays ? dayList.length / spanDays * 100 : 0;
-    var topMonthK = '—';
-    var topMonthN = 0;
-    months.forEach(function (p) { if (p.v > topMonthN) { topMonthN = p.v; topMonthK = p.k; } });
     var cards = [
       { k: '记录总数', v: String(items.length), u: '部' },
       { k: '平均评分', v: rated.length ? avg.toFixed(2) : '—', u: '分' },
       { k: '≥8 分占比', v: rated.length ? highPct.toFixed(1) : '—', u: '%' },
       { k: '观影天数', v: String(Object.keys(daySet).length), u: '天' },
-      { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' },
-      { k: '峰值月份', v: topMonthN ? topMonthK.replace('月', ' 月') : '—', u: '' }
+      { k: '观影密度', v: dayList.length ? density.toFixed(1) : '—', u: '%' }
     ];
-    /* 编辑式画布（方案 B）：第一张卡升为主指标，其余 5 张降为无框细指标带。
-       DOM 仍保留 6 张 .st-card 与 .st-k/.st-v/.st-u，旧判据不受影响。 */
+    /* 编辑式画布（方案 B）：第一张卡升为主指标，其余 4 张为无框细指标，同排下端齐平。
+       DOM 保留 5 张 .st-card 与 .st-k/.st-v/.st-u，旧判据不受影响。 */
     var cardHtml = '<div class="st-cards">' + cards.map(function (c, idx) {
       if (idx === 0) {
         return '<div class="st-card is-hero"><div class="st-hero-main"><span class="st-k">' + esc(c.k) + '</span>' +
