@@ -1105,14 +1105,11 @@ select.w-input { cursor: pointer; }
 /* 歌单是独立栏目，不复用 .st-panel 类 —— 旧套件按 .st-panel 遍历
    「统计面板顺序」（月度/区间/国别/逐年/年度影视），多一块会破坏既有契约。
    所以卡片外观照抄一份，DOM 上互不干扰。 */
+/* 编辑式画布：年度歌单跟随四块统计图面板去卡片化，不做背景填充与盒壳 */
 .st-songs {
-  margin-top: 14px; padding: 16px 18px 18px; min-width: 0;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--r-md);
-  transition: border-color var(--t-1) var(--ease);
+  margin-top: 14px; min-width: 0;
+  background: none;
 }
-.st-songs:hover { border-color: rgba(232, 176, 75, .3); }
 .st-songs h3 { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--text-strong); }
 
 /* 年份调色板：按年份固定，不随分组顺序变化，相邻年份绝不撞色 */
@@ -1218,13 +1215,12 @@ select.w-input { cursor: pointer; }
    删掉 .w-add 的 position:relative —— 它覆盖了 dialog 原生 fixed，
    使 showModal() 时浏览器 scroll-into-view 把背景滚到顶。原生 fixed 本身就是
    ::before(absolute) 的 containing block，高光条照常显示。
-   年报歌单卡片 hover 时加一层柔金内高光（box-shadow 装饰，不动边框）。 */
+   年报歌单已改用编辑式画布无盒壳，hover 内高光随之移除。 */
 .w-add::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
   background: linear-gradient(90deg, var(--accent), transparent 72%);
   pointer-events: none; z-index: 1;
 }
-.st-songs:hover { box-shadow: var(--card-shine), 0 4px 18px rgba(0, 0, 0, .18); }
 
 /* ⑥ 动效（清理）：此前加入的入场淡入动画，在第 154/155 轮
    为修「切换闪一下」先后从年报面板、歌单、网格海报上摘除，此后全站零应用。
@@ -1626,3 +1622,16 @@ body.w-flip-lock { overflow: hidden; }
 .w-stats .st-row-k { color: var(--text-dim); }
 .w-stats .st-row-v { color: var(--text-strong); }
 .w-stats .st-row-pct { color: var(--text-faint); }
+/* 年度影视（.st-top，虽挂 .st-panel 但在 .st-panels 之外）与年度歌单（.st-songs）
+   同属编辑式画布：去背景填充/描边/圆角/阴影，仅靠留白与海报建立层级；
+   海报与歌封自身的 hover 微反馈保留。 */
+.w-stats .st-panel.st-top,
+.w-stats .st-songs {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.w-stats .st-panel.st-top:hover,
+.w-stats .st-songs:hover { border-color: transparent; box-shadow: none; }

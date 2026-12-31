@@ -90,7 +90,7 @@ ok('A6 CSS：封面 1:1 + 音符占位 + 歌名/歌手省略号；圆角只用�
   /\.st-song-title \{[^}]*text-overflow: ellipsis/.test(css) &&
   /\.st-song-artist \{[^}]*text-overflow: ellipsis/.test(css) &&
   !/\.st-song[^{]*\{[^}]*border-radius: \d+px/.test(css) &&
-  /\.st-songs \{[^}]*margin-top: 14px;[^}]*border-radius: var\(--r-md\)/.test(css) &&
+  /\.st-songs \{[^}]*margin-top: 14px;[^}]*background: none/.test(css) &&
   /\.st-songs h3 \{[^}]*font-size: 14px/.test(css));
 
 /* ================= 造数 ================= */

@@ -31,6 +31,9 @@ ok('A4 motion.js 已将 .tl-item 排除出入场选择器',
   /var SEL = '\.st-panel';/.test(motionJs) && !/var SEL = [^;]*\.tl-item/.test(motionJs));
 ok('A5 四块统计图面板的标题文字已删除',
   ['months', 'buckets', 'country', 'years'].every((k) => !new RegExp(`data-panel="${k}"><h3>`).test(js)));
+ok('A6 年度影视与年度歌单已去除背景填充与盒壳',
+  /\.w-stats \.st-panel\.st-top,\s*\.w-stats \.st-songs \{[^}]*background: none;[^}]*border: 0;/.test(css) &&
+  /\.st-songs \{[^}]*margin-top: 14px;[^}]*background: none/.test(css));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -75,11 +78,22 @@ for (const [w, h, tag] of [[1440, 900, '1440'], [390, 844, '390']]) {
       panelTitles: ['月度分布', '评分区间', '国别构成', '逐年趋势']
         .filter((s) => document.querySelector('#w-stats .st-panels').textContent.includes(s)),
       bars: document.querySelectorAll('#w-stats .st-panels .st-bar').length,
-      pieRows: document.querySelectorAll('#w-stats .st-panels .st-row--pie').length
+      pieRows: document.querySelectorAll('#w-stats .st-panels .st-row--pie').length,
+      boxes: ['.st-panel.st-top', '.st-songs'].map((s) => {
+        const el = document.querySelector('#w-stats ' + s);
+        const st = getComputedStyle(el);
+        return {
+          s, bg: st.backgroundColor, bgImg: st.backgroundImage,
+          border: st.borderTopWidth, shadow: st.boxShadow, pad: st.paddingTop
+        };
+      })
     };
   });
   ok(`${tag} B1 5 张卡、无峰值月份、零横向溢出`,
     d.rows.length === 5 && !d.hasPeak && d.overflow === 0, d);
+  ok(`${tag} B7 年度影视与年度歌单零背景填充、零盒壳`,
+    d.boxes.every((b) => b.bg === 'rgba(0, 0, 0, 0)' && b.bgImg === 'none' &&
+      b.border === '0px' && b.shadow === 'none' && b.pad === '0px'), d.boxes);
   ok(`${tag} B6 四面板标题全删、柱状图与图例仍完整`,
     d.panelHeads === 0 && d.panelTitles.length === 0 && d.bars > 0 && d.pieRows > 0,
     { heads: d.panelHeads, titles: d.panelTitles, bars: d.bars, pieRows: d.pieRows });
