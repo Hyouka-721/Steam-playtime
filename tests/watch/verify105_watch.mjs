@@ -106,11 +106,26 @@ const rootFiles = fs.readdirSync(ORIG_DIR, { withFileTypes: true })
 const thumbBases = rels.map((r) => r.replace(/^img\/songs\/t\//, '').replace(/\.[^.]+$/, ''));
 const origMissing = thumbBases.filter((b) => !rootFiles.includes(b));
 ok('A6 原图一张没删（回滚素材完整）：每张缩略图在 assets/songs/ 都有同名原图，且 docs/ 里不再残留原图',
-  origMissing.length === 0 && fs.readdirSync(ROOT + 'docs/img/songs', { withFileTypes: true }).every((d) => d.isDirectory()),
+  origMissing.length === 0 && fs.readdirSync(ROOT + 'docs/img/songs', { withFileTypes: true })
+    .every((d) => d.isDirectory() || d.name === 'sprite.webp'),
   `缩略图 ${thumbBases.length} 张 / 缺原图 ${origMissing.length}${origMissing.length ? '：' + origMissing.join('、') : ''}`);
 
 ok('A7 提速前提没被改掉：<img> 仍带 loading="lazy" 与 decoding="async"、class 仍是 st-song-img',
   /loading="lazy" decoding="async"/.test(js) && /class="st-song-img"/.test(js));
+
+/* 第 329 轮：66 张封面合成单张雪碧图，90 个 <img> / 66 个请求压成 1 个请求 */
+const spritePath = ROOT + 'docs/img/songs/sprite.webp';
+const spriteMap = JSON.parse(fs.readFileSync(ROOT + 'docs/data/songs-sprite.json', 'utf8'));
+const spriteKB = fs.existsSync(spritePath) ? fs.statSync(spritePath).size / 1024 : 0;
+const spriteBlock = (js.match(/\/\* SPRITE:BEGIN \*\/([\s\S]*?)\/\* SPRITE:END \*\//) || [])[1] || '';
+let inlineSprite = null;
+try { inlineSprite = JSON.parse(spriteBlock.trim()); } catch (e) {}
+ok('A8 封面雪碧图≤400KB、8×9 覆盖 66 张唯一封面，且映射内嵌 watch.js 并保留单图回退',
+  spriteKB > 0 && spriteKB <= 400 && spriteMap.cols === 8 && spriteMap.rows === 9 &&
+  spriteMap.files.length === 66 && inlineSprite && inlineSprite.url === spriteMap.url &&
+  inlineSprite.files.length === 66 && /function fallbackSprite\(/.test(js) &&
+  /function songSprite\(/.test(js),
+  `雪碧图 ${Math.round(spriteKB)}KB / 映射 ${spriteMap.files.length} 项 / url=${spriteMap.url}`);
 
 /* ================= B 1920 运行时 ================= */
 console.log('== B 1920 运行时 ==');
@@ -157,6 +172,10 @@ const r = await page.evaluate(() => {
     maxNatural: Math.max(...imgs.map((i) => i.naturalWidth), 0),
     maxEdge: Math.max(...imgs.map((i) => Math.max(i.naturalHeight, i.naturalWidth)), 0),
     bytes,
+    sprites: imgs.filter((i) => i.classList.contains('st-song-sprite')).length,
+    bgUrls: [...new Set(imgs.map((i) => getComputedStyle(i).backgroundImage))].length,
+    songReqs: perf.filter((e) => e.name.includes('/img/songs/') && (e.transferSize || 0) > 0).length,
+    netBytes: perf.filter((e) => e.name.includes('/img/songs/')).reduce((n, e) => n + (e.transferSize || 0), 0),
     ov: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
@@ -169,6 +188,9 @@ ok('B2 页面实际渲染的是缩略图：所有封面的 naturalWidth ≤ 480�
 ok('B3 本轮真正要守的：整页封面传输 ≤ 3 MB（改前 33.8 MB），且零 JS 异常、零请求失败、无横向溢出',
   r.bytes <= MAX_TOTAL && errs.length === 0 && failed.length === 0 && r.ov <= 0,
   `传输 ${(r.bytes / 1024 / 1024).toFixed(2)} MB / err=${errs.length} / 失败=${failed.length} / ov=${r.ov}`);
+ok('B4 雪碧图生效：90 首全用背景定位、封面请求仅 1 个、≤400KB',
+  r.sprites === withCover.length && r.bgUrls === 1 && r.songReqs === 1 && r.netBytes <= 400 * 1024,
+  `sprites=${r.sprites}/${withCover.length} bgUrls=${r.bgUrls} 下载请求=${r.songReqs} 传输=${Math.round(r.netBytes / 1024)}KB`);
 await ctx.close();
 
 /* ================= C 390 运行时 ================= */

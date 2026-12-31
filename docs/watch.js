@@ -76,6 +76,47 @@
      用户稍后按年份录入（每年 10 首），页面不编造任何歌曲。 */
   var SONGS_URL = 'data/songs.json';
   var SONGS = [];           // normalizeSongs 之后的年份分组（按年份倒序）
+  /* 年度歌单封面雪碧图（由 scripts/watch/song-sprite.mjs 生成并回填）：
+     66 张 480² 原图缩为 176² 并合成单张 8×9 WebP，90 个封面共用 1 次请求。
+     URL 带内容 hash，仅在封面变动时变化，可长缓存、刷新不重下。 */
+  var SONG_SPRITE = /* SPRITE:BEGIN */ {"url":"img/songs/sprite.webp?v=0e1f2c1a","cols":8,"rows":9,"files":[{"k":"111004.webp","c":0,"r":0},{"k":"打上花火.webp","c":1,"r":0},{"k":"盜將行-Single-2000.webp","c":2,"r":0},{"k":"丁达尔的梦.webp","c":3,"r":0},{"k":"独角.webp","c":4,"r":0},{"k":"故梦.webp","c":5,"r":0},{"k":"归去来兮.webp","c":6,"r":0},{"k":"何须问.webp","c":7,"r":0},{"k":"和宇宙的温柔关联.webp","c":0,"r":1},{"k":"蝴蝶之夏.webp","c":1,"r":1},{"k":"花上的亡灵.webp","c":2,"r":1},{"k":"幻化成风.webp","c":3,"r":1},{"k":"戒网.webp","c":4,"r":1},{"k":"借.webp","c":5,"r":1},{"k":"敬太平.webp","c":6,"r":1},{"k":"可能否.webp","c":7,"r":1},{"k":"乐园游梦记.webp","c":0,"r":2},{"k":"恋音と雨空.webp","c":1,"r":2},{"k":"恋のうた-Single-2000.webp","c":2,"r":2},{"k":"铃芽.webp","c":3,"r":2},{"k":"旅行的意义.webp","c":4,"r":2},{"k":"明天你好.webp","c":5,"r":2},{"k":"南下.webp","c":6,"r":2},{"k":"凝固的浪花.webp","c":7,"r":2},{"k":"起風了-Single-2000.webp","c":0,"r":3},{"k":"亲爱的旅人啊.webp","c":1,"r":3},{"k":"让风告诉你.webp","c":2,"r":3},{"k":"人间烟火.webp","c":3,"r":3},{"k":"如常.webp","c":4,"r":3},{"k":"森林.webp","c":5,"r":3},{"k":"闪光的回忆.webp","c":6,"r":3},{"k":"水一亦寒.webp","c":7,"r":3},{"k":"送你礼物.webp","c":0,"r":4},{"k":"踏上旅途.webp","c":1,"r":4},{"k":"童话镇.webp","c":2,"r":4},{"k":"晚安喵.webp","c":3,"r":4},{"k":"王招君.webp","c":4,"r":4},{"k":"我用什么把你留住.webp","c":5,"r":4},{"k":"無問(電影《無問西東》宣傳曲)-Single-2000.webp","c":6,"r":4},{"k":"夕颜.webp","c":7,"r":4},{"k":"昔时遥忆.webp","c":0,"r":5},{"k":"小步舞曲.webp","c":1,"r":5},{"k":"心做.webp","c":2,"r":5},{"k":"新月的摇篮曲.webp","c":3,"r":5},{"k":"星灯晕染之街.webp","c":4,"r":5},{"k":"寻.webp","c":5,"r":5},{"k":"演员.webp","c":6,"r":5},{"k":"野孩子.webp","c":7,"r":5},{"k":"一程山路.webp","c":0,"r":6},{"k":"一生有你-EP-2000.webp","c":1,"r":6},{"k":"永远同在.webp","c":2,"r":6},{"k":"遇见.webp","c":3,"r":6},{"k":"云烟成雨.webp","c":4,"r":6},{"k":"至此-Single-2000.webp","c":5,"r":6},{"k":"追光者.webp","c":6,"r":6},{"k":"昨日青空.webp","c":7,"r":6},{"k":"Dacapo.webp","c":0,"r":7},{"k":"Forever Friends.webp","c":1,"r":7},{"k":"His Smile.webp","c":2,"r":7},{"k":"I really want to stay at your house.webp","c":3,"r":7},{"k":"Lemon.webp","c":4,"r":7},{"k":"Moon Halo.webp","c":5,"r":7},{"k":"Nothing's Missing.webp","c":6,"r":7},{"k":"restored.webp","c":7,"r":7},{"k":"Stay With Me.webp","c":0,"r":8},{"k":"それが大事.webp","c":1,"r":8}]} /* SPRITE:END */;
+  var PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+  /* 把 songs.json 里的单图路径映射到雪碧图格子；找不到的（外链 / 造数测试）
+     原样回退单图 URL，保证既有行为完全不变。 */
+  function songSprite(cover) {
+    var m = String(cover || '').match(/^img\/songs\/t\/([^/?#]+)/);
+    if (!m || !SONG_SPRITE || !Array.isArray(SONG_SPRITE.files)) return '';
+    var hit = null;
+    for (var i = 0; i < SONG_SPRITE.files.length; i++) {
+      if (SONG_SPRITE.files[i].k === m[1]) { hit = SONG_SPRITE.files[i]; break; }
+    }
+    if (!hit) return '';
+    var x = SONG_SPRITE.cols > 1 ? (hit.c / (SONG_SPRITE.cols - 1) * 100).toFixed(4) : '0';
+    var y = SONG_SPRITE.rows > 1 ? (hit.r / (SONG_SPRITE.rows - 1) * 100).toFixed(4) : '0';
+    return 'background-image:url(' + SONG_SPRITE.url + ');background-size:' +
+      (SONG_SPRITE.cols * 100) + '% ' + (SONG_SPRITE.rows * 100) + '%;background-position:' + x + '% ' + y + '%;';
+  }
+
+  /* 雪碧图万一加载失败，逐张回填原单图 URL，不露出空音符。 */
+  function fallbackSprite() {
+    if (!SONG_SPRITE || !SONG_SPRITE.url || !statsEl) return;
+    var probe = new Image();
+    probe.onerror = function () {
+      var nodes = statsEl.querySelectorAll('img.st-song-sprite');
+      Array.prototype.forEach.call(nodes, function (img) {
+        var src = img.getAttribute('data-cover');
+        if (src) img.setAttribute('src', src);
+        img.removeAttribute('data-cover');
+        img.removeAttribute('style');
+        img.classList.remove('st-song-sprite');
+      });
+    };
+    /* 等首屏 load 后再探测：正常情况直接命中缓存（0 字节传输），
+       不与背景图并发争抢；仅当雪碧图真失败时才逐张回退原图。 */
+    if (document.readyState === 'complete') probe.src = SONG_SPRITE.url;
+    else window.addEventListener('load', function () { probe.src = SONG_SPRITE.url; }, { once: true });
+  }
 
   /* ---------- 工具 ---------- */
   function esc(s) {
@@ -704,10 +745,14 @@
                     '<span class="st-year-line"></span></div>' +
                   '<div class="st-year-row">' + pickHtml +
                     '<ol class="st-song-list">' + g.songs.map(function (s, i) {
+                      var sp = s.cover ? songSprite(s.cover) : '';
+                      var coverHtml = s.cover
+                        ? (sp
+                            ? '<img class="st-song-img st-song-sprite" src="' + PIXEL + '" alt="' + esc(s.title) + ' 封面" decoding="async" data-cover="' + esc(s.cover) + '" style="' + esc(sp) + '">'
+                            : '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">')
+                        : '';
                       return '<li class="st-song" data-index="' + (i + 1) + '">' +
-                        '<span class="st-song-cover">' +
-                          (s.cover ? '<img class="st-song-img" src="' + esc(s.cover) + '" alt="' + esc(s.title) + ' 封面" loading="lazy" decoding="async">' : '') +
-                        '</span>' +
+                        '<span class="st-song-cover">' + coverHtml + '</span>' +
                         '<span class="st-song-meta">' +
                           '<span class="st-song-title">' + esc(s.title) + '</span>' +
                         '</span>' +
@@ -865,7 +910,7 @@
         t.style.display = 'none';
       }
     }, true);
-
+    fallbackSprite();
   }
 
   /* ---------- 视图 / 筛选切换（状态持久化） ---------- */
