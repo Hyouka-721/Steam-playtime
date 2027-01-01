@@ -263,16 +263,16 @@
 }
 
 @media (min-width: 1400px) {
-  /* 扇形整体放大 1.5 倍后视觉宽约 785px，左列加宽到 820px 容纳并居中扇形，
-     右列时间轴相应右移避让；解除一屏锁定，页面自然滚动，不遮挡任何内容。 */
+  /* 分界线落在画面正中：左右两栏等宽、gap 归零，竖线即右栏 border-left；
+     点阵与时间轴分别在自己的半区内左右对称居中，解除一屏锁定，页面自然滚动。 */
   #view-replay.active {
-    --rp-left-w: 820px;
+    --rp-left-w: calc((100vw - 74px) / 2);
     height: auto;
     min-height: calc(100vh - 172px - 40px);
     padding: 8px 16px 0;
     overflow: visible;
   }
-  /* 两列时右箭头贴左列（点阵）右缘，落在 32px 栏间距内 */
+  /* 两列时右箭头贴左列（点阵）右缘，落在分界线左侧 */
   .rp-cols .hx-nav-next { right: auto; left: calc(var(--rp-left-w) + 4px); }
   #view-replay .rp-root {
     position: relative;
@@ -297,27 +297,38 @@
     pointer-events: none;
     z-index: 1;
   }
-  #view-replay .rp-fan { padding: 4px 0 4px 14px; transform: translate(-5px, 11px); }
+  /* 扇形等比收小至左半区内（1440 视觉宽约 624px），-4px 抵消旋转右扩使中心精确对齐 */
+  #view-replay .rp-fan { padding: 4px 0 4px 14px; transform: translate(-4px, 11px) scale(.82); }
   #view-replay .rp-cols {
     flex: 1 1 auto;
     min-height: 0;
     padding-top: 1px;
-    grid-template-columns: var(--rp-left-w) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
     grid-template-rows: auto;
     align-items: start;
   }
+  /* 左半区：点阵与扇形对称留白，视觉中心即左半区中心 */
   #view-replay .rp-stack {
     position: static;
     min-height: 0;
-    padding-top: 150px;
+    padding: 150px 24px 0;
     gap: 12px;
     overflow: visible;
+  }
+  /* 右半区：分隔线（border-left）恰在画面 50%，时间轴左右对称留白 */
+  #view-replay .rp-cols > .rp-block {
+    padding-left: 32px;
+    padding-right: 32px;
   }
   #view-replay #rp-sec-timeline {
     min-height: 0;
     height: auto;
     overflow: visible;
-    padding-right: 8px;
   }
   #view-replay #rp-sec-timeline .timeline { padding-bottom: 18px; }
+}
+/* 超宽屏半区更宽，扇形随半区放大保持约 91% 占比，仍居中不越界 */
+@media (min-width: 1700px) {
+  #view-replay .rp-fan { transform: translate(-5px, 11px) scale(1); }
 }
