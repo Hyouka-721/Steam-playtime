@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "date": "2026-12-31",
-  "captured_at": "2026-12-31T22:01:11.832Z",
-  "captured_at_local": "01/01/2027 06:01:11",
+  "captured_at": "2027-01-01T01:01:28.573Z",
+  "captured_at_local": "01/01/2027 09:01:28",
   "game_count": 35,
   "games": {
     "730": {
@@ -1502,7 +1502,7 @@
           "name": "Indecisive",
           "desc": "Sell 5 towers in a single mission.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/37f97547f4f0708885a9cdac616f4d4344778bca.jpg",
-          "percent": 39.9,
+          "percent": 39.8,
           "ts": 1795346503
         },
         {
@@ -1566,7 +1566,7 @@
           "name": "Entangled",
           "desc": "Hold 500 or more enemies with Wrath of the Forest.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/b991d77c006dacf30ce428935ae078a613e3314b.jpg",
-          "percent": 45,
+          "percent": 44.9,
           "ts": 1793355173
         },
         {
@@ -1574,7 +1574,7 @@
           "name": "Medic!",
           "desc": "Have your Paladins heal a total of 7.000 life.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/587e9ffcdd080925c9f997fcb6fc36cbfbe60879.jpg",
-          "percent": 39.5,
+          "percent": 39.4,
           "ts": 1795092866
         },
         {
@@ -1646,7 +1646,7 @@
           "name": "Axe rain!",
           "desc": "Throw 500 or more axes.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/eb66c8952a350e79d7071427152290c18c653d35.jpg",
-          "percent": 38.2,
+          "percent": 38.1,
           "ts": 1794573000
         },
         {
@@ -1766,7 +1766,7 @@
           "name": "Coolrunning",
           "desc": "Defeat 10 Troll Pathfinders while they're treading on ice.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/bd0340789a6d9b82b8c39548ad46a7f8798bb4bc.jpg",
-          "percent": 31.1,
+          "percent": 31,
           "ts": 1794050763
         },
         {
@@ -1798,7 +1798,7 @@
           "name": "We dine in hell!",
           "desc": "Have your soldiers survive the explosion of 300 demons.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/923051d3767523798418b2e3798557d25d738e2a.jpg",
-          "percent": 52.5,
+          "percent": 52.4,
           "ts": 1792211292
         },
         {
@@ -1822,7 +1822,7 @@
           "name": "Super Mushroom",
           "desc": "Defeat Myconid, the Rotten Fungus.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/2c3a8556e689b5575d29c9679ea6c7112a12ab01.jpg",
-          "percent": 24,
+          "percent": 23.9,
           "ts": 1795270468
         },
         {
@@ -1862,7 +1862,7 @@
           "name": "Game of Crowns",
           "desc": "Defeat Lord Blackburn to avoid war between kingdoms.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/98655485053c18b59082c5e7114d29d82e684f0b.jpg",
-          "percent": 23.6,
+          "percent": 23.5,
           "ts": 1795231187
         },
         {
@@ -2509,7 +2509,7 @@
           "name": "What's that?",
           "desc": "Open 5 information cards.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/fd6e15f3713b76b744190a4587c9897e6de12778.jpg",
-          "percent": 83.1,
+          "percent": 83,
           "ts": 1797000221
         },
         {
@@ -2797,7 +2797,7 @@
           "name": "Caveman",
           "desc": "Complete an underground stage without the hero dying.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/9a17870bae6de09e65a438e36da8242701cd69e1.jpg",
-          "percent": 53.3,
+          "percent": 53.4,
           "ts": 1798113337
         },
         {
@@ -2813,7 +2813,7 @@
           "name": "Land Owner",
           "desc": "Build on all holders on any given campaign stage.",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/118a533cdc0461f860014ffc17c0489f3e28d32f.jpg",
-          "percent": 83,
+          "percent": 82.9,
           "ts": 1795949225
         },
         {
@@ -3085,7 +3085,7 @@
           "name": "摩擦摩擦",
           "desc": "吸收传送符文。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/d83a5abc11563ffdf1c637ba17db372720d4a497.jpg",
-          "percent": 64.3,
+          "percent": 64.2,
           "ts": 1742530462
         },
         {
@@ -3309,7 +3309,7 @@
           "name": "无畏无惧",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/cdaaf22a606b42ea755271fa7af553e46bc3896e.jpg",
-          "percent": 13.9,
+          "percent": 14,
           "ts": 1743253462
         },
         {
@@ -3437,7 +3437,7 @@
           "name": "天空陨落",
           "desc": "第一次到达崩坏神庙。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/588650/2854dd01996ca29935449c93b2cee578559fd5bb.jpg",
-          "percent": 33.2,
+          "percent": 33.3,
           "ts": 1743915971
         },
         {
@@ -3549,7 +3549,7 @@
           "name": "耸肩无视",
           "desc": "在只剩1点生命的情况下赢得一场战斗。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/f2b4b55470d774f304b1b41da617955bec09806b.jpg",
-          "percent": 58.8,
+          "percent": 58.7,
           "ts": 1744612882
         },
         {
@@ -3621,7 +3621,7 @@
           "name": "催化剂",
           "desc": "在单个敌人身上施加99层或以上中毒。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/a87d1ba5946edaba49f377f698d4a39af9f327f3.jpg",
-          "percent": 32.8,
+          "percent": 32.7,
           "ts": 1754464717
         },
         {
@@ -3661,7 +3661,7 @@
           "name": "完美",
           "desc": "不受任何伤害打败一名Boss。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/3c373a93d323ee814635a4189318da049c4318e7.jpg",
-          "percent": 56.4,
+          "percent": 56.3,
           "ts": 1744612883
         },
         {
@@ -3685,7 +3685,7 @@
           "name": "老大",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/f50d8cb5f4dda21c02e913ca3449d7b059c56b70.jpg",
-          "percent": 78,
+          "percent": 77.9,
           "ts": 1744612883
         },
         {
@@ -3709,7 +3709,7 @@
           "name": "第一勇士",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/62c44786ffa1f24c3ba6d808a1d2d8c9d8739f2a.jpg",
-          "percent": 70.6,
+          "percent": 70.5,
           "ts": 1744612883
         },
         {
@@ -3725,7 +3725,7 @@
           "name": "形状",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/9a068a8306d082300b39cf0107c7a942c53cddad.jpg",
-          "percent": 55.3,
+          "percent": 55.2,
           "ts": 1744612883
         },
         {
@@ -3733,7 +3733,7 @@
           "name": "时间吞噬者",
           "desc": null,
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/92a08788e62ec08c84036cacb60524e16d56d9ed.jpg",
-          "percent": 49.2,
+          "percent": 49.1,
           "ts": 1744642112
         },
         {
@@ -3805,7 +3805,7 @@
           "name": "蓝宝石",
           "desc": "用故障机器人打通游戏。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/25555ae8bb55b62fc14298281a79a0af253470cb.jpg",
-          "percent": 43.9,
+          "percent": 43.8,
           "ts": 1744612883
         },
         {
@@ -3909,7 +3909,7 @@
           "name": "紫水晶+",
           "desc": "用观者通关‘终局’。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/cec37775c256eb18b882b7f199c4f22467251640.jpg",
-          "percent": 13.2,
+          "percent": 13.1,
           "ts": 1748087238
         }
       ]
@@ -5229,7 +5229,7 @@
           "name": "绝望者：十",
           "desc": "悲伤的阴影悬而未决……",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/5085e22ba69cf669929bb1895152a646132e66ff.jpg",
-          "percent": 35.2,
+          "percent": 35.1,
           "ts": 1775137172
         },
         {
@@ -5396,7 +5396,7 @@
           "name": "Ho Ho Ho!",
           "desc": "Find the special christmas level!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/720512e70b2e534ebc09f8fa7579a69809ae030a.jpg",
-          "percent": 23.2,
+          "percent": 23.1,
           "ts": 1766384305
         },
         {
@@ -5412,7 +5412,7 @@
           "name": "Eggcelent!",
           "desc": "Crack open all 17 eggs in the Easter level!",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1333910/0f5e68460cdf052c6bf6d78c437d88513aec30e6.jpg",
-          "percent": 20.5,
+          "percent": 20.4,
           "ts": 1775621961
         },
         {
@@ -5436,7 +5436,7 @@
           "name": "二人同心",
           "desc": "你们成功了！二人同心，其利断金！",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1426210/785537e13a8c7231a63e8d8fa8bd64a060a06b49.jpg",
-          "percent": 30.3,
+          "percent": 30.2,
           "ts": 1784180142
         },
         {
@@ -5500,7 +5500,7 @@
           "name": "心思周密",
           "desc": "隐藏100具尸体。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/35c45aa802ed56b0c60729791d1e98a108e72a17.jpg",
-          "percent": 51.9,
+          "percent": 51.8,
           "ts": 1775822990
         },
         {
@@ -5532,7 +5532,7 @@
           "name": "百步穿杨",
           "desc": "使用琢磨的狙击枪杀死10名距离他25米以上的敌人。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/49b1f57d6ed0a017250504733e4f2a4453008579.jpg",
-          "percent": 34.7,
+          "percent": 34.6,
           "ts": 1776058999
         },
         {
@@ -5572,7 +5572,7 @@
           "name": "一刀两命",
           "desc": "在一局游戏中三次使用无限的剑锋杀死2名守卫。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/b993f357a8aa8dab52d6cf312ca4f4098eaaff96.jpg",
-          "percent": 60.2,
+          "percent": 60.1,
           "ts": 1775646348
         },
         {
@@ -5596,7 +5596,7 @@
           "name": "井底之蛙",
           "desc": "将一名守卫投入井中。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/8c542eab9609a1256f75480dd19446250ba30386.jpg",
-          "percent": 54.7,
+          "percent": 54.6,
           "ts": 1775644113
         },
         {
@@ -5620,7 +5620,7 @@
           "name": "海边一夜",
           "desc": "完成任务“海边一夜”。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/fc4723fba132f428c2188ba9fae0818a3957a81d.jpg",
-          "percent": 56.2,
+          "percent": 56.1,
           "ts": 1775795709
         },
         {
@@ -5644,7 +5644,7 @@
           "name": "松山红光",
           "desc": "完成任务“松山红光”。",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1579380/d4b521f6862ca2dc9090c62457a0af717f2fec3d.jpg",
-          "percent": 52.6,
+          "percent": 52.5,
           "ts": 1776224233
         },
         {
@@ -5684,7 +5684,7 @@
           "name": "铁之心",
           "desc": "制造了10000个金属锭",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/456e89be03e74b450597e88e0886cb62c26ebe4e.jpg",
-          "percent": 27.8,
+          "percent": 27.9,
           "ts": 1775279282
         },
         {
@@ -5804,7 +5804,7 @@
           "name": "痕印石",
           "desc": "使用帕斯姱丽娜存活5分钟。 ",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1794680/7b8919c85b4340e77d4f6b18b16c4c01c22347a3.jpg",
-          "percent": 82.9,
+          "percent": 82.8,
           "ts": 1771759517
         },
         {
@@ -6212,7 +6212,7 @@
           "name": "和平主义者 - 碰撞区域",
           "desc": "使用和平主义者在碰撞区域赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/af7292d5d270767c43eb422f9c5d9edd5e75e28e.jpg",
-          "percent": 20.7,
+          "percent": 20.6,
           "ts": 1766902275
         },
         {
@@ -6556,7 +6556,7 @@
           "name": "实验",
           "desc": "同时拥有6个不同的武器",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a897188f49e06e54ca4aeb234602513a9153a2f0.jpg",
-          "percent": 47.8,
+          "percent": 47.9,
           "ts": 1766760443
         },
         {
@@ -7188,7 +7188,7 @@
           "name": "生物 - 深渊",
           "desc": "使用生物在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a25d05b2c4c64e78b0f7bd0e34391970ec640c2e.jpg",
-          "percent": 21.8,
+          "percent": 21.7,
           "ts": 1775207735
         },
         {
@@ -7228,7 +7228,7 @@
           "name": "潜水员 - 深渊",
           "desc": "使用潜水员在深渊赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/bf0f4414371101130ad536d26c0f540a10ea3871.jpg",
-          "percent": 14.9,
+          "percent": 14.8,
           "ts": 1774002778
         },
         {
@@ -7268,7 +7268,7 @@
           "name": "驯兽师",
           "desc": "使用驯兽师赢一场比赛",
           "icon": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/b9ab40c4cc8fe1db74d1bedb9b6db10dc9988828.jpg",
-          "percent": 7.3,
+          "percent": 7.4,
           "ts": 1774075275
         }
       ]
