@@ -26,6 +26,7 @@ ok('A1 两栏等宽、gap 归零，分界线即右栏 border-left 落在画面�
 ok('A2 版本戳与 replay.css 同步', checkRefs(idx).ok, `replay.css?v=${V('replay.css')}`);
 
 console.log('== B 运行时（桌面等分）==');
+const BASE = process.env.REPLAY_BASE || 'http://127.0.0.1:8895';
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const errs = [];
 for (const w of [1440, 1920]) {
@@ -33,7 +34,9 @@ for (const w of [1440, 1920]) {
   await ctx.addInitScript(`localStorage.setItem('ambience.mode','off');`);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(String(e)));
-  await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+  await p.goto(BASE + '/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 60000 });
+  await p.waitForFunction(() => !!window.__LAZY__, null, { timeout: 60000 });
+  await p.waitForTimeout(1200);
   await p.click('#steve-replay');
   await p.waitForSelector('#view-replay.active #rp-fan img', { timeout: 30000 });
   await p.waitForTimeout(600);
@@ -78,7 +81,9 @@ console.log('== C 运行时 390 ==');
   await ctx.addInitScript(`localStorage.setItem('ambience.mode','off');`);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(String(e)));
-  await p.goto('http://127.0.0.1:8895/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 40000 });
+  await p.goto(BASE + '/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 60000 });
+  await p.waitForFunction(() => !!window.__LAZY__, null, { timeout: 60000 });
+  await p.waitForTimeout(1200);
   await p.click('#steve-replay');
   await p.waitForSelector('#view-replay.active #hx-root', { timeout: 30000 });
   await p.waitForTimeout(400);
