@@ -3,10 +3,10 @@
   "month": "2027-01",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-01T07:01:31.335Z",
+  "generated_at": "2027-01-01T10:01:14.559Z",
   "days": {
     "2027-01-01": {
-      "total_minutes": 60,
+      "total_minutes": 136,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -15,13 +15,13 @@
         {
           "appid": "2868840",
           "name": "Slay the Spire 2",
-          "minutes": 35,
+          "minutes": 91,
           "is_new": false
         },
         {
           "appid": "204450",
           "name": "Call of Juarez Gunslinger",
-          "minutes": 25,
+          "minutes": 45,
           "is_new": false
         }
       ]
