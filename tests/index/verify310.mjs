@@ -104,8 +104,9 @@ const errs = [];
   await p.evaluate(() => document.getElementById('w-avatar').click());
   await p.waitForTimeout(450);
   const tl = await p.evaluate(() => ({ n: document.querySelectorAll('#w-tl .tl-item').length, lf: window.__lf, hidden: document.getElementById('w-tl').hidden }));
-  ok('B4 首次切时间轴不再长任务（>50ms 为 0）、144 条正常',
-    tl.hidden === false && tl.n === 144 && tl.lf.every((d) => d <= 50), tl);
+  const total = JSON.parse(fs.readFileSync('docs/data/watch/manifest.json', 'utf8')).total;
+  ok(`B4 首次切时间轴不再长任务（>50ms 为 0）、${total} 条正常`,
+    tl.hidden === false && tl.n === total && tl.lf.every((d) => d <= 50), tl);
   await p.evaluate(() => { window.__lf = []; document.getElementById('w-avatar').click(); });
   await p.waitForTimeout(450);
   const st = await p.evaluate(() => ({ hidden: document.getElementById('w-stats').hidden, lf: window.__lf, cards: document.querySelectorAll('#w-stats .st-card').length }));

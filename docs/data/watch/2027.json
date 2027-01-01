@@ -7,11 +7,11 @@
       "kind": "movie",
       "watched_at": "2027-01-01",
       "added_at": "2027-01-01T15:46:26+08:00",
-      "poster": "blob:https://hyouka-721.github.io/863ed066-ee71-4287-96ca-7739dec9b530",
+      "poster": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9.webp",
       "poster_w": 640,
       "poster_h": 946,
-      "poster_320": "blob:https://hyouka-721.github.io/87a24a21-8f89-4ac0-bfa1-fa215df83b7d",
-      "poster_480": "blob:https://hyouka-721.github.io/59b7df83-7e69-43d7-b388-3e3cf4710ec1",
+      "poster_320": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9-320.webp",
+      "poster_480": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9-480.webp",
       "title_en": "The Hobbit: An Unexpected Journey",
       "year": 2012,
       "rating": 8,
@@ -22,10 +22,7 @@
       "tags": [
         "奇幻"
       ],
-      "note": "Misty Mountains",
-      "__posterPath": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9.webp",
-      "__poster320Path": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9-320.webp",
-      "__poster480Path": "img/watch/the-hobbit-an-unexpected-journey-3d0b15a9-480.webp"
+      "note": "Misty Mountains"
     }
   ]
 }
