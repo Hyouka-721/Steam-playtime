@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "month": "2027-01",
+  "tz": "Asia/Shanghai",
+  "unit": "minute",
+  "generated_at": "2027-01-01T04:01:12.894Z",
+  "days": {
+    "2027-01-01": {
+      "total_minutes": 13,
+      "span_days": 1,
+      "confidence": "high",
+      "source": "auto",
+      "flags": [],
+      "games": [
+        {
+          "appid": "2868840",
+          "name": "Slay the Spire 2",
+          "minutes": 13,
+          "is_new": false
+        }
+      ]
+    }
+  }
+}
