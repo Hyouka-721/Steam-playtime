@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-01T04:01:13.075Z",
+  "generated_at": "2027-01-01T07:01:31.882Z",
   "generated_at_local": "2027-01-01",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2027-01-01",
@@ -14,9 +14,9 @@
     "2027-01"
   ],
   "ach_stats": {
-    "unlocked": 930,
+    "unlocked": 933,
     "total": 3160,
-    "pct": 29.4,
+    "pct": 29.5,
     "games": 35
   },
   "ach_perfect": [
@@ -30,17 +30,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 92215,
-    "lifetime_hours": 1536.9,
+    "lifetime_minutes": 92262,
+    "lifetime_hours": 1537.7,
     "owned_games": 57,
     "lifetime_played_games": 41,
-    "total_minutes": 10491,
-    "total_hours": 174.9,
+    "total_minutes": 10538,
+    "total_hours": 175.6,
     "tracked_days": 80,
     "active_days": 79,
     "current_streak": 72,
     "longest_streak": 72,
-    "week_minutes": 395,
+    "week_minutes": 442,
     "played_games": 10,
     "best_day": {
       "date": "2026-12-05",
@@ -60,9 +60,9 @@
       "appid": "204450",
       "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "total_minutes": 1,
+      "total_minutes": 26,
       "first_day": "2026-12-31",
-      "last_day": "2026-12-31"
+      "last_day": "2027-01-01"
     },
     "227300": {
       "appid": "227300",
@@ -116,7 +116,7 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "total_minutes": 794,
+      "total_minutes": 816,
       "first_day": "2026-12-26",
       "last_day": "2027-01-01"
     },
@@ -161,8 +161,8 @@
       "appid": "204450",
       "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "lifetime_minutes": 1,
-      "last_played": "2026-12-31",
+      "lifetime_minutes": 26,
+      "last_played": "2027-01-01",
       "purchased_at": null,
       "purchase_price": null
     },
@@ -611,7 +611,7 @@
       "appid": "2868840",
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
-      "lifetime_minutes": 1772,
+      "lifetime_minutes": 1794,
       "last_played": "2027-01-01",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
