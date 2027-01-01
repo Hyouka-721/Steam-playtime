@@ -1,6 +1,6 @@
 /* 把年度歌单封面（docs/img/songs/t/*.webp）打包成单张雪碧图，
    将 90 个 <img> / 66 个独立请求压成 1 个请求。
-   用法：node scripts/watch/song-sprite.mjs [--cell=176] [--quality=78]
+   用法：node scripts/watch/song-sprite.mjs [--cell=256] [--quality=76]
    输出：docs/img/songs/sprite.webp + 供 watch.js 内嵌的映射 JSON。 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,9 @@ const arg = (k, d) => {
   const m = process.argv.find((a) => a.startsWith('--' + k + '='));
   return m ? Number(m.split('=')[1]) : d;
 };
-const CELL = arg('cell', 128);
+/* 第 330 轮：单格 128²→256²（像素 ×4），画质恢复到 88px 显示 2.9× 采样、
+   手机 173px 显示 1.48× 采样；仍 1 次请求、555KB（原 66 张 1.73MB 的 32%）。 */
+const CELL = arg('cell', 256);
 const QUALITY = arg('quality', 76);
 const COLS = 8;
 const WATCH_JS = path.join(ROOT, 'docs/watch.js');

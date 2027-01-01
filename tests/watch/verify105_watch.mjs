@@ -120,12 +120,12 @@ const spriteKB = fs.existsSync(spritePath) ? fs.statSync(spritePath).size / 1024
 const spriteBlock = (js.match(/\/\* SPRITE:BEGIN \*\/([\s\S]*?)\/\* SPRITE:END \*\//) || [])[1] || '';
 let inlineSprite = null;
 try { inlineSprite = JSON.parse(spriteBlock.trim()); } catch (e) {}
-ok('A8 封面雪碧图≤400KB、8×9 覆盖 66 张唯一封面，且映射内嵌 watch.js 并保留单图回退',
-  spriteKB > 0 && spriteKB <= 400 && spriteMap.cols === 8 && spriteMap.rows === 9 &&
-  spriteMap.files.length === 66 && inlineSprite && inlineSprite.url === spriteMap.url &&
+ok('A8 封面雪碧图≤600KB、8×9×256 覆盖 66 张唯一封面，且映射内嵌 watch.js 并保留单图回退',
+  spriteKB > 0 && spriteKB <= 600 && spriteMap.cols === 8 && spriteMap.rows === 9 &&
+  spriteMap.cell === 256 && spriteMap.files.length === 66 && inlineSprite && inlineSprite.url === spriteMap.url &&
   inlineSprite.files.length === 66 && /function songSprite\(/.test(js) &&
   /getAttribute\('data-cover'\)/.test(js) && /--sx:/.test(js),
-  `雪碧图 ${Math.round(spriteKB)}KB / 映射 ${spriteMap.files.length} 项 / url=${spriteMap.url}`);
+  `雪碧图 ${Math.round(spriteKB)}KB / 单格 ${spriteMap.cell}² / 映射 ${spriteMap.files.length} 项 / url=${spriteMap.url}`);
 
 /* ================= B 1920 运行时 ================= */
 console.log('== B 1920 运行时 ==');
@@ -184,14 +184,14 @@ const r = await page.evaluate(() => {
 ok('B1 1920 年报：封面图数与数据一致、全部加载、0 破图、0 音符占位',
   r.imgs === withCover.length && r.loaded === withCover.length && r.broken === 0 && r.placeholders === all.length - withCover.length,
   `img=${r.imgs} loaded=${r.loaded} broken=${r.broken} 占位=${r.placeholders}`);
-ok('B2 页面实际渲染的是雪碧图（1024×1152 = 8×9×128）或 ≤480 缩略图，没有回退大图',
-  r.spriteEdge === 1152 && r.maxEdge <= MAX_EDGE,
+ok('B2 页面实际渲染的是雪碧图（2048×2304 = 8×9×256）或 ≤480 缩略图，没有回退大图',
+  r.spriteEdge === 2304 && r.maxEdge <= MAX_EDGE,
   `雪碧图边=${r.spriteEdge} / 单图最大 naturalWidth=${r.maxNatural} 最大边=${r.maxEdge}`);
 ok('B3 本轮真正要守的：整页封面传输 ≤ 3 MB（改前 33.8 MB），且零 JS 异常、零请求失败、无横向溢出',
   r.bytes <= MAX_TOTAL && errs.length === 0 && failed.length === 0 && r.ov <= 0,
   `传输 ${(r.bytes / 1024 / 1024).toFixed(2)} MB / err=${errs.length} / 失败=${failed.length} / ov=${r.ov}`);
-ok('B4 雪碧图生效：90 首 src 全指向同一张图、封面请求仅 1 个、≤400KB',
-  r.sprites === withCover.length && r.srcUrls === 1 && r.songReqs === 1 && r.netBytes <= 400 * 1024,
+ok('B4 雪碧图生效：90 首 src 全指向同一张图、封面请求仅 1 个、≤600KB',
+  r.sprites === withCover.length && r.srcUrls === 1 && r.songReqs === 1 && r.netBytes <= 600 * 1024,
   `sprites=${r.sprites}/${withCover.length} srcUrls=${r.srcUrls} 下载请求=${r.songReqs} 传输=${Math.round(r.netBytes / 1024)}KB`);
 await ctx.close();
 
