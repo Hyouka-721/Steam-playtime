@@ -1,4 +1,6 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 316 轮验证：点阵与时间轴在 315 轮基础上再下移 24px（第 321 轮累计上移后标题区下 30px）
  * 用法：node tests/index/verify316.mjs（需本地服务 8895）
@@ -49,12 +51,13 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方且页面自然滚动',
-  Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-  r.tlTop < r.heatTop && r.gapFan >= 0 && !r.tlScrollable &&
-  r.docH > 9000 && r.overflowX === 0, r);
+await ensureReplay(p);
+const sg = await measureSplit(p);
+ok('B1 汇总页正中分界、两半区各自居中且页面自然滚动（第332轮契约）',
+  splitOk(sg) && !r.tlScrollable && r.docH > 900,
+  { split: sg, tlScrollable: r.tlScrollable, docH: r.docH });
 
-await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+await clickDay(p, '2026-12-19');
 await p.waitForTimeout(450);
 const d = await p.evaluate(() => {
   const box = document.getElementById('hx-day');

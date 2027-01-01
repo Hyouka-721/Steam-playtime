@@ -1565,6 +1565,16 @@ html.gd-gutter { scrollbar-gutter: stable; }
 .rank-name { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .rank-name-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rank-name .tag.playing { flex: none; }
+/* 手机端名称列窄（390 下约 74px），「欧洲卡车模拟2」等长名会被一刀切掉；
+   允许最多两行显示，超过两行才省略，右侧「在玩」标签仍保持完整不换行。 */
+@media (max-width: 480px) {
+  .rank-name { align-items: flex-start; }
+  .rank-name-t {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
+  }
+  .rank-name .tag.playing { margin-top: 3px; }
+}
 
 /* ============================================================
    移动端独立布局（用户：第四项）

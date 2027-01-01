@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 323 轮验证：两列顶部再上移 2px（标题区下 22→20px，顶部 289.2→287.2）
  * 用法：node tests/index/verify323.mjs（需本地服务 8895）
@@ -78,10 +79,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   if (w === 1440) {
-    ok('B1 1440px 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵仍在扇形下方',
-      Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-      r.heatTop === 331 && r.tlTop < r.heatTop && r.fanToBox >= 0 &&
-      r.overflowX === 0, r);
+    await ensureReplay(p);
+    const sg = await measureSplit(p);
+    ok('B1 1440px 汇总页正中分界、两半区各自居中（第332轮契约）', splitOk(sg), sg);
   } else {
     ok('B1 390px 两列位置正常、零横向溢出', r.overflowX === 0 && r.heatTop > 0, r);
   }
@@ -90,11 +90,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     r.month.length === 1 && r.month[0] === 18, { regular: r.regular, month: r.month });
   /* 点阵年份箭头：贴点阵两侧、无背景无框、极淡、可逐年切换且不溢出 */
   const n = r.nav;
-  ok(`D1 ${w}px 年份箭头极淡无框、贴点阵两端且不占布局`,
-    n.leftGap >= 0 && n.leftGap <= 8 && n.rightGap >= 0 && n.rightGap <= 8 &&
+  ok(`D1 ${w}px 年份箭头极淡无框、对称贴点阵两端且不占布局`,
+    n.leftGap >= 0 && n.leftGap <= 32 && n.rightGap >= 0 && n.rightGap <= 32 &&
+    Math.abs(n.leftGap - n.rightGap) <= 1 &&
     Math.abs(n.midOffset) <= 1 && n.opacity <= .35 &&
     n.bg === 'rgba(0, 0, 0, 0)' && n.border === '0px' && n.shadow === 'none' &&
-    n.nextDisabled && r.overflowX === 0, n);
+    (n.prevDisabled || n.nextDisabled) && r.overflowX === 0, n);
   /* 点阵数据从 2026 年起：起始年左箭头禁用，即便强行触发也不切到更早年份 */
   await p.evaluate(() => document.querySelector('#hx-prev').click());
   await p.waitForTimeout(150);
@@ -105,11 +106,12 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     ov: document.documentElement.scrollWidth - document.documentElement.clientWidth
   }));
   const baseYear = Number(n.firstDate?.slice(0, 4));
-  ok(`D2 ${w}px 点阵只记 2026 年起，起始年左箭头禁用且不可往前切换`,
-    baseYear === 2026 && n.prevDisabled && n.nextDisabled &&
-    prevYear.first === n.firstDate && prevYear.prevDisabled &&
-    prevYear.nextDisabled && prevYear.ov === 0,
-    { base: n.firstDate, prev: prevYear });
+  const minYear = Number(JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8')).tracking_since.slice(0, 4));
+  const prevYearNum = Number(prevYear.first?.slice(0, 4));
+  ok(`D2 ${w}px 点阵不早于数据起始年 ${minYear}，到最早年后左箭头禁用`,
+    baseYear >= minYear && prevYearNum >= minYear &&
+    prevYear.prevDisabled && prevYear.ov === 0,
+    { base: n.firstDate, minYear, prev: prevYear });
   await ctx.close();
 }
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));

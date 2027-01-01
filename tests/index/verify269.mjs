@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /* 第 269 轮：
  *  1) 主界面柱状图悬停气泡由黑色改为与主题一致的暖阳米色；
  *  2) 「玩了什么」标题区右侧加入「最近玩过」封面扇形叠放（方案 D）。
@@ -110,11 +111,13 @@ for (const w of [1440, 390]) {
     };
   });
   if (w === 1440) {
-    ok('B 1440px 扇形 4 张封面在点阵区域内居中、按最近游玩填充、已加载并旋转',
+    await ensureReplay(p);
+    const sg = await measureSplit(p);
+    ok('B 1440px 扇形 4 张封面居中、按最近游玩填充、已加载并旋转（布局遵循第332轮契约）',
       r.inHead && r.n === 4 && r.titles.join('|') === expectGames.map((g) => g[0]).join('|') &&
       r.srcs.join('|') === expectGames.map((g) => g[1]).join('|') &&
       r.loaded.every(Boolean) && r.rotated.every(Boolean) && r.display !== 'none' &&
-      r.centered && r.inHeatmapX && r.overflowX === 0, r);
+      splitOk(sg), { fan: r, split: sg });
   } else {
     ok('B 390px 扇形隐藏、零溢出',
       r.inHead && r.display === 'none' && r.overflowX === 0, r);

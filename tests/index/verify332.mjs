@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { V, checkRefs } from '../tools/versions.mjs';
+import { REPLAY_BASE, ensureReplay, measureSplit } from '../tools/replay-geometry.mjs';
 const { chromium } = createRequire('C:/Users/33329/.workbuddy/binaries/node/workspace/')('playwright');
 let pass = 0, fail = 0;
 const ok = (n, c, x) => {
@@ -26,7 +27,7 @@ ok('A1 两栏等宽、gap 归零，分界线即右栏 border-left 落在画面�
 ok('A2 版本戳与 replay.css 同步', checkRefs(idx).ok, `replay.css?v=${V('replay.css')}`);
 
 console.log('== B 运行时（桌面等分）==');
-const BASE = process.env.REPLAY_BASE || 'http://127.0.0.1:8895';
+const BASE = REPLAY_BASE;
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
 const errs = [];
 for (const w of [1440, 1920]) {
@@ -34,31 +35,8 @@ for (const w of [1440, 1920]) {
   await ctx.addInitScript(`localStorage.setItem('ambience.mode','off');`);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push(String(e)));
-  await p.goto(BASE + '/index.html?t=' + Date.now(), { waitUntil: 'load', timeout: 60000 });
-  await p.waitForFunction(() => !!window.__LAZY__, null, { timeout: 60000 });
-  await p.waitForTimeout(1200);
-  await p.click('#steve-replay');
-  await p.waitForSelector('#view-replay.active #rp-fan img', { timeout: 30000 });
-  await p.waitForTimeout(600);
-  const r = await p.evaluate(() => {
-    const box = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { l: b.left, r: b.right, cx: (b.left + b.right) / 2, top: b.top, bottom: b.bottom }; };
-    const cols = box('.rp-cols'), stack = box('.rp-stack'), blk = box('.rp-cols > .rp-block');
-    const hx = box('#hx-root'), tl = box('#rp-sec-timeline .timeline');
-    const fboxes = [...document.querySelectorAll('#rp-fan img')].map((e) => e.getBoundingClientRect());
-    const fan = { l: Math.min(...fboxes.map((b) => b.left)), r: Math.max(...fboxes.map((b) => b.right)) };
-    fan.cx = (fan.l + fan.r) / 2;
-    const half = cols.r - cols.l;
-    return {
-      vw: window.innerWidth,
-      mid: cols.l + half / 2,
-      leftCx: cols.l + half / 4,
-      rightCx: cols.l + half * 0.75,
-      split: blk.l,
-      borderW: getComputedStyle(document.querySelector('.rp-cols > .rp-block')).borderLeftWidth,
-      stack, blk, hx, tl, fan,
-      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
-    };
-  });
+  await ensureReplay(p);
+  const r = await measureSplit(p);
   const d = (a, b) => Math.abs(a - b);
   ok(`B1 ${w}px 分隔线精确落在画面正中`,
     d(r.split, r.vw / 2) <= 1 && d(r.split, r.mid) <= 1 && r.borderW === '1px',

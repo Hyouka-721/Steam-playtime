@@ -38,8 +38,8 @@ ok('A4 版本串已同步（tokens.css / style.css / app.js / watch.css / watch.
   new RegExp(String.raw`app\.js\?v=${V('app.js')}`).test(idx) &&
   new RegExp(String.raw`watch\.css\?v=${V('watch.css')}`).test(wat) &&
   new RegExp(String.raw`watch\.js\?v=${V('watch.js')}`).test(wat));
-ok('A5 SW 壳缓存升到 v3，旧门户缓存随 activate 清理',
-  /var SHELL = 'app-shell-v3';/.test(sw));
+ok('A5 SW 壳缓存名由 stamp 自动跟随版本戳，旧门户缓存随 activate 清理',
+  /var SHELL = 'app-shell-[a-z0-9]{8}';/.test(sw));
 
 console.log('== B 运行时 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });

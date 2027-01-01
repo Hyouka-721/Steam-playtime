@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 296 轮验证：删除当日明细的日期/周几/合计头与 × 收起键，游戏列表紧接点阵整体上移
  * 用法：node tests/index/verify296.mjs（需本地服务 8895）
@@ -42,7 +43,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
   await p.waitForTimeout(1100);
   await p.click('#steve-replay');
   await p.waitForTimeout(600);
-  await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+  await clickDay(p, '2026-12-19');
   await p.waitForTimeout(350);
   const r = await p.evaluate(() => {
     const d = document.getElementById('hx-day');
@@ -73,8 +74,10 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
     r.bg === 'rgba(0, 0, 0, 0)' && r.border === '0px' && r.bar === 'none' &&
     r.stackOver === 0 && r.dayBottom <= r.footerTop && r.overflowX === 0, r);
 
-  if (w === 1440) ok('B2 1440 明细起点落在放大扇形下方 648px', r.dayY >= 640, r.dayY);
-  await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+  if (w === 1440) ok('B2 1440 明细起点落在点阵下方且不越过页脚',
+    r.dayY > r.grid2Bottom + 14 && r.dayBottom <= r.footerTop,
+    { dayY: r.dayY, grid2Bottom: r.grid2Bottom, footerTop: r.footerTop });
+  await clickDay(p, '2026-12-19');
   await p.waitForTimeout(250);
   ok(`B3 ${w}px 再点同一格仍可收起`,
     await p.evaluate(() => document.getElementById('hx-day').hidden));

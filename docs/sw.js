@@ -20,9 +20,10 @@
    ============================================================ */
 var CACHE = 'watch-posters-v1';
 var DATA_CACHE = 'watch-data-v1';
-// 导航改为绕过 HTTP 缓存后，旧 shell 缓存要随 activate 清掉
-// 第 324 轮：移除门户页后 bump 到 v3，同时清掉老访客缓存里的 home.* 旧资源
-var SHELL = 'app-shell-v3';
+// 导航改为绕过 HTTP 缓存后，旧 shell 缓存要随 activate 清掉。
+// 第 333 轮起由 `npm run stamp` 按全部受管资源内容戳自动同步此名，
+// 任一版本戳变更即换新缓存，activate 时自动清掉旧外壳，无需手工 bump。
+var SHELL = 'app-shell-50fd28d4';
 // achievements 改走 SWR，数据缓存的语义变了 → 换版本号，旧缓存随 activate 清掉
 var APP_DATA = 'app-data-v2';
 

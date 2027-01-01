@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 315 轮验证：汇总页点阵 + 时间轴整体下移；氛围圆点进一步减淡
  *   A 静态：标题区下留白 24px（原 4px）；圆点 6px、默认 .22、激活 .5、光环 2px、hover .75
@@ -21,9 +22,9 @@ const rain = fs.readFileSync('docs/rain.css', 'utf8').replace(/\/\*[\s\S]*?\*\//
 console.log('== A 静态 ==');
 ok('A1 桌面汇总页已删标题、扇形在点阵区域内居中且时间轴上移与扇形顶端对齐',
   !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
-  /#view-replay \.rp-summary-head \{[^}]*position: absolute;[^}]*justify-content: center;/.test(rcss) &&
-  /#view-replay \.rp-cols \{[^}]*padding-top: 1px;/.test(rcss) &&
-  /#view-replay \.rp-stack \{[^}]*padding-top: 150px;/.test(rcss));
+  /#view-replay\.active\s*\{\s*--rp-left-w:\s*calc\(\(100vw - 74px\) \/ 2\);/.test(rcss) &&
+  /#view-replay \.rp-cols\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1fr\);\s*gap:\s*0;/.test(rcss) &&
+  /#view-replay \.rp-stack\s*\{[^}]*padding:\s*150px 24px 0;/.test(rcss));
 ok('A2 氛围圆点进一步减淡：6px / 默认 .22 / 流星与雨滴 .5 / 光环 2px / hover .75',
   /\.ambience-dot::before \{[^}]*width: 6px;[^}]*height: 6px;[^}]*opacity: \.22;/.test(rain) &&
   /\.ambience-switch\[data-mode="meteor"\] \.ambience-dot::before \{[^}]*opacity: \.5;[^}]*box-shadow: 0 0 0 2px var\(--tint-1\);/.test(rain) &&
@@ -96,10 +97,10 @@ const errs = [];
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
-  ok('B1 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方且不重叠',
-    Math.abs(geo.fanLeft - 54.5) <= 2 && Math.abs(geo.tlToFanTop) <= 1 &&
-    geo.tlTop < geo.heatTop && geo.gapFanCols >= 0 &&
-    geo.overflowX === 0, geo);
+  await ensureReplay(p);
+  const sg = await measureSplit(p);
+  ok('B1 汇总页正中分界、两半区各自居中（第332轮契约，替代旧 820px 几何）',
+    splitOk(sg), sg);
   await ctx.close();
 }
 {

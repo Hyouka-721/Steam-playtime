@@ -57,3 +57,15 @@
   --t-accent-line: var(--accent-line, var(--accent));
   --t-radius: var(--r-md);
 }
+
+/* 跨页导航柔和淡入：首页暖阳米 ↔ 观影页影院黑。
+   原生 View Transitions，不支持的浏览器自动退化为直接切换（零闪烁、不阻塞首屏）。
+   两页各自的 data-theme 保持不变，不重新引入主题切换按钮或 localStorage 读写。 */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms; }
+}

@@ -39,3 +39,9 @@ test('DATA（watch.json）绕开 HTTP 缓存且复用 netFirst（第 169/171 轮
 test('断网回落仍保留（reload 失败时读 Cache Storage）', () => {
   assert.match(sw, /\.catch\(function \(\) \{[\s\S]*?caches\.open\(cacheName\)/);
 });
+
+test('SHELL 缓存名随版本戳自动同步，无需人工 bump（第 333 轮）', () => {
+  assert.match(sw, /var SHELL = 'app-shell-[a-z0-9]{8}';/);
+  const stamper = fs.readFileSync(ROOT + 'scripts/build/version-stamp.mjs', 'utf8');
+  assert.match(stamper, /var SHELL = 'app-shell-\$\{shellStamp\}';/);
+});

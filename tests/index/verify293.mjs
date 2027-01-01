@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 293 轮验证：拓宽游戏列表（至少完整容纳一行游戏，展开时数据卡让位隐藏）
  * 用法：node tests/index/verify293.mjs（需本地服务 8895）
@@ -60,7 +61,7 @@ const snap = () => p.evaluate(() => {
 });
 
 // 1 款游戏：必须完整容纳一行
-await p.locator('#hx-root .hx-c[data-date="2026-12-13"]').click();
+await clickDay(p, '2026-12-13');
 await p.waitForTimeout(350);
 const one = await snap();
 ok('B1 单款游戏完整显示（列表可见高度 ≥ 一行高度）',
@@ -70,7 +71,7 @@ ok('B1 单款游戏完整显示（列表可见高度 ≥ 一行高度）',
 ok('B2 标题/点阵/时间轴位置不变', JSON.stringify(before) === JSON.stringify(await pos()), { before });
 
 // 3 款游戏：至少完整容纳 2 行，其余可滚且滚动条隐藏
-await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
+await clickDay(p, '2026-11-19');
 await p.waitForTimeout(350);
 const three = await snap();
 ok('B3 三款游戏时列表拓宽至至少 2 行且可滚、滚动条隐藏',
@@ -85,7 +86,7 @@ ok('B4 列表可滚到底且其他界面仍固定',
   JSON.stringify(before) === JSON.stringify(await pos()));
 
 // 收起明细（第 294 轮数据卡已退役；第 296 轮 × 已删除，改再点同一格收起）
-await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
+await clickDay(p, '2026-11-19');
 await p.waitForTimeout(250);
 ok('B5 收起明细后详情隐藏（第 296 轮）',
   await p.evaluate(() => document.getElementById('hx-day').hidden &&

@@ -69,10 +69,15 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       sp2: getComputedStyle(document.documentElement).getPropertyValue('--sp-2').trim()
     };
   });
-  ok(`B1 ${w}：首屏零 replay 请求、默认 Top 15 + 剩余 42 款单折叠、总行数不丢`,
+  const gm = Object.values(JSON.parse(fs.readFileSync('docs/data/meta.json', 'utf8')).games_lifetime || {});
+  const playedN = gm.filter((g) => g.lifetime_minutes > 0).length;
+  const idleN = gm.filter((g) => g.lifetime_minutes === 0).length;
+  const topN = Math.min(15, playedN);
+  const foldN = playedN - topN + idleN;
+  ok(`B1 ${w}：首屏零 replay 请求、默认 Top ${topN} + 其余 ${foldN} 款单折叠、总行数不丢`,
     !reqs.some((u) => /replay\.(css|js)/.test(u)) &&
-    s.direct === 15 && s.tail === 42 && s.idle === 17 &&
-    s.tailHidden === true && !s.idleToggle && !s.idleList && s.tailLabel === '其余 42 ▾', s);
+    s.direct === topN && s.tail === foldN && s.idle === idleN &&
+    s.tailHidden === true && !s.idleToggle && !s.idleList && s.tailLabel === `其余 ${foldN} ▾`, s);
   ok(`B2 ${w}：共享 token 生效`, s.rMd === '12px' && s.sp2 === '8px', s);
 
   // 展开/收起长尾

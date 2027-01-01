@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 297 轮验证：明细与点阵间距改为 12px
  * 用法：node tests/index/verify297.mjs（需本地服务 8895）
@@ -40,7 +41,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
   await p.waitForTimeout(1100);
   await p.click('#steve-replay');
   await p.waitForTimeout(600);
-  await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+  await clickDay(p, '2026-12-19');
   await p.waitForTimeout(350);
   const r = await p.evaluate(() => {
     const d = document.getElementById('hx-day');

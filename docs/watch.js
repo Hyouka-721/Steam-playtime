@@ -23,9 +23,12 @@
   var KIND_KEY = 'watch-kind';
   // LAYOUT_KEY / SORT_KEY 已废弃——视图与排序不写 localStorage，
   // 每次加载都回到默认（网格 + 评分序）。kind（筛选类别）仍持久化。
-  var EAGER_N = 6;          // 前 N 张图改为 eager + high，其余懒加载
+  var EAGER_N = 6;          // 前 N 张图改为 eager，其余懒加载
+  var HI_N = 2;             // 仅前 2 张给 fetchpriority=high，避免首屏 6 张一起抢最高优先级
   // 网格卡片实测渲染宽：390→170 / 860→265 / 1280→233 / 1440→265（5 列）
-  var SIZES_ATTR = '(max-width: 480px) 45vw, (max-width: 860px) 32vw, (min-width: 1440px) 266px, 234px';
+  // 390/2× 下 40vw=312w 命中 320w 变体（23.8KB）而非 480w（43.7KB），首屏 6 张省约 45%，
+  // 320 物理像素铺 170 CSS px 仅 6% 放大，肉眼几乎不可辨。
+  var SIZES_ATTR = '(max-width: 480px) 40vw, (max-width: 860px) 32vw, (min-width: 1440px) 266px, 234px';
 
   var gridEl = document.getElementById('w-grid');
   var tlEl = document.getElementById('w-tl');
@@ -278,7 +281,7 @@
             '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '"' +
               (srcset ? ' srcset="' + esc(srcset) + '" sizes="' + SIZES_ATTR + '"' : '') +
               dim +
-              (eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') +
+              (eager ? ' loading="eager"' + (i < HI_N ? ' fetchpriority="high"' : '') : ' loading="lazy"') +
               ' decoding="async">' +
           '</div>' +
           '<div class="poster-head">' +
@@ -1978,8 +1981,12 @@
     return m ? m[1] : '0000';
   }
   function buildShards(data) {
+    // 深拷贝出纯数据快照，彻底切断与 ALL / 内存 item 的共享引用：
+    // submitAdd 保存成功后会把 item.poster 顶成 blob URL 供本机即时可见，
+    // 分片绝不能顺着这条引用吃到临时地址（第 331 轮事故根因）。
+    var items = JSON.parse(JSON.stringify(data.items || []));
     var by = {};
-    (data.items || []).forEach(function (it) {
+    items.forEach(function (it) {
       var y = shardYearOf(it);
       (by[y] = by[y] || []).push(it);
     });
@@ -1997,8 +2004,13 @@
     };
   }
   function putShardFile(rel, obj, message) {
+    // 先同步序列化成文本快照，再发起异步 ghGet：若等到回调里才 stringify，
+    // 期间 item 被改成 blob URL 就会顺着共享引用污染分片（第 331 轮）。
+    var text = JSON.stringify(obj, null, 2) + '\n';
+    if (text.indexOf('"blob:') >= 0) {
+      return Promise.reject(new Error('分片含临时 blob 地址，已阻止写入：' + rel));
+    }
     return ghGet(GH_SHARD_DIR + rel).then(function (cur) {
-      var text = JSON.stringify(obj, null, 2) + '\n';
       return ghPut(GH_SHARD_DIR + rel, textToB64(text), message, cur ? cur.sha : null);
     });
   }

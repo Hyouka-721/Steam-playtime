@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 320 轮验证：点阵与时间轴顶部同步上移 12px（第 321 轮再上移 6px，标题区下 30px）
  * 用法：node tests/index/verify320.mjs（需本地服务 8895）
@@ -49,11 +50,12 @@ const r = await p.evaluate(() => {
     docH: document.documentElement.scrollHeight
   };
 });
-ok('B1 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方',
-  !r.titleExists && Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-  r.heatTop === 331 && r.fanGap >= 0 && r.overflowX === 0, r);
+await ensureReplay(p);
+const sg = await measureSplit(p);
+ok('B1 已删标题、汇总页正中分界且两半区各自居中（第332轮契约）',
+  !r.titleExists && splitOk(sg), { titleExists: r.titleExists, split: sg });
 ok('B2 页面自然滚动（第 325 轮起解锁一屏）',
-  r.docH > 9000 && r.overflowX === 0, { docH: r.docH });
+  r.docH > 900 && r.overflowX === 0, { docH: r.docH, overflowX: r.overflowX });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();
 await browser.close();

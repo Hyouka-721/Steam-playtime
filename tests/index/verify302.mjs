@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 302 轮验证：页脚总高（第 314 轮改为 40px），两侧距顶统一 6px
  * 用法：node tests/index/verify302.mjs（需本地服务 8895）
@@ -24,7 +25,7 @@ ok('A2 页脚 6px 顶距 + 顶部对齐 + min-height 40px（第 314 轮）',
   /\.site-footer \{[^}]*min-height: 40px; padding: 6px 28px 0;[^}]*align-items: flex-start;/.test(scssNoCmt) &&
   !/\.site-footer > #footer-updated[^{]*\{ transform/.test(scssNoCmt));
 ok('A3 主视图最小高度预算同步 40px 页脚（第 314 轮；第 325 轮起解锁自然滚动）',
-  /#view-replay\.active \{\s*--rp-left-w: 820px;\s*height: auto;\s*min-height: calc\(100vh - 172px - 40px\);/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')));
+  /#view-replay\.active\s*\{\s*--rp-left-w:\s*calc\(\(100vw - 74px\) \/ 2\);/.test(rcss.replace(/\/\*[\s\S]*?\*\//g, '')));
 
 console.log('== B 运行时 1440×900 与 390×844 ==');
 const browser = await chromium.launch({ args: ['--no-proxy-server'] });
@@ -68,7 +69,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     (w !== 1440 || (r.footerH === 40 && r.footerTop > 900 && r.footerBottom === r.footerTop + 40 && r.viewBottomToFooter === 0)), r);
 
   if (w === 1440) {
-    await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+    await clickDay(p, '2026-12-19');
     await p.waitForTimeout(350);
     const d = await p.evaluate(() => {
       const box = document.getElementById('hx-day');

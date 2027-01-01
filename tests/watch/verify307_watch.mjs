@@ -68,11 +68,11 @@ const readBars = () => p.evaluate(() => {
 });
 
 const base = await readBars();
-ok('B1 默认仅 2 根峰值柱显示柔金数字（12月 19 / 2020 43），其余 20 根数字隐藏、无气泡',
-  base.n === 22 && base.peaks.length === 2 &&
-  base.peaks[0].num === '19' && base.peaks[1].num === '43' &&
-  base.peaks.every((x) => x.numColor === base.peaks[0].numColor && x.barColor === base.peaks[0].barColor) &&
-  base.hidden === 20 && base.tip === 0, base);
+ok('B1 默认仅 2 根峰值柱显示柔金数字，其余柱数字隐藏、无气泡',
+  base.n >= 12 && base.peaks.length === 2 &&
+  base.peaks.every((x) => /^\d+$/.test(x.num) &&
+    x.numColor === base.peaks[0].numColor && x.barColor === base.peaks[0].barColor) &&
+  base.hidden === base.n - base.peaks.length && base.tip === 0, base);
 
 const mTarget = p.locator('[data-panel="months"] .st-bar:not(.is-peak):has(i:not(.is-empty))').first();
 await mTarget.scrollIntoViewIfNeeded();

@@ -1115,7 +1115,7 @@
     cap.removeAttribute('srcset');
     cap.onerror = () => {
       if (!cap.dataset.fb) { cap.dataset.fb = '1'; cap.src = CAPSULE_CDN(appid); }
-      else { cap.onerror = null; cap.removeAttribute('src'); }
+      else { cap.onerror = null; cap.src = BLANK_GIF; }
     };
     cap.classList.remove('is-loaded');
     cap.onload = () => cap.classList.add('is-loaded');

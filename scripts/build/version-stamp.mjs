@@ -40,5 +40,18 @@ for (const name of fs.readdirSync(DOCS).filter((n) => n.endsWith('.html')).sort(
   }
 }
 
+/* SW 外壳缓存名跟随全部受管资源的内容戳：任一 css/js 变更 → SHELL 名自动变化
+   → SW activate 清掉旧外壳缓存，不再依赖人工记得 bump 版本号（第 333 轮）。 */
+const shellStamp = stampOf([...stamps.entries()].map(([n, h]) => n + ':' + h).join('\n'));
+const swFile = path.join(DOCS, 'sw.js');
+const swSrc = fs.readFileSync(swFile, 'utf8');
+const swOut = swSrc.replace(/var SHELL = 'app-shell-[a-z0-9]+';/,
+  `var SHELL = 'app-shell-${shellStamp}';`);
+if (swOut !== swSrc) {
+  changed++;
+  if (!CHECK) fs.writeFileSync(swFile, swOut, 'utf8');
+  console.log(`${CHECK ? 'STALE' : 'STAMP'} sw.js → app-shell-${shellStamp}`);
+}
+
 console.log(`managed=${files.length} refs=${checked} ${CHECK ? 'stale' : 'updated'}=${changed}`);
 if (CHECK && changed) process.exit(1);

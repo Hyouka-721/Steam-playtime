@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 292 轮验证：删除汇总界面两个滚动条外观 + 缩小明细与点阵间距
  * 用法：node tests/index/verify292.mjs（需本地服务 8895）
@@ -43,7 +44,7 @@ const pos = () => p.evaluate(() => {
   return { head: y('.rp-summary-head'), heatmap: y('#rp-sec-heatmap'), timeline: y('#rp-sec-timeline'), scrollY: window.scrollY };
 });
 const before = await pos();
-await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
+await clickDay(p, '2026-11-19');
 await p.waitForTimeout(400);
 const r = await p.evaluate(() => {
   const l = document.querySelector('.hx-day-list'), tl = document.getElementById('rp-sec-timeline');

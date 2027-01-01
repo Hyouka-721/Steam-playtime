@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 298 轮验证：修复 Black Rose 花体数字「8」右上花饰被裁 + 明细与点阵间距改为 16px
  * 用法：node tests/index/verify298.mjs（需本地服务 8895）
@@ -65,7 +66,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   if (w === 1440) {
     await p.click('#steve-replay');
     await p.waitForTimeout(600);
-    await p.locator('#hx-root .hx-c[data-date="2026-12-19"]').click();
+    await clickDay(p, '2026-12-19');
     await p.waitForTimeout(350);
     const d = await p.evaluate(() => {
       const box = document.getElementById('hx-day');

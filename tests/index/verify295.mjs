@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 295 轮验证：删除点阵下方「少 ▢▢▢▢▢ 多」图例，下方当日明细整体上移
  * 用法：node tests/index/verify295.mjs（需本地服务 8895）
@@ -51,7 +52,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
   ok(`B1 ${w}px 图例清零、点阵 365 格、零溢出`,
     closed.foot === 0 && closed.cells === 365 && closed.overflowX === 0, closed);
 
-  await p.locator('#hx-root .hx-c[data-date="2026-11-19"]').click();
+  await clickDay(p, '2026-11-19');
   await p.waitForTimeout(350);
   const open = await p.evaluate(() => {
     const d = document.getElementById('hx-day');
@@ -76,7 +77,7 @@ for (const [w, h] of [[1440, 900], [1080, 600]]) {
   /* 第 325 轮起扇形 1.5 倍重排，1440 也变为整页滚动，明细起点 648px；
      点阵下钻后标题/时间轴位置仍不变，按相对间距判据。 */
   const fixedOk = w !== 1440 || (
-    open.dayY >= 640 && open.headY === closed.headY && open.timelineY === closed.timelineY
+    open.dayY > open.grid2Bottom && open.headY === closed.headY && open.timelineY === closed.timelineY
   );
   /* 第 297/298 轮改判：明细与点阵间距 4→12→16px，起点 558→566→570px */
   ok(`B2 ${w}px 明细距点阵 16px、其余界面固定、列表仍可容纳游戏`,

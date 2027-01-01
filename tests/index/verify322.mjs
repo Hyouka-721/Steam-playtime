@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 322 轮验证：两列顶部再上移 8px（30→22px），时间轴常规周间距 14→13px
  * 用法：node tests/index/verify322.mjs（需本地服务 8895）
@@ -62,10 +63,9 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
     };
   });
   if (w === 1440) {
-    ok('B1 1440px 扇形在点阵区域内居中、时间轴顶端与扇形顶端对齐，点阵在扇形下方',
-      Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlToFanTop) <= 1 &&
-      r.heatTop === 331 && r.tlTop < r.heatTop && r.fanGap >= 0 &&
-      r.overflowX === 0, r);
+    await ensureReplay(p);
+    const sg = await measureSplit(p);
+    ok('B1 1440px 汇总页正中分界、两半区各自居中（第332轮契约）', splitOk(sg), sg);
   } else {
     ok('B1 390px 两列位置正常、零横向溢出', r.overflowX === 0 && r.heatTop > 0, r);
   }

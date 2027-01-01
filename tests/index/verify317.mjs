@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 317 轮验证：去掉「玩了什么」/扇形封面 与 点阵/时间轴 之间的横向分割线
  * 用法：node tests/index/verify317.mjs（需本地服务 8895）
@@ -58,10 +59,10 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
     };
   });
+  await ensureReplay(p);
+  const sg = w === 1440 ? await measureSplit(p) : null;
   const okW = w === 1440
-    ? Math.abs(r.fanLeft - 54.5) <= 2 && Math.abs(r.tlTop - r.fanTop) <= 1 &&
-      r.tlTop < r.heatTop && r.heatTop - r.fanBottom >= 0 &&
-      r.heatTop === 331 && r.vertLine === '1px'
+    ? splitOk(sg) && r.vertLine === '1px'
     : r.paddingBottom === '17px' && r.marginBottom === '22px';
   ok(`B ${w}px 标题区无下边框（0px/none），新布局对齐正确，无横向溢出`,
     r.borderW === '0px' && r.borderStyle === 'none' && r.overflowX === 0 && okW, r);

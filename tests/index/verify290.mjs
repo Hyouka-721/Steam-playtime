@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { clickDay } from '../tools/heatmap-day.mjs';
 /*
  * 第 290 轮验证：当日明细超过两款游戏时只在游戏列表内滚动，其他界面固定不动
  * 用法：node tests/index/verify290.mjs（需本地服务 8895）
@@ -54,7 +55,7 @@ const pos = () => p.evaluate(() => {
   };
 });
 const before = await pos();
-await p.locator('#hx-root .hx-c[data-date="2026-10-17"]').click();
+await clickDay(p, '2026-10-17');
 await p.waitForTimeout(400);
 const after = await pos();
 const r = await p.evaluate(() => {

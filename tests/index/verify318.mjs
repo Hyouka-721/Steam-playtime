@@ -1,4 +1,5 @@
 import { V } from '../tools/versions.mjs';
+import { ensureReplay, measureSplit, splitOk } from '../tools/replay-geometry.mjs';
 /*
  * 第 318 轮验证：「玩了什么」与扇形封面图一起下移 12px
  *   A 静态：撤掉标题容器 translateY(-12px)，改用扇形容器 translateY(12px)
@@ -18,8 +19,8 @@ const rcss = fs.readFileSync('docs/replay.css', 'utf8').replace(/\/\*[\s\S]*?\*\
 
 ok('A1 已删「玩了什么」标题，扇形在点阵区域内居中、时间轴上移与扇形顶端对齐',
   !/<h2 class="rp-title">玩了什么<\/h2>/.test(html) &&
-  /#view-replay \.rp-fan \{ padding: 4px 0 4px 14px; transform: translate\(-5px, 11px\); \}/.test(rcss) &&
-  /#view-replay \.rp-cols \{[^}]*padding-top: 1px;/.test(rcss));
+  /#view-replay \.rp-fan \{[^}]*transform: translate\(-4px, 11px\) scale\(\.82\)/.test(rcss) &&
+  /#view-replay \.rp-cols\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1fr\);\s*gap:\s*0;/.test(rcss));
 ok('A2 版本串已同步（replay.css / style.css / app.js）',
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
@@ -51,12 +52,13 @@ const r = await p.evaluate(() => {
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
   };
 });
-ok('B1 扇形封面在点阵区域内居中且落在页眉下方，时间轴顶端与扇形顶端对齐',
-  Math.abs(r.fanLeft - 54.5) <= 2 && r.fanTop > r.headerBottom &&
-  Math.abs(r.tlTop - r.fanTop) <= 1 && r.fanTf === 'matrix(1, 0, 0, 1, -5, 11)', r);
-ok('B2 点阵仍在扇形下方、零溢出',
-  r.heatTop === 331 && r.heatTop - r.fanBottom >= 0 && r.tlTop < r.heatTop &&
-  r.overflowX === 0, { head: r.head, heatTop: r.heatTop, tlTop: r.tlTop, overflowX: r.overflowX });
+await ensureReplay(p);
+const sg = await measureSplit(p);
+ok('B1 扇形落在页眉下方、汇总页正中分界且两半区各自居中（第332轮契约）',
+  r.fanTop > r.headerBottom && splitOk(sg), { fan: r, split: sg });
+ok('B2 点阵在扇形下方、零溢出',
+  r.heatTop - r.fanBottom >= 0 && r.overflowX === 0,
+  { head: r.head, heatTop: r.heatTop, fanBottom: r.fanBottom, overflowX: r.overflowX });
 ok('C 零页面异常', errs.length === 0, errs.slice(0, 2));
 await ctx.close();
 await browser.close();

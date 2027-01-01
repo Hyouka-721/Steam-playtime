@@ -34,7 +34,7 @@ ok('A3 ≤1100 海报同步 ×1.2（148/104/76 → 177.6/124.8/91.2）',
   /\.rp-root \.tl-game\.sm \{ width: 91\.2px; height: 43\.2px; \}/.test(rcss));
 ok('A4 页脚总高 40px、顶内边距 6px；主视图最小高度预算同步 40px',
   /\.site-footer \{[^}]*min-height: 40px; padding: 6px 28px 0;[^}]*align-items: flex-start;/.test(scss) &&
-  /#view-replay\.active \{\s*--rp-left-w: 820px;\s*height: auto;\s*min-height: calc\(100vh - 172px - 40px\);/.test(rcss));
+  /#view-replay\.active\s*\{\s*--rp-left-w:\s*calc\(\(100vw - 74px\) \/ 2\);/.test(rcss));
 ok('A5 版本串已同步（style.css / replay.css / app.js）',
   new RegExp(String.raw`style\.css\?v=${V('style.css')}"`).test(html) &&
   new RegExp(String.raw`replay\.css\?v=${V('replay.css')}'`).test(html) &&
