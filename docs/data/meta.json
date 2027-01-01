@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-01T01:01:28.893Z",
+  "generated_at": "2027-01-01T03:01:07.667Z",
   "generated_at_local": "2027-01-01",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2026-12-31",
@@ -611,7 +611,7 @@
       "name": "杀戮尖塔2",
       "img_icon_url": "f92b09dab91f1d1738f72fe0dd9be18dcc2901f9",
       "lifetime_minutes": 1759,
-      "last_played": "2026-12-31",
+      "last_played": "2027-01-01",
       "purchased_at": "2026-03-06",
       "purchase_price": 72.31
     },
