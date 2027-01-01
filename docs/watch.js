@@ -23,6 +23,8 @@
   var KIND_KEY = 'watch-kind';
   // LAYOUT_KEY / SORT_KEY 已废弃——视图与排序不写 localStorage，
   // 每次加载都回到默认（网格 + 评分序）。kind（筛选类别）仍持久化。
+  // 与 app.js 同款 1×1 透明占位：空 src 会被浏览器记为破图（complete && naturalWidth===0）
+  var BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var EAGER_N = 6;          // 前 N 张图改为 eager，其余懒加载
   var HI_N = 2;             // 仅前 2 张给 fetchpriority=high，避免首屏 6 张一起抢最高优先级
   // 网格卡片实测渲染宽：390→170 / 860→265 / 1280→233 / 1440→265（5 列）
@@ -400,7 +402,7 @@
        浏览器加载前就能按比例预留空间。 */
     if (it.poster_w) flipImgEl.setAttribute('width', it.poster_w);
     if (it.poster_h) flipImgEl.setAttribute('height', it.poster_h);
-    flipImgEl.src = it.poster_480 || it.poster || '';
+    flipImgEl.src = it.poster_480 || it.poster || BLANK_GIF;
     /* 加载完成后撤掉这两个属性，交给 CSS 的 height:100%/width:auto 接管，
        避免属性宽高把图片钉死成原始像素尺寸。 */
     flipImgEl.onload = function () {
@@ -1299,7 +1301,7 @@
   var ephemeralUrls = [];
   var FILE_NONE = '未选择文件';
   function resetPreview() {
-    if (previewEl) { previewEl.hidden = true; previewEl.removeAttribute('src'); }
+    if (previewEl) { previewEl.hidden = true; previewEl.src = BLANK_GIF; }
     if (previewPhEl) previewPhEl.hidden = false;
     if (fileEl) fileEl.value = '';
     if (fileNameEl) fileNameEl.textContent = FILE_NONE;
