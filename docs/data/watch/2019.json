@@ -118,7 +118,7 @@
       "countries": [
         "美国"
       ],
-      "order": 2
+      "order": 3
     },
     {
       "id": "2019-11-10-the-bravest",
@@ -179,6 +179,7 @@
       "title_en": "The Legend of Hei",
       "year": 2019,
       "rating": 8.5,
+      "order": 7,
       "tags": [
         "动画",
         "奇幻"
@@ -321,7 +322,7 @@
       "title_en": "君の名は。",
       "year": 2016,
       "rating": 8.5,
-      "order": 2,
+      "order": 10,
       "countries": [
         "日本"
       ],

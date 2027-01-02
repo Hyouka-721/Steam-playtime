@@ -107,7 +107,7 @@
       "title_en": "アンナチュラル",
       "year": 2018,
       "rating": 8.5,
-      "order": 2,
+      "order": 6,
       "countries": [
         "日本"
       ],
@@ -273,6 +273,7 @@
       "title_en": "HeXi Corridor",
       "year": 2015,
       "rating": 8.5,
+      "order": 9,
       "tags": [
         "历史",
         "纪录"
@@ -693,6 +694,7 @@
       "title_en": "中二病でも恋がしたい！",
       "year": 2012,
       "rating": 8.5,
+      "order": 12,
       "tags": [
         "动画",
         "爱情",
