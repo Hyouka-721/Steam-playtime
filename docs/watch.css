@@ -564,8 +564,7 @@ code {
   }
 }
 @media (min-width: 1180px) {
-  /* 年度影视改成海报网格，列宽由文件末尾 .st-top-list 的
-     auto-fill minmax(234px, 1fr) 统一决定（与 .w-grid 同规格），不再单独排两列。 */
+  /* 年度影视改成海报网格，列宽与 .w-grid 同规格（auto-fill minmax(234px, 1fr)），不再单独排两列。 */
   .tl-body {
     grid-template-columns: 224px 352px minmax(0, 1fr);
     column-gap: 18px;
@@ -873,7 +872,6 @@ select.w-input { cursor: pointer; }
   .w-bar { padding: 18px 18px 4px; }
   .w-main { padding: 14px 18px 84px; }   /* 同上，窄屏加号占底部 66px */
   .w-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 12px; }
-  .w-stats .st-top-list { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 12px; }
   .w-stats .st-song-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 10px; }
   /* 年度歌单 ≤860：年份独占一行，下方同色横线，歌单排在横线后面（5 列） */
   .w-stats .st-song-year { display: block; }
@@ -971,7 +969,6 @@ select.w-input { cursor: pointer; }
   #w-stats .st-plot { gap: 3px; height: 110px; }   /* .st-bars 拆成图区与轴区后，尺寸落在两区上 */
   #w-stats .st-axis { gap: 3px; }
   #w-stats .st-bar-lab { font-size: 9px; }
-  .w-stats .st-top-list { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px 10px; }
   .w-stats .st-song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
   .w-stats .st-song-year-k { font-size: 26px; padding-bottom: 6px; }
   .w-stats .st-song-year::after { top: 32px; }
@@ -1099,16 +1096,11 @@ select.w-input { cursor: pointer; }
 .st-row--pie.is-zero { opacity: .38; }
 
 .st-empty { margin: 8px 0 0; font-size: 12px; color: var(--text-faint); }
-/* 面板标题右侧的计数提示（「N 部待补」）。
-   按用户要求删掉国别构成的说明脚注，.st-note 样式一并删除。 */
-.st-hint { margin-left: 8px; font-size: 11px; font-weight: 400; color: var(--text-faint); }
 .st-empty-main { padding: 40px 0; text-align: center; font-size: 13px; }
 
 .st-top { margin-top: 14px; }
-/* 年度影视改成与网格视图同规格的海报墙 —— 只展示海报 + 年份，
-   片名与评分按用户要求删掉；列宽与间距三档（234 / 200 / 156）跟 .w-grid 一致。
-   按用户要求删掉海报下方的年份数字、行间距 28→12（列距不变）。 */
-.st-top-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(234px, 1fr)); gap: 12px 12px; }
+/* 年度影视与网格视图同规格的海报墙 —— 只展示海报，不展示片名/评分/年份数字；
+   列宽与间距三档（234 / 200 / 156）跟 .w-grid 一致，行间距 12。 */
 .st-top-item { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .st-top-img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-md); background: var(--img-bg); border: 1px solid var(--card-border); box-shadow: var(--card-shadow); transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2) var(--ease); }
 .st-top-item:hover .st-top-img { transform: translateY(-4px); border-color: var(--accent-line); box-shadow: var(--card-hover-shadow); }
@@ -1600,7 +1592,6 @@ body.w-flip-lock { overflow: hidden; }
   letter-spacing: 1.2px;
   color: var(--text-dim);
 }
-.w-stats .st-panel h3 .st-hint { font-size: 11px; letter-spacing: 0; }
 .w-stats .st-plot { gap: 5px; height: 136px; border-bottom-color: #3a3a48; }
 .w-stats .st-bar i {
   max-width: 28px;

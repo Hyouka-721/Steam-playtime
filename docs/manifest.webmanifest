@@ -1,7 +1,7 @@
 {
   "name": "Game Time · Steam 游戏时长",
   "short_name": "Game Time",
-  "description": "把 Steam 的累计时长拆成每一天：热力图、排行榜、成就与阶段报告。",
+  "description": "把 Steam 的累计时长拆成每一天：热力图、排行榜与成就。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

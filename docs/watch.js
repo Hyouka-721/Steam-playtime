@@ -57,7 +57,6 @@
      #w-view-btn 已删除，三视图切换统一由 #w-avatar 承担 */
 
   var flipEl = document.getElementById('w-flip');
-  var flipCardEl = document.getElementById('w-flip-card');
   var flipImgEl = document.getElementById('w-flip-img');
   var flipTitleEl = document.getElementById('w-flip-title');
   var flipMetaEl = document.getElementById('w-flip-meta');
@@ -71,7 +70,6 @@
   var layout = 'grid';
   var barQuote = '';        // 筛选行里那句短评
   var barQuoteItem = null;  // 这句短评属于哪部片子（双击开它的海报用）
-  var flipPool = [];        // 翻一部的候选（跟随当前类型筛选）
   var kind = 'all';
   var sort = 'rating';      // 默认评分序（time|rating），不持久化
   var statsOn = false;      // A4：年报是否展开

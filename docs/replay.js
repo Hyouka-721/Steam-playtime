@@ -58,7 +58,6 @@ window.__REPLAY__ = {
 
   /** 周一 = 0 … 周日 = 6（原生 getUTCDay 里周日是 0） */
   const hxDowIndex = (ds) => (new Date(ds + 'T12:00:00Z').getUTCDay() + 6) % 7;
-  const hxDowName = (ds) => '一二三四五六日'[hxDowIndex(ds)];
   const hxDateLabel = (ds) =>
     `${ds.slice(0, 4)}年${Number(ds.slice(5, 7))}月${Number(ds.slice(8, 10))}日`;
 
