@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T22:12:22+08:00",
+  "updated_at": "2027-01-02T22:13:32+08:00",
   "items": [
     {
       "id": "2027-01-02-the-hobbit-the-battle-of-the-five-armies",
@@ -17,7 +17,7 @@
       "rating": 8,
       "order": 15,
       "countries": [
-        "美国"
+        "新西兰"
       ],
       "tags": [
         "奇幻"
@@ -40,7 +40,7 @@
       "rating": 7.5,
       "order": 4,
       "countries": [
-        "美国"
+        "新西兰"
       ],
       "tags": [
         "奇幻"
@@ -63,7 +63,7 @@
       "rating": 8,
       "order": 14,
       "countries": [
-        "美国"
+        "新西兰"
       ],
       "tags": [
         "奇幻"
@@ -223,14 +223,14 @@
       "year": 2025,
       "rating": 8,
       "order": 7,
-      "countries": [
-        "中国"
-      ],
       "tags": [
         "历史",
         "战争"
       ],
-      "note": "靖康耻，犹未雪"
+      "note": "靖康耻，犹未雪",
+      "countries": [
+        "中国"
+      ]
     },
     {
       "id": "2026-10-17-inside-out-2",
@@ -252,8 +252,7 @@
       ],
       "tags": [
         "动画",
-        "奇幻",
-        "冒险"
+        "奇幻"
       ],
       "note": "成长，就是有能力重建破碎的自己"
     },
@@ -372,8 +371,7 @@
         "英国"
       ],
       "tags": [
-        "喜剧",
-        "剧情"
+        "喜剧"
       ],
       "note": "金钱的象征"
     },
@@ -444,7 +442,7 @@
       ],
       "tags": [
         "悬疑",
-        "剧情"
+        "犯罪"
       ],
       "note": "遥远的事物将被震碎，面前人们尚不知情"
     },
@@ -467,8 +465,7 @@
         "日本"
       ],
       "tags": [
-        "爱情",
-        "剧情"
+        "爱情"
       ],
       "note": "爱情的底色，是成长命题"
     },
@@ -488,7 +485,7 @@
       "rating": 7,
       "order": 10,
       "tags": [
-        "剧情",
+        "冒险",
         "温情"
       ],
       "note": "To see the world, to find each other",
@@ -515,7 +512,7 @@
         "中国"
       ],
       "tags": [
-        "剧情"
+        "历史"
       ],
       "note": "就算有三千轮日月春秋"
     },
@@ -534,8 +531,7 @@
       "year": 2006,
       "rating": 9,
       "tags": [
-        "战争",
-        "剧情"
+        "军旅"
       ],
       "order": 5,
       "note": "好好活，就有意义",
@@ -612,7 +608,6 @@
         "瑞士"
       ],
       "tags": [
-        "剧情",
         "温情"
       ],
       "note": "阿尔卑斯山上的少女"
@@ -632,8 +627,8 @@
       "rating": 7,
       "order": 17,
       "tags": [
-        "剧情",
-        "犯罪"
+        "犯罪",
+        "悬疑"
       ],
       "note": "生活为每个人都留下了疤痕",
       "added_at": "2026-10-24T22:52:37+08:00",
@@ -657,7 +652,7 @@
       "year": 2016,
       "rating": 9,
       "tags": [
-        "剧情"
+        "家庭"
       ],
       "order": 2,
       "note": "遗憾大约占了真实人生的一半长度",
@@ -705,12 +700,11 @@
       "rating": 7.5,
       "order": 16,
       "countries": [
-        "日本",
-        "美国"
+        "日本"
       ],
       "tags": [
-        "动画",
-        "科幻"
+        "科幻",
+        "动作"
       ],
       "note": "I really want to stay at your house."
     },
@@ -757,7 +751,8 @@
         "美国"
       ],
       "tags": [
-        "动画"
+        "动画",
+        "科幻"
       ],
       "note": "你所讨厌的人或许正是自己"
     },
@@ -848,8 +843,7 @@
       "rating": 8,
       "order": 5,
       "countries": [
-        "美国",
-        "法国"
+        "美国"
       ],
       "tags": [
         "动画",
@@ -898,7 +892,7 @@
       "order": 15,
       "tags": [
         "犯罪",
-        "剧情"
+        "动作"
       ],
       "note": "他只是做了一件正确的事",
       "countries": [
@@ -925,8 +919,7 @@
         "英国"
       ],
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "我正变成死亡，世界的毁灭者"
     },
@@ -947,7 +940,7 @@
       "order": 11,
       "tags": [
         "动画",
-        "剧情"
+        "温情"
       ],
       "note": "紫罗兰的花语",
       "countries": [
@@ -979,6 +972,30 @@
       ]
     },
     {
+      "id": "2023-10-26-spider-man-across-the-spider-verse",
+      "title": "蜘蛛侠：纵横宇宙",
+      "kind": "movie",
+      "watched_at": "2023-10-26",
+      "poster": "img/watch/spider-man-across-the-spider-verse-9548171b.webp",
+      "added_at": "2026-10-25T09:25:21+08:00",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "img/watch/spider-man-across-the-spider-verse-9548171b-320.webp",
+      "poster_480": "img/watch/spider-man-across-the-spider-verse-9548171b-480.webp",
+      "title_en": "Spider-Man: Across the Spider-Verse",
+      "year": 2023,
+      "rating": 7.5,
+      "order": 10,
+      "tags": [
+        "动画",
+        "冒险"
+      ],
+      "note": "如华美的宝塔",
+      "countries": [
+        "美国"
+      ]
+    },
+    {
       "id": "2023-10-26-item",
       "title": "游戏人生",
       "kind": "anime",
@@ -997,35 +1014,10 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "奇幻"
-      ],
-      "note": "救済なんていらない"
-    },
-    {
-      "id": "2023-10-26-spider-man-across-the-spider-verse",
-      "title": "蜘蛛侠：纵横宇宙",
-      "kind": "movie",
-      "watched_at": "2023-10-26",
-      "poster": "img/watch/spider-man-across-the-spider-verse-9548171b.webp",
-      "added_at": "2026-10-25T09:25:21+08:00",
-      "poster_w": 640,
-      "poster_h": 948,
-      "poster_320": "img/watch/spider-man-across-the-spider-verse-9548171b-320.webp",
-      "poster_480": "img/watch/spider-man-across-the-spider-verse-9548171b-480.webp",
-      "title_en": "Spider-Man: Across the Spider-Verse",
-      "year": 2023,
-      "rating": 7.5,
-      "order": 10,
-      "tags": [
-        "动画",
-        "科幻",
+        "奇幻",
         "冒险"
       ],
-      "note": "如华美的宝塔",
-      "countries": [
-        "美国"
-      ]
+      "note": "救済なんていらない"
     },
     {
       "id": "2023-05-31-prehistoric-planet",
@@ -1071,7 +1063,7 @@
       ],
       "tags": [
         "科幻",
-        "剧情"
+        "悬疑"
       ],
       "note": "弱小和无知不是生存的障碍，傲慢才是"
     },
@@ -1166,7 +1158,6 @@
         "中国"
       ],
       "tags": [
-        "剧情",
         "犯罪",
         "悬疑"
       ],
@@ -1190,8 +1181,7 @@
         "英国"
       ],
       "tags": [
-        "喜剧",
-        "剧情"
+        "喜剧"
       ],
       "note": "Yes, Minister",
       "added_at": "2026-10-30T18:48:52+08:00"
@@ -1214,8 +1204,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "科幻"
+        "科幻",
+        "动作"
       ],
       "note": "再见了，所有的福音战士"
     },
@@ -1234,8 +1224,8 @@
       "rating": 7.5,
       "order": 22,
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "动作"
       ],
       "note": "从此开始，华丽至极地上吧",
       "added_at": "2026-10-25T10:07:01+08:00",
@@ -1258,8 +1248,7 @@
       "rating": 7.5,
       "order": 3,
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "由来一声笑，情开两扇门",
       "countries": [
@@ -1285,7 +1274,8 @@
         "美国"
       ],
       "tags": [
-        "科幻"
+        "科幻",
+        "冒险"
       ],
       "note": "这一次，他终于接住了她！"
     },
@@ -1305,10 +1295,10 @@
       "rating": 9,
       "order": 6,
       "countries": [
-        "美国",
-        "日本"
+        "美国"
       ],
       "tags": [
+        "动画",
         "科幻"
       ],
       "note": "Till all are one"
@@ -1329,7 +1319,7 @@
       "rating": 7.5,
       "order": 6,
       "tags": [
-        "剧情",
+        "家庭",
         "爱情"
       ],
       "note": "女人不只有心，还有头脑和灵魂",
@@ -1353,8 +1343,8 @@
       "rating": 8,
       "order": 23,
       "tags": [
-        "动画",
-        "悬疑"
+        "悬疑",
+        "犯罪"
       ],
       "note": "Odd Life",
       "countries": [
@@ -1381,7 +1371,7 @@
       ],
       "tags": [
         "历史",
-        "剧情"
+        "爱情"
       ],
       "note": "长相思，长相守"
     },
@@ -1454,7 +1444,7 @@
         "日本"
       ],
       "tags": [
-        "剧情"
+        "职场"
       ],
       "note": "僕に不安はないよ。 ただ、無念だ"
     },
@@ -1474,8 +1464,8 @@
       "rating": 6,
       "order": 3,
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "冒险"
       ],
       "note": "异世界",
       "countries": [
@@ -1498,7 +1488,6 @@
       "rating": 8.5,
       "order": 12,
       "tags": [
-        "动画",
         "悬疑",
         "科幻"
       ],
@@ -1506,30 +1495,6 @@
       "countries": [
         "日本"
       ]
-    },
-    {
-      "id": "2021-08-02-item",
-      "title": "冰海战记",
-      "kind": "anime",
-      "watched_at": "2021-08-02",
-      "poster": "img/watch/item-bb238709.webp",
-      "added_at": "2026-10-25T11:12:19+08:00",
-      "poster_w": 640,
-      "poster_h": 903,
-      "poster_320": "img/watch/item-bb238709-320.webp",
-      "poster_480": "img/watch/item-bb238709-480.webp",
-      "title_en": "ヴィンランド・サガ",
-      "year": 2019,
-      "rating": 6,
-      "order": 1,
-      "countries": [
-        "日本"
-      ],
-      "tags": [
-        "动画",
-        "历史"
-      ],
-      "note": "真正的战士，不需要剑"
     },
     {
       "id": "2021-08-02-love-letter",
@@ -1550,10 +1515,33 @@
         "日本"
       ],
       "tags": [
-        "爱情",
-        "剧情"
+        "爱情"
       ],
       "note": "因为我太害羞，所以没有把这封信寄出去"
+    },
+    {
+      "id": "2021-08-02-item",
+      "title": "冰海战记",
+      "kind": "anime",
+      "watched_at": "2021-08-02",
+      "poster": "img/watch/item-bb238709.webp",
+      "added_at": "2026-10-25T11:12:19+08:00",
+      "poster_w": 640,
+      "poster_h": 903,
+      "poster_320": "img/watch/item-bb238709-320.webp",
+      "poster_480": "img/watch/item-bb238709-480.webp",
+      "title_en": "ヴィンランド・サガ",
+      "year": 2019,
+      "rating": 6,
+      "order": 1,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "历史",
+        "动作"
+      ],
+      "note": "真正的战士，不需要剑"
     },
     {
       "id": "2021-07-29-item",
@@ -1571,7 +1559,6 @@
       "rating": 7,
       "order": 19,
       "tags": [
-        "动画",
         "喜剧",
         "奇幻"
       ],
@@ -1646,8 +1633,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "动作"
       ],
       "note": "どろろ"
     },
@@ -1667,7 +1654,6 @@
       "rating": 7.5,
       "order": 34,
       "tags": [
-        "动画",
         "爱情",
         "喜剧"
       ],
@@ -1716,8 +1702,7 @@
       "rating": 7.5,
       "order": 30,
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "天若有情天亦老，人间正道是沧桑",
       "countries": [
@@ -1739,8 +1724,7 @@
       "rating": 7.5,
       "order": 32,
       "tags": [
-        "动画",
-        "剧情"
+        "科普"
       ],
       "note": "健康生活起来吧",
       "added_at": "2026-10-25T12:05:36+08:00",
@@ -1767,35 +1751,10 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "动作"
       ],
       "note": "你要在众人的簇拥下死去"
-    },
-    {
-      "id": "2021-03-21-item-2",
-      "title": "玉子市场",
-      "kind": "anime",
-      "watched_at": "2021-03-21",
-      "poster": "img/watch/item-5e1496bd.webp",
-      "added_at": "2026-10-25T12:17:22+08:00",
-      "poster_w": 602,
-      "poster_h": 867,
-      "poster_320": "img/watch/item-5e1496bd-320.webp",
-      "poster_480": "img/watch/item-5e1496bd-480.webp",
-      "title_en": "たまこまーけっと",
-      "year": 2013,
-      "rating": 8.5,
-      "order": 16,
-      "tags": [
-        "动画",
-        "喜剧",
-        "温情"
-      ],
-      "note": "最喜欢了饼藏了！请讲！",
-      "countries": [
-        "日本"
-      ]
     },
     {
       "id": "2021-03-21-item",
@@ -1822,6 +1781,30 @@
       ]
     },
     {
+      "id": "2021-03-21-item-2",
+      "title": "玉子市场",
+      "kind": "anime",
+      "watched_at": "2021-03-21",
+      "poster": "img/watch/item-5e1496bd.webp",
+      "added_at": "2026-10-25T12:17:22+08:00",
+      "poster_w": 602,
+      "poster_h": 867,
+      "poster_320": "img/watch/item-5e1496bd-320.webp",
+      "poster_480": "img/watch/item-5e1496bd-480.webp",
+      "title_en": "たまこまーけっと",
+      "year": 2013,
+      "rating": 8.5,
+      "order": 16,
+      "tags": [
+        "喜剧",
+        "温情"
+      ],
+      "note": "最喜欢了饼藏了！请讲！",
+      "countries": [
+        "日本"
+      ]
+    },
+    {
       "id": "2021-03-07-2",
       "title": "工作细胞2",
       "kind": "anime",
@@ -1836,7 +1819,7 @@
       "rating": 7.5,
       "order": 38,
       "tags": [
-        "动画",
+        "科普",
         "喜剧"
       ],
       "note": "每一个细胞都很重要",
@@ -1861,8 +1844,8 @@
       "rating": 8,
       "order": 17,
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "冒险"
       ],
       "note": "“有缘再见吧，约定好了哟”",
       "countries": [
@@ -1885,7 +1868,6 @@
       "rating": 7,
       "order": 21,
       "tags": [
-        "动画",
         "喜剧",
         "奇幻"
       ],
@@ -1913,8 +1895,7 @@
         "日本"
       ],
       "tags": [
-        "剧情",
-        "犯罪"
+        "职场"
       ],
       "note": "やられたらやり返す、倍返しだ。"
     },
@@ -1937,7 +1918,7 @@
         "中国"
       ],
       "tags": [
-        "剧情"
+        "运动"
       ],
       "note": "leap 只是一跃"
     },
@@ -1959,8 +1940,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "温情"
       ],
       "note": "末日时在做什么?有没有空?可以来拯救吗?"
     },
@@ -1980,8 +1961,8 @@
       "rating": 7,
       "order": 9,
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "爱情"
       ],
       "note": "没有未来的未来不是我想要的未来",
       "countries": [
@@ -2004,7 +1985,6 @@
       "rating": 7,
       "order": 24,
       "tags": [
-        "动画",
         "喜剧"
       ],
       "note": "？",
@@ -2032,7 +2012,7 @@
       ],
       "tags": [
         "悬疑",
-        "剧情"
+        "温情"
       ],
       "note": "时至今日，你仍是我的光"
     },
@@ -2055,7 +2035,7 @@
         "日本"
       ],
       "tags": [
-        "动画",
+        "音乐",
         "喜剧"
       ],
       "note": "不是很精彩呢!"
@@ -2079,8 +2059,8 @@
         "美国"
       ],
       "tags": [
-        "剧情",
-        "科幻"
+        "科幻",
+        "悬疑"
       ],
       "note": "假如再也不见，祝你早安，午安，晚安"
     },
@@ -2104,30 +2084,6 @@
         "历史"
       ],
       "note": "少卿猫首人形",
-      "countries": [
-        "中国"
-      ]
-    },
-    {
-      "id": "2020-11-20-legend-of-deification",
-      "title": "姜子牙",
-      "kind": "movie",
-      "watched_at": "2020-11-20",
-      "poster": "img/watch/legend-of-deification-7ccac0b4.webp",
-      "added_at": "2026-10-25T14:56:17+08:00",
-      "poster_w": 640,
-      "poster_h": 932,
-      "poster_320": "img/watch/legend-of-deification-7ccac0b4-320.webp",
-      "poster_480": "img/watch/legend-of-deification-7ccac0b4-480.webp",
-      "title_en": "Legend of Deification",
-      "year": 2020,
-      "rating": 5.5,
-      "order": 1,
-      "tags": [
-        "动画",
-        "奇幻"
-      ],
-      "note": "只问鬼神，不见苍生",
       "countries": [
         "中国"
       ]
@@ -2157,6 +2113,30 @@
       "order": 15
     },
     {
+      "id": "2020-11-20-legend-of-deification",
+      "title": "姜子牙",
+      "kind": "movie",
+      "watched_at": "2020-11-20",
+      "poster": "img/watch/legend-of-deification-7ccac0b4.webp",
+      "added_at": "2026-10-25T14:56:17+08:00",
+      "poster_w": 640,
+      "poster_h": 932,
+      "poster_320": "img/watch/legend-of-deification-7ccac0b4-320.webp",
+      "poster_480": "img/watch/legend-of-deification-7ccac0b4-480.webp",
+      "title_en": "Legend of Deification",
+      "year": 2020,
+      "rating": 5.5,
+      "order": 1,
+      "tags": [
+        "动画",
+        "奇幻"
+      ],
+      "note": "只问鬼神，不见苍生",
+      "countries": [
+        "中国"
+      ]
+    },
+    {
       "id": "2020-11-10-tower-of-god",
       "title": "神之塔",
       "kind": "anime",
@@ -2175,8 +2155,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "奇幻"
+        "奇幻",
+        "冒险"
       ],
       "note": "登塔，只为见她"
     },
@@ -2245,8 +2225,7 @@
       "order": 13,
       "tags": [
         "动画",
-        "爱情",
-        "科幻"
+        "爱情"
       ],
       "note": "白驹飞驰，青春过隙",
       "countries": [
@@ -2293,8 +2272,8 @@
       "rating": 8,
       "order": 12,
       "tags": [
-        "动画",
-        "科幻"
+        "科幻",
+        "动作"
       ],
       "note": "唯我超电磁炮永世长存",
       "countries": [
@@ -2317,7 +2296,6 @@
       "rating": 8,
       "order": 8,
       "tags": [
-        "动画",
         "悬疑",
         "科幻"
       ],
@@ -2369,7 +2347,8 @@
         "中国"
       ],
       "tags": [
-        "动画"
+        "动画",
+        "科幻"
       ],
       "note": "斗战胜佛"
     },
@@ -2389,8 +2368,8 @@
       "rating": 5,
       "order": 1,
       "tags": [
-        "动画",
-        "喜剧"
+        "喜剧",
+        "爱情"
       ],
       "note": "エロマンガ先生",
       "countries": [
@@ -2436,14 +2415,12 @@
       "rating": 7.5,
       "order": 39,
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "一生都在告别的男人",
       "countries": [
         "意大利",
-        "英国",
-        "中国"
+        "英国"
       ]
     },
     {
@@ -2465,7 +2442,8 @@
         "中国"
       ],
       "tags": [
-        "历史"
+        "历史",
+        "悬疑"
       ],
       "note": "留余庆，须尽欢"
     },
@@ -2510,8 +2488,7 @@
       "order": 18,
       "tags": [
         "悬疑",
-        "犯罪",
-        "喜剧"
+        "犯罪"
       ],
       "note": "Knives Out",
       "countries": [
@@ -2534,10 +2511,32 @@
       "rating": 6.5,
       "order": 9,
       "tags": [
-        "动画",
         "悬疑"
       ],
       "note": "无法成为中心的我们",
+      "countries": [
+        "日本"
+      ]
+    },
+    {
+      "id": "2020-07-17-item",
+      "title": "她和她的猫",
+      "kind": "anime",
+      "watched_at": "2020-07-17",
+      "poster": "img/watch/item-b73c9fed.webp",
+      "added_at": "2026-10-25T14:27:13+08:00",
+      "poster_w": 537,
+      "poster_h": 800,
+      "poster_320": "img/watch/item-b73c9fed-320.webp",
+      "poster_480": "img/watch/item-b73c9fed-480.webp",
+      "title_en": "彼女と彼女の猫",
+      "year": 1999,
+      "rating": 7.5,
+      "order": 12,
+      "tags": [
+        "温情"
+      ],
+      "note": "猫和遥远星星的声音",
       "countries": [
         "日本"
       ]
@@ -2567,30 +2566,6 @@
       ]
     },
     {
-      "id": "2020-07-17-item",
-      "title": "她和她的猫",
-      "kind": "anime",
-      "watched_at": "2020-07-17",
-      "poster": "img/watch/item-b73c9fed.webp",
-      "added_at": "2026-10-25T14:27:13+08:00",
-      "poster_w": 537,
-      "poster_h": 800,
-      "poster_320": "img/watch/item-b73c9fed-320.webp",
-      "poster_480": "img/watch/item-b73c9fed-480.webp",
-      "title_en": "彼女と彼女の猫",
-      "year": 1999,
-      "rating": 7.5,
-      "order": 12,
-      "tags": [
-        "动画",
-        "温情"
-      ],
-      "note": "猫和遥远星星的声音",
-      "countries": [
-        "日本"
-      ]
-    },
-    {
       "id": "2020-07-16-item-2",
       "title": "工作细胞",
       "kind": "anime",
@@ -2606,7 +2581,7 @@
       "rating": 7.5,
       "order": 13,
       "tags": [
-        "动画",
+        "科普",
         "喜剧"
       ],
       "note": "最后，记得保持健康哦",
@@ -2630,7 +2605,6 @@
       "rating": 8.5,
       "order": 13,
       "tags": [
-        "动画",
         "爱情",
         "喜剧"
       ],
@@ -2658,7 +2632,6 @@
         "中国"
       ],
       "tags": [
-        "剧情",
         "喜剧",
         "犯罪"
       ],
@@ -2680,7 +2653,6 @@
       "rating": 8,
       "order": 24,
       "tags": [
-        "动画",
         "喜剧",
         "爱情"
       ],
@@ -2705,7 +2677,6 @@
       "rating": 7.5,
       "order": 20,
       "tags": [
-        "动画",
         "爱情",
         "喜剧"
       ],
@@ -2733,8 +2704,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "爱情"
+        "爱情",
+        "奇幻"
       ],
       "note": "人活着就是为了樱岛麻衣"
     },
@@ -2755,7 +2726,7 @@
       "order": 25,
       "tags": [
         "动画",
-        "剧情"
+        "温情"
       ],
       "note": "紫罗兰永世长存",
       "countries": [
@@ -2778,7 +2749,6 @@
       "rating": 7,
       "order": 20,
       "tags": [
-        "剧情",
         "爱情"
       ],
       "note": "盖茨比和咆哮的二十年代",
@@ -2803,8 +2773,7 @@
       "order": 26,
       "tags": [
         "动画",
-        "爱情",
-        "奇幻"
+        "爱情"
       ],
       "note": "其实我一直在等那个有你的夏天",
       "countries": [
@@ -2855,7 +2824,8 @@
         "日本"
       ],
       "tags": [
-        "动画"
+        "动画",
+        "温情"
       ],
       "note": "接纳自己，不要放弃"
     },
@@ -2875,8 +2845,7 @@
       "rating": 9.9,
       "order": 2,
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "在史册里，在人心里",
       "countries": [
@@ -2898,7 +2867,6 @@
       "rating": 10,
       "order": 1,
       "tags": [
-        "动画",
         "悬疑"
       ],
       "note": "一口冰菓，一个夏天",
@@ -2950,8 +2918,8 @@
         "日本"
       ],
       "tags": [
-        "动画",
-        "科幻"
+        "科幻",
+        "动作"
       ],
       "note": "Only My Railgun"
     },
@@ -2974,7 +2942,6 @@
         "日本"
       ],
       "tags": [
-        "剧情",
         "温情"
       ],
       "note": "我回来了，欢迎回来"
@@ -2998,7 +2965,7 @@
         "意大利"
       ],
       "tags": [
-        "剧情"
+        "音乐"
       ],
       "note": "Hope I can find a piano up there."
     },
@@ -3021,7 +2988,6 @@
         "美国"
       ],
       "tags": [
-        "剧情",
         "温情"
       ],
       "note": "总会有一个上帝，端坐天堂"
@@ -3042,7 +3008,6 @@
       "rating": 9,
       "order": 7,
       "tags": [
-        "剧情",
         "犯罪"
       ],
       "note": "恐惧让你沦为囚犯，希望让你重获自由",
@@ -3090,7 +3055,7 @@
       "rating": 6.5,
       "order": 11,
       "tags": [
-        "剧情"
+        "灾难"
       ],
       "note": "The Bravest",
       "countries": [
@@ -3116,6 +3081,7 @@
         "中国"
       ],
       "tags": [
+        "动画",
         "历史"
       ],
       "note": "手中执剑，仍需天意成全"
@@ -3163,8 +3129,7 @@
         "中国"
       ],
       "tags": [
-        "历史",
-        "剧情"
+        "历史"
       ],
       "note": "小人物见证大时代"
     },
@@ -3211,7 +3176,8 @@
         "日本"
       ],
       "tags": [
-        "动画"
+        "动画",
+        "爱情"
       ],
       "note": "我们都是这样寂寞地长大"
     },
@@ -3234,7 +3200,8 @@
         "中国"
       ],
       "tags": [
-        "历史"
+        "历史",
+        "悬疑"
       ],
       "note": "禁庭春昼，莺羽披新绣"
     },
@@ -3258,8 +3225,7 @@
       ],
       "tags": [
         "动画",
-        "爱情",
-        "温情"
+        "爱情"
       ],
       "note": "樱花在等待绽放的时机，我遇见了你"
     },
@@ -3328,8 +3294,7 @@
       "note": "少年时代",
       "title_en": "Growing Pain",
       "tags": [
-        "剧情",
-        "喜剧",
+        "家庭",
         "温情"
       ],
       "countries": [
@@ -3355,7 +3320,8 @@
         "中国"
       ],
       "tags": [
-        "动画"
+        "动画",
+        "爱情"
       ],
       "note": "原知浮生是梦中"
     },
@@ -3378,8 +3344,8 @@
         "美国"
       ],
       "tags": [
-        "剧情",
-        "爱情"
+        "温情",
+        "历史"
       ],
       "note": "Run, Forrest Run"
     },
@@ -3401,8 +3367,7 @@
       "note": "我们的征途是星辰大海",
       "tags": [
         "科幻",
-        "灾难",
-        "冒险"
+        "灾难"
       ],
       "countries": [
         "美国",
@@ -3427,8 +3392,7 @@
       "note": "重燃少年机甲梦",
       "tags": [
         "科幻",
-        "冒险",
-        "奇幻"
+        "冒险"
       ],
       "countries": [
         "美国"
@@ -3476,7 +3440,8 @@
         "中国"
       ],
       "tags": [
-        "历史"
+        "奇幻",
+        "悬疑"
       ],
       "note": "云想衣裳花想容"
     },

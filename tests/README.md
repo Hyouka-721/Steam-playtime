@@ -8,7 +8,7 @@
 tests/
 ├── index/  33 个本地套件：Game Time（对 127.0.0.1:8895）
 ├── watch/   9 个本地套件：Watchlist（同上 / 可指定 WATCH_BASE）
-├── unit/   12 个单测：npm test（83 个断言）
+├── unit/   12 个单测：npm test（86 个断言）
 └── tools/   3 个共享辅助：versions.mjs / replay-geometry.mjs / heatmap-day.mjs
 ```
 
@@ -21,7 +21,7 @@ tests/
 `verify104_watch`（年度歌单三要素/响应式）、`verify105_watch`（封面缩略图、雪碧图映射与体积）、`verify163_watch`（图片即时呈现）、`verify164_watch`（首屏快照恢复）、`verify205_watch`（短评中英分体艺术字）、`verify306_watch`（三视图循环）、`verify307_watch`（统计柱图悬停高亮与堆叠条）、`verify312_watch`（年报与视图细节）、`verify336_order`（排序值 ≥0 无上限、表单拦截与升序；默认打本地 8895，可用 `WATCH_BASE` 指向线上）。
 
 ### unit（12）
-`ambience-ready`、`daily-workflow`、`diff`、`steam`、`sw-cache`、`watch-blob-url`、`watch-country`、`watch-order`、`watch-shard`、`watch-shard-blob`、`watch-songs`、`watch-token`；由 `npm test` 统一运行（83/83）。
+`ambience-ready`、`daily-workflow`、`diff`、`steam`、`sw-cache`、`watch-blob-url`、`watch-country`、`watch-order`、`watch-shard`、`watch-shard-blob`、`watch-songs`、`watch-token`；由 `npm test` 统一运行（86/86）。
 
 ### tools（3）
 - `versions.mjs`：`V(file)` 动态取 `docs/` 资源当前内容哈希前 8 位，与 `scripts/build/version-stamp.mjs` 同算法；版本断言一律走 `V()`。

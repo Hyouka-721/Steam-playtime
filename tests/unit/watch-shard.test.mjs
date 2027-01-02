@@ -122,9 +122,14 @@ test('A7 前端 buildShards 与共享库保持同一套契约', () => {
 /* 第 108 轮：词表 14 → 15，补「音乐」。
    ⚠️ 这是第 107 轮漏改的一处 —— 当时 `verify80` / `verify91` 的词表已跟着数据补到 15，
    唯独这里的单测还钉着 14，用户在《心灵奇旅》上标「音乐」后 `npm test` 直接红。
-   判据本身没放松（仍是「所有标签都在已知词表内」），只是词表跟上真实用法。 */
-const KNOWN_TAGS = new Set(['剧情', '历史', '战争', '动画', '奇幻', '冒险', '温情',
-  '喜剧', '爱情', '灾难', '科幻', '悬疑', '犯罪', '纪录', '音乐']);
+   判据本身没放松（仍是「所有标签都在已知词表内」），只是词表跟上真实用法。
+   第 354 轮：按用户要求去掉「剧情」；词表 15 → 19（+ 动作 / 运动 / 家庭 / 职场 / 军旅 / 科普）。
+   第 355 轮修正：用户澄清「动画」只从番剧类别移除，电影/电视剧的动画作品保留「动画」 →
+   词表 19 → 20（加回 动画）；剧情 仍全类别禁用，动画 仅 kind=anime（番剧）禁用。
+   第 356 轮：用户在站内手动把《爆裂鼓手》标为「心理」，词表 20 → 21（+ 心理）。 */
+const KNOWN_TAGS = new Set(['历史', '战争', '奇幻', '冒险', '温情', '喜剧', '爱情', '灾难', '科幻',
+  '悬疑', '犯罪', '纪录', '音乐', '动作', '运动', '家庭', '职场', '军旅', '科普', '动画', '心理']);
+const RETIRED_TAGS = ['剧情'];
 
 test('B1 title_en / tags 全覆盖（第 91 轮 A5 已补齐）', () => {
   const d = readMaster(DATA_FILE);
@@ -134,11 +139,38 @@ test('B1 title_en / tags 全覆盖（第 91 轮 A5 已补齐）', () => {
   assert.deepEqual(noTags, [], '缺标签：' + noTags.join(','));
 });
 
-test('B2 所有标签都在既有 15 词词表内（补数据时没引入新词；第 108 轮补「音乐」）', () => {
+test('B2 所有标签都在既有 21 词词表内（第 354 轮去 剧情，第 355 轮恢复 动画，第 356 轮补 心理）', () => {
   const d = readMaster(DATA_FILE);
   const bad = [];
   d.items.forEach((x) => (x.tags || []).forEach((t) => { if (!KNOWN_TAGS.has(t)) bad.push(x.title + ':' + t); }));
   assert.deepEqual(bad, []);
+});
+
+/* 第 354/355 轮：剧情 已全局禁用；第 355 轮澄清 动画 只禁止出现在番剧（kind=anime）上。 */
+test('B2c 不再使用已退役标签「剧情」', () => {
+  const d = readMaster(DATA_FILE);
+  const bad = [];
+  d.items.forEach((x) => (x.tags || []).forEach((t) => { if (RETIRED_TAGS.includes(t)) bad.push(x.title + ':' + t); }));
+  assert.deepEqual(bad, []);
+});
+
+test('B2d 番剧（kind=anime）不带「动画」标签；电影/电视剧允许带', () => {
+  const d = readMaster(DATA_FILE);
+  const bad = d.items.filter((x) => x.kind === 'anime' && (x.tags || []).includes('动画')).map((x) => x.title);
+  assert.deepEqual(bad, []);
+  const withAnim = d.items.filter((x) => (x.tags || []).includes('动画'));
+  assert.ok(withAnim.every((x) => x.kind === 'movie' || x.kind === 'series'), '动画标签只出现在电影/电视剧');
+});
+
+/* 第 353 轮：国家/标签清理约定 —— 国家 1~2 个（主出品国优先），标签 1~2 个（只留最主要）。 */
+test('B2b 每条国家 1~2 个、标签 1~2 个', () => {
+  const d = readMaster(DATA_FILE);
+  const badC = d.items.filter((x) => !Array.isArray(x.countries) || x.countries.length < 1 || x.countries.length > 2)
+    .map((x) => x.title + ':' + JSON.stringify(x.countries));
+  const badT = d.items.filter((x) => !Array.isArray(x.tags) || x.tags.length < 1 || x.tags.length > 2)
+    .map((x) => x.title + ':' + JSON.stringify(x.tags));
+  assert.deepEqual(badC, [], '国家超过 2 个或为空：' + badC.join(','));
+  assert.deepEqual(badT, [], '标签超过 2 个或为空：' + badT.join(','));
 });
 
 test('B3 缺 poster_480 的条目必须主图宽 <480（只缩不放，属合法缺失）', () => {
