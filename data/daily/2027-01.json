@@ -3,7 +3,7 @@
   "month": "2027-01",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-02T13:01:08.194Z",
+  "generated_at": "2027-01-02T16:01:12.650Z",
   "days": {
     "2027-01-01": {
       "total_minutes": 202,
@@ -33,7 +33,7 @@
       ]
     },
     "2027-01-02": {
-      "total_minutes": 175,
+      "total_minutes": 240,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -42,7 +42,13 @@
         {
           "appid": "458710",
           "name": "Kingdom Rush Frontiers",
-          "minutes": 135,
+          "minutes": 156,
+          "is_new": false
+        },
+        {
+          "appid": "2868840",
+          "name": "Slay the Spire 2",
+          "minutes": 44,
           "is_new": false
         },
         {
