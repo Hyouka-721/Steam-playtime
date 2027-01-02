@@ -38,6 +38,7 @@
       "title_en": "超時空の大決戦",
       "year": 1999,
       "rating": 7.5,
+      "order": 18,
       "tags": [
         "科幻",
         "冒险"
@@ -61,7 +62,7 @@
       "title_en": "Cyberpunk: Edgerunners",
       "year": 2022,
       "rating": 7.5,
-      "order": 3,
+      "order": 15,
       "countries": [
         "日本",
         "美国"
@@ -276,7 +277,7 @@
       "title_en": "Oppenheimer",
       "year": 2023,
       "rating": 7.5,
-      "order": 3,
+      "order": 16,
       "countries": [
         "美国",
         "英国"

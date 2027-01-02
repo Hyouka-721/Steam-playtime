@@ -179,6 +179,7 @@
       "title_en": "White Cat Legend",
       "year": 2020,
       "rating": 7.5,
+      "order": 29,
       "tags": [
         "动画",
         "历史"
@@ -210,7 +211,7 @@
       "countries": [
         "美国"
       ],
-      "order": 2
+      "order": 14
     },
     {
       "id": "2020-11-20-legend-of-deification",
@@ -508,6 +509,7 @@
       "title_en": "The Last Emperor",
       "year": 1987,
       "rating": 7.5,
+      "order": 39,
       "tags": [
         "历史",
         "剧情"
@@ -533,7 +535,7 @@
       "title_en": "Joy of Life",
       "year": 2019,
       "rating": 7.5,
-      "order": 3,
+      "order": 20,
       "countries": [
         "中国"
       ],
@@ -580,6 +582,7 @@
       "title_en": "Knives Out",
       "year": 2019,
       "rating": 7.5,
+      "order": 17,
       "tags": [
         "悬疑",
         "犯罪",
@@ -627,6 +630,7 @@
       "title_en": "彼女と彼女の猫",
       "year": 1999,
       "rating": 7.5,
+      "order": 11,
       "tags": [
         "动画",
         "温情"
@@ -673,6 +677,7 @@
       "title_en": "はたらく細胞",
       "year": 2018,
       "rating": 7.5,
+      "order": 12,
       "tags": [
         "动画",
         "喜剧"
@@ -771,6 +776,7 @@
       "title_en": "徒然チルドレン",
       "year": 2017,
       "rating": 7.5,
+      "order": 19,
       "tags": [
         "动画",
         "爱情",
@@ -866,6 +872,7 @@
       "title_en": "蛍火の杜へ",
       "year": 2011,
       "rating": 7.5,
+      "order": 26,
       "tags": [
         "动画",
         "爱情",
@@ -890,6 +897,7 @@
       "title_en": "Battle of the Midway",
       "year": 2019,
       "rating": 7.5,
+      "order": 27,
       "tags": [
         "战争",
         "历史"

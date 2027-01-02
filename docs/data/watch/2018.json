@@ -65,7 +65,7 @@
       "title_en": "Pacific Rim",
       "year": 2013,
       "rating": 7.5,
-      "order": 2,
+      "order": 0,
       "note": "重燃少年机甲梦",
       "tags": [
         "科幻",
@@ -90,7 +90,7 @@
       "title_en": "Nirvana in Fire 2",
       "year": 2017,
       "rating": 7.5,
-      "order": 3,
+      "order": 1,
       "countries": [
         "中国"
       ],

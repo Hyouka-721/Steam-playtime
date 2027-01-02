@@ -182,6 +182,7 @@
       "title_en": "トニカクカワイイ",
       "year": 2020,
       "rating": 7.5,
+      "order": 34,
       "tags": [
         "动画",
         "爱情",
@@ -205,6 +206,7 @@
       "title_en": "Brotherhood of Blades",
       "year": 2014,
       "rating": 7.5,
+      "order": 33,
       "tags": [
         "历史",
         "犯罪"
@@ -229,6 +231,7 @@
       "title_en": "The Age of Awakening",
       "year": 2021,
       "rating": 7.5,
+      "order": 30,
       "tags": [
         "历史",
         "剧情"
@@ -251,6 +254,7 @@
       "title_en": "はたらく細胞BLACK",
       "year": 2021,
       "rating": 7.5,
+      "order": 32,
       "tags": [
         "动画",
         "剧情"
@@ -275,7 +279,7 @@
       "title_en": "呪術廻戦",
       "year": 2020,
       "rating": 7.5,
-      "order": 4,
+      "order": 37,
       "countries": [
         "日本"
       ],
@@ -347,6 +351,7 @@
       "title_en": "はたらく細胞!!",
       "year": 2021,
       "rating": 7.5,
+      "order": 38,
       "tags": [
         "动画",
         "喜剧"
