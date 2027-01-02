@@ -559,7 +559,7 @@
       "title_en": "Dunkirk",
       "year": 2017,
       "rating": 6,
-      "order": 3,
+      "order": 1,
       "countries": [
         "英国",
         "美国"
@@ -1474,6 +1474,7 @@
       "title_en": "Re:ゼロから始める異世界生活",
       "year": 2016,
       "rating": 6,
+      "order": 2,
       "tags": [
         "动画",
         "奇幻"
@@ -1546,7 +1547,7 @@
       "title_en": "ヴィンランド・サガ",
       "year": 2019,
       "rating": 6,
-      "order": 3,
+      "order": 0,
       "countries": [
         "日本"
       ],
@@ -1932,7 +1933,7 @@
       "poster_480": "img/watch/leap-6ab17b95-480.webp",
       "title_en": "Leap",
       "year": 2020,
-      "rating": 5,
+      "rating": 6,
       "order": 3,
       "countries": [
         "中国"
@@ -2170,7 +2171,7 @@
       "title_en": "Tower of God",
       "year": 2020,
       "rating": 6,
-      "order": 3,
+      "order": 4,
       "countries": [
         "日本"
       ],
@@ -2364,7 +2365,7 @@
       "title_en": "The Rule Of Burning Sun",
       "year": 2020,
       "rating": 6,
-      "order": 3,
+      "order": 5,
       "countries": [
         "中国"
       ],
