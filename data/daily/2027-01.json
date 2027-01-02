@@ -3,7 +3,7 @@
   "month": "2027-01",
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-02T07:01:10.598Z",
+  "generated_at": "2027-01-02T10:01:12.811Z",
   "days": {
     "2027-01-01": {
       "total_minutes": 202,
@@ -33,7 +33,7 @@
       ]
     },
     "2027-01-02": {
-      "total_minutes": 29,
+      "total_minutes": 108,
       "span_days": 1,
       "confidence": "high",
       "source": "auto",
@@ -42,7 +42,13 @@
         {
           "appid": "458710",
           "name": "Kingdom Rush Frontiers",
-          "minutes": 29,
+          "minutes": 68,
+          "is_new": false
+        },
+        {
+          "appid": "204450",
+          "name": "Call of Juarez Gunslinger",
+          "minutes": 40,
           "is_new": false
         }
       ]

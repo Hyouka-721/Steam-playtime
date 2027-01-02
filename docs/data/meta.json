@@ -2,7 +2,7 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-02T07:01:10.779Z",
+  "generated_at": "2027-01-02T10:01:13.324Z",
   "generated_at_local": "2027-01-02",
   "tracking_since": "2026-10-13",
   "last_snapshot_date": "2027-01-02",
@@ -14,9 +14,9 @@
     "2027-01"
   ],
   "ach_stats": {
-    "unlocked": 936,
+    "unlocked": 938,
     "total": 3160,
-    "pct": 29.6,
+    "pct": 29.7,
     "games": 35
   },
   "ach_perfect": [
@@ -30,17 +30,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 92433,
-    "lifetime_hours": 1540.6,
+    "lifetime_minutes": 92512,
+    "lifetime_hours": 1541.9,
     "owned_games": 57,
     "lifetime_played_games": 41,
-    "total_minutes": 10709,
-    "total_hours": 178.5,
+    "total_minutes": 10788,
+    "total_hours": 179.8,
     "tracked_days": 81,
     "active_days": 80,
     "current_streak": 73,
     "longest_streak": 73,
-    "week_minutes": 613,
+    "week_minutes": 692,
     "played_games": 10,
     "best_day": {
       "date": "2026-12-05",
@@ -60,9 +60,9 @@
       "appid": "204450",
       "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "total_minutes": 46,
+      "total_minutes": 86,
       "first_day": "2026-12-31",
-      "last_day": "2027-01-01"
+      "last_day": "2027-01-02"
     },
     "227300": {
       "appid": "227300",
@@ -100,7 +100,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 896,
+      "total_minutes": 935,
       "first_day": "2026-11-29",
       "last_day": "2027-01-02"
     },
@@ -161,8 +161,8 @@
       "appid": "204450",
       "name": "狂野西部：枪手",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "lifetime_minutes": 46,
-      "last_played": "2027-01-01",
+      "lifetime_minutes": 86,
+      "last_played": "2027-01-02",
       "purchased_at": null,
       "purchase_price": null
     },
@@ -332,7 +332,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 896,
+      "lifetime_minutes": 935,
       "last_played": "2027-01-02",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42

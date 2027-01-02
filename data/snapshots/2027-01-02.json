@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2027-01-02",
   "data_date": "2027-01-02",
-  "captured_at": "2027-01-02T07:00:48.284Z",
-  "captured_at_local": "02/01/2027 15:00:48",
+  "captured_at": "2027-01-02T10:00:51.143Z",
+  "captured_at_local": "02/01/2027 18:00:51",
   "source": "github-actions",
-  "run_id": "53263447775",
+  "run_id": "53281761184",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 41,
@@ -42,9 +42,9 @@
       "appid": "204450",
       "name": "Call of Juarez Gunslinger",
       "img_icon_url": "b9a00d132852719cd6e6c2be3f3d0fdf669ed7ce",
-      "playtime_forever": 46,
-      "playtime_2weeks": 46,
-      "rtime_last_played": 1798791997,
+      "playtime_forever": 86,
+      "playtime_2weeks": 86,
+      "rtime_last_played": 1798877683,
       "origin": "owned"
     },
     "227300": {
@@ -106,7 +106,7 @@
       "name": "Stellaris",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
       "playtime_forever": 37,
-      "playtime_2weeks": 25,
+      "playtime_2weeks": 11,
       "rtime_last_played": 1797677853,
       "origin": "owned"
     },
@@ -213,9 +213,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 896,
-      "playtime_2weeks": 566,
-      "rtime_last_played": 1798863397,
+      "playtime_forever": 935,
+      "playtime_2weeks": 557,
+      "rtime_last_played": 1798883714,
       "origin": "owned"
     },
     "489830": {
