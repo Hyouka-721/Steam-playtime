@@ -87,6 +87,7 @@
       "title_en": "風の谷のナウシカ",
       "year": 1992,
       "rating": 6.5,
+      "order": 6,
       "tags": [
         "动画",
         "奇幻"
@@ -229,7 +230,7 @@
       "title_en": "すずめの戸締まり",
       "year": 2022,
       "rating": 6.5,
-      "order": 3,
+      "order": 0,
       "countries": [
         "日本"
       ],

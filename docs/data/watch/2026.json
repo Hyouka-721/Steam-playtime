@@ -179,7 +179,7 @@
       "title_en": "Inside Out 2",
       "year": 2024,
       "rating": 6.5,
-      "order": 3,
+      "order": 1,
       "countries": [
         "美国"
       ],
@@ -346,6 +346,7 @@
       "title_en": "Avatar",
       "year": 2009,
       "rating": 6.5,
+      "order": 2,
       "tags": [
         "科幻",
         "冒险"

@@ -136,6 +136,7 @@
       "title_en": "Loki",
       "year": 2021,
       "rating": 6.5,
+      "order": 4,
       "tags": [
         "科幻",
         "冒险"
@@ -159,7 +160,7 @@
       "title_en": "どろろ",
       "year": 2019,
       "rating": 6.5,
-      "order": 3,
+      "order": 5,
       "countries": [
         "日本"
       ],

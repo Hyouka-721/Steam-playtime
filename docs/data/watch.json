@@ -248,7 +248,7 @@
       "title_en": "Inside Out 2",
       "year": 2024,
       "rating": 6.5,
-      "order": 3,
+      "order": 1,
       "countries": [
         "美国"
       ],
@@ -415,6 +415,7 @@
       "title_en": "Avatar",
       "year": 2009,
       "rating": 6.5,
+      "order": 2,
       "tags": [
         "科幻",
         "冒险"
@@ -729,6 +730,7 @@
       "title_en": "風の谷のナウシカ",
       "year": 1992,
       "rating": 6.5,
+      "order": 6,
       "tags": [
         "动画",
         "奇幻"
@@ -871,7 +873,7 @@
       "title_en": "すずめの戸締まり",
       "year": 2022,
       "rating": 6.5,
-      "order": 3,
+      "order": 0,
       "countries": [
         "日本"
       ],
@@ -1616,6 +1618,7 @@
       "title_en": "Loki",
       "year": 2021,
       "rating": 6.5,
+      "order": 4,
       "tags": [
         "科幻",
         "冒险"
@@ -1639,7 +1642,7 @@
       "title_en": "どろろ",
       "year": 2019,
       "rating": 6.5,
-      "order": 3,
+      "order": 5,
       "countries": [
         "日本"
       ],
@@ -2215,6 +2218,7 @@
       "title_en": "名探偵コナン ベイカー街の亡霊",
       "year": 2002,
       "rating": 6.5,
+      "order": 7,
       "tags": [
         "动画",
         "悬疑"
@@ -2527,6 +2531,7 @@
       "title_en": "ようこそ実力至上主義の教室へ",
       "year": 2017,
       "rating": 6.5,
+      "order": 8,
       "tags": [
         "动画",
         "悬疑"
@@ -2574,6 +2579,7 @@
       "title_en": "300",
       "year": 2006,
       "rating": 6.5,
+      "order": 9,
       "tags": [
         "战争",
         "历史"
@@ -2913,6 +2919,7 @@
       "title_en": "打ち上げ花火、下から見るか？横から見るか？",
       "year": 2017,
       "rating": 6.5,
+      "order": 3,
       "tags": [
         "动画",
         "爱情"
@@ -3079,6 +3086,7 @@
       "title_en": "The Bravest",
       "year": 2019,
       "rating": 6.5,
+      "order": 10,
       "tags": [
         "剧情"
       ],
@@ -3461,7 +3469,7 @@
       "title_en": "Legend of the Demon Cat",
       "year": 2017,
       "rating": 6.5,
-      "order": 3,
+      "order": 11,
       "countries": [
         "中国"
       ],
