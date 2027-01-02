@@ -15,6 +15,7 @@
       "title_en": "ヴァイオレット・エヴァーガーデン",
       "year": 2020,
       "rating": 7,
+      "order": 10,
       "tags": [
         "动画",
         "剧情"
@@ -159,7 +160,7 @@
       "title_en": "Punch Out",
       "year": 2023,
       "rating": 7,
-      "order": 3,
+      "order": 4,
       "countries": [
         "中国"
       ],

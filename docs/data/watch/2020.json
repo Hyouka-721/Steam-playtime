@@ -37,7 +37,7 @@
       "title_en": "終末なにしてますか？忙しいですか？救ってもらっていいですか？",
       "year": 2017,
       "rating": 7,
-      "order": 3,
+      "order": 0,
       "countries": [
         "日本"
       ],
@@ -61,6 +61,7 @@
       "title_en": "境界の彼方",
       "year": 2013,
       "rating": 7,
+      "order": 8,
       "tags": [
         "动画",
         "奇幻"
@@ -84,6 +85,7 @@
       "title_en": "坂本ですが？",
       "year": 2016,
       "rating": 7,
+      "order": 23,
       "tags": [
         "动画",
         "喜剧"
@@ -321,6 +323,7 @@
       "title_en": "時をかける少女",
       "year": 2006,
       "rating": 7,
+      "order": 12,
       "tags": [
         "动画",
         "爱情",
@@ -345,6 +348,7 @@
       "title_en": "空の青さを知る人よ",
       "year": 2019,
       "rating": 7,
+      "order": 13,
       "tags": [
         "动画",
         "爱情"
@@ -417,6 +421,7 @@
       "title_en": "天気の子",
       "year": 2019,
       "rating": 7,
+      "order": 14,
       "tags": [
         "动画",
         "爱情"
@@ -486,7 +491,7 @@
       "title_en": "きみと、波にのれたら",
       "year": 2019,
       "rating": 7,
-      "order": 3,
+      "order": 15,
       "tags": [
         "动画",
         "爱情"
@@ -849,6 +854,7 @@
       "title_en": "The Great Gatsby",
       "year": 2013,
       "rating": 7,
+      "order": 19,
       "tags": [
         "剧情",
         "爱情"
@@ -922,7 +928,7 @@
       "title_en": "聲の形",
       "year": 2016,
       "rating": 7,
-      "order": 3,
+      "order": 22,
       "countries": [
         "日本"
       ],
