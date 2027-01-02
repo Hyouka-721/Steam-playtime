@@ -15,7 +15,7 @@
       "title_en": "The Lord of the Rings: The Return of the King",
       "year": 2003,
       "rating": 8,
-      "order": 3,
+      "order": 0,
       "countries": [
         "新西兰"
       ],
@@ -61,7 +61,7 @@
       "title_en": "The Lord of the Rings: The Fellowship of the Ring",
       "year": 2001,
       "rating": 8,
-      "order": 2,
+      "order": 3,
       "countries": [
         "新西兰"
       ],
@@ -107,7 +107,7 @@
       "title_en": "Whiplash",
       "year": 2014,
       "rating": 8,
-      "order": 5,
+      "order": 8,
       "countries": [
         "美国"
       ],
@@ -154,6 +154,7 @@
       "title_en": "Dead To Rights",
       "year": 2025,
       "rating": 8,
+      "order": 6,
       "tags": [
         "剧情",
         "历史",
@@ -226,7 +227,7 @@
       "title_en": "The Legend of Hei 2",
       "year": 2025,
       "rating": 8,
-      "order": 3,
+      "order": 4,
       "countries": [
         "中国"
       ],
@@ -439,7 +440,7 @@
       "title_en": "Swords into Plowshares",
       "year": 2026,
       "rating": 8,
-      "order": 2,
+      "order": 9,
       "countries": [
         "中国"
       ],

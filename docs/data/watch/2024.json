@@ -132,7 +132,7 @@
       "title_en": "耳をすませば",
       "year": 1995,
       "rating": 8,
-      "order": 3,
+      "order": 20,
       "countries": [
         "日本"
       ],
@@ -156,6 +156,7 @@
       "title_en": "Love, Death & Robots",
       "year": 2019,
       "rating": 8,
+      "order": 10,
       "tags": [
         "科幻",
         "动画"
@@ -202,7 +203,7 @@
       "title_en": "Arcane",
       "year": 2021,
       "rating": 8,
-      "order": 3,
+      "order": 5,
       "countries": [
         "美国",
         "法国"

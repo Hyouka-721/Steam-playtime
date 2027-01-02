@@ -155,7 +155,7 @@
       "title_en": "The Truman Show",
       "year": 1998,
       "rating": 8,
-      "order": 3,
+      "order": 27,
       "countries": [
         "美国"
       ],
@@ -367,7 +367,7 @@
       "title_en": "とある科学の超電磁砲T",
       "year": 2020,
       "rating": 8,
-      "order": 3,
+      "order": 11,
       "tags": [
         "动画",
         "科幻"
@@ -391,6 +391,7 @@
       "title_en": "イド：インヴェイデッド",
       "year": 2020,
       "rating": 8,
+      "order": 7,
       "tags": [
         "动画",
         "悬疑",
@@ -555,6 +556,7 @@
       "title_en": "Fog Hill of Five Elements",
       "year": 2020,
       "rating": 8,
+      "order": 26,
       "tags": [
         "动画",
         "奇幻"
@@ -719,7 +721,7 @@
       "title_en": "Let The Bullets Fly",
       "year": 2010,
       "rating": 8,
-      "order": 3,
+      "order": 25,
       "countries": [
         "中国"
       ],
@@ -744,6 +746,7 @@
       "title_en": "かぐや様は告らせたい",
       "year": 2019,
       "rating": 8,
+      "order": 23,
       "tags": [
         "动画",
         "喜剧",
@@ -816,6 +819,7 @@
       "title_en": "ヴァイオレット・エヴァーガーデン 外伝 - 永遠と自動手記人形",
       "year": 2020,
       "rating": 8,
+      "order": 24,
       "tags": [
         "动画",
         "剧情"
