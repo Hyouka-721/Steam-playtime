@@ -2,10 +2,10 @@
   "schema": 2,
   "tz": "Asia/Shanghai",
   "unit": "minute",
-  "generated_at": "2027-01-02T02:49:36.869Z",
+  "generated_at": "2027-01-02T04:01:37.833Z",
   "generated_at_local": "2027-01-02",
   "tracking_since": "2026-10-13",
-  "last_snapshot_date": "2027-01-01",
+  "last_snapshot_date": "2027-01-02",
   "steamid_hash": "a8474caf",
   "months": [
     "2026-10",
@@ -14,7 +14,7 @@
     "2027-01"
   ],
   "ach_stats": {
-    "unlocked": 935,
+    "unlocked": 936,
     "total": 3160,
     "pct": 29.6,
     "games": 35
@@ -30,17 +30,17 @@
     "990630"
   ],
   "stats": {
-    "lifetime_minutes": 92404,
-    "lifetime_hours": 1540.1,
+    "lifetime_minutes": 92421,
+    "lifetime_hours": 1540.4,
     "owned_games": 57,
     "lifetime_played_games": 41,
-    "total_minutes": 10680,
-    "total_hours": 178,
-    "tracked_days": 80,
-    "active_days": 79,
-    "current_streak": 72,
-    "longest_streak": 72,
-    "week_minutes": 584,
+    "total_minutes": 10697,
+    "total_hours": 178.3,
+    "tracked_days": 81,
+    "active_days": 80,
+    "current_streak": 73,
+    "longest_streak": 73,
+    "week_minutes": 601,
     "played_games": 10,
     "best_day": {
       "date": "2026-12-05",
@@ -100,9 +100,9 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "total_minutes": 867,
+      "total_minutes": 884,
       "first_day": "2026-11-29",
-      "last_day": "2027-01-01"
+      "last_day": "2027-01-02"
     },
     "646570": {
       "appid": "646570",
@@ -332,7 +332,7 @@
       "appid": "458710",
       "name": "王国保卫战：前线",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "lifetime_minutes": 867,
+      "lifetime_minutes": 884,
       "last_played": "2027-01-02",
       "purchased_at": "2026-11-19",
       "purchase_price": 15.42
