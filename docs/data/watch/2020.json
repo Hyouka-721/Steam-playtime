@@ -15,7 +15,7 @@
       "title_en": "Leap",
       "year": 2020,
       "rating": 6,
-      "order": 3,
+      "order": 4,
       "countries": [
         "中国"
       ],
@@ -37,7 +37,7 @@
       "title_en": "終末なにしてますか？忙しいですか？救ってもらっていいですか？",
       "year": 2017,
       "rating": 7,
-      "order": 0,
+      "order": 1,
       "countries": [
         "日本"
       ],
@@ -61,7 +61,7 @@
       "title_en": "境界の彼方",
       "year": 2013,
       "rating": 7,
-      "order": 8,
+      "order": 9,
       "tags": [
         "动画",
         "奇幻"
@@ -85,7 +85,7 @@
       "title_en": "坂本ですが？",
       "year": 2016,
       "rating": 7,
-      "order": 23,
+      "order": 24,
       "tags": [
         "动画",
         "喜剧"
@@ -109,7 +109,7 @@
       "title_en": "アンナチュラル",
       "year": 2018,
       "rating": 8.5,
-      "order": 6,
+      "order": 7,
       "countries": [
         "日本"
       ],
@@ -133,7 +133,7 @@
       "title_en": "けいおん!",
       "year": 2009,
       "rating": 9.9,
-      "order": 4,
+      "order": 5,
       "countries": [
         "日本"
       ],
@@ -157,7 +157,7 @@
       "title_en": "The Truman Show",
       "year": 1998,
       "rating": 8,
-      "order": 27,
+      "order": 28,
       "countries": [
         "美国"
       ],
@@ -181,7 +181,7 @@
       "title_en": "White Cat Legend",
       "year": 2020,
       "rating": 7.5,
-      "order": 28,
+      "order": 29,
       "tags": [
         "动画",
         "历史"
@@ -213,7 +213,7 @@
       "countries": [
         "美国"
       ],
-      "order": 14
+      "order": 15
     },
     {
       "id": "2020-11-20-legend-of-deification",
@@ -229,7 +229,7 @@
       "title_en": "Legend of Deification",
       "year": 2020,
       "rating": 5.5,
-      "order": 0,
+      "order": 1,
       "tags": [
         "动画",
         "奇幻"
@@ -253,7 +253,7 @@
       "title_en": "Tower of God",
       "year": 2020,
       "rating": 6,
-      "order": 4,
+      "order": 5,
       "countries": [
         "日本"
       ],
@@ -277,7 +277,7 @@
       "title_en": "HeXi Corridor",
       "year": 2015,
       "rating": 8.5,
-      "order": 9,
+      "order": 10,
       "tags": [
         "历史",
         "纪录"
@@ -301,7 +301,7 @@
       "title_en": "名探偵コナン ベイカー街の亡霊",
       "year": 2002,
       "rating": 6.5,
-      "order": 7,
+      "order": 8,
       "tags": [
         "动画",
         "悬疑"
@@ -325,7 +325,7 @@
       "title_en": "時をかける少女",
       "year": 2006,
       "rating": 7,
-      "order": 12,
+      "order": 13,
       "tags": [
         "动画",
         "爱情",
@@ -350,7 +350,7 @@
       "title_en": "空の青さを知る人よ",
       "year": 2019,
       "rating": 7,
-      "order": 13,
+      "order": 14,
       "tags": [
         "动画",
         "爱情"
@@ -374,7 +374,7 @@
       "title_en": "とある科学の超電磁砲T",
       "year": 2020,
       "rating": 8,
-      "order": 11,
+      "order": 12,
       "tags": [
         "动画",
         "科幻"
@@ -398,7 +398,7 @@
       "title_en": "イド：インヴェイデッド",
       "year": 2020,
       "rating": 8,
-      "order": 7,
+      "order": 8,
       "tags": [
         "动画",
         "悬疑",
@@ -423,7 +423,7 @@
       "title_en": "天気の子",
       "year": 2019,
       "rating": 7,
-      "order": 14,
+      "order": 15,
       "tags": [
         "动画",
         "爱情"
@@ -447,7 +447,7 @@
       "title_en": "The Rule Of Burning Sun",
       "year": 2020,
       "rating": 6,
-      "order": 5,
+      "order": 6,
       "countries": [
         "中国"
       ],
@@ -470,7 +470,7 @@
       "title_en": "エロマンガ先生",
       "year": 2017,
       "rating": 5,
-      "order": 0,
+      "order": 1,
       "tags": [
         "动画",
         "喜剧"
@@ -494,7 +494,7 @@
       "title_en": "きみと、波にのれたら",
       "year": 2019,
       "rating": 7,
-      "order": 15,
+      "order": 16,
       "tags": [
         "动画",
         "爱情"
@@ -517,7 +517,7 @@
       "title_en": "The Last Emperor",
       "year": 1987,
       "rating": 7.5,
-      "order": 38,
+      "order": 39,
       "tags": [
         "历史",
         "剧情"
@@ -543,7 +543,7 @@
       "title_en": "Joy of Life",
       "year": 2019,
       "rating": 7.5,
-      "order": 20,
+      "order": 21,
       "countries": [
         "中国"
       ],
@@ -566,7 +566,7 @@
       "title_en": "Fog Hill of Five Elements",
       "year": 2020,
       "rating": 8,
-      "order": 26,
+      "order": 27,
       "tags": [
         "动画",
         "奇幻"
@@ -590,7 +590,7 @@
       "title_en": "Knives Out",
       "year": 2019,
       "rating": 7.5,
-      "order": 17,
+      "order": 18,
       "tags": [
         "悬疑",
         "犯罪",
@@ -615,7 +615,7 @@
       "title_en": "ようこそ実力至上主義の教室へ",
       "year": 2017,
       "rating": 6.5,
-      "order": 8,
+      "order": 9,
       "tags": [
         "动画",
         "悬疑"
@@ -639,7 +639,7 @@
       "title_en": "彼女と彼女の猫",
       "year": 1999,
       "rating": 7.5,
-      "order": 11,
+      "order": 12,
       "tags": [
         "动画",
         "温情"
@@ -663,7 +663,7 @@
       "title_en": "300",
       "year": 2006,
       "rating": 6.5,
-      "order": 9,
+      "order": 10,
       "tags": [
         "战争",
         "历史"
@@ -687,7 +687,7 @@
       "title_en": "はたらく細胞",
       "year": 2018,
       "rating": 7.5,
-      "order": 12,
+      "order": 13,
       "tags": [
         "动画",
         "喜剧"
@@ -711,7 +711,7 @@
       "title_en": "中二病でも恋がしたい！",
       "year": 2012,
       "rating": 8.5,
-      "order": 12,
+      "order": 13,
       "tags": [
         "动画",
         "爱情",
@@ -736,7 +736,7 @@
       "title_en": "Let The Bullets Fly",
       "year": 2010,
       "rating": 8,
-      "order": 25,
+      "order": 26,
       "countries": [
         "中国"
       ],
@@ -761,7 +761,7 @@
       "title_en": "かぐや様は告らせたい",
       "year": 2019,
       "rating": 8,
-      "order": 23,
+      "order": 24,
       "tags": [
         "动画",
         "喜剧",
@@ -786,7 +786,7 @@
       "title_en": "徒然チルドレン",
       "year": 2017,
       "rating": 7.5,
-      "order": 19,
+      "order": 20,
       "tags": [
         "动画",
         "爱情",
@@ -811,7 +811,7 @@
       "title_en": "青春ブタ野郎はバニーガール先輩の夢を見ない",
       "year": 2018,
       "rating": 8.5,
-      "order": 2,
+      "order": 3,
       "countries": [
         "日本"
       ],
@@ -835,7 +835,7 @@
       "title_en": "ヴァイオレット・エヴァーガーデン 外伝 - 永遠と自動手記人形",
       "year": 2020,
       "rating": 8,
-      "order": 24,
+      "order": 25,
       "tags": [
         "动画",
         "剧情"
@@ -859,7 +859,7 @@
       "title_en": "The Great Gatsby",
       "year": 2013,
       "rating": 7,
-      "order": 19,
+      "order": 20,
       "tags": [
         "剧情",
         "爱情"
@@ -883,7 +883,7 @@
       "title_en": "蛍火の杜へ",
       "year": 2011,
       "rating": 7.5,
-      "order": 25,
+      "order": 26,
       "tags": [
         "动画",
         "爱情",
@@ -908,7 +908,7 @@
       "title_en": "Battle of the Midway",
       "year": 2019,
       "rating": 7.5,
-      "order": 26,
+      "order": 27,
       "tags": [
         "战争",
         "历史"
@@ -933,7 +933,7 @@
       "title_en": "聲の形",
       "year": 2016,
       "rating": 7,
-      "order": 22,
+      "order": 23,
       "countries": [
         "日本"
       ],
@@ -956,7 +956,7 @@
       "title_en": "嘉靖与海瑞",
       "year": 2007,
       "rating": 9.9,
-      "order": 1,
+      "order": 2,
       "tags": [
         "历史",
         "剧情"
@@ -979,6 +979,7 @@
       "title_en": "氷菓",
       "year": 2012,
       "rating": 10,
+      "order": 1,
       "tags": [
         "动画",
         "悬疑"
@@ -1003,7 +1004,7 @@
       "title_en": "打ち上げ花火、下から見るか？横から見るか？",
       "year": 2017,
       "rating": 6.5,
-      "order": 3,
+      "order": 4,
       "tags": [
         "动画",
         "爱情"
@@ -1027,7 +1028,7 @@
       "title_en": "とある科学の超電磁砲",
       "year": 2009,
       "rating": 9.5,
-      "order": 3,
+      "order": 4,
       "countries": [
         "日本"
       ],

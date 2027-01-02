@@ -15,7 +15,7 @@
       "title_en": "Forrest Gump",
       "year": 1994,
       "rating": 8,
-      "order": 18,
+      "order": 19,
       "countries": [
         "美国"
       ],
@@ -39,7 +39,7 @@
       "title_en": "Gravity",
       "year": 2013,
       "rating": 7,
-      "order": 3,
+      "order": 4,
       "note": "我们的征途是星辰大海",
       "tags": [
         "科幻",
@@ -65,7 +65,7 @@
       "title_en": "Pacific Rim",
       "year": 2013,
       "rating": 7.5,
-      "order": 0,
+      "order": 1,
       "note": "重燃少年机甲梦",
       "tags": [
         "科幻",
@@ -90,7 +90,7 @@
       "title_en": "Nirvana in Fire 2",
       "year": 2017,
       "rating": 7.5,
-      "order": 1,
+      "order": 2,
       "countries": [
         "中国"
       ],
@@ -113,7 +113,7 @@
       "title_en": "Legend of the Demon Cat",
       "year": 2017,
       "rating": 6.5,
-      "order": 11,
+      "order": 12,
       "countries": [
         "中国"
       ],
