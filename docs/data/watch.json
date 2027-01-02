@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T15:07:44+08:00",
+  "updated_at": "2027-01-02T22:08:23+08:00",
   "items": [
     {
       "id": "2027-01-02-the-hobbit-the-battle-of-the-five-armies",
@@ -20,7 +20,8 @@
         "美国"
       ],
       "tags": [
-        "奇幻"
+        "奇幻",
+        "冒险"
       ],
       "note": "The Last Goodbye"
     },
@@ -981,6 +982,30 @@
       ]
     },
     {
+      "id": "2023-10-26-item",
+      "title": "游戏人生",
+      "kind": "anime",
+      "watched_at": "2023-10-26",
+      "poster": "img/watch/item-6bde2f2d.webp",
+      "added_at": "2026-10-25T09:26:55+08:00",
+      "poster_w": 640,
+      "poster_h": 905,
+      "poster_320": "img/watch/item-6bde2f2d-320.webp",
+      "poster_480": "img/watch/item-6bde2f2d-480.webp",
+      "title_en": "ノーゲーム・ノーライフ",
+      "year": 2014,
+      "rating": 5,
+      "order": 2,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "动画",
+        "奇幻"
+      ],
+      "note": "救済なんていらない"
+    },
+    {
       "id": "2023-10-26-spider-man-across-the-spider-verse",
       "title": "蜘蛛侠：纵横宇宙",
       "kind": "movie",
@@ -1004,30 +1029,6 @@
       "countries": [
         "美国"
       ]
-    },
-    {
-      "id": "2023-10-26-item",
-      "title": "游戏人生",
-      "kind": "anime",
-      "watched_at": "2023-10-26",
-      "poster": "img/watch/item-6bde2f2d.webp",
-      "added_at": "2026-10-25T09:26:55+08:00",
-      "poster_w": 640,
-      "poster_h": 905,
-      "poster_320": "img/watch/item-6bde2f2d-320.webp",
-      "poster_480": "img/watch/item-6bde2f2d-480.webp",
-      "title_en": "ノーゲーム・ノーライフ",
-      "year": 2014,
-      "rating": 5,
-      "order": 2,
-      "countries": [
-        "日本"
-      ],
-      "tags": [
-        "动画",
-        "奇幻"
-      ],
-      "note": "救済なんていらない"
     },
     {
       "id": "2023-05-31-prehistoric-planet",
@@ -1510,30 +1511,6 @@
       ]
     },
     {
-      "id": "2021-08-02-love-letter",
-      "title": "情书",
-      "kind": "movie",
-      "watched_at": "2021-08-02",
-      "poster": "img/watch/love-letter-5b3706ed.webp",
-      "added_at": "2026-10-25T11:10:47+08:00",
-      "poster_w": 640,
-      "poster_h": 914,
-      "poster_320": "img/watch/love-letter-5b3706ed-320.webp",
-      "poster_480": "img/watch/love-letter-5b3706ed-480.webp",
-      "title_en": "Love Letter",
-      "year": 1995,
-      "rating": 9.9,
-      "order": 3,
-      "countries": [
-        "日本"
-      ],
-      "tags": [
-        "爱情",
-        "剧情"
-      ],
-      "note": "因为我太害羞，所以没有把这封信寄出去"
-    },
-    {
       "id": "2021-08-02-item",
       "title": "冰海战记",
       "kind": "anime",
@@ -1556,6 +1533,30 @@
         "历史"
       ],
       "note": "真正的战士，不需要剑"
+    },
+    {
+      "id": "2021-08-02-love-letter",
+      "title": "情书",
+      "kind": "movie",
+      "watched_at": "2021-08-02",
+      "poster": "img/watch/love-letter-5b3706ed.webp",
+      "added_at": "2026-10-25T11:10:47+08:00",
+      "poster_w": 640,
+      "poster_h": 914,
+      "poster_320": "img/watch/love-letter-5b3706ed-320.webp",
+      "poster_480": "img/watch/love-letter-5b3706ed-480.webp",
+      "title_en": "Love Letter",
+      "year": 1995,
+      "rating": 9.9,
+      "order": 3,
+      "countries": [
+        "日本"
+      ],
+      "tags": [
+        "爱情",
+        "剧情"
+      ],
+      "note": "因为我太害羞，所以没有把这封信寄出去"
     },
     {
       "id": "2021-07-29-item",
@@ -1775,30 +1776,6 @@
       "note": "你要在众人的簇拥下死去"
     },
     {
-      "id": "2021-03-21-item",
-      "title": "玉子爱情故事",
-      "kind": "movie",
-      "watched_at": "2021-03-21",
-      "poster": "img/watch/item-4667b16a.webp",
-      "poster_w": 640,
-      "poster_h": 905,
-      "poster_320": "img/watch/item-4667b16a-320.webp",
-      "poster_480": "img/watch/item-4667b16a-480.webp",
-      "title_en": "たまこラブストーリー",
-      "year": 2014,
-      "rating": 8,
-      "order": 18,
-      "tags": [
-        "动画",
-        "爱情"
-      ],
-      "note": "餅が一番好きです！どうぞ！",
-      "added_at": "2026-10-25T12:13:24+08:00",
-      "countries": [
-        "日本"
-      ]
-    },
-    {
       "id": "2021-03-21-item-2",
       "title": "玉子市场",
       "kind": "anime",
@@ -1819,6 +1796,30 @@
         "温情"
       ],
       "note": "最喜欢了饼藏了！请讲！",
+      "countries": [
+        "日本"
+      ]
+    },
+    {
+      "id": "2021-03-21-item",
+      "title": "玉子爱情故事",
+      "kind": "movie",
+      "watched_at": "2021-03-21",
+      "poster": "img/watch/item-4667b16a.webp",
+      "poster_w": 640,
+      "poster_h": 905,
+      "poster_320": "img/watch/item-4667b16a-320.webp",
+      "poster_480": "img/watch/item-4667b16a-480.webp",
+      "title_en": "たまこラブストーリー",
+      "year": 2014,
+      "rating": 8,
+      "order": 18,
+      "tags": [
+        "动画",
+        "爱情"
+      ],
+      "note": "餅が一番好きです！どうぞ！",
+      "added_at": "2026-10-25T12:13:24+08:00",
       "countries": [
         "日本"
       ]
@@ -2111,30 +2112,6 @@
       ]
     },
     {
-      "id": "2020-11-20-the-lion-king",
-      "title": "狮子王",
-      "kind": "movie",
-      "watched_at": "2020-11-20",
-      "added_at": "2026-10-25T15:32:25+08:00",
-      "poster": "img/watch/the-lion-king-e4ca8a7f.webp",
-      "poster_w": 640,
-      "poster_h": 948,
-      "poster_320": "img/watch/the-lion-king-e4ca8a7f-320.webp",
-      "poster_480": "img/watch/the-lion-king-e4ca8a7f-480.webp",
-      "title_en": "The Lion King",
-      "year": 2019,
-      "rating": 7.5,
-      "tags": [
-        "动画",
-        "冒险"
-      ],
-      "note": "Long live the king",
-      "countries": [
-        "美国"
-      ],
-      "order": 15
-    },
-    {
       "id": "2020-11-20-legend-of-deification",
       "title": "姜子牙",
       "kind": "movie",
@@ -2157,6 +2134,30 @@
       "countries": [
         "中国"
       ]
+    },
+    {
+      "id": "2020-11-20-the-lion-king",
+      "title": "狮子王",
+      "kind": "movie",
+      "watched_at": "2020-11-20",
+      "added_at": "2026-10-25T15:32:25+08:00",
+      "poster": "img/watch/the-lion-king-e4ca8a7f.webp",
+      "poster_w": 640,
+      "poster_h": 948,
+      "poster_320": "img/watch/the-lion-king-e4ca8a7f-320.webp",
+      "poster_480": "img/watch/the-lion-king-e4ca8a7f-480.webp",
+      "title_en": "The Lion King",
+      "year": 2019,
+      "rating": 7.5,
+      "tags": [
+        "动画",
+        "冒险"
+      ],
+      "note": "Long live the king",
+      "countries": [
+        "美国"
+      ],
+      "order": 15
     },
     {
       "id": "2020-11-10-tower-of-god",
@@ -2545,30 +2546,6 @@
       ]
     },
     {
-      "id": "2020-07-17-item",
-      "title": "她和她的猫",
-      "kind": "anime",
-      "watched_at": "2020-07-17",
-      "poster": "img/watch/item-b73c9fed.webp",
-      "added_at": "2026-10-25T14:27:13+08:00",
-      "poster_w": 537,
-      "poster_h": 800,
-      "poster_320": "img/watch/item-b73c9fed-320.webp",
-      "poster_480": "img/watch/item-b73c9fed-480.webp",
-      "title_en": "彼女と彼女の猫",
-      "year": 1999,
-      "rating": 7.5,
-      "order": 12,
-      "tags": [
-        "动画",
-        "温情"
-      ],
-      "note": "猫和遥远星星的声音",
-      "countries": [
-        "日本"
-      ]
-    },
-    {
       "id": "2020-07-17-300",
       "title": "斯巴达300勇士",
       "kind": "movie",
@@ -2590,6 +2567,30 @@
       "note": "斯巴达",
       "countries": [
         "美国"
+      ]
+    },
+    {
+      "id": "2020-07-17-item",
+      "title": "她和她的猫",
+      "kind": "anime",
+      "watched_at": "2020-07-17",
+      "poster": "img/watch/item-b73c9fed.webp",
+      "added_at": "2026-10-25T14:27:13+08:00",
+      "poster_w": 537,
+      "poster_h": 800,
+      "poster_320": "img/watch/item-b73c9fed-320.webp",
+      "poster_480": "img/watch/item-b73c9fed-480.webp",
+      "title_en": "彼女と彼女の猫",
+      "year": 1999,
+      "rating": 7.5,
+      "order": 12,
+      "tags": [
+        "动画",
+        "温情"
+      ],
+      "note": "猫和遥远星星的声音",
+      "countries": [
+        "日本"
       ]
     },
     {
