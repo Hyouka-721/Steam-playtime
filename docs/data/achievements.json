@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "ready": true,
-  "generated_at": "2027-01-02T04:01:37.827Z",
+  "generated_at": "2027-01-02T07:01:10.772Z",
   "snapshot_date": "2027-01-02",
   "stats": {
     "unlocked": 936,
@@ -28,7 +28,7 @@
           "name": "Gelatin World Tour",
           "desc": "Defeat every type of slime there is!",
           "icon": "img/ach/7528c2a19d58be44828e538579f2c422b35537f5.jpg",
-          "percent": 15.3,
+          "percent": 15.2,
           "ts": 1788933810,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/7528c2a19d58be44828e538579f2c422b35537f5.jpg"
         },
@@ -262,7 +262,7 @@
           "name": "Archaeologist",
           "desc": "Kill Doctor Bones.",
           "icon": "img/ach/3060f4ae13f56fbb3f78e36371aaa039f4b2c9bf.jpg",
-          "percent": 20.2,
+          "percent": 20.1,
           "ts": 1788781645,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/3060f4ae13f56fbb3f78e36371aaa039f4b2c9bf.jpg"
         },
@@ -361,7 +361,7 @@
           "name": "On Fleek",
           "desc": "Spot the sun on a “cool” day.",
           "icon": "img/ach/f82e79301ae9bbdb2d95a69527ac5ab44faf00a2.jpg",
-          "percent": 1.3,
+          "percent": 1.4,
           "ts": 1788586142,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/f82e79301ae9bbdb2d95a69527ac5ab44faf00a2.jpg"
         },
@@ -478,7 +478,7 @@
           "name": "Dye Hard",
           "desc": "Equip a dye in every possible dye slot.",
           "icon": "img/ach/1aa1fffcccddc0cf50f4da93914ad18e59e92c23.jpg",
-          "percent": 14.3,
+          "percent": 14.2,
           "ts": 1788438187,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/1aa1fffcccddc0cf50f4da93914ad18e59e92c23.jpg"
         },
@@ -514,7 +514,7 @@
           "name": "Obsessive Devotion",
           "desc": "Defeat the Ancient Cultist, fanatical leader of the dungeon coven.",
           "icon": "img/ach/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg",
-          "percent": 26.5,
+          "percent": 26.4,
           "ts": 1788357156,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/b9436b13653d95dd441c8a96213e6a4dfbc6b72f.jpg"
         },
@@ -550,7 +550,7 @@
           "name": "It Can Talk?!",
           "desc": "Build a house in a mushroom biome and have the Truffle move in.",
           "icon": "img/ach/5bcc7dd72c781448be7f89fab335d7c789defc92.jpg",
-          "percent": 20.3,
+          "percent": 20.2,
           "ts": 1788259967,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/5bcc7dd72c781448be7f89fab335d7c789defc92.jpg"
         },
@@ -577,7 +577,7 @@
           "name": "New Digs",
           "desc": "Give any villager a new look.",
           "icon": "img/ach/cd103cb3f0c7a67c6a7cb658832b350d459a4e52.jpg",
-          "percent": 4,
+          "percent": 4.1,
           "ts": 1788181639,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/cd103cb3f0c7a67c6a7cb658832b350d459a4e52.jpg"
         },
@@ -712,7 +712,7 @@
           "name": "The Frequent Flyer",
           "desc": "Spend over 1 gold being treated by the nurse.",
           "icon": "img/ach/af50c3b5549094e0f99d20f04ff6ed4e5fda6889.jpg",
-          "percent": 28.3,
+          "percent": 28.2,
           "ts": 1787889329,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/af50c3b5549094e0f99d20f04ff6ed4e5fda6889.jpg"
         },
@@ -730,7 +730,7 @@
           "name": "Get a Life",
           "desc": "Consume a life fruit, which grows in the thick of subterranean jungle grass.",
           "icon": "img/ach/e54172f81aaaac5bdabededcb8e52b8c2d2f7f8e.jpg",
-          "percent": 32.4,
+          "percent": 32.3,
           "ts": 1787827808,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/e54172f81aaaac5bdabededcb8e52b8c2d2f7f8e.jpg"
         },
@@ -811,7 +811,7 @@
           "name": "Til Death...",
           "desc": "Kill the groom.",
           "icon": "img/ach/67c95d83892c06d5d3cfb9070e0260da72500d4a.jpg",
-          "percent": 36.4,
+          "percent": 36.3,
           "ts": 1787630710,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/67c95d83892c06d5d3cfb9070e0260da72500d4a.jpg"
         },
@@ -865,7 +865,7 @@
           "name": "Fortune Favors the Bould",
           "desc": "Discover a friendly boulder.",
           "icon": "img/ach/60f21cf3ca3149c7c61d15dd1042d7a0ad71cfbc.jpg",
-          "percent": 8.4,
+          "percent": 8.5,
           "ts": 1787382486,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/60f21cf3ca3149c7c61d15dd1042d7a0ad71cfbc.jpg"
         },
@@ -901,7 +901,7 @@
           "name": "Vehicular Manslaughter",
           "desc": "Defeat an enemy by running it over with a minecart.",
           "icon": "img/ach/a959913d98f2195136a4c8acd11b98281e2109e4.jpg",
-          "percent": 48.9,
+          "percent": 48.8,
           "ts": 1787373875,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a959913d98f2195136a4c8acd11b98281e2109e4.jpg"
         },
@@ -964,7 +964,7 @@
           "name": "Worm Fodder",
           "desc": "Defeat the Eater of Worlds, a massive worm whom dwells in the corruption.",
           "icon": "img/ach/624b8391794e2f02f067295d634d648d6cb0e4a9.jpg",
-          "percent": 35.1,
+          "percent": 35,
           "ts": 1787195505,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/624b8391794e2f02f067295d634d648d6cb0e4a9.jpg"
         },
@@ -991,7 +991,7 @@
           "name": "Bulldozer",
           "desc": "Destroy a total of 10,000 tiles.",
           "icon": "img/ach/c57a4c06ecbc2ec8fe5af0b1d4cb8cbfe8821a10.jpg",
-          "percent": 39.3,
+          "percent": 39.2,
           "ts": 1787116673,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/c57a4c06ecbc2ec8fe5af0b1d4cb8cbfe8821a10.jpg"
         },
@@ -1009,7 +1009,7 @@
           "name": "Fashion Statement",
           "desc": "Equip armor or vanity clothing in all three social slots.",
           "icon": "img/ach/a21ac001c8eb0eece9a498b094d5c1f8e121727a.jpg",
-          "percent": 48,
+          "percent": 47.9,
           "ts": 1787031973,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/a21ac001c8eb0eece9a498b094d5c1f8e121727a.jpg"
         },
@@ -1036,7 +1036,7 @@
           "name": "Boned",
           "desc": "Defeat Skeletron, the cursed guardian of the dungeon.",
           "icon": "img/ach/11b9d704b496f6586f952e93c2158d38dd169377.jpg",
-          "percent": 43.3,
+          "percent": 43.2,
           "ts": 1786968411,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/11b9d704b496f6586f952e93c2158d38dd169377.jpg"
         },
@@ -1081,7 +1081,7 @@
           "name": "Marathon Medalist",
           "desc": "Travel a total of 26.2 miles on foot.",
           "icon": "img/ach/c624a2f9b28c26d804f22337d4c46efffc2d4563.jpg",
-          "percent": 45,
+          "percent": 44.9,
           "ts": 1786940537,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/c624a2f9b28c26d804f22337d4c46efffc2d4563.jpg"
         },
@@ -1117,7 +1117,7 @@
           "name": "Hold on Tight!",
           "desc": "Equip your first grappling hook.",
           "icon": "img/ach/0e2a5e080563ce9c30cf3b45dd155d18640f0bf6.jpg",
-          "percent": 51.3,
+          "percent": 51.2,
           "ts": 1786857824,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/0e2a5e080563ce9c30cf3b45dd155d18640f0bf6.jpg"
         },
@@ -1234,7 +1234,7 @@
           "name": "No Hobo",
           "desc": "Build a house suitable enough for your first town NPC, such as the guide, to move into.",
           "icon": "img/ach/65bbc5ea6a030b963d9a06e5e1b315c3872837a3.jpg",
-          "percent": 70.8,
+          "percent": 70.7,
           "ts": 1786456595,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/105600/65bbc5ea6a030b963d9a06e5e1b315c3872837a3.jpg"
         },
@@ -1627,7 +1627,7 @@
           "name": "Indecisive",
           "desc": "Sell 5 towers in a single mission.",
           "icon": "img/ach/37f97547f4f0708885a9cdac616f4d4344778bca.jpg",
-          "percent": 39.8,
+          "percent": 39.9,
           "ts": 1795346503,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/37f97547f4f0708885a9cdac616f4d4344778bca.jpg"
         },
@@ -1654,7 +1654,7 @@
           "name": "Super Mushroom",
           "desc": "Defeat Myconid, the Rotten Fungus.",
           "icon": "img/ach/2c3a8556e689b5575d29c9679ea6c7112a12ab01.jpg",
-          "percent": 23.9,
+          "percent": 24,
           "ts": 1795270468,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/2c3a8556e689b5575d29c9679ea6c7112a12ab01.jpg"
         },
@@ -1690,7 +1690,7 @@
           "name": "Game of Crowns",
           "desc": "Defeat Lord Blackburn to avoid war between kingdoms.",
           "icon": "img/ach/98655485053c18b59082c5e7114d29d82e684f0b.jpg",
-          "percent": 23.5,
+          "percent": 23.6,
           "ts": 1795231187,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/98655485053c18b59082c5e7114d29d82e684f0b.jpg"
         },
@@ -1699,7 +1699,7 @@
           "name": "Medic!",
           "desc": "Have your Paladins heal a total of 7.000 life.",
           "icon": "img/ach/587e9ffcdd080925c9f997fcb6fc36cbfbe60879.jpg",
-          "percent": 39.4,
+          "percent": 39.5,
           "ts": 1795092866,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/587e9ffcdd080925c9f997fcb6fc36cbfbe60879.jpg"
         },
@@ -1762,7 +1762,7 @@
           "name": "Axe rain!",
           "desc": "Throw 500 or more axes.",
           "icon": "img/ach/eb66c8952a350e79d7071427152290c18c653d35.jpg",
-          "percent": 38.1,
+          "percent": 38.2,
           "ts": 1794573000,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/eb66c8952a350e79d7071427152290c18c653d35.jpg"
         },
@@ -1807,7 +1807,7 @@
           "name": "Coolrunning",
           "desc": "Defeat 10 Troll Pathfinders while they're treading on ice.",
           "icon": "img/ach/bd0340789a6d9b82b8c39548ad46a7f8798bb4bc.jpg",
-          "percent": 31,
+          "percent": 31.1,
           "ts": 1794050763,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/bd0340789a6d9b82b8c39548ad46a7f8798bb4bc.jpg"
         },
@@ -1843,7 +1843,7 @@
           "name": "Entangled",
           "desc": "Hold 500 or more enemies with Wrath of the Forest.",
           "icon": "img/ach/b991d77c006dacf30ce428935ae078a613e3314b.jpg",
-          "percent": 44.9,
+          "percent": 45,
           "ts": 1793355173,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/b991d77c006dacf30ce428935ae078a613e3314b.jpg"
         },
@@ -1933,7 +1933,7 @@
           "name": "We dine in hell!",
           "desc": "Have your soldiers survive the explosion of 300 demons.",
           "icon": "img/ach/923051d3767523798418b2e3798557d25d738e2a.jpg",
-          "percent": 52.4,
+          "percent": 52.5,
           "ts": 1792211292,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/246420/923051d3767523798418b2e3798557d25d738e2a.jpg"
         },
@@ -2307,7 +2307,7 @@
           "name": "欢迎来到洛圣都",
           "desc": null,
           "icon": "img/ach/348a8015272416e2587965c493877b822fb2bcd1.jpg",
-          "percent": 81.9,
+          "percent": 81.8,
           "ts": 1775357031,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/271590/348a8015272416e2587965c493877b822fb2bcd1.jpg"
         },
@@ -2333,7 +2333,7 @@
           "name": "能源充沛",
           "desc": "储存1000能量币",
           "icon": "img/ach/a23d81d64a878d2dad54b20052abcd5461811bc3.jpg",
-          "percent": 41.7,
+          "percent": 41.8,
           "ts": 1797670750,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/281990/a23d81d64a878d2dad54b20052abcd5461811bc3.jpg"
         }
@@ -2794,7 +2794,7 @@
           "name": "In the Navy",
           "desc": "Sink 5 enemy gunboats.",
           "icon": "img/ach/76d4208f3785fbb61fc54aedf1697ffc79011670.jpg",
-          "percent": 38,
+          "percent": 38.1,
           "ts": 1798858255,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/76d4208f3785fbb61fc54aedf1697ffc79011670.jpg"
         },
@@ -2929,7 +2929,7 @@
           "name": "Save the princess!",
           "desc": "Save a captive princess.",
           "icon": "img/ach/d4b0d479b420cd43eea8b1114ee35f8878662a35.jpg",
-          "percent": 65,
+          "percent": 65.1,
           "ts": 1797769841,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/d4b0d479b420cd43eea8b1114ee35f8878662a35.jpg"
         },
@@ -2974,7 +2974,7 @@
           "name": "Die Hard",
           "desc": "Have your soldiers regenerate a total of 50.000 life.",
           "icon": "img/ach/e5d0117618d8d8326d78ba7071517d3bbb3ad454.jpg",
-          "percent": 71.2,
+          "percent": 71.3,
           "ts": 1797664759,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/458710/e5d0117618d8d8326d78ba7071517d3bbb3ad454.jpg"
         },
@@ -4112,7 +4112,7 @@
           "name": "铜墙铁壁",
           "desc": "在战斗中拥有999格挡。",
           "icon": "img/ach/766079b21a25b224d6acb29652e85545e42db310.jpg",
-          "percent": 12.7,
+          "percent": 12.6,
           "ts": 1750249797,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/766079b21a25b224d6acb29652e85545e42db310.jpg"
         },
@@ -4211,7 +4211,7 @@
           "name": "蓝宝石+",
           "desc": null,
           "icon": "img/ach/fbadf0310b59be3804493b1f29817dec55a58aa7.jpg",
-          "percent": 14.5,
+          "percent": 14.4,
           "ts": 1746429783,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/646570/fbadf0310b59be3804493b1f29817dec55a58aa7.jpg"
         },
@@ -4713,7 +4713,7 @@
           "name": "П",
           "desc": "П",
           "icon": "img/ach/67b72b14ac16c161cd260955714830247208e4e0.jpg",
-          "percent": 17.8,
+          "percent": 17.7,
           "ts": 1760104019,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/733070/67b72b14ac16c161cd260955714830247208e4e0.jpg"
         },
@@ -5853,7 +5853,7 @@
           "name": "被抛弃的人",
           "desc": "还有其他需要帮助的人，如果你希望找到他们的话……",
           "icon": "img/ach/cfb70deb0f165e291fd7b9e59090700ad26984e6.jpg",
-          "percent": 24.9,
+          "percent": 24.8,
           "ts": 1775486095,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/990630/cfb70deb0f165e291fd7b9e59090700ad26984e6.jpg"
         },
@@ -6414,7 +6414,7 @@
           "name": "铁之心",
           "desc": "制造了10000个金属锭",
           "icon": "img/ach/456e89be03e74b450597e88e0886cb62c26ebe4e.jpg",
-          "percent": 27.9,
+          "percent": 27.8,
           "ts": 1775279282,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1623730/456e89be03e74b450597e88e0886cb62c26ebe4e.jpg"
         },
@@ -6645,7 +6645,7 @@
           "name": "异变体 - 深渊",
           "desc": "使用异变体在深渊赢一场比赛",
           "icon": "img/ach/98d7a41e5b9dba43606a57b4972f687f28be6c46.jpg",
-          "percent": 17.1,
+          "percent": 17.2,
           "ts": 1776660408,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/98d7a41e5b9dba43606a57b4972f687f28be6c46.jpg"
         },
@@ -6663,7 +6663,7 @@
           "name": "工程师 - 深渊",
           "desc": "使用工程师在深渊赢一场比赛",
           "icon": "img/ach/54c2281c619f3e1c4c31301184e91ed26351c45a.jpg",
-          "percent": 18.6,
+          "percent": 18.7,
           "ts": 1776576541,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/54c2281c619f3e1c4c31301184e91ed26351c45a.jpg"
         },
@@ -6672,7 +6672,7 @@
           "name": "学徒 - 深渊",
           "desc": "使用学徒在深渊赢一场比赛",
           "icon": "img/ach/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg",
-          "percent": 13.2,
+          "percent": 13.3,
           "ts": 1776511058,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/df8f65b24e4e89457e0dadb005a2a3f413deb6f4.jpg"
         },
@@ -6690,7 +6690,7 @@
           "name": "渔夫 - 深渊",
           "desc": "使用渔夫在深渊赢一场比赛",
           "icon": "img/ach/3139e7aed08fbac222c2e5384d4aa5187b7e9e6c.jpg",
-          "percent": 12.7,
+          "percent": 12.8,
           "ts": 1776428663,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/3139e7aed08fbac222c2e5384d4aa5187b7e9e6c.jpg"
         },
@@ -6735,7 +6735,7 @@
           "name": "魔像 - 深渊",
           "desc": "使用魔像在深渊赢一场比赛",
           "icon": "img/ach/12d08dc89bdb7ae3f4166eb1c62086658a5352c9.jpg",
-          "percent": 14.1,
+          "percent": 14.2,
           "ts": 1776168130,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/12d08dc89bdb7ae3f4166eb1c62086658a5352c9.jpg"
         },
@@ -6762,7 +6762,7 @@
           "name": "恶魔 - 深渊",
           "desc": "使用恶魔在深渊赢一场比赛",
           "icon": "img/ach/9afae46a8ad3fe2f2edce059a7bf6e21a6a21051.jpg",
-          "percent": 16.9,
+          "percent": 17,
           "ts": 1776052614,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/9afae46a8ad3fe2f2edce059a7bf6e21a6a21051.jpg"
         },
@@ -6798,7 +6798,7 @@
           "name": "博学家 - 深渊",
           "desc": "使用博学家在深渊赢一场比赛",
           "icon": "img/ach/b035fc719becdf4c296b87f5d307ef028264b129.jpg",
-          "percent": 13.8,
+          "percent": 13.9,
           "ts": 1775747102,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/b035fc719becdf4c296b87f5d307ef028264b129.jpg"
         },
@@ -6843,7 +6843,7 @@
           "name": "网络主播 - 深渊",
           "desc": "使用网络主播在深渊赢一场比赛",
           "icon": "img/ach/20832d9ad3449378f071c2666f4e3898c1484b39.jpg",
-          "percent": 14.1,
+          "percent": 14.2,
           "ts": 1775449240,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/20832d9ad3449378f071c2666f4e3898c1484b39.jpg"
         },
@@ -6915,7 +6915,7 @@
           "name": "生物 - 深渊",
           "desc": "使用生物在深渊赢一场比赛",
           "icon": "img/ach/a25d05b2c4c64e78b0f7bd0e34391970ec640c2e.jpg",
-          "percent": 21.7,
+          "percent": 21.8,
           "ts": 1775207735,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a25d05b2c4c64e78b0f7bd0e34391970ec640c2e.jpg"
         },
@@ -6960,7 +6960,7 @@
           "name": "野人 - 深渊",
           "desc": "使用野人在深渊赢一场比赛",
           "icon": "img/ach/c5685b8f5f174b590bcb021d5dce3ac50a87c82f.jpg",
-          "percent": 13.2,
+          "percent": 13.3,
           "ts": 1774954154,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c5685b8f5f174b590bcb021d5dce3ac50a87c82f.jpg"
         },
@@ -6996,7 +6996,7 @@
           "name": "病人 - 深渊",
           "desc": "使用病人在深渊赢一场比赛",
           "icon": "img/ach/c151c6dfea42b7c49c11555c4d0e9a8d170124e0.jpg",
-          "percent": 13.1,
+          "percent": 13.2,
           "ts": 1774758267,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c151c6dfea42b7c49c11555c4d0e9a8d170124e0.jpg"
         },
@@ -7050,7 +7050,7 @@
           "name": "骑士 - 深渊",
           "desc": "使用骑士在深渊赢一场比赛",
           "icon": "img/ach/912d247d5454177b8325f9ab7728026616be8e1a.jpg",
-          "percent": 15.7,
+          "percent": 15.8,
           "ts": 1774436671,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/912d247d5454177b8325f9ab7728026616be8e1a.jpg"
         },
@@ -7086,7 +7086,7 @@
           "name": "法师 - 深渊",
           "desc": "使用法师在深渊赢一场比赛",
           "icon": "img/ach/7c137f698df724b83640368cd9b073782f1ba2ac.jpg",
-          "percent": 19.8,
+          "percent": 19.9,
           "ts": 1774175385,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7c137f698df724b83640368cd9b073782f1ba2ac.jpg"
         },
@@ -7095,7 +7095,7 @@
           "name": "游侠 - 深渊",
           "desc": "使用游侠在深渊赢一场比赛",
           "icon": "img/ach/7868803e77b2aa456ff4ca07029fd2e071e81077.jpg",
-          "percent": 19.5,
+          "percent": 19.6,
           "ts": 1774153398,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7868803e77b2aa456ff4ca07029fd2e071e81077.jpg"
         },
@@ -7104,7 +7104,7 @@
           "name": "驯兽师",
           "desc": "使用驯兽师赢一场比赛",
           "icon": "img/ach/b9ab40c4cc8fe1db74d1bedb9b6db10dc9988828.jpg",
-          "percent": 7.4,
+          "percent": 7.3,
           "ts": 1774075275,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/b9ab40c4cc8fe1db74d1bedb9b6db10dc9988828.jpg"
         },
@@ -7122,7 +7122,7 @@
           "name": "潜水员 - 深渊",
           "desc": "使用潜水员在深渊赢一场比赛",
           "icon": "img/ach/bf0f4414371101130ad536d26c0f540a10ea3871.jpg",
-          "percent": 14.8,
+          "percent": 14.9,
           "ts": 1774002778,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/bf0f4414371101130ad536d26c0f540a10ea3871.jpg"
         },
@@ -7149,7 +7149,7 @@
           "name": "狂人 - 深渊",
           "desc": "使用狂人在深渊赢一场比赛",
           "icon": "img/ach/bdb94853fe1cd68554fbfa593e385b72504b6d56.jpg",
-          "percent": 17,
+          "percent": 17.1,
           "ts": 1773738237,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/bdb94853fe1cd68554fbfa593e385b72504b6d56.jpg"
         },
@@ -7203,7 +7203,7 @@
           "name": "匪徒 - 碰撞区域",
           "desc": "使用匪徒在碰撞区域赢一场比赛",
           "icon": "img/ach/20c399c9377fa1cc1126821a9a113f25a9ca30c7.jpg",
-          "percent": 16.7,
+          "percent": 16.8,
           "ts": 1773466031,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/20c399c9377fa1cc1126821a9a113f25a9ca30c7.jpg"
         },
@@ -7266,7 +7266,7 @@
           "name": "船长 - 碰撞区域",
           "desc": "使用船长在碰撞区域赢一场比赛",
           "icon": "img/ach/c4b20ba81b8c45b869af57f2d7c4c64f089c89f9.jpg",
-          "percent": 16.9,
+          "percent": 17,
           "ts": 1769676413,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/c4b20ba81b8c45b869af57f2d7c4c64f089c89f9.jpg"
         },
@@ -7275,7 +7275,7 @@
           "name": "建造者 - 碰撞区域",
           "desc": "使用建造者在碰撞区域赢一场比赛",
           "icon": "img/ach/db736589042f209b43bed9f436c6d5c34071f568.jpg",
-          "percent": 23.6,
+          "percent": 23.7,
           "ts": 1769600884,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/db736589042f209b43bed9f436c6d5c34071f568.jpg"
         },
@@ -7482,7 +7482,7 @@
           "name": "工程师 - 碰撞区域",
           "desc": "使用工程师在碰撞区域赢一场比赛",
           "icon": "img/ach/f3ab4a3062e904f288dccdcc989724f42f9b3883.jpg",
-          "percent": 32.2,
+          "percent": 32.3,
           "ts": 1768209795,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/f3ab4a3062e904f288dccdcc989724f42f9b3883.jpg"
         },
@@ -7635,7 +7635,7 @@
           "name": "和平主义者 - 碰撞区域",
           "desc": "使用和平主义者在碰撞区域赢一场比赛",
           "icon": "img/ach/af7292d5d270767c43eb422f9c5d9edd5e75e28e.jpg",
-          "percent": 20.6,
+          "percent": 20.7,
           "ts": 1766902275,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/af7292d5d270767c43eb422f9c5d9edd5e75e28e.jpg"
         },
@@ -7671,7 +7671,7 @@
           "name": "实验",
           "desc": "同时拥有6个不同的武器",
           "icon": "img/ach/a897188f49e06e54ca4aeb234602513a9153a2f0.jpg",
-          "percent": 47.9,
+          "percent": 47.8,
           "ts": 1766760443,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/a897188f49e06e54ca4aeb234602513a9153a2f0.jpg"
         },
@@ -7689,7 +7689,7 @@
           "name": "未被腐蚀",
           "desc": "以0诅咒完成一场比赛",
           "icon": "img/ach/e39751bab7def49ed79282a17a54d7f2291b6b7a.jpg",
-          "percent": 41.8,
+          "percent": 41.7,
           "ts": 1766649640,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/e39751bab7def49ed79282a17a54d7f2291b6b7a.jpg"
         },
@@ -7698,7 +7698,7 @@
           "name": "大嗓门 - 碰撞区域",
           "desc": "使用大嗓门在碰撞区域赢一场比赛",
           "icon": "img/ach/3d7776136898b8087e30d804b6dbb51c332e6db5.jpg",
-          "percent": 25.8,
+          "percent": 25.9,
           "ts": 1766557029,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/3d7776136898b8087e30d804b6dbb51c332e6db5.jpg"
         },
@@ -7725,7 +7725,7 @@
           "name": "幸运星 - 碰撞区域",
           "desc": "使用幸运星在碰撞区域赢一场比赛",
           "icon": "img/ach/13a43028492a46988c77891f34bee39e85382bb6.jpg",
-          "percent": 27,
+          "percent": 27.1,
           "ts": 1766457000,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/13a43028492a46988c77891f34bee39e85382bb6.jpg"
         },
@@ -7761,7 +7761,7 @@
           "name": "谨慎",
           "desc": "击杀距离你超过700范围的1000个敌人",
           "icon": "img/ach/16df32f14160c50de41802664cc65a595c479a55.jpg",
-          "percent": 76.7,
+          "percent": 76.6,
           "ts": 1766371336,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/16df32f14160c50de41802664cc65a595c479a55.jpg"
         },
@@ -7779,7 +7779,7 @@
           "name": "老叟 - 碰撞区域",
           "desc": "使用老叟在碰撞区域赢一场比赛",
           "icon": "img/ach/85c83c60e36e333514e4ab30002f2fec06c6eba0.jpg",
-          "percent": 22.4,
+          "percent": 22.5,
           "ts": 1766155720,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/85c83c60e36e333514e4ab30002f2fec06c6eba0.jpg"
         },
@@ -7833,7 +7833,7 @@
           "name": "完美眼力",
           "desc": "达到300范围",
           "icon": "img/ach/2a0717ada7db265529946cff8b13fd3ad9e5fcb4.jpg",
-          "percent": 44.6,
+          "percent": 44.5,
           "ts": 1766133556,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/2a0717ada7db265529946cff8b13fd3ad9e5fcb4.jpg"
         },
@@ -7851,7 +7851,7 @@
           "name": "饮血者",
           "desc": "达到40%生命窃取",
           "icon": "img/ach/10f2cb964ddc4a1406f2bd04c26dc2a96fc7368f.jpg",
-          "percent": 27.8,
+          "percent": 27.7,
           "ts": 1765969844,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/10f2cb964ddc4a1406f2bd04c26dc2a96fc7368f.jpg"
         },
@@ -7878,7 +7878,7 @@
           "name": "盲目贪婪",
           "desc": "达到100%拾取范围",
           "icon": "img/ach/60705eb8f220f2da61c175779bbcde92d2000579.jpg",
-          "percent": 72.7,
+          "percent": 72.6,
           "ts": 1765968857,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/60705eb8f220f2da61c175779bbcde92d2000579.jpg"
         },
@@ -7887,7 +7887,7 @@
           "name": "斗士 - 深渊",
           "desc": "使用斗士在深渊赢一场比赛",
           "icon": "img/ach/5d66be926cf5a09a3dc1eaefb95562970b1270d9.jpg",
-          "percent": 18.7,
+          "percent": 18.8,
           "ts": 1765960681,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/5d66be926cf5a09a3dc1eaefb95562970b1270d9.jpg"
         },
@@ -7914,7 +7914,7 @@
           "name": "濒死",
           "desc": "达到-5生命再生",
           "icon": "img/ach/7fa5e6afe61c1a0e79c978c16b09e7f0672e8ad8.jpg",
-          "percent": 56,
+          "percent": 55.9,
           "ts": 1765874649,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/7fa5e6afe61c1a0e79c978c16b09e7f0672e8ad8.jpg"
         },
@@ -7986,7 +7986,7 @@
           "name": "斗士 - 碰撞区域",
           "desc": "使用斗士在碰撞区域赢一场比赛",
           "icon": "img/ach/80428a1b4e279722db954ca69a8dd0bbf1e73e0b.jpg",
-          "percent": 30.9,
+          "percent": 31,
           "ts": 1759031919,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1942280/80428a1b4e279722db954ca69a8dd0bbf1e73e0b.jpg"
         },
@@ -8516,7 +8516,7 @@
           "name": "搬运者",
           "desc": "解锁搬运者天赋。",
           "icon": "img/ach/65bffae9a38b7eb3ea075ed18521610e337ca463.jpg",
-          "percent": 40.4,
+          "percent": 40.3,
           "ts": 1762940763,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/65bffae9a38b7eb3ea075ed18521610e337ca463.jpg"
         },
@@ -8552,7 +8552,7 @@
           "name": "中产阶级",
           "desc": "存款达到 100,000。",
           "icon": "img/ach/fe11950f8f7cb52710bd55dd6808cd0a552811e9.jpg",
-          "percent": 43.9,
+          "percent": 43.8,
           "ts": 1762841988,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/fe11950f8f7cb52710bd55dd6808cd0a552811e9.jpg"
         },
@@ -8678,7 +8678,7 @@
           "name": "幸存者",
           "desc": null,
           "icon": "img/ach/9c3683626874f523b6c7b57820387e4ecf4804ab.jpg",
-          "percent": 86.9,
+          "percent": 86.8,
           "ts": 1762586635,
           "icon_orig": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/3167020/9c3683626874f523b6c7b57820387e4ecf4804ab.jpg"
         },

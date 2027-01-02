@@ -2,10 +2,10 @@
   "schema": 1,
   "date": "2027-01-02",
   "data_date": "2027-01-02",
-  "captured_at": "2027-01-02T04:01:14.448Z",
-  "captured_at_local": "02/01/2027 12:01:14",
+  "captured_at": "2027-01-02T07:00:48.284Z",
+  "captured_at_local": "02/01/2027 15:00:48",
   "source": "github-actions",
-  "run_id": "53245374491",
+  "run_id": "53263447775",
   "steamid_hash": "a8474caf",
   "game_count": 57,
   "played_game_count": 41,
@@ -106,7 +106,7 @@
       "name": "Stellaris",
       "img_icon_url": "cb4a03deab1e34ed2a5cbbdf419c66bb6459625f",
       "playtime_forever": 37,
-      "playtime_2weeks": 37,
+      "playtime_2weeks": 25,
       "rtime_last_played": 1797677853,
       "origin": "owned"
     },
@@ -205,7 +205,7 @@
       "name": "Wallpaper Engine",
       "img_icon_url": "72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d",
       "playtime_forever": 3610,
-      "playtime_2weeks": 12,
+      "playtime_2weeks": null,
       "rtime_last_played": 1797661541,
       "origin": "owned"
     },
@@ -213,9 +213,9 @@
       "appid": "458710",
       "name": "Kingdom Rush Frontiers",
       "img_icon_url": "5830f91eb62be434e08f053b59bbfa95f0e53424",
-      "playtime_forever": 884,
+      "playtime_forever": 896,
       "playtime_2weeks": 566,
-      "rtime_last_played": 1798858392,
+      "rtime_last_played": 1798863397,
       "origin": "owned"
     },
     "489830": {
