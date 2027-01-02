@@ -23,7 +23,7 @@ var DATA_CACHE = 'watch-data-v1';
 // 导航改为绕过 HTTP 缓存后，旧 shell 缓存要随 activate 清掉。
 // 第 333 轮起由 `npm run stamp` 按全部受管资源内容戳自动同步此名，
 // 任一版本戳变更即换新缓存，activate 时自动清掉旧外壳，无需手工 bump。
-var SHELL = 'app-shell-a44af4d0';
+var SHELL = 'app-shell-49eea8e8';
 // achievements 改走 SWR，数据缓存的语义变了 → 换版本号，旧缓存随 activate 清掉
 var APP_DATA = 'app-data-v2';
 

@@ -129,13 +129,13 @@ function stampKey(s) {
   return Number.isNaN(t) ? 0 : t;
 }
 
-// 第 78 轮：手动排序值（0~5 整数，越小越前；缺字段/非法一律当 3），与 watch.js 的 orderVal 一致
+// 第 78 轮：手动排序值（≥0 整数无上限，越小越前；缺字段/非法一律当 3），与 watch.js 的 orderVal 一致
 const ORDER_DEFAULT = 3;
 function orderVal(it) {
   const raw = it == null ? null : it.order;
   if (raw == null || raw === '') return ORDER_DEFAULT;
   const n = Number(raw);
-  if (!Number.isFinite(n) || Math.floor(n) !== n || n < 0 || n > 5) return ORDER_DEFAULT;
+  if (!Number.isFinite(n) || Math.floor(n) !== n || n < 0) return ORDER_DEFAULT;
   return n;
 }
 
@@ -237,11 +237,11 @@ async function main() {
     rating = r;
   }
 
-  // 第 78 轮：--order 只接受 0~5 的整数；不传则沿用旧值 / 默认 3
+  // 第 78 轮：--order 只接受不小于 0 的整数（无上限）；不传则沿用旧值 / 默认 3
   let order;
   if (args.order !== undefined && args.order !== true) {
     const o = Number(args.order);
-    if (!Number.isInteger(o) || o < 0 || o > 5) die(`--order 需要 0~5 的整数，收到：${args.order}`);
+    if (!Number.isInteger(o) || o < 0) die(`--order 需要不小于 0 的整数，收到：${args.order}`);
     order = o;
   }
 

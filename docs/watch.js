@@ -147,14 +147,14 @@
     return isFinite(n) && n > 0 ? n : -1;   // 无评分沉底
   }
   /* ---------- 手动「排序」值 ----------
-     order ∈ [0,5] 的整数，越小越靠前；缺字段 / 空串 / 非整数 / 越界 一律当 3。
+     order ≥ 0 的整数，无上限，越小越靠前；缺字段 / 空串 / 非整数 / 负数一律当 3。
      默认值在「读取时」生效（不要求数据里一定有这个字段），所以老数据零迁移。 */
   var ORDER_DEFAULT = 3;
   function orderVal(it) {
     var raw = it == null ? null : it.order;
     if (raw == null || raw === '') return ORDER_DEFAULT;
     var n = Number(raw);
-    if (!isFinite(n) || Math.floor(n) !== n || n < 0 || n > 5) return ORDER_DEFAULT;
+    if (!isFinite(n) || Math.floor(n) !== n || n < 0) return ORDER_DEFAULT;
     return n;
   }
   // 排序值升序；相等返回 0（交给下一级 tie-break）
@@ -1478,19 +1478,21 @@
   }
 
   /* 读「排序」输入框
-     · 留空            → 默认 3（合法）
-     · 0~5 的整数字符串 → 取该值
-     · 其它（小数 / 越界 / 负数 / 非数字）→ 非法，调用方负责提示并阻断保存
+     · 留空               → 默认 3（合法）
+     · ≥0 的整数字符串    → 取该值（无上限，越小越靠前）
+     · 其它（小数 / 负数 / 非数字 / 溢出）→ 非法，调用方负责提示并阻断保存
      · 浏览器原生 number 控件遇到 "abc" 这类会清空 value 并置 badInput，必须单独判，
        否则会被当成「留空」静默存成 3 */
-  var ORDER_ERR = '排序只能填 0~5 的整数（留空按 3）';
+  var ORDER_ERR = '排序只能填不小于 0 的整数（留空按 3）';
   function readOrderField() {
     var el = document.getElementById('add-order');
     if (el && el.validity && el.validity.badInput) return { ok: false };
     var raw = el ? String(el.value == null ? '' : el.value).trim() : '';
     if (raw === '') return { ok: true, v: ORDER_DEFAULT };
-    if (!/^[0-5]$/.test(raw)) return { ok: false };
-    return { ok: true, v: Number(raw) };
+    if (!/^\d+$/.test(raw)) return { ok: false };
+    var n = Number(raw);
+    if (!isFinite(n) || Math.floor(n) !== n) return { ok: false };
+    return { ok: true, v: n };
   }
   // 校验失败时统一动作：提示 + 聚焦回填该字段
   function rejectOrder() {
@@ -1830,7 +1832,7 @@
         if (en) item.title_en = en;
         if (yearRaw) item.year = Number(yearRaw) || yearRaw;
         if (ratingRaw !== '' && !isNaN(Number(ratingRaw))) item.rating = Number(ratingRaw);
-        item.order = orderRead.v;   // 排序值（0~5，默认 3）
+        item.order = orderRead.v;   // 排序值（≥0 整数，无上限，默认 3）
         /* 国别。同 id 重录（upd 命中）时若这次没填，沿用已有值 ——
            「+」录入不会预填，用户不该因为重录把国别弄丢。 */
         if (countryAdd.v.length) item.countries = countryAdd.v;
