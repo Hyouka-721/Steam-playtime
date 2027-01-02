@@ -86,6 +86,7 @@
       "title_en": "The Shawshank Redemption",
       "year": 1994,
       "rating": 9,
+      "order": 6,
       "tags": [
         "剧情",
         "犯罪"

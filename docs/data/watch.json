@@ -535,7 +535,7 @@
         "战争",
         "剧情"
       ],
-      "order": 3,
+      "order": 4,
       "note": "好好活，就有意义",
       "countries": [
         "中国"
@@ -1290,7 +1290,7 @@
       "title_en": "Transformers Prime",
       "year": 2010,
       "rating": 9,
-      "order": 3,
+      "order": 5,
       "countries": [
         "美国",
         "日本"
@@ -1432,7 +1432,7 @@
       "title_en": "白い巨塔",
       "year": 2003,
       "rating": 9.5,
-      "order": 1,
+      "order": 0,
       "countries": [
         "日本"
       ],
@@ -2985,6 +2985,7 @@
       "title_en": "The Shawshank Redemption",
       "year": 1994,
       "rating": 9,
+      "order": 6,
       "tags": [
         "剧情",
         "犯罪"
